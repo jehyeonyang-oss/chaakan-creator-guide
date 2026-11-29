@@ -1,7 +1,7 @@
 {
-  "collected_at": "2026-11-27T09:35:02+09:00",
-  "today": "2026-11-27",
-  "start": "2026-11-13",
+  "collected_at": "2026-11-29T09:35:02+09:00",
+  "today": "2026-11-29",
+  "start": "2026-11-15",
   "accounts": [
     {
       "id": "984589474000645",
@@ -12,6 +12,371 @@
       "id": "1752054442892598",
       "label": "CCFM 2계정",
       "ads": [
+        {
+          "id": "52643718148947",
+          "name": "세로_멜라크림_전문가콕_김경빈_M20261117_aict1기_vim_fb_261127_21",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643717734347",
+          "name": "세로_멜라크림_기미흑자_김경빈_M20261117_aict1기_vim_fb_261127_19",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643716180747",
+          "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (1)_vim_fb_261127_17",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643715731947",
+          "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (5)_vim_fb_261127_15",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643717918747",
+          "name": "세로_멜라크림_연말사진_김경빈_M20261117_aict1기_vim_fb_261127_20",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643717586347",
+          "name": "세로_멜라크림_겨울파데_김경빈_M20261117_aict1기_vim_fb_261127_18",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643715657347",
+          "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (4)_vim_fb_261127_14",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643715627947",
+          "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (3)_vim_fb_261127_13",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643715576747",
+          "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (2)_vim_fb_261127_12",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643715748747",
+          "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (6)_vim_fb_261127_16",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643686222347",
+          "name": "세로_멜라크림_3D모션원장_김경빈_M20261124_aict1기_vim_fb_261127_10",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [
+            {
+              "date": "2026-11-27",
+              "spend": 188.0,
+              "impressions": 5,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 150.0,
+              "impressions": 4,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 4927.0,
+              "impressions": 24,
+              "clicks": 3,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ],
+          "current_product_no": "31",
+          "current_product_label": "현재 랜딩 미확인",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643685908347",
+          "name": "정방_멜라크림_산타기미_김경빈_M20261123_aict1기_vim_fb_261127_09",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [
+            {
+              "date": "2026-11-27",
+              "spend": 446.0,
+              "impressions": 2,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 207.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ],
+          "current_product_no": "31",
+          "current_product_label": "현재 랜딩 미확인",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643685900147",
+          "name": "세로_멜라크림_산타기미_김경빈_M20261123_aict1기_vim_fb_261127_08",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [
+            {
+              "date": "2026-11-28",
+              "spend": 13.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 49.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ],
+          "current_product_no": "31",
+          "current_product_label": "현재 랜딩 미확인",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643627612147",
+          "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (1)_vim_fb_261127_01",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [
+            {
+              "date": "2026-11-27",
+              "spend": 1149.0,
+              "impressions": 23,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 2847.0,
+              "impressions": 27,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 55.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ],
+          "current_product_no": "31",
+          "current_product_label": "현재 랜딩 미확인",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643627686547",
+          "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (4)_vim_fb_261127_04",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [
+            {
+              "date": "2026-11-27",
+              "spend": 676.0,
+              "impressions": 20,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 2999.0,
+              "impressions": 52,
+              "clicks": 3,
+              "purchases": 1.0,
+              "revenue": 29900.0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 595.0,
+              "impressions": 11,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ],
+          "current_product_no": "31",
+          "current_product_label": "현재 랜딩 미확인",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643627639747",
+          "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (2)_vim_fb_261127_02",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [
+            {
+              "date": "2026-11-27",
+              "spend": 3837.0,
+              "impressions": 27,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 7099.0,
+              "impressions": 63,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 1428.0,
+              "impressions": 14,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ],
+          "current_product_no": "31",
+          "current_product_label": "현재 랜딩 미확인",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52643627707347",
+          "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (5)_vim_fb_261127_05",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [
+            {
+              "date": "2026-11-27",
+              "spend": 1182.0,
+              "impressions": 31,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 2255.0,
+              "impressions": 29,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 228.0,
+              "impressions": 3,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ],
+          "current_product_no": "31",
+          "current_product_label": "현재 랜딩 미확인",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
+          "product_basis": "current_creative_destination"
+        },
         {
           "id": "52642467180747",
           "name": "GIF_멜라크림_블프특가_정나라_M20261119 (1)_vim_fb_261123_01",
@@ -47,8 +412,26 @@
             },
             {
               "date": "2026-11-27",
-              "spend": 933.0,
-              "impressions": 6,
+              "spend": 1258.0,
+              "impressions": 10,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 197.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 114.0,
+              "impressions": 2,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -57,7 +440,7 @@
           ],
           "current_product_no": "31",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-11-27T09:35:02+09:00",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -83,11 +466,38 @@
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
+            },
+            {
+              "date": "2026-11-27",
+              "spend": 872.0,
+              "impressions": 7,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 2650.0,
+              "impressions": 29,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 5993.0,
+              "impressions": 45,
+              "clicks": 3,
+              "purchases": 1.0,
+              "revenue": 49900.0,
+              "revenue_computed": false
             }
           ],
           "current_product_no": "31",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-11-27T09:35:02+09:00",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -116,8 +526,26 @@
             },
             {
               "date": "2026-11-27",
-              "spend": 751.0,
-              "impressions": 5,
+              "spend": 803.0,
+              "impressions": 8,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 21.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 310.0,
+              "impressions": 3,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -126,7 +554,7 @@
           ],
           "current_product_no": "31",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-11-27T09:35:02+09:00",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -164,17 +592,35 @@
             },
             {
               "date": "2026-11-27",
-              "spend": 10306.0,
-              "impressions": 153,
-              "clicks": 2,
+              "spend": 25009.0,
+              "impressions": 366,
+              "clicks": 3,
               "purchases": 1.0,
               "revenue": 49900.0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 12971.0,
+              "impressions": 198,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 7503.0,
+              "impressions": 117,
+              "clicks": 3,
+              "purchases": 0,
+              "revenue": 0,
               "revenue_computed": false
             }
           ],
           "current_product_no": "31",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-11-27T09:35:02+09:00",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -203,9 +649,27 @@
             },
             {
               "date": "2026-11-27",
-              "spend": 288.0,
-              "impressions": 7,
+              "spend": 552.0,
+              "impressions": 13,
               "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 1300.0,
+              "impressions": 28,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 15408.0,
+              "impressions": 108,
+              "clicks": 2,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
@@ -213,46 +677,7 @@
           ],
           "current_product_no": "31",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-11-27T09:35:02+09:00",
-          "product_basis": "current_creative_destination"
-        },
-        {
-          "id": "52643055024547",
-          "name": "세로_멜라크림_압출자국_김경빈_M20261120_aict1기_vim_fb_261125_02",
-          "active": true,
-          "campaign": "CCFM_기미크림_CBO_261001",
-          "daily": [
-            {
-              "date": "2026-11-25",
-              "spend": 5379.0,
-              "impressions": 113,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-26",
-              "spend": 10285.0,
-              "impressions": 107,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-27",
-              "spend": 4737.0,
-              "impressions": 17,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ],
-          "current_product_no": "31",
-          "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-11-27T09:35:02+09:00",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -278,11 +703,20 @@
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 382.0,
+              "impressions": 4,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
             }
           ],
           "current_product_no": "31",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-11-27T09:35:02+09:00",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -317,1157 +751,21 @@
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
+            },
+            {
+              "date": "2026-11-29",
+              "spend": 843.0,
+              "impressions": 7,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
             }
           ],
           "current_product_no": "31",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-11-27T09:35:02+09:00",
+          "product_checked_at": "2026-11-29T09:35:02+09:00",
           "product_basis": "current_creative_destination"
-        },
-        {
-          "id": "52637662150747",
-          "name": "단일_멜라크림_성분스펙D_정나라_M20261006 (3)_vim_fb_261105_03",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 1671.0,
-              "impressions": 36,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 641.0,
-              "impressions": 29,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 9602.0,
-              "impressions": 130,
-              "clicks": 7,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637662191547",
-          "name": "단일_멜라크림_성분스펙D_정나라_M20261006 (5)_vim_fb_261105_05",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 6847.0,
-              "impressions": 146,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 6830.0,
-              "impressions": 91,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 116.0,
-              "impressions": 6,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 5026.0,
-              "impressions": 75,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637662239347",
-          "name": "단일_멜라크림_성분스펙D_정나라_M20261006 (6)_vim_fb_261105_06",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 5682.0,
-              "impressions": 87,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 16764.0,
-              "impressions": 272,
-              "clicks": 5,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 40663.0,
-              "impressions": 519,
-              "clicks": 12,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 1165.0,
-              "impressions": 20,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637675992147",
-          "name": "단일_멜라크림_톤업_정나라_M20261012_aict (4)_vim_fb_261105_08",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 10643.0,
-              "impressions": 108,
-              "clicks": 3,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 11033.0,
-              "impressions": 155,
-              "clicks": 6,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 4511.0,
-              "impressions": 68,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 11.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637676384347",
-          "name": "단일_멜라크림_톤업_정나라_M20261012_aict (5)_vim_fb_261105_09",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 303.0,
-              "impressions": 5,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 1407.0,
-              "impressions": 22,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 1079.0,
-              "impressions": 18,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 927.0,
-              "impressions": 18,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 667.0,
-              "impressions": 9,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637990739747",
-          "name": "단일_멜라크림_40대 여성BA_정나라_M20261012_aict (1)_vim_fb_261106_04",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 16562.0,
-              "impressions": 233,
-              "clicks": 4,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637990835547",
-          "name": "단일_멜라크림_40대 여성BA_정나라_M20261012_aict (2)_vim_fb_261106_05",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 1319.0,
-              "impressions": 11,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 1201.0,
-              "impressions": 24,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 3490.0,
-              "impressions": 52,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 4664.0,
-              "impressions": 46,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 3883.0,
-              "impressions": 38,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637990874547",
-          "name": "단일_멜라크림_40대 여성BA_정나라_M20261012_aict (3)_vim_fb_261106_06",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 140.0,
-              "impressions": 2,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 1498.0,
-              "impressions": 22,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 580.0,
-              "impressions": 9,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 479.0,
-              "impressions": 6,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 2273.0,
-              "impressions": 51,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637990905947",
-          "name": "단일_멜라크림_40대 여성BA_정나라_M20261012_aict (4)_vim_fb_261106_07",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 170.0,
-              "impressions": 1,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 1680.0,
-              "impressions": 35,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 644.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 2186.0,
-              "impressions": 24,
-              "clicks": 2,
-              "purchases": 1.0,
-              "revenue": 32900.0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 24975.0,
-              "impressions": 354,
-              "clicks": 4,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637990934147",
-          "name": "단일_멜라크림_50대 여성BA_정나라_M20261012_aict (1)_vim_fb_261106_08",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 2799.0,
-              "impressions": 44,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 2900.0,
-              "impressions": 51,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 2172.0,
-              "impressions": 25,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 6358.0,
-              "impressions": 59,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637990954747",
-          "name": "단일_멜라크림_50대 여성BA_정나라_M20261012_aict (2)_vim_fb_261106_09",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 4.0,
-              "impressions": 1,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 397.0,
-              "impressions": 8,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 2754.0,
-              "impressions": 45,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 9143.0,
-              "impressions": 95,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 2592.0,
-              "impressions": 29,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52638000861347",
-          "name": "정방_필링팩클렌저_피부관리사_김경빈_M20260625_vif_fb_261106_03",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 123.0,
-              "impressions": 1,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 744.0,
-              "impressions": 6,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 1581.0,
-              "impressions": 7,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639664156347",
-          "name": "세로_팩클렌저_피지필라멘트_정나라_M20261102_aict_vif_fb_261112_01",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 12980.0,
-              "impressions": 46,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 13410.0,
-              "impressions": 134,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 39623.0,
-              "impressions": 251,
-              "clicks": 5,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 1866.0,
-              "impressions": 7,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639664194747",
-          "name": "세로_팩클렌저_화이트헤드_정나라_M20261102_aict_vif_fb_261112_02",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 36054.0,
-              "impressions": 243,
-              "clicks": 3,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 1246.0,
-              "impressions": 10,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639664237547",
-          "name": "세로_팩클렌저_비립종_정나라_M20261102_aict_vif_fb_261112_03",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 601.0,
-              "impressions": 7,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 2593.0,
-              "impressions": 19,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 646.0,
-              "impressions": 11,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 2622.0,
-              "impressions": 24,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 2858.0,
-              "impressions": 24,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639665223547",
-          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (1)_vif_fb_261112_04",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 1422.0,
-              "impressions": 20,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 281.0,
-              "impressions": 11,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 192.0,
-              "impressions": 15,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 795.0,
-              "impressions": 20,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 678.0,
-              "impressions": 13,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639665230147",
-          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (2)_vif_fb_261112_05",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 839.0,
-              "impressions": 21,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 1744.0,
-              "impressions": 40,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 4878.0,
-              "impressions": 58,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 7943.0,
-              "impressions": 125,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 15479.0,
-              "impressions": 97,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639665239147",
-          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (3)_vif_fb_261112_06",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 247.0,
-              "impressions": 8,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 1786.0,
-              "impressions": 8,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 58.0,
-              "impressions": 10,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 3217.0,
-              "impressions": 45,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 3152.0,
-              "impressions": 45,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639665257547",
-          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (4)_vif_fb_261112_07",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 101.0,
-              "impressions": 3,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 310.0,
-              "impressions": 7,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 83.0,
-              "impressions": 3,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 726.0,
-              "impressions": 9,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 69.0,
-              "impressions": 4,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639665274747",
-          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (5)_vif_fb_261112_08",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 3429.0,
-              "impressions": 34,
-              "clicks": 1,
-              "purchases": 1.0,
-              "revenue": 43900.0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 10031.0,
-              "impressions": 108,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 15045.0,
-              "impressions": 168,
-              "clicks": 4,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 14819.0,
-              "impressions": 177,
-              "clicks": 3,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639665283547",
-          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (6)_vif_fb_261112_09",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 490.0,
-              "impressions": 14,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 616.0,
-              "impressions": 15,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 987.0,
-              "impressions": 12,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 4075.0,
-              "impressions": 61,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 5781.0,
-              "impressions": 42,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639665295147",
-          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (7)_vif_fb_261112_10",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 3958.0,
-              "impressions": 43,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 1410.0,
-              "impressions": 29,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 4152.0,
-              "impressions": 28,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 11161.0,
-              "impressions": 100,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52639665303947",
-          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (8)_vif_fb_261112_11",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-13",
-              "spend": 775.0,
-              "impressions": 18,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-14",
-              "spend": 100.0,
-              "impressions": 5,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 43.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 20.0,
-              "impressions": 1,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 27.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637671925147",
-          "name": "단일_멜라크림_흔적_정나라_M20261012_aict (1)_vim_fb_261105_07",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-14",
-              "spend": 19.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 210.0,
-              "impressions": 8,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 4473.0,
-              "impressions": 75,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 1145.0,
-              "impressions": 22,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
-        },
-        {
-          "id": "52637990546347",
-          "name": "단일_멜라크림_30대 직장인_정나라_M20261012_aict (1)_vim_fb_261106_02",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-11-14",
-              "spend": 1384.0,
-              "impressions": 10,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-15",
-              "spend": 185.0,
-              "impressions": 5,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-16",
-              "spend": 159.0,
-              "impressions": 7,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-11-17",
-              "spend": 236.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            }
-          ]
         },
         {
           "id": "52634915673547",
@@ -1531,6 +829,189 @@
           ]
         },
         {
+          "id": "52637662191547",
+          "name": "단일_멜라크림_성분스펙D_정나라_M20261006 (5)_vim_fb_261105_05",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 116.0,
+              "impressions": 6,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 5026.0,
+              "impressions": 75,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637662239347",
+          "name": "단일_멜라크림_성분스펙D_정나라_M20261006 (6)_vim_fb_261105_06",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 40663.0,
+              "impressions": 519,
+              "clicks": 12,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 1165.0,
+              "impressions": 20,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637671925147",
+          "name": "단일_멜라크림_흔적_정나라_M20261012_aict (1)_vim_fb_261105_07",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 210.0,
+              "impressions": 8,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 4473.0,
+              "impressions": 75,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 1145.0,
+              "impressions": 22,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637675992147",
+          "name": "단일_멜라크림_톤업_정나라_M20261012_aict (4)_vim_fb_261105_08",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 4511.0,
+              "impressions": 68,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 11.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637676384347",
+          "name": "단일_멜라크림_톤업_정나라_M20261012_aict (5)_vim_fb_261105_09",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 1079.0,
+              "impressions": 18,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 927.0,
+              "impressions": 18,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 667.0,
+              "impressions": 9,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637990546347",
+          "name": "단일_멜라크림_30대 직장인_정나라_M20261012_aict (1)_vim_fb_261106_02",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 185.0,
+              "impressions": 5,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 159.0,
+              "impressions": 7,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 236.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
           "id": "52637990666147",
           "name": "단일_멜라크림_30대 직장인_정나라_M20261012_aict (2)_vim_fb_261106_03",
           "active": false,
@@ -1559,6 +1040,538 @@
               "spend": 183.0,
               "impressions": 7,
               "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637990835547",
+          "name": "단일_멜라크림_40대 여성BA_정나라_M20261012_aict (2)_vim_fb_261106_05",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 3490.0,
+              "impressions": 52,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 4664.0,
+              "impressions": 46,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 3883.0,
+              "impressions": 38,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637990874547",
+          "name": "단일_멜라크림_40대 여성BA_정나라_M20261012_aict (3)_vim_fb_261106_06",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 580.0,
+              "impressions": 9,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 479.0,
+              "impressions": 6,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 2273.0,
+              "impressions": 51,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637990905947",
+          "name": "단일_멜라크림_40대 여성BA_정나라_M20261012_aict (4)_vim_fb_261106_07",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 644.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 2186.0,
+              "impressions": 24,
+              "clicks": 2,
+              "purchases": 1.0,
+              "revenue": 32900.0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 24975.0,
+              "impressions": 354,
+              "clicks": 4,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637990934147",
+          "name": "단일_멜라크림_50대 여성BA_정나라_M20261012_aict (1)_vim_fb_261106_08",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 2172.0,
+              "impressions": 25,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 6358.0,
+              "impressions": 59,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637990954747",
+          "name": "단일_멜라크림_50대 여성BA_정나라_M20261012_aict (2)_vim_fb_261106_09",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 2754.0,
+              "impressions": 45,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 9143.0,
+              "impressions": 95,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 2592.0,
+              "impressions": 29,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52639664156347",
+          "name": "세로_팩클렌저_피지필라멘트_정나라_M20261102_aict_vif_fb_261112_01",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 39623.0,
+              "impressions": 251,
+              "clicks": 5,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 1866.0,
+              "impressions": 7,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52639664237547",
+          "name": "세로_팩클렌저_비립종_정나라_M20261102_aict_vif_fb_261112_03",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 646.0,
+              "impressions": 11,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 2622.0,
+              "impressions": 24,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 2858.0,
+              "impressions": 24,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52639665223547",
+          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (1)_vif_fb_261112_04",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 192.0,
+              "impressions": 15,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 795.0,
+              "impressions": 20,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 678.0,
+              "impressions": 13,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52639665230147",
+          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (2)_vif_fb_261112_05",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 4878.0,
+              "impressions": 58,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 7943.0,
+              "impressions": 125,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 15479.0,
+              "impressions": 97,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52639665239147",
+          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (3)_vif_fb_261112_06",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 58.0,
+              "impressions": 10,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 3217.0,
+              "impressions": 45,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 3152.0,
+              "impressions": 45,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52639665257547",
+          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (4)_vif_fb_261112_07",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 83.0,
+              "impressions": 3,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 726.0,
+              "impressions": 9,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 69.0,
+              "impressions": 4,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52639665274747",
+          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (5)_vif_fb_261112_08",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 15045.0,
+              "impressions": 168,
+              "clicks": 4,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 14819.0,
+              "impressions": 177,
+              "clicks": 3,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52639665283547",
+          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (6)_vif_fb_261112_09",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 987.0,
+              "impressions": 12,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 4075.0,
+              "impressions": 61,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 5781.0,
+              "impressions": 42,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52639665295147",
+          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (7)_vif_fb_261112_10",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 4152.0,
+              "impressions": 28,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 11161.0,
+              "impressions": 100,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52639665303947",
+          "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (8)_vif_fb_261112_11",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-15",
+              "spend": 43.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-16",
+              "spend": 20.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 27.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52637662150747",
+          "name": "단일_멜라크림_성분스펙D_정나라_M20261006 (3)_vim_fb_261105_03",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-16",
+              "spend": 9602.0,
+              "impressions": 130,
+              "clicks": 7,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52638000861347",
+          "name": "정방_필링팩클렌저_피부관리사_김경빈_M20260625_vif_fb_261106_03",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-16",
+              "spend": 744.0,
+              "impressions": 6,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-17",
+              "spend": 1581.0,
+              "impressions": 7,
+              "clicks": 1,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
@@ -2578,6 +2591,41 @@
           ]
         },
         {
+          "id": "52643055024547",
+          "name": "세로_멜라크림_압출자국_김경빈_M20261120_aict1기_vim_fb_261125_02",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-25",
+              "spend": 5379.0,
+              "impressions": 113,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-26",
+              "spend": 10285.0,
+              "impressions": 107,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-27",
+              "spend": 5178.0,
+              "impressions": 19,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
           "id": "52643055110147",
           "name": "정방_멜라크림_판매종료블프_김경빈_M20261117_aict1기_vim_fb_261125_05",
           "active": false,
@@ -2596,6 +2644,58 @@
               "date": "2026-11-26",
               "spend": 11773.0,
               "impressions": 104,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52643627662547",
+          "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (3)_vim_fb_261127_03",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-27",
+              "spend": 2464.0,
+              "impressions": 54,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 12238.0,
+              "impressions": 218,
+              "clicks": 6,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52643627898347",
+          "name": "GIF_멜라크림_블프특가_정나라_M20261119 (1)_vim_fb_261127_06",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-11-27",
+              "spend": 7557.0,
+              "impressions": 137,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-11-28",
+              "spend": 861.0,
+              "impressions": 2,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,

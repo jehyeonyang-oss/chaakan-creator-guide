@@ -12,12 +12,6 @@
       "name": "세로_팩클렌저_피지필라멘트_정나라_M20261102_aict_vif_fb_261112_01",
       "match_basis": "exact_filename"
     },
-    "52639664194747": {
-      "kind": "video",
-      "src": "ccfm_media/102a321db6922250.mp4",
-      "name": "세로_팩클렌저_화이트헤드_정나라_M20261102_aict_vif_fb_261112_02",
-      "match_basis": "exact_filename"
-    },
     "52639664237547": {
       "kind": "video",
       "src": "ccfm_media/2801fccdb3a1bd01.mp4",
@@ -184,6 +178,96 @@
       "kind": "video",
       "src": "ccfm_media/1b0b8d3deaa2a08d.mp4",
       "name": "정방_멜라크림_판매종료블프_김경빈_M20261117_aict1기_vim_fb_261125_05",
+      "match_basis": "exact_filename"
+    },
+    "52643718148947": {
+      "kind": "video",
+      "src": "ccfm_media/30732d826d8c420e.mp4",
+      "name": "세로_멜라크림_전문가콕_김경빈_M20261117_aict1기_vim_fb_261127_21",
+      "match_basis": "exact_filename"
+    },
+    "52643717734347": {
+      "kind": "video",
+      "src": "ccfm_media/87c8abfdfcdf95da.mp4",
+      "name": "세로_멜라크림_기미흑자_김경빈_M20261117_aict1기_vim_fb_261127_19",
+      "match_basis": "exact_filename"
+    },
+    "52643716180747": {
+      "kind": "image",
+      "src": "ccfm_media/b8fd9655e9a7ceaa.webp",
+      "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (1)_vim_fb_261127_17",
+      "match_basis": "exact_filename"
+    },
+    "52643715731947": {
+      "kind": "image",
+      "src": "ccfm_media/02605b17a106be70.webp",
+      "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (5)_vim_fb_261127_15",
+      "match_basis": "exact_filename"
+    },
+    "52643717918747": {
+      "kind": "video",
+      "src": "ccfm_media/6e4603ecf7440d00.mp4",
+      "name": "세로_멜라크림_연말사진_김경빈_M20261117_aict1기_vim_fb_261127_20",
+      "match_basis": "exact_filename"
+    },
+    "52643717586347": {
+      "kind": "video",
+      "src": "ccfm_media/6cd1940976a24443.mp4",
+      "name": "세로_멜라크림_겨울파데_김경빈_M20261117_aict1기_vim_fb_261127_18",
+      "match_basis": "exact_filename"
+    },
+    "52643715657347": {
+      "kind": "image",
+      "src": "ccfm_media/88c352415b7ca047.webp",
+      "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (4)_vim_fb_261127_14",
+      "match_basis": "exact_filename"
+    },
+    "52643715627947": {
+      "kind": "image",
+      "src": "ccfm_media/d0690570868b0eff.webp",
+      "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (3)_vim_fb_261127_13",
+      "match_basis": "exact_filename"
+    },
+    "52643715748747": {
+      "kind": "image",
+      "src": "ccfm_media/0c1fc7a7082d14bc.webp",
+      "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (6)_vim_fb_261127_16",
+      "match_basis": "exact_filename"
+    },
+    "52643685900147": {
+      "kind": "video",
+      "src": "ccfm_media/5310058e149bcce7.mp4",
+      "name": "세로_멜라크림_산타기미_김경빈_M20261123_aict1기_vim_fb_261127_08",
+      "match_basis": "exact_filename"
+    },
+    "52643627612147": {
+      "kind": "image",
+      "src": "ccfm_media/ba35e5bbaef5fe04.webp",
+      "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (1)_vim_fb_261127_01",
+      "match_basis": "exact_filename"
+    },
+    "52643627686547": {
+      "kind": "image",
+      "src": "ccfm_media/e7f9b84a316fba6b.webp",
+      "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (4)_vim_fb_261127_04",
+      "match_basis": "exact_filename"
+    },
+    "52643627639747": {
+      "kind": "image",
+      "src": "ccfm_media/98fd074deff836e2.webp",
+      "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (2)_vim_fb_261127_02",
+      "match_basis": "exact_filename"
+    },
+    "52643627707347": {
+      "kind": "image",
+      "src": "ccfm_media/8aa8899f5608946a.webp",
+      "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (5)_vim_fb_261127_05",
+      "match_basis": "exact_filename"
+    },
+    "52643627662547": {
+      "kind": "image",
+      "src": "ccfm_media/6c534716e5bf029b.webp",
+      "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (3)_vim_fb_261127_03",
       "match_basis": "exact_filename"
     }
   }
