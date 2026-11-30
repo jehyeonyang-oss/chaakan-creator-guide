@@ -3285,18 +3285,21 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-11-30T17:19:09+09:00",
-          "actualCollectedAt": null,
+          "actualCollectedAt": 1796026819414,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "partial",
           "isLate": false,
-          "collectionDelaySeconds": null,
-          "viewsStatus": null,
-          "missingMetrics": [],
+          "collectionDelaySeconds": 70,
+          "viewsStatus": "reference_missing",
+          "missingMetrics": [
+            "views",
+            "likes"
+          ],
           "views": null,
           "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "comments": 97,
+          "shares": 24,
+          "saves": 44
         },
         {
           "slot": "1week",
@@ -3336,7 +3339,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796024726598,
+          "actualCollectedAt": 1796026819414,
           "viewsCollectedAt": null,
           "metricStatus": {},
           "state": "partial",
@@ -3638,5 +3641,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-11-30T08:14:58.733627+00:00"
+  "syncedAt": "2026-11-30T08:21:11.086788+00:00"
 }
