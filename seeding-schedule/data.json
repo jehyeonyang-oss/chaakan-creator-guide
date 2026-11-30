@@ -196,7 +196,8 @@
       "draft": "2026-12-04",
       "post": "2026-12-06",
       "kind": "예정",
-      "price": "18만 (PA·2차 포함, 세전)"
+      "price": "18만 (PA·2차 포함, 세전)",
+      "source": "혜나’s pick"
     },
     {
       "handle": "2heeeeeedung",
@@ -279,6 +280,15 @@
     },
     {
       "handle": "noeyuib",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "시트롱"
+    },
+    {
+      "handle": "m3yang2",
       "draft": null,
       "post": null,
       "kind": "미정",
@@ -651,7 +661,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-11-30T16:16:23+09:00",
+    "updatedAt": "2026-11-30T18:16:01+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
