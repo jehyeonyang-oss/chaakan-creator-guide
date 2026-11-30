@@ -134,7 +134,7 @@
     },
     {
       "handle": "_0ik.kk",
-      "product": "풀문",
+      "product": "포븐",
       "status": "가이드전달",
       "contact": "2026-11-24",
       "draft": null,
@@ -275,7 +275,7 @@
       "kind": "예정",
       "status": "확정",
       "source": "혜나’s pick",
-      "product": "클로이"
+      "product": "포븐"
     }
   ],
   "offline": [
@@ -642,7 +642,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-11-30T00:16:02+09:00",
+    "updatedAt": "2026-11-30T12:16:02+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
