@@ -16,7 +16,7 @@
     {
       "handle": "mulymin",
       "product": "제품 선택 대기",
-      "status": "금액합의(제품 미정)",
+      "status": "보류(롱기장 제품 문의)",
       "contact": "2026-11-24",
       "draft": null,
       "post": null,
@@ -26,11 +26,11 @@
     {
       "handle": "aaaa.__.room",
       "product": "제품 선택 대기",
-      "status": "견적협의",
+      "status": "종료(거절)",
       "contact": "2026-11-24",
       "draft": null,
-      "post": "2026-12-13",
-      "kind": "예정"
+      "post": null,
+      "kind": "미정"
     },
     {
       "handle": "neoyse0o",
