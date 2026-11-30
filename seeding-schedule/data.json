@@ -136,11 +136,11 @@
       "handle": "_0ik.kk",
       "product": "포븐",
       "status": "가이드전달",
-      "contact": "2026-11-24",
+      "contact": "2026-11-30",
       "draft": null,
       "post": null,
       "kind": "미정",
-      "price": "10만 (PA 포함)",
+      "price": "5만원",
       "source": "혜나’s pick"
     },
     {
@@ -651,7 +651,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-11-30T15:16:02+09:00",
+    "updatedAt": "2026-11-30T16:16:23+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
