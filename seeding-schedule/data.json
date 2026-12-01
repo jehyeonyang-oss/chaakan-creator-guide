@@ -972,22 +972,6 @@
       "profileUrl": "https://www.instagram.com/themukeou/reels/"
     },
     {
-      "handle": "muk_u_young",
-      "region": "대구",
-      "store": "대구",
-      "owner": "나안",
-      "status": "확정",
-      "shoot": "2026-12-05",
-      "draft": null,
-      "post": null,
-      "kind": "확정",
-      "price": "30만",
-      "source": "나안님 일정표",
-      "sourceKey": "naan-store-schedule",
-      "sourceUrl": "https://kangnaan00.github.io/k7q3n8v/",
-      "profileUrl": "https://www.instagram.com/reel/DdiiUmBJz-t/"
-    },
-    {
       "handle": "jijunghappy",
       "region": "대구",
       "store": "대구",
@@ -1002,6 +986,22 @@
       "sourceKey": "naan-store-schedule",
       "sourceUrl": "https://kangnaan00.github.io/k7q3n8v/",
       "profileUrl": "https://www.instagram.com/jijunghappy/"
+    },
+    {
+      "handle": "muk_u_young",
+      "region": "대구",
+      "store": "대구",
+      "owner": "나안",
+      "status": "확정",
+      "shoot": "2026-12-06",
+      "draft": null,
+      "post": null,
+      "kind": "확정",
+      "price": "30만",
+      "source": "나안님 일정표",
+      "sourceKey": "naan-store-schedule",
+      "sourceUrl": "https://kangnaan00.github.io/k7q3n8v/",
+      "profileUrl": "https://www.instagram.com/reel/DdiiUmBJz-t/"
     },
     {
       "handle": "heredaegu",
@@ -1056,7 +1056,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-01T15:05:49+09:00",
+    "updatedAt": "2026-12-01T16:16:03+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
