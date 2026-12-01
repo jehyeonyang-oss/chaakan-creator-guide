@@ -205,12 +205,12 @@
     {
       "handle": "2heeeeeedung",
       "product": "풀문",
-      "status": "가이드전달",
+      "status": "게시완료",
       "contact": "2026-10-20",
       "draft": "2026-11-25",
       "post": "2026-11-26",
-      "kind": "예정",
-      "price": "확인 안 됨"
+      "kind": "확정",
+      "price": "25만 (PA 3개월 포함)"
     },
     {
       "handle": "amu__s2__",
