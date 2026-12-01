@@ -175,7 +175,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 15000.0,
+        "actualCollectedAt": 1796096912262
+      },
       "postUrl": "https://www.instagram.com/p/DgH3EikB4Zs/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=bslYKDDFQshwngUriI9J",
       "scheduleLog": [
@@ -772,8 +775,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 2730.0,
-        "actualCollectedAt": 1794383845525
+        "views": 2926.0,
+        "actualCollectedAt": 1796096796569
       },
       "postUrl": "https://www.instagram.com/reel/DfJ3mZLzXpJ/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=4iA7tSaF69AAiWfXxNPU",
@@ -1600,8 +1603,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 232000.0,
-        "actualCollectedAt": 1795767191968
+        "views": 495000.0,
+        "actualCollectedAt": 1796096856450
       },
       "postUrl": "https://www.instagram.com/reel/DfHepfrgwT5/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_HdDXlRc5JDKyCMv5u1Qm",
@@ -1925,8 +1928,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 7278.0,
-        "actualCollectedAt": 1795767218975
+        "views": 7333.0,
+        "actualCollectedAt": 1796096886212
       },
       "postUrl": "https://www.instagram.com/reel/DfJ_IItTUrJ/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_TA4NNEx5gxiIftamrnXi",
@@ -2119,8 +2122,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 284000.0,
-        "actualCollectedAt": 1795334892647
+        "views": 349000.0,
+        "actualCollectedAt": 1796096825828
       },
       "postUrl": "https://www.instagram.com/reel/DfMrQ14SbIf/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_8dz6Tv0Yt00aRN0LcEh5",
@@ -3247,8 +3250,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 19000.0,
-        "actualCollectedAt": 1795421544184
+        "views": 21000.0,
+        "actualCollectedAt": 1796096936457
       },
       "postUrl": "https://www.instagram.com/reel/DfzIv-BuqWE/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=ThbU42cPXkikDJFVS49o",
@@ -3662,5 +3665,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-11-30T22:49:55.252193+00:00"
+  "syncedAt": "2026-12-01T03:49:54.185698+00:00"
 }
