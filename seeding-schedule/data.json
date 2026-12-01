@@ -274,8 +274,8 @@
     },
     {
       "handle": "minddyaa",
-      "draft": "2026-12-03",
-      "post": "2026-12-05",
+      "draft": "2026-12-10",
+      "post": "2026-12-15",
       "kind": "예정",
       "status": "확정",
       "source": "혜나’s pick",
@@ -331,6 +331,33 @@
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "20만 (PA·2차 활용 1개월 포함)"
+    },
+    {
+      "handle": "starh_yel",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "시트롱"
+    },
+    {
+      "handle": "_hyez__",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "금액합의(제품 미정)",
+      "source": "혜나’s pick",
+      "product": "제품 선택 대기"
+    },
+    {
+      "handle": "hyeanll",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "포븐"
     }
   ],
   "offline": [
@@ -1056,7 +1083,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-01T16:16:03+09:00",
+    "updatedAt": "2026-12-01T17:16:04+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
