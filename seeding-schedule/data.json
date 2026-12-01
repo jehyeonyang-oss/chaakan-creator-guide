@@ -431,13 +431,14 @@
     {
       "handle": "channelbusan",
       "region": "부산",
-      "store": "부산 NC덕천",
+      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
       "status": "컨택함",
       "contact": "2026-11-26",
       "shoot": null,
       "draft": null,
       "post": null,
-      "kind": "미정"
+      "kind": "미정",
+      "source": "큐레이션 채널"
     },
     {
       "handle": "glossbead",
@@ -1114,7 +1115,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-01T18:16:04+09:00",
+    "updatedAt": "2026-12-01T19:16:03+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
