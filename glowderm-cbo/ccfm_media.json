@@ -6,12 +6,6 @@
       "name": "세로_멜라크림_기미세상_김경빈_M20261123_aict1기_vim_fb_261125_01",
       "match_basis": "exact_filename"
     },
-    "52639664156347": {
-      "kind": "video",
-      "src": "ccfm_media/ebd87991bdc839ce.mp4",
-      "name": "세로_팩클렌저_피지필라멘트_정나라_M20261102_aict_vif_fb_261112_01",
-      "match_basis": "exact_filename"
-    },
     "52639664237547": {
       "kind": "video",
       "src": "ccfm_media/2801fccdb3a1bd01.mp4",
@@ -42,22 +36,10 @@
       "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (4)_vif_fb_261112_07",
       "match_basis": "exact_filename"
     },
-    "52639665274747": {
-      "kind": "image",
-      "src": "ccfm_media/e5a3a252415529b7.webp",
-      "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (5)_vif_fb_261112_08",
-      "match_basis": "exact_filename"
-    },
     "52639665283547": {
       "kind": "image",
       "src": "ccfm_media/3666deaa1bc5483d.webp",
       "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (6)_vif_fb_261112_09",
-      "match_basis": "exact_filename"
-    },
-    "52639665295147": {
-      "kind": "image",
-      "src": "ccfm_media/68295170a7319932.webp",
-      "name": "단일_팩클렌저_비립종_정나라_M20261030_aict (7)_vif_fb_261112_10",
       "match_basis": "exact_filename"
     },
     "52639665303947": {
