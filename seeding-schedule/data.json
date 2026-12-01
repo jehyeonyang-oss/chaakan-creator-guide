@@ -369,6 +369,26 @@
       "source": "혜나’s pick",
       "product": "포븐",
       "price": "20만원"
+    },
+    {
+      "handle": "0sso0e",
+      "product": "페탈",
+      "status": "확정",
+      "contact": "2026-11-18",
+      "draft": null,
+      "post": "2026-12-06",
+      "kind": "예정",
+      "price": "30만 (PA·2차 3개월 포함, 세전)"
+    },
+    {
+      "handle": "hwian.log",
+      "product": "블래티",
+      "status": "게시완료",
+      "contact": "2026-11-05",
+      "draft": null,
+      "post": "2026-11-30",
+      "kind": "확정",
+      "price": "10만 (세전) + PA 코드"
     }
   ],
   "offline": [
