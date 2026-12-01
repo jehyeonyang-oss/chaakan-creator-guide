@@ -43,6 +43,8 @@ a{color:inherit}
 .lg{font-size:12px;color:var(--mut);margin-bottom:8px}
 .lg span{margin-right:12px}
 .cs{display:none}.cs .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+.off-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}.off-tools select{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.source-note{margin:8px 0;color:var(--mut);font-size:12px;overflow-wrap:anywhere}.owner{display:inline-block;font-size:11px;background:#eeeae1;padding:1px 6px;border-radius:5px;margin-top:3px}.cost-note{margin-top:6px;font-size:12px}
 .cs .c b{display:block}.cs .c div{font-size:13px;margin-top:2px}
 @media(max-width:600px){.tw{display:none}.cs{display:block}}
 [hidden]{display:none!important}
@@ -54,7 +56,7 @@ a{color:inherit}
 <div class="tabs" id="tabs"><button data-t="all" class="on">전체</button><button data-t="on">온라인</button><button data-t="off">오프라인</button></div>
 <label class="sm"><input type="checkbox" id="hide" checked> 종료 건 숨기기</label>
 <section id="s-on"><h2>온라인 인플루언서</h2><div class="budget" id="ob"></div><div class="grid" id="oc"></div><div id="ot"></div></section>
-<section id="s-off"><h2>오프라인 매장 (제현 담당)</h2><div class="budget" id="fb"></div><div class="grid" id="fc"></div><div id="ft"></div></section>
+<section id="s-off"><h2>오프라인 매장 (제현·나안)</h2><div class="off-tools"><label>담당 <select id="offline-owner"><option value="all">전체</option><option value="제현">제현</option><option value="나안">나안</option></select></label></div><div class="source-note" id="offline-source"></div><div class="budget" id="fb"></div><div class="grid" id="fc"></div><div id="ft"></div></section>
 <section><h2>타임라인</h2><div class="tl"><div class="lg"><span style="color:var(--on)">● 온라인</span><span style="color:var(--off)">● 오프라인</span><span>연한 글씨 = 예정(미확정)</span></div><div id="ax"></div></div></section>
 </main>
 <script>
@@ -81,10 +83,11 @@ function feeCell(r){
  const detail=/[+(]/.test(r.price)?`<span class="sm">${esc(r.price)}</span>`:'';
  return `<span class="fee"><strong>${won(total)}</strong>${detail}</span>`;
 }
-function budget(rows){
+function budget(rows,costs=[]){
  const confirmed=rows.filter(r=>OK.includes(r.status)),amounts=confirmed.map(feeTotal),known=amounts.filter(v=>v!==null),missing=confirmed.length-known.length;
  const pending=confirmed.filter(r=>feeTotal(r)===null).map(r=>`@${esc(r.handle)} · ${esc(r.price&&r.price!=='확인 안 됨'?r.price:'시트에 확정단가 없음')}`).join('<br>');
- return `<div><strong>${known.length?'확정 금액 '+won(known.reduce((a,b)=>a+b,0)):'확정 총액 집계 대기'}</strong><span>금액 확인 ${known.length}건${missing?` · <span class="chk">미집계 ${missing}건</span>`:''}</span></div>${pending?`<div class="sm chk">${pending}</div>`:''}<div class="sm">확정·진행·게시완료 건의 확인된 금액 합계 · 합의된 2차활용비 포함 · VAT·원천징수는 각 건 조건에 따름</div>`;
+ const base=known.reduce((a,b)=>a+b,0),extra=costs.reduce((s,c)=>s+c.amount,0);
+ return `<div><strong>${known.length?'확정 금액 '+won(base+extra):'확정 총액 집계 대기'}</strong><span>금액 확인 ${known.length}건${missing?` · <span class="chk">미집계 ${missing}건</span>`:''}</span></div>${costs.length?`<div class="cost-note">계정 단가 ${won(base)} + 추가비 ${won(extra)}${costs.map(c=>`<br>${esc(c.region)} · ${esc(c.label)} ${won(c.amount)} (@${esc(c.handle)})`).join('')}<br>공통 촬영비는 한 번만 합산</div>`:''}${pending?`<div class="sm chk">${pending}</div>`:''}<div class="sm">확정·진행·게시완료 건의 확인된 금액 합계 · 합의된 2차활용비 포함 · VAT·원천징수는 각 건 조건에 따름</div>`;
 }
 function renderPlan(T){
  const b=D.budget;
@@ -109,18 +112,25 @@ function render(){
  if(!D)return;
  const hide=$('hide').checked,f=a=>hide?a.filter(r=>!end(r.status)):a;
  $('s-on').hidden=tab==='off';$('s-off').hidden=tab==='on';
- const on=D.online,off=D.offline;
+ const owner=$('offline-owner').value,ownerOf=r=>r.owner||'제현';
+ const on=D.online,off=D.offline.filter(r=>owner==='all'||ownerOf(r)===owner);
+ const costs=(D.offlineCosts||[]).filter(c=>off.some(r=>r.handle===c.handle&&OK.includes(r.status)));
+ const naanRows=D.offline.filter(r=>r.sourceKey==='naan-store-schedule');
+ $('offline-source').innerHTML=naanRows.length?`<a href="https://kangnaan00.github.io/k7q3n8v/" target="_blank" rel="noopener">나안님 원본 일정표 ↗</a> · 서울·광주·대구 ${naanRows.length}명 통합 · 선입금은 원본 조건 표기이며 지급 완료 여부는 별도 확인`:'';
  const T=D.onlineTargets||DEFAULT_TARGETS,retired=D.retiredProducts||['컬리지'];
  renderPlan(T);
- $('ob').innerHTML=budget(on);$('fb').innerHTML=budget(off);
+ $('ob').innerHTML=budget(on);$('fb').innerHTML=budget(off,costs);
  $('oc').innerHTML=[...Object.keys(T),'제품 선택 대기'].map(p=>{const a=on.filter(r=>r.product===p),c=a.filter(r=>OK.includes(r.status));
   return card(p,(p==='제품 선택 대기'?'금액합의 '+a.filter(r=>r.status.startsWith('금액합의')).length:c.length),T[p],(p==='제품 선택 대기'?'':`게시완료 ${a.filter(r=>r.status==='게시완료').length} · `)+`전체 ${a.length}명`,'var(--on)')}).join('');
  $('ot').innerHTML=tbl(['핸들','품번','상태','확정 금액','초안일','게시일'],f(on).map(r=>{const w=OK.includes(r.status),dn=r.status!=='게시완료';
   return [ig(r.handle)+(r.source==='혜나’s pick'?'<br><span class="sm">혜나’s pick</span>':''),esc(r.product)+(retired.includes(r.product)?'<br><span class="sm">기존 진행 · 신규 모집 종료</span>':''),esc(r.status),feeCell(r),dt(r.draft,r,w&&dn,'draft'),dt(r.post,r,w,'post')]}),['초안','게시']);
- $('fc').innerHTML=[...Object.keys(R),'전국/복수'].map(g=>{const a=off.filter(r=>r.region===g),c=a.filter(r=>OK.includes(r.status)).length,n=a.filter(r=>/^(컨택|견적|금액합의)/.test(r.status)).length;
-  return card(g==='전국/복수'?'복수 지역':g,c,R[g],`컨택중·협의 ${n}명 · 전체 ${a.length}명`,'var(--off)')}).join('');
+ const regions=[...new Set(['서울','광주','대구',...Object.keys(R),'전국/복수',...off.map(r=>r.region)])].filter(g=>owner==='all'||off.some(r=>r.region===g));
+ $('fc').innerHTML=regions.map(g=>{const a=off.filter(r=>r.region===g),c=a.filter(r=>OK.includes(r.status)).length,n=a.filter(r=>/^(컨택|견적|금액합의)/.test(r.status)).length;
+  const amount=a.filter(r=>OK.includes(r.status)).reduce((s,r)=>s+(feeTotal(r)||0),0)+costs.filter(x=>x.region===g).reduce((s,x)=>s+x.amount,0);
+  return card(esc(g==='전국/복수'?'복수 지역':g),c,R[g],`컨택중·협의 ${n}명 · 전체 ${a.length}명${amount?'<br>확인 금액 '+won(amount):''}`,'var(--off)')}).join('');
  $('ft').innerHTML=tbl(['핸들','지역·매장','상태','확정 금액','촬영일','초안일','게시일'],f(off).map(r=>{const w=OK.includes(r.status);
-  return [ig(r.handle),esc(r.store),esc(r.status)+(r.priority?'<br><span class="chk">'+esc(r.priorityReason?'영돈 '+r.priority:r.priority)+'</span>':'')+(r.priorityReason?'<br><small>'+esc(r.priorityReason)+'</small>':''),feeCell(r),dt(r.shoot,r,w,'shoot'),dt(r.draft,r,w,'draft'),dt(r.post,r,w,'post')]}),['촬영','초안','게시']);
+  const link=r.profileUrl&&/^https:\/\/(www\.)?instagram\.com\//.test(r.profileUrl)?`<a href="${esc(r.profileUrl)}" target="_blank" rel="noopener">@${esc(r.handle)}</a>`:ig(r.handle);
+  return [link+'<br><span class="owner">'+esc(ownerOf(r))+' 담당</span>',esc(r.region)+' · '+esc(r.store),esc(r.status)+(r.paymentTerms?'<br><span class="chk">'+esc(r.paymentTerms)+'</span>':'')+(r.priority?'<br><span class="chk">'+esc(r.priorityReason?'영돈 '+r.priority:r.priority)+'</span>':'')+(r.priorityReason?'<br><small>'+esc(r.priorityReason)+'</small>':''),feeCell(r),dt(r.shoot,r,w,'shoot'),dt(r.draft,r,w,'draft'),dt(r.post,r,w,'post')]}),['촬영','초안','게시']);
  const ev={},add=(k,h,l,v,r)=>{if(v&&!end(r.status)&&v<=D.deadline&&v>=D.asof)(ev[v]=ev[v]||[]).push([k,h,l,r])};
  on.forEach(r=>{add('on',r.handle,'초안',r.draft,r);add('on',r.handle,'게시',r.post,r)});
  off.forEach(r=>{add('off',r.handle,'촬영',r.shoot,r);add('off',r.handle,'초안',r.draft,r);add('off',r.handle,'게시',r.post,r)});
@@ -135,7 +145,7 @@ async function refresh(){
   D=d;
   const dd=Math.ceil((new Date(d.deadline)-new Date(d.asof))/864e5);
   $('sum').innerHTML=`기준일 <b>${esc(d.asof)}</b> · 게시 마감 <b>${esc(md(d.deadline))}</b> (<b>D-${dd}</b>)`;
-  $('sync').textContent=d.sync?`시트 변경 자동 반영 · 마지막 반영 ${new Date(d.sync.updatedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} · 동기화 ${d.sync.intervalMinutes}분 간격`:'시트 자동 연동 준비 중';
+  $('sync').textContent=d.sync?`시트·나안님 일정표 자동 반영 · 마지막 반영 ${new Date(d.sync.updatedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} · 동기화 ${d.sync.intervalMinutes}분 간격`:'시트 자동 연동 준비 중';
   render();
  }catch(error){$('sync').textContent=D?'새 일정을 불러오지 못했습니다. 마지막으로 확인한 일정을 표시합니다.':'일정을 불러오지 못했습니다. 잠시 후 다시 시도합니다.';}
 }
@@ -143,5 +153,6 @@ refresh();
 setInterval(()=>{if(!document.hidden)refresh()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 $('hide').onchange=render;
+$('offline-owner').onchange=render;
 $('tabs').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;[...$('tabs').children].forEach(b=>b.classList.toggle('on',b===e.target));render()}};
 </script></body></html>
