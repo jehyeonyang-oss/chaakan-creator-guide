@@ -80,8 +80,13 @@ def main():
             page.wait_for_function('Array.from(document.querySelectorAll("video")).every(v=>v.readyState>=1 && !v.error)', timeout=60000)
             for selector in ('#st1 video', '#st2 video', '#st6 video'):
                 for video in page.locator(selector).all():
+                    video.scroll_into_view_if_needed()
                     video.evaluate('(v)=>v.play()')
-                    page.wait_for_function('(v)=>v.currentTime>0', arg=video.element_handle())
+                    try:
+                        page.wait_for_function('(v)=>v.currentTime>0', arg=video.element_handle())
+                    except Exception:
+                        print(video.evaluate('(v)=>({src:v.currentSrc,ready:v.readyState,time:v.currentTime,paused:v.paused,error:v.error?.message})'), flush=True)
+                        raise
                     video.evaluate('(v)=>v.pause()')
             for width in (1280, 390):
                 page.set_viewport_size({'width': width, 'height': 900})
