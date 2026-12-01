@@ -10,8 +10,8 @@
       "draft": null,
       "post": null,
       "kind": "미정",
-      "price": "50만 (2차 6개월 포함)",
-      "source": "혜나’s pick"
+      "price": "50만 (2차 활용 6개월 포함)",
+      "source": "기존 컨택·진행"
     },
     {
       "handle": "mulymin",
@@ -49,7 +49,7 @@
       "draft": null,
       "post": null,
       "kind": "미정",
-      "source": "혜나’s pick"
+      "source": "기존 컨택·진행"
     },
     {
       "handle": "mxnj.xng",
@@ -95,7 +95,7 @@
       "draft": null,
       "post": null,
       "kind": "미정",
-      "source": "혜나’s pick"
+      "source": "기존 컨택·진행"
     },
     {
       "handle": "kavyeaa",
@@ -141,8 +141,8 @@
       "draft": null,
       "post": null,
       "kind": "미정",
-      "price": "5만원",
-      "source": "혜나’s pick"
+      "price": "5만 (세전)",
+      "source": "기존 컨택·진행"
     },
     {
       "handle": "dada.allthings",
@@ -197,8 +197,8 @@
       "draft": "2026-12-04",
       "post": "2026-12-06",
       "kind": "예정",
-      "price": "18만 (PA·2차 포함, 세전)",
-      "source": "혜나’s pick"
+      "price": "18만 (원고 13만 + PA·2차 5만 포함, 세전)",
+      "source": "제현 진행"
     },
     {
       "handle": "2heeeeeedung",
@@ -213,13 +213,13 @@
     {
       "handle": "amu__s2__",
       "product": "풀문",
-      "status": "초안받음",
+      "status": "게시완료",
       "contact": "2026-10-29",
       "draft": "2026-11-26",
       "post": "2026-11-27",
-      "kind": "예정",
-      "price": "50만 + 2차 5만 (VAT 별도)",
-      "source": "혜나’s pick"
+      "kind": "확정",
+      "price": "55만 (원고 50만 + 2차 5만 포함, VAT 별도)",
+      "source": "제현 진행"
     },
     {
       "handle": "ye_instar_",
@@ -277,7 +277,8 @@
       "kind": "예정",
       "status": "확정",
       "source": "혜나’s pick",
-      "product": "포븐"
+      "product": "포븐",
+      "price": "30만"
     },
     {
       "handle": "noeyuib",
@@ -286,7 +287,8 @@
       "kind": "미정",
       "status": "확정",
       "source": "혜나’s pick",
-      "product": "시트롱"
+      "product": "시트롱",
+      "price": "20만 (세전)"
     },
     {
       "handle": "m3yang2",
@@ -295,7 +297,8 @@
       "kind": "미정",
       "status": "확정",
       "source": "혜나’s pick",
-      "product": "시트롱"
+      "product": "시트롱",
+      "price": "20만"
     },
     {
       "handle": "roselee_aromi",
@@ -304,7 +307,8 @@
       "kind": "미정",
       "status": "금액합의(제품 미정)",
       "source": "혜나’s pick",
-      "product": "제품 선택 대기"
+      "product": "제품 선택 대기",
+      "price": "70만 (VAT 별도)"
     },
     {
       "handle": "banilooe",
@@ -313,7 +317,8 @@
       "kind": "미정",
       "status": "확정",
       "source": "혜나’s pick",
-      "product": "포븐"
+      "product": "포븐",
+      "price": "70만"
     },
     {
       "handle": "h.aeone",
@@ -322,7 +327,8 @@
       "kind": "미정",
       "status": "확정",
       "source": "혜나’s pick",
-      "product": "시트롱"
+      "product": "시트롱",
+      "price": "20만 (PA·2차 활용 1개월 포함)"
     }
   ],
   "offline": [
@@ -489,7 +495,8 @@
       "kind": "예정",
       "source": "큐레이션 채널",
       "priority": "2순위",
-      "priorityReason": "영돈 검토: 패션 매장 리뷰 후보 우선, 후보 부족 시 검토"
+      "priorityReason": "영돈 검토: 패션 매장 리뷰 후보 우선, 후보 부족 시 검토",
+      "price": "60만 (총액 확인 요청 중)"
     },
     {
       "handle": "kkeong_25",
@@ -689,11 +696,12 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-01T12:16:02+09:00",
+    "updatedAt": "2026-12-01T14:31:31+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
-      "혜나’s pick"
+      "혜나’s pick",
+      "기존 컨택·진행"
     ]
   },
   "onlineTargets": {
