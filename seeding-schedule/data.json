@@ -1056,7 +1056,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-01T14:57:25+09:00",
+    "updatedAt": "2026-12-01T15:05:49+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
@@ -1082,17 +1082,12 @@
       "status": "집행 계획",
       "source": "2026-11-27 17:24 영돈 대표님 카카오톡",
       "productAllocation": "미정",
-      "ownerAllocation": {
-        "naan": {
-          "label": "나안님",
-          "amount": 25000000
-        },
-        "other": {
-          "label": "그 외 (온라인·제현 오프라인)",
-          "amount": 15000000
+      "regionalBudgets": {
+        "광주": {
+          "amount": 2500000,
+          "sourceUrl": "https://kangnaan00.github.io/k7q3n8v/"
         }
-      },
-      "ownerAllocationSource": "2026-12-01 사용자: 전체 4천만 원 중 나안님 2,500만 원 계획; 나머지 1,500만 원"
+      }
     },
     "basis": "PLAN A",
     "sourceUrl": "https://docs.google.com/spreadsheets/d/1XSHlbUyGoIt5iC8_qb4QqKB-Bn2Kd4Wv/edit?gid=1144165662#gid=1144165662",

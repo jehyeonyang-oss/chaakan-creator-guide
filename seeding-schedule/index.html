@@ -45,7 +45,7 @@ a{color:inherit}
 .cs{display:none}.cs .c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 .off-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}.off-tools select{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .source-note{margin:8px 0;color:var(--mut);font-size:12px;overflow-wrap:anywhere}.owner{display:inline-block;font-size:11px;background:#eeeae1;padding:1px 6px;border-radius:5px;margin-top:3px}.cost-note{margin-top:6px;font-size:12px}
-.allocation{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}.allocation .card strong{font-size:17px}.allocation .bar{margin:8px 0}.budget-note{margin-top:8px;font-size:12px;color:var(--mut)}
+.budget-note{margin-top:8px;font-size:12px;color:var(--mut)}
 .cs .c b{display:block}.cs .c div{font-size:13px;margin-top:2px}
 @media(max-width:600px){.tw{display:none}.cs{display:block}}
 [hidden]{display:none!important}
@@ -118,10 +118,7 @@ function renderPlan(T){
  if(e){
   const used=executionTotals(),remaining=e.limit-used.total,percent=used.total/e.limit*100;
   $('execution-budget').innerHTML+=`<div style="margin-top:10px"><strong>확정 ${won(used.total)}</strong><span>예산 대비 ${percent.toFixed(1)}% · ${remaining<0?'초과':'잔여'} ${won(Math.abs(remaining))}</span></div><div class="bar"><i style="width:${Math.min(100,percent)}%"></i></div>`;
-  if(e.ownerAllocation)$('execution-budget').innerHTML+='<div class="allocation">'+Object.entries(e.ownerAllocation).map(([key,a])=>{
-   const amount=used[key]||0,left=a.amount-amount;
-   return `<div class="card"><b>${esc(a.label)}</b><div class="sm">배정 ${won(a.amount)}</div><strong>확정 ${won(amount)}</strong><div>${left<0?'초과':'잔여'} ${won(Math.abs(left))}</div><div class="bar"><i style="width:${Math.min(100,amount/a.amount*100)}%"></i></div></div>`;
-  }).join('')+'</div>';
+  $('execution-budget').innerHTML+='<div class="sm">담당자별 예산 배정 미정</div>';
   $('execution-budget').innerHTML+=`<div class="budget-note">현재 일정표에 등록된 확정·진행·게시완료 금액 기준 · 실제 지급 완료액과 별도 · VAT 조건은 각 건 기준${used.missing.length?`<br>금액 미확인 ${used.missing.length}건 제외: ${used.missing.map(h=>'@'+esc(h)).join(', ')}`:''}${used.pending?`<br>제품 미정 금액합의 ${won(used.pending)} 별도 · 포함 시 ${won(used.total+used.pending)} / 잔여 ${won(e.limit-used.total-used.pending)}`:''}</div>`;
  }
  $('reference-summary').textContent=`시트 참고 예산 보기 · ${rounded(total)} (PA 포함 원안 / 실제 시딩 집행 계획과 별도)`;
@@ -154,7 +151,8 @@ function render(){
  const regions=[...new Set(['서울','광주','대구',...Object.keys(R),'전국/복수',...off.map(r=>r.region)])].filter(g=>owner==='all'||off.some(r=>r.region===g));
  $('fc').innerHTML=regions.map(g=>{const a=off.filter(r=>r.region===g),c=a.filter(r=>OK.includes(r.status)).length,n=a.filter(r=>/^(컨택|견적|금액합의)/.test(r.status)).length;
   const amount=a.filter(r=>OK.includes(r.status)).reduce((s,r)=>s+(feeTotal(r)||0),0)+costs.filter(x=>x.region===g).reduce((s,x)=>s+x.amount,0);
-  return card(esc(g==='전국/복수'?'복수 지역':g),c,R[g],`컨택중·협의 ${n}명 · 전체 ${a.length}명${amount?'<br>확인 금액 '+won(amount):''}`,'var(--off)')}).join('');
+  const regional=D.budget?.executionPlan?.regionalBudgets?.[g];
+  return card(esc(g==='전국/복수'?'복수 지역':g),c,R[g],`컨택중·협의 ${n}명 · 전체 ${a.length}명${amount?'<br>확인 금액 '+won(amount):''}${regional?'<br>지점 예산 '+won(regional.amount)+' · '+(regional.amount<amount?'초과 ':'잔여 ')+won(Math.abs(regional.amount-amount)):''}`,'var(--off)')}).join('');
  $('ft').innerHTML=tbl(['핸들','지역·매장','상태','확정 금액','촬영일','초안일','게시일'],f(off).map(r=>{const w=OK.includes(r.status);
   const link=r.profileUrl&&/^https:\/\/(www\.)?instagram\.com\//.test(r.profileUrl)?`<a href="${esc(r.profileUrl)}" target="_blank" rel="noopener">@${esc(r.handle)}</a>`:ig(r.handle);
   return [link+'<br><span class="owner">'+esc(ownerOf(r))+' 담당</span>',esc(r.region)+' · '+esc(r.store),esc(r.status)+(r.paymentTerms?'<br><span class="chk">'+esc(r.paymentTerms)+'</span>':'')+(r.priority?'<br><span class="chk">'+esc(r.priorityReason?'영돈 '+r.priority:r.priority)+'</span>':'')+(r.priorityReason?'<br><small>'+esc(r.priorityReason)+'</small>':''),feeCell(r),dt(r.shoot,r,w,'shoot'),dt(r.draft,r,w,'draft'),dt(r.post,r,w,'post')]}),['촬영','초안','게시']);
