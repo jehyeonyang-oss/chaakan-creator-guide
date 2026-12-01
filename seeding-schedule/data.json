@@ -48,7 +48,8 @@
       "contact": "2026-11-24",
       "draft": null,
       "post": null,
-      "kind": "미정"
+      "kind": "미정",
+      "source": "혜나’s pick"
     },
     {
       "handle": "mxnj.xng",
@@ -679,7 +680,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-01T10:16:02+09:00",
+    "updatedAt": "2026-12-01T11:16:02+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
