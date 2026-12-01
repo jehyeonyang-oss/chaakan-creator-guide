@@ -2275,8 +2275,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 4367.0,
-        "actualCollectedAt": 1795939654177
+        "views": 4499.0,
+        "actualCollectedAt": 1796112419042
       },
       "postUrl": "https://www.instagram.com/reel/DgH-K58z2uQ/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261023_daily__inn",
@@ -3083,8 +3083,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 6124.0,
-        "actualCollectedAt": 1795939590857
+        "views": 6177.0,
+        "actualCollectedAt": 1796112392385
       },
       "postUrl": "https://www.instagram.com/reel/DfhAUTxxbD-/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_curin_arc",
@@ -3280,7 +3280,7 @@
       },
       "latestViews": {
         "views": 21000.0,
-        "actualCollectedAt": 1796096936457
+        "actualCollectedAt": 1796112445280
       },
       "postUrl": "https://www.instagram.com/reel/DfzIv-BuqWE/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=ThbU42cPXkikDJFVS49o",
@@ -3422,7 +3422,7 @@
       },
       "latestViews": {
         "views": 10000.0,
-        "actualCollectedAt": 1796025922167
+        "actualCollectedAt": 1796112445280
       },
       "postUrl": "https://www.instagram.com/reel/DgRz0ERxFcd/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=BCI31on1eY4VSbedG0Aa",
@@ -3620,6 +3620,111 @@
       "postUrl": "",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=hwian_20261126_PcJDUDMqyTiOY2PdO4fQ",
       "scheduleLog": []
+    },
+    {
+      "name": "희듕",
+      "track": "키높이",
+      "campaign": "",
+      "account": "2heeeeeedung",
+      "product": "풀문 키높이 퍼안감 방한 부츠 카멜 235",
+      "content": "가성비 겨울부츠 추천 · 속굽 +7cm · 단면 인서트",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "",
+      "postDate": "2026-11-26",
+      "deliveredDate": "",
+      "detail": "11/26 게시 확인 · 할인코드 heedung2610 · 자동DM 세팅",
+      "schedule": "11/26 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "https://jehyeonyang-oss.github.io/chaakan-creator-guide/2heeeeeedung/",
+      "expires": "",
+      "fee": "25만 · PA 3개월 포함",
+      "productCost": 12160.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-11-27T20:30:55+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-11-28T20:30:55+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-03T20:30:55+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-10T20:30:55+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/DgNAK0zy5ze/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_EyuApkmTf6kZ552oHAJh",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -3664,11 +3769,6 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=b7ZdXpWHVpU0J89XFDcb"
     },
     {
-      "account": "2heeeeeedung",
-      "track": "키높이",
-      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_EyuApkmTf6kZ552oHAJh"
-    },
-    {
       "account": "pre2entt",
       "track": "26FW",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_jWfYKQcsP044v68nLgJt"
@@ -3694,5 +3794,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-01T08:06:39.039643+00:00"
+  "syncedAt": "2026-12-01T08:08:34.061190+00:00"
 }
