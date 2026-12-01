@@ -3267,6 +3267,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": null
+        },
+        "2week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": null
         }
       },
       "phoneTrackingReady": true,
@@ -3735,7 +3741,14 @@
           "saves": 120
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 55820,
+          "purchases": 1,
+          "rev_utm": 0,
+          "rev_code": 55820
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -3818,5 +3831,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-01T08:16:12.177369+00:00"
+  "syncedAt": "2026-12-01T08:41:39.272677+00:00"
 }
