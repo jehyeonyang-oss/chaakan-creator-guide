@@ -35,8 +35,14 @@ def resolve_url(source, value):
         return None
     return posixpath.normpath(posixpath.join(posixpath.dirname(source), path))
 
+try:  # Creator guides delivered via expire.json: their videos leave the artifact too.
+    GUIDES = {e['path'].split('/')[0] for e in json.loads((ROOT / 'expire.json').read_text(encoding='utf-8'))}
+except Exception as error:
+    print(f'expire.json unreadable, guide videos stay local: {error}')
+    GUIDES = set()
+
 def is_offload_candidate(source):
-    return (source.split('/')[0] in LIBRARIES and source.endswith('.mp4')) or (
+    return (source.split('/')[0] in LIBRARIES | GUIDES and source.endswith('.mp4')) or (
         source.startswith(('glowderm-research/assets/', 'glowderm-retinal/assets/', 'fullmoon-analysis/assets/')) and
         Path(source).suffix in {'.jpg', '.jpeg', '.png', '.webp', '.mp4'})
 
