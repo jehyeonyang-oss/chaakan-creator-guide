@@ -38,26 +38,47 @@ const DEF = {q: '', acc: '', cat: '', stock: '', on: '', sort: 'spend', pa: '', 
 const originFor = aid => D.originals?.[aid];
 const hasOriginal = g => g.ads.some(a => originFor(a)?.post || originFor(a)?.media?.length);
 const comparisonFor = (g, ad) => ad ? D.comparison?.ads?.[ad] : D.comparison?.groups?.[g];
-function comparisonMini(value) {
+const ratioPct = (value, spend) => Number.isFinite(value) && Number.isFinite(spend) && spend > 0 ? value / spend * 100 : null;
+const precisePct = value => Number.isFinite(value) ? value.toLocaleString('ko-KR', {minimumFractionDigits:1,maximumFractionDigits:1}) + '%' : '—';
+const cafeRatio = (value, spend, period = 'r') => ratioPct(value?.cafe?.[period]?.v, spend);
+const partialLabel = value => value?.cafePartial ? ' · 일부 집계' : '';
+function comparisonMini(value, spend) {
   const click = value?.click?.r, cafe = value?.cafe?.r;
-  return `<div class="compare-mini"><div><span>클릭 후 1일 구매</span><b>${click ? int(click.c) + '건 · ' + pct(click.roas) : '미조회'}</b></div><div><span>카페24 UTM 주문${value?.cafePartial ? ' (일부)' : ''}</span><b>${cafe ? int(cafe.c) + '건 · ' + man(cafe.v) : '연결 미확인'}</b></div></div>`;
+  return `<div class="compare-mini"><div><span>클릭 후 1일 구매</span><b>${click ? int(click.c) + '건 · ' + pct(click.roas) : '미조회'}</b></div><div><span>카페24 UTM 주문${partialLabel(value)}</span><b>${cafe ? int(cafe.c) + '건 · ' + man(cafe.v) : '연결 미확인'}</b></div><div><span>카페24 ROAS · 환불 차감 전${partialLabel(value)}</span><b>${precisePct(cafeRatio(value, spend))}</b></div></div>`;
 }
 function renderComparison() {
   const x = D.comparison;
   const value = state.product ? x?.products?.[state.product] : x?.all;
   const selected = D.groups.filter(g => matchProduct(g) && g.on > 0);
-  const base = state.product ? {s:selected.reduce((t,g)=>t+g.r.s,0),v:selected.reduce((t,g)=>t+g.r.v,0),c:selected.reduce((t,g)=>t+g.r.c,0)} : D.online.recent;
-  const row = (label, m, roas, note) => `<tr><th>${label}<small>${note}</small></th><td>${m ? int(m.c)+'건' : '—'}</td><td>${m ? won(m.v) : '—'}</td><td>${pct(roas)}</td></tr>`;
+  const baseFor = period => state.product ? Object.fromEntries(['s','v','c'].map(f=>[f,selected.reduce((t,g)=>t+g[period][f],0)])) : D.online[{r:'recent',p:'previous',t:'today'}[period]];
+  const base = baseFor('r'), cafe = value?.cafe?.r, click = value?.click?.r;
+  const row = (key, label, m, ratio, note) => `<tr data-measure="${key}"><th scope="row">${label}<small>${note}</small></th><td>${m ? int(m.c)+'건' : '—'}</td><td>${m ? won(m.v) : '—'}</td><td class="measure-ratio">${precisePct(ratio)}</td></tr>`;
+  const gap = (c, m) => {
+    if (!Number.isFinite(c?.v) || !Number.isFinite(m?.v)) return '비교 데이터 미조회';
+    const difference = m.v-c.v, percent = ratioPct(Math.abs(difference),c.v);
+    return difference === 0 ? '매출 차이 없음' : `메타 클릭 1일이 ${won(Math.abs(difference))} ${difference>0?'높음':'낮음'}${percent == null ? ' · 카페24 매출 0원으로 차이율 계산 불가' : ` (${precisePct(percent)})`}`;
+  };
+  const unmapped = value?.unmapped;
+  const coverage = cafe?.c > 0 && Number.isFinite(unmapped?.c) && unmapped.c >= 0 && unmapped.c <= cafe.c ? (cafe.c-unmapped.c)/cafe.c*100 : null;
+  const linkText = state.product ? (value?.linked ? (value.cafePartial ? '공유 UTM 때문에 선택 범위로 구분되는 주문만 집계합니다.' : '선택 범위에 연결된 UTM 주문입니다. 상품 자체 판매량과 다릅니다.') : '광고 UTM 연결 미확인 · 주문 0건을 뜻하지 않습니다.')
+    : cafe && unmapped ? `광고 연결률 ${precisePct(coverage)} · 주문 건수 기준. 연결 미확인 ${int(unmapped.c)}건 · ${won(unmapped.v)}도 채널 합계에 포함됩니다. 연결됨은 개별 광고 1개로 확정됐다는 뜻은 아닙니다.` : '광고 연결률 미조회';
+  const rows = period => {
+    const b = baseFor(period), c = value?.cafe?.[period], m = value?.click?.[period], s = value?.shop?.[period];
+    return row('cafe','카페24 메타 UTM'+partialLabel(value),c,ratioPct(c?.v,b.s),`ROAS · 취소·환불 차감 전${state.product?' · 연결된 주문만':' · 채널 합계 참고값'}`)
+      + row('click','메타 클릭 후 1일',m,ratioPct(m?.v,m?.s),'클릭 후 1일 이내 귀속 구매')
+      + row('meta','메타 기본 귀속',b,ratioPct(b.v,b.s),'현재 광고 효율 판정 기준')
+      + (!state.product ? row('shop','자사몰 전체 매출 ÷ 메타 광고비',s,ratioPct(s?.v,b.s),'전체 유입 포함 · 메타 광고 ROAS 아님') : '');
+  };
+  const table = period => `<div class="compare-scroll"><table class="compare-table"><thead><tr><th>집계 기준</th><th>구매·주문</th><th>매출</th><th>ROAS / 매출·광고비 비율</th></tr></thead><tbody>${rows(period)}</tbody></table></div>`;
   const stale = at => !at || Date.now()-Date.parse(at)>90*60000;
   const stamp = (label, at, available) => `${label} ${at ? fmtTime(at) : '미조회'}${!available ? ' · 해당 기간 미조회' : stale(at) ? ' · 갱신 지연 — 이전 조회값' : ''}`;
-  $('#comparison').innerHTML = `<p class="compare-scope">${state.product ? '선택 제품을 광고한 집행 중 소재 전체' : '온라인 계정 전체 · 상위 10개 한정 아님'} · ${md(D.windows.recent[0])}–${md(D.windows.recent[1])}</p>
-  <div class="compare-scroll"><table class="compare-table"><thead><tr><th>집계 기준</th><th>구매·주문</th><th>매출</th><th>ROAS</th></tr></thead><tbody>
-  ${row('메타 기본 귀속', base, roasOf(base.s,base.v), '기존 효율 판정 기준')}
-  ${row('메타 클릭 후 1일', value?.click?.r, value?.click?.r?.roas, '광고 클릭 후 1일 이내 구매')}
-  ${row('카페24 UTM 주문', value?.cafe?.r, null, state.product ? (value?.linked ? '광고 URL과 일치한 UTM · 광고 상품의 판매량과 다름' : '광고 UTM 연결 미확인') : '메타·Facebook·Instagram 유입 전체')}
-  ${!state.product ? row('카페24 자사몰 전체', value?.shop?.r, null, '모든 유입 경로 포함') : ''}
-  </tbody></table></div>
-  <p class="compare-note">메타 기본 귀속과 클릭 후 1일 구매는 중복됩니다. 카페24는 주문일 기준 Analytics 주문금액이며 취소·환불을 별도 차감하지 않았습니다. 세 지표는 합산하지 않습니다.${state.product ? ' 여러 광고가 공유하는 UTM은 선택 범위 안에서 구분되는 주문만 표시합니다.' : value?.unmapped ? ' 최근 7일 메타 UTM 중 광고 연결 미확인 '+int(value.unmapped.c)+'건은 위 채널 합계에 포함됩니다.' : ''}</p>
+  $('#comparison').innerHTML = `<p class="compare-scope">${state.product ? '선택 제품을 광고한 집행 중 소재 전체' : '온라인 계정 전체 · 상위 10개 한정 아님'} · ${md(D.windows.recent[0])}–${md(D.windows.recent[1])} · 메타 광고비 <b>${won(base.s)}</b></p>
+  <div class="compare-summary"><div><span>카페24 ROAS · 환불 차감 전${partialLabel(value)}</span><strong>${precisePct(cafeRatio(value,base.s))}</strong><small>UTM 매출 ÷ 같은 범위의 메타 광고비</small></div><div><span>메타 클릭 1일 ↔ 카페24</span><b>${gap(cafe,click)}</b><small>차이율의 기준은 카페24 매출${value?.cafePartial?' · 카페24 일부 집계로 차이가 커질 수 있음':''}</small></div></div>
+  ${table('r')}
+  <p class="compare-linking">${linkText}</p>
+  <p class="compare-note">카페24는 수집된 주문일 기준 Analytics 매출이며 결제·취소·환불 내역 대조 전입니다. 메타·Facebook·Instagram 등 UTM 채널 합계에는 유료 광고로 확인되지 않은 유입이 포함될 수 있습니다. 메타 귀속 기준과 집계 날짜가 다를 수 있으므로 차이 전체를 과장·누락으로 단정하지 않습니다. 서로 중복되므로 지표를 합산하지 않습니다.</p>
+  <p class="compare-pending">순매출 ROAS: 주문별 결제·환불 대조 후 제공 · 전체 매체 효율: 다른 매체 광고비 연결 후 제공</p>
+  <details class="compare-today"><summary>오늘 ${md(D.windows.today)} · 진행 중 수치 보기</summary><p class="compare-scope">오늘 메타 광고비 ${won(baseFor('t').s)} · 조회 시각 차이와 집계 지연이 있어 확정 판단에서 제외</p>${table('t')}<p class="compare-note">${gap(value?.cafe?.t,value?.click?.t)}</p></details>
   <p class="compare-stamp">${esc(stamp('클릭 후 1일',x?.clickAt,x?.clickAvailable))} · ${esc(stamp('카페24 주문',x?.cafeAt,x?.cafeAvailable))} · 1시간마다 갱신</p>`;
 }
 function originalAction(aid,group,label='원본 보기') {
@@ -185,7 +206,7 @@ function card(g) {
     <div><dt>구매</dt><dd>${int(g.r.c)}</dd></div>
     <div><dt>ROAS</dt><dd>${pct(g.r.roas)}${d == null ? '' : delta(d, '%p', {digits: 0})}</dd></div>
   </dl>
-  ${comparisonMini(comparisonFor(g.id))}
+  ${comparisonMini(comparisonFor(g.id),g.r.s)}
   <div class="spark">${spark(g)}<div class="spark-l"><span>${md(D.dates[0])}</span><span>직전 ${pct(g.p.roas)} · 당일 ${man(g.t.s)}</span><span>${md(D.dates[D.dates.length - 1])}</span></div></div>
   <div class="card-original">${hasOriginal(g) ? originalAction(g.ads.find(a=>originFor(a)?.media?.length)||g.ads.find(a=>originFor(a)?.post)||g.ads[0],g.id,'광고 원본 보기') : '<span class="muted">원본 미확보</span>'}</div>
 </div>`;
@@ -309,7 +330,7 @@ function tcard(x) {
 ${th}<div class="tc-content"><div class="tn"><h3>${esc(name)}</h3>${bdg(TV[x.v])}</div>
 <p class="tp" title="${esc(x.n)}">${esc([c,hook].filter(Boolean).join(' · ') || x.n)}</p>
 <div class="tc-numbers"><div><span>7일 ROAS</span><strong class="${band(x.r.roas)}">${pct(x.r.roas)}</strong></div><div><span>7일 쓴 돈</span><b>${man(x.r.s)}</b></div><div><span>구매</span><b>${int(x.r.c)}건</b></div></div>
-${comparisonMini(comparisonFor(x.g,x.isGroup ? null : x.ad))}
+${comparisonMini(comparisonFor(x.g,x.isGroup ? null : x.ad),x.r.s)}
 ${bars(x)}<p class="sub">최근 이틀 <b class="${band(x.r2.roas)}">${pct(x.r2.roas)}</b></p>
 <div class="tc-stock">${stockH}</div><div class="tc-actions">${originalAction(x.ad,x.g)}<button type="button" class="tmore" data-id="${x.g}">상세 · 재고</button></div></div></article>`;
 }
@@ -322,13 +343,13 @@ function renderTop() {
   const tile = (l, v, sub, cls = '') => `<div class="tile ${cls}"><div class="tl">${l}</div><div class="tv">${v}</div><div class="tsub">${sub}</div></div>`;
   const nb = by('bad').length;
   $('#tiles').innerHTML = tile('오늘 쓴 돈', man(sum('t', 's')), `${state.product?'선택 제품 집행 중 전체':'여기 광고 '+T.length+'개'} 합계 · ${md(w.today)} 진행 중`)
-    + tile('7일 ROAS', pct(roasOf(s7, v7)), `${man(s7)} 써서 매출 <b>${man(v7)}</b> · ${int(c7)}건`)
+    + tile('7일 메타 기본 ROAS', pct(roasOf(s7, v7)), `${man(s7)} 써서 매출 <b>${man(v7)}</b> · ${int(c7)}건`)
     + tile('효율 안 좋음', nb + '개', `상위 ${T.length}개 광고 중`, nb ? 'neg' : '')
     + tile('재고 확인사항', issue + '개', '없는 사이즈 등', issue ? 'warn' : '');
   const badNames = by('bad').map(x => who(x.n) || x.n.split('_')[0]);
   $('#lead-notes').innerHTML = [
     `${state.product?'선택 제품의 구매 목적 소재 묶음':'광고'} 지출 상위 ${T.length}개 · 완료 7일 ${md(w.recent[0])}–${md(w.recent[1])} · 빗금 막대는 오늘(진행 중) · 끊긴 막대는 600% 초과`,
-    '카드를 누르면 상세 설명과 재고가 열립니다. 사진을 누르면 확대됩니다. 200%·270%는 비교 기준이며 손익분기점은 아닙니다.'
+    '<b>아래 광고 효율 판정은 메타 기본 귀속 기준입니다.</b> 200%·270%는 손익분기점이 아니며 카페24 ROAS에는 적용하지 않습니다. 카드를 누르면 상세 설명과 재고가 열립니다.'
   ].map(t => `<li>${t}</li>`).join('');
   const sec = (k, h, p, empty) => {
     const L = by(k), el = $('#t-' + k), sh = el.parentElement.querySelector('.tier-h');
@@ -352,10 +373,11 @@ function lightbox(src) {
 function renderNotes() {
   const w = D.windows;
   const notes = [
-    `<b>판정</b>: 좋음 = 7일(${md(w.recent[0])}~${md(w.recent[1])}) ROAS 270% 이상 그리고 최근 이틀(${md(w.recent2[0])}·${md(w.recent2[1])}) 270% 이상 · 안 좋음 = 둘 중 하나라도 200% 미만 · 나머지 적당. 오늘(${md(w.today)})은 진행 중이라 판정에서 뺍니다.`,
+    `<b>판정 · 메타 기본 귀속 기준</b>: 좋음 = 7일(${md(w.recent[0])}~${md(w.recent[1])}) ROAS 270% 이상 그리고 최근 이틀(${md(w.recent2[0])}·${md(w.recent2[1])}) 270% 이상 · 안 좋음 = 둘 중 하나라도 200% 미만 · 나머지 적당. 카페24 ROAS에는 이 구간을 적용하지 않습니다. 오늘(${md(w.today)})은 진행 중이라 판정에서 뺍니다.`,
     `<b>위 ${D.top.length}개</b> = 온라인 계정 · 지금 켜진(ACTIVE) · 구매 최적화 광고 중 7일 쓴 돈 상위 ${D.top.length}개(광고 하나씩). 예산은 캠페인 예산(CBO)이면 캠페인, 아니면 광고세트 기준이며 "어제 ○% 씀"은 그 단위 전체의 어제 지출 ÷ 지금 하루 예산입니다(어제 중 예산이 바뀌었거나 메타가 하루 예산을 넘겨 쓰면 100%를 넘을 수 있음).`,
     '<b>구매</b>는 Meta 귀속 구매(omni_purchase 우선, 없으면 purchase, 그다음 픽셀 구매). 상품별 실제 판매 수량과 같지 않습니다.',
-    '<b>클릭 후 1일</b>은 Meta의 클릭 후 1일 귀속 창으로 별도 조회한 구매·매출입니다. 카페24는 주문일 기준 UTM 주문이며 취소·환불 미차감입니다. UTM 미연결은 0건이 아니며, 할인코드 직접 주문은 포함하지 않습니다. 서로 중복되므로 지표를 합산하지 않습니다.',
+    '<b>클릭 후 1일</b>은 Meta의 클릭 후 1일 귀속 창으로 별도 조회한 구매·매출입니다. 카페24는 수집된 주문일 기준 UTM 매출이며 결제·환불 대조 전입니다. UTM 미연결은 0건이 아니며, 할인코드 직접 주문은 포함하지 않습니다. 서로 중복되므로 지표를 합산하지 않습니다.',
+    '<b>자사몰 전체 매출 ÷ 메타 광고비</b>에는 모든 유입 매출이 포함됩니다. 메타 광고 ROAS가 아니며, 전체 매체 효율은 다른 매체 광고비까지 연결한 뒤 계산합니다. 카페24 순매출 ROAS는 주문별 결제·환불 대조 후 제공합니다.',
     '<b>ROAS</b> = 기간 귀속매출 합 ÷ 광고비 합. 일별 ROAS의 평균이 아닙니다.',
     '<b>200% · 270%</b>는 소재 비교 구간이며 손익분기점이 아닙니다. 아래 전체 목록의 표본 부족 = 최근 7일 광고비 3만원 미만 또는 집행일 3일 미만.',
     '<b>재고</b>는 ' + esc(D.stockRule) + ' 카드의 "없는 사이즈"는 재고가 남은 색상 중 판매 옵션 수량이 0인 사이즈, "다 팔린 색"은 색상 전체 0. 1+1 세트는 구성품별로 표시합니다. 참고 표시이며 광고 중단 판단이 아닙니다.',
@@ -397,13 +419,14 @@ function explainHTML(g) {
     const diff = g.r.roas - g.p.roas;
     body += `<p class="p-explain-trend">${g.cnt > 1 ? '소재 묶음 기준 ' : ''}직전 7일 ${pct(g.p.roas)} → 최근 7일 ${pct(g.r.roas)}. ROAS가 ${Math.abs(diff).toFixed(1)}%p ${diff >= 0 ? '올랐습니다' : '내렸습니다'}. 광고비는 ${man(g.p.s)} → ${man(g.r.s)}입니다.</p>`;
   }
-  return `<div class="p-sec p-explanation"><h3>상세 설명</h3>${body}<p class="p-sub">200%·270%는 비교 기준입니다. 손익 또는 증액·중단을 자동으로 결정하는 기준은 아닙니다.</p></div>`;
+  return `<div class="p-sec p-explanation"><h3>상세 설명 · 메타 기본 귀속 기준</h3>${body}<p class="p-sub">200%·270%는 메타 기본 귀속 비교 기준이며 카페24에는 적용하지 않습니다. 손익 또는 증액·중단을 자동으로 결정하는 기준은 아닙니다.</p></div>`;
 }
 function panelHTML(g) {
   const acc = D.accounts[g.a].name, n = D.dates.length;
   const comparison = comparisonFor(g.id);
   const comparisonRow = (label, type, field, format) => `<tr><td>${label}</td>${['p','r','t'].map(k=>`<td class="n">${format(comparison?.[type]?.[k]?.[field])}</td>`).join('')}</tr>`;
-  const comparisonTable = `<div class="p-sec"><h3>클릭 후 1일 · 카페24 비교</h3><div class="p-box"><table><thead><tr><th>기준</th><th>직전 7일</th><th>최근 7일</th><th>오늘</th></tr></thead><tbody>${comparisonRow('클릭 후 1일 구매','click','c',int)}${comparisonRow('클릭 후 1일 매출','click','v',won)}${comparisonRow('클릭 후 1일 ROAS','click','roas',pct)}${comparisonRow('카페24 UTM 주문','cafe','c',int)}${comparisonRow('카페24 UTM 매출','cafe','v',won)}</tbody></table></div><p class="p-sub">카페24는 실제 광고 URL의 UTM과 일치하는 주문만 연결합니다. 취소·환불 미차감, 할인코드 직접 주문은 별도입니다. ${comparison?.cafePartial ? '다른 광고와 공유하는 UTM이 있어 일부 주문만 표시합니다.' : comparison?.linked ? '같은 UTM을 쓰는 묶음 안의 주문은 중복 없이 집계합니다.' : 'UTM 연결 미확인은 0건을 뜻하지 않습니다.'}</p></div>`;
+  const cafeRoasRow = `<tr><td>카페24 ROAS · 환불 차감 전${partialLabel(comparison)}</td>${['p','r','t'].map(k=>`<td class="n">${precisePct(cafeRatio(comparison,g[k].s,k))}</td>`).join('')}</tr>`;
+  const comparisonTable = `<div class="p-sec"><h3>클릭 후 1일 · 카페24 비교</h3><div class="p-box"><table><thead><tr><th>기준</th><th>직전 7일</th><th>최근 7일</th><th>오늘 · 진행 중</th></tr></thead><tbody>${comparisonRow('클릭 후 1일 구매','click','c',int)}${comparisonRow('클릭 후 1일 매출','click','v',won)}${comparisonRow('클릭 후 1일 ROAS','click','roas',pct)}${comparisonRow('카페24 UTM 주문','cafe','c',int)}${comparisonRow('카페24 UTM 매출','cafe','v',won)}${cafeRoasRow}</tbody></table></div><p class="p-sub">카페24는 실제 광고 URL의 UTM과 일치하는 주문만 연결합니다. ROAS는 연결된 매출 ÷ 이 소재 묶음의 같은 기간 광고비입니다. 결제·환불 대조 전이며 할인코드 직접 주문은 별도입니다. ${comparison?.cafePartial ? '다른 광고와 공유하는 UTM이 있어 일부 주문만 표시합니다. 일부 집계 ROAS만으로 효율을 판단하지 마세요.' : comparison?.linked ? '같은 UTM을 쓰는 묶음 안의 주문은 중복 없이 집계합니다.' : 'UTM 연결 미확인은 0건을 뜻하지 않습니다.'}</p></div>`;
   const per = (l, f) => `<tr><td>${l}</td><td class="n">${f(g.p)}</td><td class="n">${f(g.r)}</td><td class="n">${f(g.t)}</td></tr>`;
   const periods = `<div class="p-box"><table><thead><tr><th></th><th class="n">직전 7일</th><th class="n">최근 7일</th><th class="n">${md(D.windows.today)} 진행 중</th></tr></thead><tbody>
 ${per('광고비', x => won(x.s))}${per('구매', x => int(x.c))}${per('매출', x => won(x.v))}${per('ROAS', x => pct(x.roas))}${per('구매당 비용', x => won(x.cpa))}</tbody></table></div>`;
