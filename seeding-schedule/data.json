@@ -389,6 +389,17 @@
       "post": "2026-11-30",
       "kind": "확정",
       "price": "10만 (세전) + PA 코드"
+    },
+    {
+      "handle": "ximximxeonxeon",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "시트롱",
+      "contact": "2026-12-02",
+      "price": "4만 (세전)"
     }
   ],
   "offline": [
@@ -1115,7 +1126,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-02T00:16:04+09:00",
+    "updatedAt": "2026-12-02T13:16:04+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
