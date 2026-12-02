@@ -579,16 +579,13 @@
       "handle": "cruise_ssun",
       "region": "부산",
       "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "확정",
+      "status": "종료(취소 안내 완료)",
       "contact": "2026-11-26",
-      "shoot": "2026-12-11",
+      "shoot": null,
       "draft": null,
-      "post": "2026-12-14",
-      "kind": "예정",
-      "source": "큐레이션 채널",
-      "priority": "2순위",
-      "priorityReason": "영돈 검토: 패션 매장 리뷰 후보 우선, 후보 부족 시 검토",
-      "price": "60만 (총액 확인 요청 중)"
+      "post": null,
+      "kind": "미정",
+      "source": "큐레이션 채널"
     },
     {
       "handle": "kkeong_25",
@@ -1146,7 +1143,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-02T14:16:04+09:00",
+    "updatedAt": "2026-12-02T15:15:25+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
