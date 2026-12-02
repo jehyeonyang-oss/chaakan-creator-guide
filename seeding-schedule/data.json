@@ -458,6 +458,34 @@
       "source": "혜나’s pick",
       "product": "포븐",
       "price": "20만원"
+    },
+    {
+      "handle": "yoiooii",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "금액합의(제품 미정)",
+      "source": "혜나’s pick",
+      "product": "제품 선택 대기"
+    },
+    {
+      "handle": "manjzangi",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "포븐"
+    },
+    {
+      "handle": "yu.yeoon",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "시트롱",
+      "price": "50만원"
     }
   ],
   "offline": [
@@ -1169,7 +1197,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-02T18:16:03+09:00",
+    "updatedAt": "2026-12-02T19:16:03+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
