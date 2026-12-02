@@ -3860,7 +3860,7 @@
       "product": "놀킨 키높이 바이커 투웨이 미들부츠 BLLTR4i004 블랙",
       "content": "다리 안 짧아 보이는 미들부츠",
       "stage": "게시 완료",
-      "status": "영상초안",
+      "status": "게시완료",
       "sentDate": "",
       "postDate": "2026-12-01",
       "deliveredDate": "",
@@ -3872,9 +3872,78 @@
       "expires": "",
       "fee": "15만 · 자동DM 포함",
       "productCost": 15596.0,
-      "engagement": [],
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-02T21:32:09+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-03T21:32:09+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-08T21:32:09+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-15T21:32:09+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
       "sales": {},
-      "phoneTrackingReady": false,
+      "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
         "likes": null,
@@ -3884,7 +3953,7 @@
         "actualCollectedAt": null
       },
       "latestViews": null,
-      "postUrl": "",
+      "postUrl": "https://www.instagram.com/reel/DgZ_JxbI7M8/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=jjukkumi_20261202_klWN23cOP3i47X5Qms2s",
       "scheduleLog": []
     }
@@ -3956,5 +4025,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-02T02:50:01.608935+00:00"
+  "syncedAt": "2026-12-02T02:50:22.159881+00:00"
 }
