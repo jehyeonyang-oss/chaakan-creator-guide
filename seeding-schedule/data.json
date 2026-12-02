@@ -400,6 +400,26 @@
       "product": "시트롱",
       "contact": "2026-12-02",
       "price": "4만 (세전)"
+    },
+    {
+      "handle": "ju.dayuu_",
+      "draft": null,
+      "post": "2026-12-14",
+      "kind": "예정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "시트롱",
+      "price": "10만원"
+    },
+    {
+      "handle": "chaeurlaub_",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "시트롱",
+      "price": "15만원"
     }
   ],
   "offline": [
@@ -1126,7 +1146,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-02T13:16:04+09:00",
+    "updatedAt": "2026-12-02T14:16:04+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
