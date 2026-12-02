@@ -3897,21 +3897,18 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796112919896,
-          "viewsCollectedAt": 1796112943947,
+          "actualCollectedAt": 1796167020000,
+          "viewsCollectedAt": 1796167020000,
           "metricStatus": {},
-          "state": "partial",
+          "state": "captured",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
-          "missingMetrics": [
-            "likes",
-            "shares"
-          ],
-          "views": 17000,
-          "likes": null,
-          "comments": 207,
-          "shares": null,
+          "missingMetrics": [],
+          "views": 18409,
+          "likes": 181,
+          "comments": 204,
+          "shares": 133,
           "saves": 120
         }
       ],
@@ -4116,5 +4113,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-02T08:41:39.675613+00:00"
+  "syncedAt": "2026-12-02T11:33:03.867191+00:00"
 }
