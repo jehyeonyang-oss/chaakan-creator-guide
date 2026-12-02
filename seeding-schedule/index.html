@@ -62,7 +62,7 @@ a{color:inherit}
 </main>
 <script>
 const $=id=>document.getElementById(id),DEFAULT_TARGETS={'클로이':20,'풀문':10,'포븐':10,'시트롱':10},
- R={'대전':10,'부산':7,'제주':8,'동탄':6,'강릉':5},OK=['확정','가이드전달','초안받음','게시완료'],
+ R={'동탄':6,'강릉':5},OK=['확정','가이드전달','초안받음','게시완료'],
  end=s=>s.startsWith('종료'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
  ig=h=>`<a href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>`,
  md=s=>s?s.slice(5).replace('-','/'):'';
@@ -148,11 +148,12 @@ function render(){
   return card(p,(p==='제품 선택 대기'?'금액합의 '+a.filter(r=>r.status.startsWith('금액합의')).length:c.length),T[p],(p==='제품 선택 대기'?'':`게시완료 ${a.filter(r=>r.status==='게시완료').length} · `)+`전체 ${a.length}명`,'var(--on)')}).join('');
  $('ot').innerHTML=tbl(['핸들','품번','상태','확정 금액','초안일','게시일'],f(on).map(r=>{const w=OK.includes(r.status),dn=r.status!=='게시완료';
   return [ig(r.handle)+(r.source==='혜나’s pick'?'<br><span class="sm">혜나’s pick</span>':''),esc(r.product)+(retired.includes(r.product)?'<br><span class="sm">기존 진행 · 신규 모집 종료</span>':''),esc(r.status),feeCell(r),dt(r.draft,r,w&&dn,'draft'),dt(r.post,r,w,'post')]}),['초안','게시']);
- const regions=[...new Set(['서울','광주','대구',...Object.keys(R),'전국/복수',...off.map(r=>r.region)])].filter(g=>owner==='all'||off.some(r=>r.region===g));
+ const targets=D.offlineTargets||R;
+ const regions=[...new Set(['서울','광주','대구',...Object.keys(targets),'전국/복수',...off.map(r=>r.region)])].filter(g=>owner==='all'||off.some(r=>r.region===g));
  $('fc').innerHTML=regions.map(g=>{const a=off.filter(r=>r.region===g),c=a.filter(r=>OK.includes(r.status)).length,n=a.filter(r=>/^(컨택|견적|금액합의)/.test(r.status)).length;
   const amount=a.filter(r=>OK.includes(r.status)).reduce((s,r)=>s+(feeTotal(r)||0),0)+costs.filter(x=>x.region===g).reduce((s,x)=>s+x.amount,0);
   const regional=D.budget?.executionPlan?.regionalBudgets?.[g];
-  return card(esc(g==='전국/복수'?'복수 지역':g),c,R[g],`컨택중·협의 ${n}명 · 전체 ${a.length}명${amount?'<br>확인 금액 '+won(amount):''}${regional?'<br>지점 예산 '+won(regional.amount)+' · '+(regional.amount<amount?'초과 ':'잔여 ')+won(Math.abs(regional.amount-amount)):''}`,'var(--off)')}).join('');
+  return card(esc(g==='전국/복수'?'복수 지역':g),c,targets[g],`컨택중·협의 ${n}명 · 전체 ${a.length}명${amount?'<br>확인 금액 '+won(amount):''}${regional?'<br>지점 예산 '+won(regional.amount)+' · '+(regional.amount<amount?'초과 ':'잔여 ')+won(Math.abs(regional.amount-amount)):''}`,'var(--off)')}).join('');
  $('ft').innerHTML=tbl(['핸들','지역·매장','상태','확정 금액','촬영일','초안일','게시일'],f(off).map(r=>{const w=OK.includes(r.status);
   const link=r.profileUrl&&/^https:\/\/(www\.)?instagram\.com\//.test(r.profileUrl)?`<a href="${esc(r.profileUrl)}" target="_blank" rel="noopener">@${esc(r.handle)}</a>`:ig(r.handle);
   return [link+'<br><span class="owner">'+esc(ownerOf(r))+' 담당</span>',esc(r.region)+' · '+esc(r.store),esc(r.status)+(r.paymentTerms?'<br><span class="chk">'+esc(r.paymentTerms)+'</span>':'')+(r.priority?'<br><span class="chk">'+esc(r.priorityReason?'영돈 '+r.priority:r.priority)+'</span>':'')+(r.priorityReason?'<br><small>'+esc(r.priorityReason)+'</small>':''),feeCell(r),dt(r.shoot,r,w,'shoot'),dt(r.draft,r,w,'draft'),dt(r.post,r,w,'post')]}),['촬영','초안','게시']);

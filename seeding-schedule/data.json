@@ -490,213 +490,6 @@
   ],
   "offline": [
     {
-      "handle": "nolmuk_daejeon",
-      "region": "대전",
-      "store": "대전 둔산·은행지하상가",
-      "status": "견적협의(홀딩)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정"
-    },
-    {
-      "handle": "needsman_daejeon",
-      "region": "대전",
-      "store": "둔산점(서구 둔산로 32-12)·은행지하상가점(중구 중앙로 지하 145)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "daejeontobaki",
-      "region": "대전",
-      "store": "둔산점(서구 둔산로 32-12)·은행지하상가점(중구 중앙로 지하 145)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널",
-      "shootEnd": null
-    },
-    {
-      "handle": "channelbusan",
-      "region": "부산",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "glossbead",
-      "region": "부산",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "종료(취소 안내 완료)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널",
-      "previousSchedule": {
-        "shoot": "2026-12-02",
-        "post": "2026-12-07",
-        "postEnd": "2026-12-08"
-      },
-      "agreedPrice": "50만 + 2차 6개월 7만",
-      "draftEnd": null,
-      "postEnd": null
-    },
-    {
-      "handle": "sson_go",
-      "region": "부산",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "j_a_n723",
-      "region": "부산",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "muk.seori",
-      "region": "부산",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "busan_eunwoo",
-      "region": "부산",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "m_yojung",
-      "region": "부산",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "eatbocke",
-      "region": "부산",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "seula.busan",
-      "region": "부산",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "cruise_ssun",
-      "region": "부산",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)",
-      "status": "종료(취소 안내 완료)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "kkeong_25",
-      "region": "제주",
-      "store": "연동점 또는 칠성점(제주시)",
-      "status": "종료(취소 안내 완료)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널",
-      "previousSchedule": {
-        "shoot": "2026-12-02",
-        "shootEnd": "2026-12-06",
-        "post": "2026-12-15"
-      },
-      "agreedPrice": "18만 + 2차 6개월 5만",
-      "draftEnd": null,
-      "shootEnd": null
-    },
-    {
-      "handle": "enjoy.jeju.travel",
-      "region": "제주",
-      "store": "제주 연동·칠성",
-      "status": "컨택함",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정"
-    },
-    {
-      "handle": "jurere_sister",
-      "region": "제주",
-      "store": "연동점(제주시 연동 272-18)·칠성점(제주시 중앙로 41)",
-      "status": "컨택함",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
       "handle": "sokcho_nadri",
       "region": "강릉",
       "store": "강릉 중앙점",
@@ -756,7 +549,7 @@
     {
       "handle": "bangbang_place",
       "region": "전국/복수",
-      "store": "NC덕천점(북구 만덕대로 23 뉴코아 1층)·강릉 중앙점(금성로56번길 8)",
+      "store": "강릉 중앙점(금성로56번길 8)",
       "status": "컨택함",
       "contact": "2026-11-26",
       "shoot": null,
@@ -768,7 +561,7 @@
     {
       "handle": "hotplenow",
       "region": "전국/복수",
-      "store": "대전·부산·제주·강릉·동탄 중 지정",
+      "store": "강릉·동탄 중 지정",
       "status": "종료(패스)",
       "contact": "2026-11-26",
       "shoot": null,
@@ -780,7 +573,7 @@
     {
       "handle": "hot_plog_",
       "region": "전국/복수",
-      "store": "대전·부산·제주·강릉·동탄 중 지정",
+      "store": "강릉·동탄 중 지정",
       "status": "컨택함",
       "contact": "2026-11-26",
       "shoot": null,
@@ -792,44 +585,8 @@
     {
       "handle": "chaerrier",
       "region": "전국/복수",
-      "store": "대전·부산·제주·강릉·동탄 중 지정",
+      "store": "강릉·동탄 중 지정",
       "status": "컨택함",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "soimom_trip",
-      "region": "대전",
-      "store": "둔산점(서구 둔산로 32-12)·은행지하상가점(중구 중앙로 지하 145)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "record_green_",
-      "region": "대전",
-      "store": "둔산점(서구 둔산로 32-12)·은행지하상가점(중구 중앙로 지하 145)",
-      "status": "종료(거절)",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
-    },
-    {
-      "handle": "muk_daddy",
-      "region": "대전",
-      "store": "둔산점(서구 둔산로 32-12)·은행지하상가점(중구 중앙로 지하 145)",
-      "status": "종료(거절)",
       "contact": "2026-11-26",
       "shoot": null,
       "draft": null,
@@ -1301,5 +1058,9 @@
       "sourceKey": "naan-store-schedule",
       "sourceUrl": "https://kangnaan00.github.io/k7q3n8v/"
     }
-  ]
+  ],
+  "offlineTargets": {
+    "동탄": 6,
+    "강릉": 5
+  }
 }
