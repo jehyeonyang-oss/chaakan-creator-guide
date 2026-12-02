@@ -511,6 +511,20 @@
       "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
       "output_sha256": "2ef25152d29ba714b44c6ea57709ab2fea48ff714a88586f4e6c1c38a1636f5d",
       "src": "videos/v_ff6d4579bd55b3c209062ca21e1e0fe74d352ded51832ba5f2129eea8e23de9b.mp4"
+    },
+    "v_c27a2dd8828d9cc1b42955d7c4f8e73a98b4b43f73cc891bbf86d69a78642fe7.mp4": {
+      "source_sha256": "6c9186a880890a0447cc2c66fb7f7bcb768d458a8606f9536783884c539a9fc2",
+      "source_extension": ".mp4",
+      "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
+      "output_sha256": "6561411f0c0abd80d502d366af7c81c2ce7d7f7e1aacce59efa080c3b6b8fe68",
+      "src": "videos/v_c27a2dd8828d9cc1b42955d7c4f8e73a98b4b43f73cc891bbf86d69a78642fe7.mp4"
+    },
+    "v_e326aea88a67d07d3e8570899216531b2a8c9cbada5f3dde39d4cf8f6d5f26f5.mp4": {
+      "source_sha256": "d6d843da16d1e3cca21ec12c3e8ed3c9c5e02e2b7899fe956dfef3687b53c8c5",
+      "source_extension": ".mp4",
+      "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
+      "output_sha256": "4ee6aabac497a596d806fb3479df55cda502583f535925414074b8e30d0d2383",
+      "src": "videos/v_e326aea88a67d07d3e8570899216531b2a8c9cbada5f3dde39d4cf8f6d5f26f5.mp4"
     }
   }
 }
