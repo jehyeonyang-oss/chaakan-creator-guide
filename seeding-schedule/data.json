@@ -34,13 +34,14 @@
     },
     {
       "handle": "neoyse0o",
-      "product": "제품 선택 대기",
-      "status": "견적협의",
+      "product": "클로이",
+      "status": "확정",
       "contact": "2026-11-24",
       "draft": null,
       "post": null,
       "kind": "미정",
-      "source": "혜나’s pick"
+      "source": "제현 진행",
+      "price": "55만 (릴스 45만 + PA 2개월 10만 포함)"
     },
     {
       "handle": "yo0junng",
@@ -960,7 +961,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-03T17:43:50+09:00",
+    "updatedAt": "2026-12-03T17:53:37+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
