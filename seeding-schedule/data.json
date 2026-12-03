@@ -140,9 +140,9 @@
       "product": "포븐",
       "status": "가이드전달",
       "contact": "2026-11-30",
-      "draft": null,
+      "draft": "2026-12-13",
       "post": null,
-      "kind": "미정",
+      "kind": "예정",
       "price": "5만 (세전)",
       "source": "기존 컨택·진행"
     },
@@ -294,9 +294,9 @@
     },
     {
       "handle": "m3yang2",
-      "draft": null,
+      "draft": "2026-12-10",
       "post": null,
-      "kind": "미정",
+      "kind": "예정",
       "status": "확정",
       "source": "혜나’s pick",
       "product": "시트롱",
@@ -324,9 +324,9 @@
     },
     {
       "handle": "h.aeone",
-      "draft": null,
+      "draft": "2026-12-09",
       "post": null,
-      "kind": "미정",
+      "kind": "예정",
       "status": "확정",
       "source": "혜나’s pick",
       "product": "시트롱",
@@ -334,9 +334,9 @@
     },
     {
       "handle": "starh_yel",
-      "draft": null,
+      "draft": "2026-12-11",
       "post": null,
-      "kind": "미정",
+      "kind": "예정",
       "status": "확정",
       "source": "혜나’s pick",
       "product": "시트롱",
@@ -344,9 +344,9 @@
     },
     {
       "handle": "_hyez__",
-      "draft": null,
+      "draft": "2026-12-10",
       "post": null,
-      "kind": "미정",
+      "kind": "예정",
       "status": "확정",
       "source": "혜나’s pick",
       "product": "시트롱"
@@ -362,9 +362,9 @@
     },
     {
       "handle": "owoxuo",
-      "draft": null,
+      "draft": "2026-12-10",
       "post": null,
-      "kind": "미정",
+      "kind": "예정",
       "status": "확정",
       "source": "혜나’s pick",
       "product": "포븐",
@@ -423,9 +423,9 @@
     },
     {
       "handle": "from.0819",
-      "draft": null,
+      "draft": "2026-12-14",
       "post": null,
-      "kind": "미정",
+      "kind": "예정",
       "status": "확정",
       "source": "혜나’s pick",
       "product": "시트롱"
@@ -954,7 +954,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-03T00:16:03+09:00",
+    "updatedAt": "2026-12-03T16:16:05+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
