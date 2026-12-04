@@ -3886,18 +3886,21 @@
           "slot": "1week",
           "label": "7일",
           "dueAt": "2026-12-03T20:30:55+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
-          "isLate": false,
-          "collectionDelaySeconds": null,
+          "actualCollectedAt": 1796359707842,
+          "viewsCollectedAt": 1796359749865,
+          "state": "partial",
+          "isLate": true,
+          "collectionDelaySeconds": 62252,
           "viewsStatus": null,
-          "missingMetrics": [],
-          "views": null,
+          "missingMetrics": [
+            "likes",
+            "shares"
+          ],
+          "views": 23000,
           "likes": null,
-          "comments": null,
+          "comments": 204,
           "shares": null,
-          "saves": null
+          "saves": 123
         },
         {
           "slot": "2week",
@@ -3920,19 +3923,22 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796167020000,
-          "viewsCollectedAt": 1796167020000,
+          "actualCollectedAt": 1796359707842,
+          "viewsCollectedAt": 1796359749865,
           "metricStatus": {},
-          "state": "captured",
+          "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
-          "missingMetrics": [],
-          "views": 18409,
-          "likes": 181,
+          "missingMetrics": [
+            "likes",
+            "shares"
+          ],
+          "views": 23000,
+          "likes": null,
           "comments": 204,
-          "shares": 133,
-          "saves": 120
+          "shares": null,
+          "saves": 123
         }
       ],
       "sales": {
@@ -4244,5 +4250,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-04T04:42:43.803688+00:00"
+  "syncedAt": "2026-12-04T04:49:33.908813+00:00"
 }
