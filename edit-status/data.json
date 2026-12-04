@@ -963,36 +963,36 @@
           "slot": "2week",
           "label": "14일",
           "dueAt": "2026-12-04T23:17:15+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
+          "actualCollectedAt": 1796394024117,
+          "viewsCollectedAt": 1796394066389,
+          "state": "captured",
           "isLate": false,
-          "collectionDelaySeconds": null,
+          "collectionDelaySeconds": 189,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 4541,
+          "likes": 65,
+          "comments": 13,
+          "shares": 20,
+          "saves": 20
         },
         {
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1795789232025,
-          "viewsCollectedAt": 1795789266000,
+          "actualCollectedAt": 1796394024117,
+          "viewsCollectedAt": 1796394066389,
           "metricStatus": {},
           "state": "captured",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": 4324,
-          "likes": 63,
+          "views": 4541,
+          "likes": 65,
           "comments": 13,
-          "shares": 19,
-          "saves": 19
+          "shares": 20,
+          "saves": 20
         }
       ],
       "sales": {
@@ -4328,5 +4328,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-04T12:01:16.119727+00:00"
+  "syncedAt": "2026-12-04T14:21:31.124021+00:00"
 }
