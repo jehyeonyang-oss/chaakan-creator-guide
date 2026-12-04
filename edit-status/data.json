@@ -296,7 +296,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 5777.0,
+        "actualCollectedAt": 1796353752981
+      },
       "postUrl": "https://www.instagram.com/reel/DgaH0u0MddT/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=KZV5uUcw6k9e9fY1y0sC",
       "scheduleLog": [
@@ -3621,24 +3624,19 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1795884319277,
-          "viewsCollectedAt": null,
+          "actualCollectedAt": 1796137140000,
+          "viewsCollectedAt": 1796137140000,
           "metricStatus": {},
-          "state": "partial",
+          "state": "captured",
           "isLate": false,
           "collectionDelaySeconds": null,
-          "viewsStatus": "reference_missing",
-          "missingMetrics": [
-            "views",
-            "likes",
-            "shares",
-            "saves"
-          ],
-          "views": null,
-          "likes": null,
+          "viewsStatus": "creator_insight",
+          "missingMetrics": [],
+          "views": 18736,
+          "likes": 59,
           "comments": 2,
-          "shares": null,
-          "saves": null
+          "shares": 114,
+          "saves": 112
         }
       ],
       "sales": {
@@ -4228,5 +4226,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-04T03:05:46.307870+00:00"
+  "syncedAt": "2026-12-04T03:10:37.892135+00:00"
 }
