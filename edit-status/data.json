@@ -2950,18 +2950,18 @@
           "slot": "pub1week",
           "label": "공개 후 7일",
           "dueAt": "2026-12-03T13:57:00+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
-          "isLate": false,
-          "collectionDelaySeconds": null,
+          "actualCollectedAt": 1796360751249,
+          "viewsCollectedAt": 1796360793394,
+          "state": "captured",
+          "isLate": true,
+          "collectionDelaySeconds": 86931,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 65000,
+          "likes": 442,
+          "comments": 96,
+          "shares": 735,
+          "saves": 575
         },
         {
           "slot": "pub2week",
@@ -2984,19 +2984,19 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796186724294,
-          "viewsCollectedAt": 1796186765612,
+          "actualCollectedAt": 1796360751249,
+          "viewsCollectedAt": 1796360793394,
           "metricStatus": {},
           "state": "captured",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": 56000,
-          "likes": 419,
-          "comments": 92,
-          "shares": 686,
-          "saves": 569
+          "views": 65000,
+          "likes": 442,
+          "comments": 96,
+          "shares": 735,
+          "saves": 575
         }
       ],
       "sales": {
@@ -3733,18 +3733,18 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-12-02T18:25:47+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
-          "isLate": false,
-          "collectionDelaySeconds": null,
+          "actualCollectedAt": 1796360756614,
+          "viewsCollectedAt": 1796360781795,
+          "state": "captured",
+          "isLate": true,
+          "collectionDelaySeconds": 157209,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 23000,
+          "likes": 105,
+          "comments": 13,
+          "shares": 160,
+          "saves": 122
         },
         {
           "slot": "1week",
@@ -3784,19 +3784,19 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796118320371,
-          "viewsCollectedAt": 1796118344968,
+          "actualCollectedAt": 1796360756614,
+          "viewsCollectedAt": 1796360781795,
           "metricStatus": {},
           "state": "captured",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": 16000,
-          "likes": 80,
-          "comments": 5,
-          "shares": 126,
-          "saves": 108
+          "views": 23000,
+          "likes": 105,
+          "comments": 13,
+          "shares": 160,
+          "saves": 122
         }
       ],
       "sales": {
@@ -3993,7 +3993,7 @@
           "dueAt": "2026-12-02T21:32:09+09:00",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "missed",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
@@ -4008,18 +4008,21 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-12-03T21:32:09+09:00",
-          "actualCollectedAt": null,
+          "actualCollectedAt": 1796360754107,
           "viewsCollectedAt": null,
-          "state": "pending",
-          "isLate": false,
-          "collectionDelaySeconds": null,
-          "viewsStatus": null,
-          "missingMetrics": [],
+          "state": "partial",
+          "isLate": true,
+          "collectionDelaySeconds": 59625,
+          "viewsStatus": "reference_missing",
+          "missingMetrics": [
+            "views",
+            "likes"
+          ],
           "views": null,
           "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "comments": 86,
+          "shares": 24,
+          "saves": 55
         },
         {
           "slot": "1week",
@@ -4054,6 +4057,27 @@
           "comments": null,
           "shares": null,
           "saves": null
+        },
+        {
+          "slot": "latest",
+          "label": "최신 실측",
+          "dueAt": "",
+          "actualCollectedAt": 1796360754107,
+          "viewsCollectedAt": null,
+          "metricStatus": {},
+          "state": "partial",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": "reference_missing",
+          "missingMetrics": [
+            "views",
+            "likes"
+          ],
+          "views": null,
+          "likes": null,
+          "comments": 86,
+          "shares": 24,
+          "saves": 55
         }
       ],
       "sales": {},
@@ -4250,5 +4274,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-04T04:49:33.908813+00:00"
+  "syncedAt": "2026-12-04T05:07:05.956795+00:00"
 }
