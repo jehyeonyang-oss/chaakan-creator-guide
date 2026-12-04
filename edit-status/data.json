@@ -2606,16 +2606,20 @@
           "slot": "1week",
           "label": "7일",
           "dueAt": "2026-12-04T19:30:54+09:00",
-          "actualCollectedAt": null,
+          "actualCollectedAt": 1796380522277,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "partial",
           "isLate": false,
-          "collectionDelaySeconds": null,
-          "viewsStatus": null,
-          "missingMetrics": [],
+          "collectionDelaySeconds": 268,
+          "viewsStatus": "reference_missing",
+          "missingMetrics": [
+            "views",
+            "shares",
+            "saves"
+          ],
           "views": null,
-          "likes": null,
-          "comments": null,
+          "likes": 453,
+          "comments": 6,
           "shares": null,
           "saves": null
         },
@@ -2640,19 +2644,23 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796190720000,
-          "viewsCollectedAt": 1796190720000,
+          "actualCollectedAt": 1796380522277,
+          "viewsCollectedAt": null,
           "metricStatus": {},
-          "state": "captured",
+          "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": null,
-          "viewsStatus": null,
-          "missingMetrics": [],
-          "views": 33817,
-          "likes": 428,
-          "comments": 5,
-          "shares": 1000,
-          "saves": 1800
+          "viewsStatus": "reference_missing",
+          "missingMetrics": [
+            "views",
+            "shares",
+            "saves"
+          ],
+          "views": null,
+          "likes": 453,
+          "comments": 6,
+          "shares": null,
+          "saves": null
         }
       ],
       "sales": {
@@ -4294,5 +4302,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-04T08:41:38.845007+00:00"
+  "syncedAt": "2026-12-04T10:35:50.164814+00:00"
 }
