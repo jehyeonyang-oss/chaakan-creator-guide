@@ -3479,18 +3479,21 @@
           "slot": "1week",
           "label": "7일",
           "dueAt": "2026-12-05T17:19:09+09:00",
-          "actualCollectedAt": null,
+          "actualCollectedAt": 1796458827200,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "partial",
           "isLate": false,
-          "collectionDelaySeconds": null,
-          "viewsStatus": null,
-          "missingMetrics": [],
+          "collectionDelaySeconds": 78,
+          "viewsStatus": "reference_missing",
+          "missingMetrics": [
+            "views",
+            "likes"
+          ],
           "views": null,
           "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "comments": 117,
+          "shares": 26,
+          "saves": 56
         },
         {
           "slot": "2week",
@@ -3513,7 +3516,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796026819414,
+          "actualCollectedAt": 1796458827200,
           "viewsCollectedAt": null,
           "metricStatus": {},
           "state": "partial",
@@ -3526,9 +3529,9 @@
           ],
           "views": null,
           "likes": null,
-          "comments": 97,
-          "shares": 24,
-          "saves": 44
+          "comments": 117,
+          "shares": 26,
+          "saves": 56
         }
       ],
       "sales": {
@@ -4328,5 +4331,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-05T08:16:39.209809+00:00"
+  "syncedAt": "2026-12-05T08:21:30.913201+00:00"
 }
