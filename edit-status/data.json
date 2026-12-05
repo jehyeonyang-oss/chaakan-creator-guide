@@ -1007,6 +1007,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "2week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
         }
       },
       "phoneTrackingReady": true,
@@ -2669,6 +2675,12 @@
           "purchases": 6,
           "rev_utm": 0,
           "rev_code": 381506
+        },
+        "1week": {
+          "revenue": 529866,
+          "purchases": 9,
+          "rev_utm": 0,
+          "rev_code": 529866
         }
       },
       "phoneTrackingReady": true,
@@ -2808,6 +2820,12 @@
       ],
       "sales": {
         "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        },
+        "1week": {
           "revenue": 0,
           "purchases": 0,
           "rev_utm": 0,
@@ -3540,6 +3558,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": null
+        },
+        "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
         }
       },
       "phoneTrackingReady": true,
@@ -4331,5 +4355,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-05T08:21:30.913201+00:00"
+  "syncedAt": "2026-12-05T08:41:38.868844+00:00"
 }
