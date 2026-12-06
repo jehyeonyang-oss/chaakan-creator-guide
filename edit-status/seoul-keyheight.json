@@ -116,10 +116,10 @@
       "account": "hour.glass__",
       "product": "카민스 롱부츠 블랙 230",
       "fee": "25만 (원고 20만 + 2차 5만)",
-      "status": "초안 검수 중",
-      "schedule": "초안 11/5 · 게시 11/9~13",
-      "scheduleType": "예정",
-      "next": "11/10 수정 요청안 서울링크 확인 대기 · 수정본·게시 일정 재확인",
+      "status": "게시완료",
+      "schedule": "12/05 게시 완료 · 본인 DM 12/5 20:54",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
       "collaborationType": "유가",
       "events": [
         {
@@ -139,15 +139,22 @@
           "kind": "초안 검수",
           "detail": "11/5 초안 수신 후 11/10 오타·제품명·비포애프터 화면 수정 요청안 전달. 게시 완료 기록 없음.",
           "certainty": "기록"
+        },
+        {
+          "date": "2026-12-05",
+          "kind": "게시 완료",
+          "detail": "본인 DM 12/5 20:54 「업로드 완료」 · 릴 DgkNTxHNdhO(12/5 20:48 게시, 프로필 확인 12/6) · 정산 25만 개인 12/7",
+          "certainty": "기록"
         }
       ],
-      "postUrl": "",
+      "postUrl": "https://www.instagram.com/reel/DgkNTxHNdhO/",
       "guideUrl": "https://seoul-link.github.io/chaakan-guide/kino/k4114e3d217/",
       "management": "서울링크",
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "feeAmount": 250000,
       "feeStatus": "기존 합의 기록",
-      "feeEvidence": "기존 DM 전달·메일 협의 기록"
+      "feeEvidence": "기존 DM 전달·메일 협의 기록",
+      "postDate": "2026-12-05"
     },
     {
       "id": "kh:soeunsi",
