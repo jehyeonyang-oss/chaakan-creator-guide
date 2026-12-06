@@ -4296,6 +4296,111 @@
       "postUrl": "https://www.instagram.com/reel/Dge6MtGPNEM/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=ynseonn_20261204_8jTqA26l9OVB26rKsKjh",
       "scheduleLog": []
+    },
+    {
+      "name": "홍서",
+      "track": "26FW",
+      "campaign": "",
+      "account": "dlghdtj",
+      "product": "풀문 키높이 퍼안감 방한 부츠 WTSDR4i006 블랙 230",
+      "content": "풀문 방한 부츠 착화 · 2차 재협업",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "2026-11-27",
+      "postDate": "2026-12-06",
+      "deliveredDate": "2026-11-27",
+      "detail": "12/06 19:24 게시 확인 · 2차 재협업(풀문) · 할인코드 dlghdtj2612(12/6~12/20)",
+      "schedule": "12/06 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "https://jehyeonyang-oss.github.io/chaakan-creator-guide/dlghdtj/fullmoon/",
+      "expires": "",
+      "fee": "18만 (원고 13만 + PA·2차 1개월 5만, 세전)",
+      "productCost": 12160.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-07T19:24:53+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-08T19:24:53+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-13T19:24:53+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-20T19:24:53+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/DgmokA4yCfP/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=dlghdtj_20261206_8dz6Tv0Yt00aRN0LcEh5",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -4365,5 +4470,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-06T12:06:28.591207+00:00"
+  "syncedAt": "2026-12-06T13:16:38.522639+00:00"
 }
