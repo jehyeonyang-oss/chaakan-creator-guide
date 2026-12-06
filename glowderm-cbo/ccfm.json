@@ -1,7 +1,7 @@
 {
-  "collected_at": "2026-12-05T09:35:01+09:00",
-  "today": "2026-12-05",
-  "start": "2026-11-21",
+  "collected_at": "2026-12-06T09:35:01+09:00",
+  "today": "2026-12-06",
+  "start": "2026-11-22",
   "accounts": [
     {
       "id": "984589474000645",
@@ -13,34 +13,25 @@
       "label": "CCFM 2계정",
       "ads": [
         {
-          "id": "52645267400347",
-          "name": "세로_레티날크림_눈가튜브_김경빈_M20261130_aict1기_vir_fb_261203_07",
+          "id": "52645970798547",
+          "name": "단일_레티날크림_흘러내림(제형강조)_정나라_M20261130 (3)_vir_fb_261205_03",
           "active": true,
           "campaign": "CCFM_레티날크림_CBO_261202",
           "daily": [
             {
-              "date": "2026-12-03",
-              "spend": 2565.0,
-              "impressions": 10,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
-              "date": "2026-12-04",
-              "spend": 5395.0,
-              "impressions": 62,
-              "clicks": 4,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
               "date": "2026-12-05",
-              "spend": 14516.0,
-              "impressions": 56,
-              "clicks": 3,
+              "spend": 1944.0,
+              "impressions": 27,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 3511.0,
+              "impressions": 10,
+              "clicks": 1,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
@@ -48,7 +39,97 @@
           ],
           "current_product_no": "34",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52645970806947",
+          "name": "단일_레티날크림_흘러내림(제형강조)_정나라_M20261130 (4)_vir_fb_261205_04",
+          "active": true,
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "spend": 2074.0,
+              "impressions": 31,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 443.0,
+              "impressions": 5,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ],
+          "current_product_no": "34",
+          "current_product_label": "현재 랜딩 미확인",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52645970743747",
+          "name": "단일_레티날크림_흘러내림(제형강조)_정나라_M20261130 (2)_vir_fb_261205_02",
+          "active": true,
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "spend": 1245.0,
+              "impressions": 13,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 212.0,
+              "impressions": 3,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ],
+          "current_product_no": "34",
+          "current_product_label": "현재 랜딩 미확인",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
+          "product_basis": "current_creative_destination"
+        },
+        {
+          "id": "52645970723147",
+          "name": "단일_레티날크림_흘러내림(제형강조)_정나라_M20261130 (1)_vir_fb_261205_01",
+          "active": true,
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "daily": [
+            {
+              "date": "2026-12-05",
+              "spend": 8616.0,
+              "impressions": 36,
+              "clicks": 3,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 5738.0,
+              "impressions": 19,
+              "clicks": 4,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ],
+          "current_product_no": "34",
+          "current_product_label": "현재 랜딩 미확인",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -77,7 +158,16 @@
             },
             {
               "date": "2026-12-05",
-              "spend": 192.0,
+              "spend": 1448.0,
+              "impressions": 23,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 180.0,
               "impressions": 4,
               "clicks": 0,
               "purchases": 0,
@@ -87,7 +177,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -113,11 +203,29 @@
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
+            },
+            {
+              "date": "2026-12-05",
+              "spend": 21.0,
+              "impressions": 3,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 119.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
             }
           ],
           "current_product_no": "34",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -146,9 +254,18 @@
             },
             {
               "date": "2026-12-05",
-              "spend": 556.0,
-              "impressions": 5,
-              "clicks": 1,
+              "spend": 4547.0,
+              "impressions": 60,
+              "clicks": 5,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 10873.0,
+              "impressions": 59,
+              "clicks": 2,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
@@ -156,7 +273,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -185,9 +302,18 @@
             },
             {
               "date": "2026-12-05",
-              "spend": 1099.0,
-              "impressions": 10,
-              "clicks": 2,
+              "spend": 16162.0,
+              "impressions": 169,
+              "clicks": 6,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 31333.0,
+              "impressions": 253,
+              "clicks": 7,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
@@ -195,7 +321,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -224,9 +350,18 @@
             },
             {
               "date": "2026-12-05",
-              "spend": 3737.0,
-              "impressions": 53,
+              "spend": 5450.0,
+              "impressions": 75,
               "clicks": 3,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 269.0,
+              "impressions": 14,
+              "clicks": 0,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
@@ -234,7 +369,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -272,9 +407,18 @@
             },
             {
               "date": "2026-12-05",
-              "spend": 2174.0,
-              "impressions": 16,
+              "spend": 4277.0,
+              "impressions": 41,
               "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 838.0,
+              "impressions": 10,
+              "clicks": 0,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
@@ -282,7 +426,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -312,7 +456,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "현재 랜딩 미확인",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -369,7 +513,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -425,9 +569,18 @@
             },
             {
               "date": "2026-12-05",
-              "spend": 6687.0,
-              "impressions": 164,
-              "clicks": 2,
+              "spend": 16213.0,
+              "impressions": 437,
+              "clicks": 13,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 21559.0,
+              "impressions": 473,
+              "clicks": 11,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
@@ -435,7 +588,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -488,11 +641,29 @@
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
+            },
+            {
+              "date": "2026-12-05",
+              "spend": 76.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-06",
+              "spend": 133.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
             }
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -522,7 +693,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -552,7 +723,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -608,8 +779,8 @@
             },
             {
               "date": "2026-12-05",
-              "spend": 316.0,
-              "impressions": 3,
+              "spend": 345.0,
+              "impressions": 4,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -618,7 +789,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -657,7 +828,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -678,7 +849,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-05T09:35:01+09:00",
+          "product_checked_at": "2026-12-06T09:35:01+09:00",
           "product_basis": "current_creative_destination"
         },
         {
@@ -687,15 +858,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-11-21",
-              "spend": 138.0,
-              "impressions": 4,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
             {
               "date": "2026-11-22",
               "spend": 1659.0,
@@ -713,15 +875,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-11-21",
-              "spend": 3694.0,
-              "impressions": 79,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
             {
               "date": "2026-11-22",
               "spend": 6747.0,
@@ -749,15 +902,6 @@
           "campaign": "",
           "daily": [
             {
-              "date": "2026-11-21",
-              "spend": 1724.0,
-              "impressions": 27,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false
-            },
-            {
               "date": "2026-11-22",
               "spend": 62.0,
               "impressions": 3,
@@ -774,15 +918,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-11-21",
-              "spend": 43771.0,
-              "impressions": 786,
-              "clicks": 14,
-              "purchases": 1.0,
-              "revenue": 32900.0,
-              "revenue_computed": false
-            },
             {
               "date": "2026-11-22",
               "spend": 29251.0,
@@ -2258,6 +2393,15 @@
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false
+            },
+            {
+              "date": "2026-12-05",
+              "spend": 0.0,
+              "impressions": 0,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
             }
           ]
         },
@@ -2376,6 +2520,41 @@
               "spend": 12587.0,
               "impressions": 50,
               "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            }
+          ]
+        },
+        {
+          "id": "52645267400347",
+          "name": "세로_레티날크림_눈가튜브_김경빈_M20261130_aict1기_vir_fb_261203_07",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-12-03",
+              "spend": 2565.0,
+              "impressions": 10,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-04",
+              "spend": 5395.0,
+              "impressions": 62,
+              "clicks": 4,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false
+            },
+            {
+              "date": "2026-12-05",
+              "spend": 27044.0,
+              "impressions": 124,
+              "clicks": 8,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T09:30:30+09:00",
+  "checked_at": "2026-12-06T09:35:15+09:00",
   "status": "partial",
   "available": 34,
   "retained": 0,
@@ -43,7 +43,11 @@
     "52645267414947",
     "52645306999747",
     "52645307042147",
-    "52645307049347"
+    "52645307049347",
+    "52645970723147",
+    "52645970743747",
+    "52645970798547",
+    "52645970806947"
   ],
-  "warning": "40 current creatives have no validated media connection."
+  "warning": "44 current creatives have no validated media connection."
 }

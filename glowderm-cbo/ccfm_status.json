@@ -1,6 +1,4 @@
 {
-  "attempted_at": "2026-12-05T09:35:01+09:00",
-  "status": "collected",
-  "publish_status": "failed",
-  "publish_error": "ValueError"
+  "attempted_at": "2026-12-06T09:35:01+09:00",
+  "status": "collected"
 }
