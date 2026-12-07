@@ -1586,7 +1586,7 @@
       },
       "latestViews": {
         "views": 240000.0,
-        "actualCollectedAt": 1796458517546
+        "actualCollectedAt": 1796630902123
       },
       "postUrl": "https://www.instagram.com/reel/DfPAY7LPRIU/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_n9g54bxB2XxQqrc4zNpb",
@@ -1894,7 +1894,7 @@
       },
       "latestViews": {
         "views": 20000.0,
-        "actualCollectedAt": 1796458491271
+        "actualCollectedAt": 1796630875970
       },
       "postUrl": "https://www.instagram.com/reel/DfM7-UJz2zS/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_aSC60kaSsMZiuzVwUuCj",
@@ -2251,8 +2251,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 349000.0,
-        "actualCollectedAt": 1796544729487
+        "views": 350000.0,
+        "actualCollectedAt": 1796630760665
       },
       "postUrl": "https://www.instagram.com/reel/DfMrQ14SbIf/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_8dz6Tv0Yt00aRN0LcEh5",
@@ -2390,8 +2390,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 4790.0,
-        "actualCollectedAt": 1796544330660
+        "views": 4864.0,
+        "actualCollectedAt": 1796630958268
       },
       "postUrl": "https://www.instagram.com/reel/DgH-K58z2uQ/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261023_daily__inn",
@@ -3315,8 +3315,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 6262.0,
-        "actualCollectedAt": 1796458543789
+        "views": 6287.0,
+        "actualCollectedAt": 1796630932169
       },
       "postUrl": "https://www.instagram.com/reel/DfhAUTxxbD-/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_curin_arc",
@@ -4242,8 +4242,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 10000.0,
-        "actualCollectedAt": 1796458452345
+        "views": 11000.0,
+        "actualCollectedAt": 1796630836822
       },
       "postUrl": "https://www.instagram.com/reel/DgZ_JxbI7M8/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=jjukkumi_20261202_klWN23cOP3i47X5Qms2s",
@@ -4621,7 +4621,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 9310.0,
+        "actualCollectedAt": 1796630810586
+      },
       "postUrl": "https://www.instagram.com/reel/DgkD5LYTyXw/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=wonyj_20261207_DzYiAcrF3SZl4JemC6MX",
       "scheduleLog": []
@@ -4694,5 +4697,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-07T08:06:39.320553+00:00"
+  "syncedAt": "2026-12-07T08:10:11.293600+00:00"
 }
