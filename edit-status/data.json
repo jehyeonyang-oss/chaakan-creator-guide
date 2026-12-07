@@ -4492,6 +4492,133 @@
       "postUrl": "https://www.instagram.com/reel/DgmokA4yCfP/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=dlghdtj_20261206_8dz6Tv0Yt00aRN0LcEh5",
       "scheduleLog": []
+    },
+    {
+      "name": "주응",
+      "track": "키높이",
+      "campaign": "",
+      "account": "wonyj_j",
+      "product": "놀킨 키높이 바이커 투웨이 미들부츠 BLLTR4i004 블랙 250",
+      "content": "7.5cm 커지는 바이커 미들부츠",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "2026-11-13",
+      "postDate": "2026-12-05",
+      "deliveredDate": "2026-11-18",
+      "detail": "12/05 게시 확인 · 할인코드 wonyj2610 · PA 코드 수령(12/5)",
+      "schedule": "12/05 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "15만 (세전) · PA·자동DM",
+      "productCost": 15596.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-06T19:25:59+09:00",
+          "actualCollectedAt": 1796627425187,
+          "viewsCollectedAt": null,
+          "state": "partial",
+          "isLate": true,
+          "collectionDelaySeconds": 74666,
+          "viewsStatus": "reference_missing",
+          "missingMetrics": [
+            "views"
+          ],
+          "views": null,
+          "likes": 59,
+          "comments": 57,
+          "shares": 45,
+          "saves": 96
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-07T19:25:59+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-12T19:25:59+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-19T19:25:59+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "latest",
+          "label": "최신 실측",
+          "dueAt": "",
+          "actualCollectedAt": 1796627425187,
+          "viewsCollectedAt": null,
+          "metricStatus": {},
+          "state": "partial",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": "reference_missing",
+          "missingMetrics": [
+            "views"
+          ],
+          "views": null,
+          "likes": 59,
+          "comments": 57,
+          "shares": 45,
+          "saves": 96
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/DgkD5LYTyXw/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=wonyj_20261207_DzYiAcrF3SZl4JemC6MX",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -4561,5 +4688,5 @@
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261026_159_ji0ng"
     }
   ],
-  "syncedAt": "2026-12-07T07:06:39.079752+00:00"
+  "syncedAt": "2026-12-07T07:11:17.436677+00:00"
 }
