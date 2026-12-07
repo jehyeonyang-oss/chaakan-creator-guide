@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-04",
+  "asof": "2026-12-07",
   "deadline": "2026-12-15",
   "online": [
     {
@@ -308,9 +308,9 @@
       "draft": null,
       "post": null,
       "kind": "미정",
-      "status": "금액합의(제품 미정)",
+      "status": "확정",
       "source": "혜나’s pick",
-      "product": "제품 선택 대기",
+      "product": "포븐",
       "price": "70만 (VAT 별도)"
     },
     {
@@ -493,6 +493,36 @@
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "50만원"
+    },
+    {
+      "handle": "whatcoloristhewavelet",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "금액합의(제품 미정)",
+      "source": "혜나’s pick",
+      "product": "제품 선택 대기",
+      "contact": "2026-11-27",
+      "price": "70만원"
+    },
+    {
+      "handle": "gainn_ee",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "가이드전달",
+      "source": "혜나’s pick",
+      "product": "클로이"
+    },
+    {
+      "handle": "yoonbingsu",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "클로이",
+      "price": "10만원"
     }
   ],
   "offline": [
@@ -540,18 +570,6 @@
       "draft": null,
       "post": null,
       "kind": "미정"
-    },
-    {
-      "handle": "tturaveller",
-      "region": "동탄",
-      "store": "동탄 스타필드점(스타필드마켓 2층)",
-      "status": "컨택함",
-      "contact": "2026-11-26",
-      "shoot": null,
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "source": "큐레이션 채널"
     },
     {
       "handle": "bangbang_place",
@@ -961,7 +979,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-04T00:16:05+09:00",
+    "updatedAt": "2026-12-07T14:12:17+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
