@@ -523,6 +523,24 @@
       "source": "혜나’s pick",
       "product": "클로이",
       "price": "10만원"
+    },
+    {
+      "handle": "ss___o1",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "시트롱"
+    },
+    {
+      "handle": "heyimyeon",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "클로이"
     }
   ],
   "offline": [
@@ -979,7 +997,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-08T00:16:04+09:00",
+    "updatedAt": "2026-12-08T10:16:04+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
