@@ -5,13 +5,14 @@
     {
       "handle": "aneyoes",
       "product": "컬리지",
-      "status": "가이드전달",
+      "status": "게시완료",
       "contact": "2026-11-11",
       "draft": null,
-      "post": null,
-      "kind": "미정",
+      "post": "2026-12-05",
+      "kind": "확정",
       "price": "50만 (2차 활용 6개월 포함)",
-      "source": "기존 컨택·진행"
+      "source": "기존 컨택·진행",
+      "postUrl": "https://www.instagram.com/reel/DgkQ5PQxder/"
     },
     {
       "handle": "mulymin",
@@ -45,13 +46,14 @@
     },
     {
       "handle": "yo0junng",
-      "product": "제품 선택 대기",
-      "status": "견적협의",
+      "product": "시트롱",
+      "status": "가이드전달",
       "contact": "2026-11-24",
       "draft": null,
       "post": null,
       "kind": "미정",
-      "source": "기존 컨택·진행"
+      "source": "기존 컨택·진행",
+      "price": "12만"
     },
     {
       "handle": "mxnj.xng",
@@ -150,7 +152,7 @@
     {
       "handle": "dada.allthings",
       "product": "풀문",
-      "status": "견적협의",
+      "status": "종료(거절)",
       "contact": "2026-11-24",
       "draft": null,
       "post": null,
@@ -159,11 +161,12 @@
     {
       "handle": "x.eun319",
       "product": "풀문",
-      "status": "컨택함",
+      "status": "가이드전달",
       "contact": "2026-11-24",
       "draft": null,
       "post": null,
-      "kind": "미정"
+      "kind": "미정",
+      "price": "10만"
     },
     {
       "handle": "kxxoung",
@@ -195,13 +198,14 @@
     {
       "handle": "dlghdtj",
       "product": "풀문",
-      "status": "확정",
+      "status": "게시완료",
       "contact": "2026-10-20",
       "draft": "2026-12-04",
       "post": "2026-12-06",
-      "kind": "예정",
+      "kind": "확정",
       "price": "18만 (원고 13만 + PA·2차 5만 포함, 세전)",
-      "source": "제현 진행"
+      "source": "제현 진행",
+      "postUrl": "https://www.instagram.com/reel/DgmokA4yCfP/"
     },
     {
       "handle": "2heeeeeedung",
@@ -211,7 +215,8 @@
       "draft": "2026-11-25",
       "post": "2026-11-26",
       "kind": "확정",
-      "price": "25만 (PA 3개월 포함)"
+      "price": "25만 (PA 3개월 포함)",
+      "postUrl": "https://www.instagram.com/reel/DgNAK0zy5ze/"
     },
     {
       "handle": "amu__s2__",
@@ -222,7 +227,8 @@
       "post": "2026-11-27",
       "kind": "확정",
       "price": "55만 (원고 50만 + 2차 5만 포함, VAT 별도)",
-      "source": "제현 진행"
+      "source": "제현 진행",
+      "postUrl": "https://www.instagram.com/reel/DgPn5sJJ5r6/"
     },
     {
       "handle": "ye_instar_",
@@ -252,7 +258,8 @@
       "draft": null,
       "post": "2026-11-24",
       "kind": "확정",
-      "price": "40만"
+      "price": "40만",
+      "postUrl": "https://www.instagram.com/p/DgH3EikB4Zs/"
     },
     {
       "handle": "woongyange",
@@ -262,7 +269,8 @@
       "draft": null,
       "post": "2026-10-30",
       "kind": "확정",
-      "price": "35만"
+      "price": "35만",
+      "postUrl": "https://www.instagram.com/reel/DfHepfrgwT5/"
     },
     {
       "handle": "cororiiii",
@@ -376,10 +384,10 @@
     {
       "handle": "0sso0e",
       "product": "페탈",
-      "status": "확정",
+      "status": "가이드전달",
       "contact": "2026-11-18",
-      "draft": null,
-      "post": "2026-12-06",
+      "draft": "2026-12-09",
+      "post": null,
       "kind": "예정",
       "price": "30만 (PA·2차 3개월 포함, 세전)"
     },
@@ -391,7 +399,8 @@
       "draft": null,
       "post": "2026-11-30",
       "kind": "확정",
-      "price": "10만 (세전, PA 코드)"
+      "price": "10만 (세전, PA 코드)",
+      "postUrl": "https://www.instagram.com/reel/DgXFB1tyZ8q/"
     },
     {
       "handle": "ximximxeonxeon",
@@ -543,6 +552,116 @@
       "status": "확정",
       "source": "혜나’s pick",
       "product": "클로이"
+    },
+    {
+      "handle": "ehe_01001",
+      "product": "무비",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-12-05",
+      "postUrl": "https://www.instagram.com/reel/DgkLGifp1PM/",
+      "kind": "확정",
+      "price": "30만 (원고 20만 + 광고코드 5만 + 2차 5만)"
+    },
+    {
+      "handle": "the.norang",
+      "product": "놀킨",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-12-07",
+      "postUrl": "https://www.instagram.com/reel/Dgo95z2vpaW/",
+      "kind": "확정",
+      "price": "무가 (제품 제공, PA)"
+    },
+    {
+      "handle": "wonyj_j",
+      "product": "놀킨",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-12-05",
+      "postUrl": "https://www.instagram.com/reel/DgkD5LYTyXw/",
+      "kind": "확정",
+      "price": "15만 (세전, PA·자동DM)"
+    },
+    {
+      "handle": "ynseonn",
+      "product": "놀킨",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-12-03",
+      "postUrl": "https://www.instagram.com/reel/Dge6MtGPNEM/",
+      "kind": "확정",
+      "price": "10만 (세전, PA·자동DM·2차 1개월)"
+    },
+    {
+      "handle": "jjukkumi_look",
+      "product": "놀킨",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-12-01",
+      "postUrl": "https://www.instagram.com/reel/DgZ_JxbI7M8/",
+      "kind": "확정",
+      "price": "15만 (자동DM 포함)"
+    },
+    {
+      "handle": "daily_nnd_",
+      "product": "체시",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-12-01",
+      "postUrl": "https://www.instagram.com/reels/DgaH0u0MddT/",
+      "kind": "확정",
+      "price": "50만 (2차 활용 없음)"
+    },
+    {
+      "handle": "z00_daa",
+      "product": "페탈·디케인",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-11-28",
+      "postUrl": "https://www.instagram.com/reel/DgRz0ERxFcd/",
+      "kind": "확정",
+      "price": "무가 (제품 제공)"
+    },
+    {
+      "handle": "acofmag",
+      "product": "샌더슨·디케인",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-11-27",
+      "postUrl": "https://www.instagram.com/p/DgPeGJLklIZ/",
+      "kind": "확정",
+      "price": "30만 (세전, 제품 제공, 파트너십 광고 제외)"
+    },
+    {
+      "handle": "yachiichii",
+      "product": "무비",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-11-25",
+      "postUrl": "https://www.instagram.com/p/DgJq_aRTVzu/",
+      "kind": "확정",
+      "price": "10만 (할인코드·2차 편집 포함)"
+    },
+    {
+      "handle": "daily__inn",
+      "product": "페탈",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-11-24",
+      "postUrl": "https://www.instagram.com/reel/DgH-K58z2uQ/",
+      "kind": "확정",
+      "price": "40만 (코드·광고 1개월 포함)"
+    },
+    {
+      "handle": "02.c27",
+      "product": "페탈·무비",
+      "status": "게시완료",
+      "draft": null,
+      "post": "2026-11-20",
+      "postUrl": "https://www.instagram.com/reel/Df92b4fv4dg/",
+      "kind": "확정",
+      "price": "20만 (2차 10만은 추후 진행 시)"
     }
   ],
   "offline": [
