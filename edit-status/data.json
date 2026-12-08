@@ -5342,16 +5342,14 @@
         "7d": null,
         "14d": null,
         "latest": {
-          "views": 266000.0,
+          "views": 281000,
           "likes": null,
-          "comments": 16.0,
-          "shares": 2336.0,
-          "saves": 1383.0,
-          "at": 1795776163291,
-          "viewsAt": 1794469180862,
-          "metricStatus": {
-            "likes": "hidden"
-          },
+          "comments": 21,
+          "shares": 2354,
+          "saves": 1402,
+          "at": 1796712313555,
+          "viewsAt": 1796712385014,
+          "metricStatus": {},
           "viewsStatus": null
         }
       },
@@ -5365,8 +5363,8 @@
       "feeEvidence": "기존 DM 전달·메일 협의 기록",
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
-        "state": "waiting",
-        "lastSuccessAt": null,
+        "state": "partial",
+        "lastSuccessAt": 1796712313555,
         "lastAttemptAt": 1796712285305,
         "dateUnverified": false,
         "errorType": null
@@ -5400,14 +5398,12 @@
         "latest": {
           "views": 4470.0,
           "likes": null,
-          "comments": 15.0,
-          "shares": 19.0,
-          "saves": 34.0,
-          "at": 1795776229658,
+          "comments": 15,
+          "shares": 20,
+          "saves": 35,
+          "at": 1796712433493,
           "viewsAt": 1794469194615,
-          "metricStatus": {
-            "likes": "hidden"
-          },
+          "metricStatus": {},
           "viewsStatus": null
         }
       },
@@ -5421,9 +5417,9 @@
       "feeEvidence": "10/26 인스타 DM 수락 원문 · 서울링크 전달 기록",
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
-        "state": "waiting",
-        "lastSuccessAt": null,
-        "lastAttemptAt": null,
+        "state": "partial",
+        "lastSuccessAt": 1796712433493,
+        "lastAttemptAt": 1796712404891,
         "dateUnverified": true,
         "errorType": null
       },
@@ -6290,10 +6286,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1796712172534,
-    "finishedAt": 1796712160779,
-    "lastRun": "running",
+    "finishedAt": 1796712519950,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 9
   },
-  "syncedAt": "2026-12-08T06:46:39.452028+00:00"
+  "syncedAt": "2026-12-08T06:48:42.230818+00:00"
 }
