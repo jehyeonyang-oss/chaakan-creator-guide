@@ -46,6 +46,11 @@
     candidates.sort((a,b) => new Date(b.actualCollectedAt || b.at).getTime() - new Date(a.actualCollectedAt || a.at).getTime());
     const source = candidates[0];
     const measured = source ? { views:number(source.views), shares:number(source.shares), saves:number(source.saves ?? source.saved), at:source.actualCollectedAt || source.at } : null;
+    // Hidden counts make newer phone captures blank; keep the latest verified share/save pair with its own time.
+    if (measured && (measured.shares === null || measured.saves === null)) {
+      const ss = candidates.find(x => number(x.shares) !== null && number(x.saves ?? x.saved) !== null);
+      if (ss) Object.assign(measured, { shares:number(ss.shares), saves:number(ss.saves ?? ss.saved), ssAt:ss.actualCollectedAt || ss.at });
+    }
     // Only an exact post match provides a verified content cost; contract fee text is not a numeric total.
     const cost = number(item?.cost);
     return { measured, cost };
@@ -134,7 +139,7 @@
     if (!r.measured) return `<span class="u-period">${r.posted ? '미수집' : '성과 미수집'}</span>`;
     const m = r.measured, ss = m.shares !== null && m.saves !== null ? m.shares + m.saves : null;
     const unit = ss > 0 && r.cost !== null ? Math.round(r.cost / ss) : null;
-    return `<div class="u-perf-line">조회 ${fmt(m.views)}</div><div class="u-perf-line">공유 ${fmt(m.shares)} · 저장 ${fmt(m.saves)}</div>${unit !== null ? `<div class="u-perf-line ${unit > 500 ? 'u-error' : ''}">1건당 ${fmt(unit)}원</div>` : '<small>공유·저장당 비용 미확인</small>'}<small>측정 ${stamp(m.at)}</small>`;
+    return `<div class="u-perf-line">조회 ${fmt(m.views)}</div><div class="u-perf-line">공유 ${fmt(m.shares)} · 저장 ${fmt(m.saves)}</div>${unit !== null ? `<div class="u-perf-line ${unit > 500 ? 'u-error' : ''}">1건당 ${fmt(unit)}원</div>` : '<small>공유·저장당 비용 미확인</small>'}<small>측정 ${stamp(m.at)}</small>${m.ssAt ? `<small>공유·저장 ${stamp(m.ssAt)} 기준</small>` : ''}`;
   }
   const statusClass = r => r.posted ? 'done' : /재촬영|모델/.test(r.status + r.statusDetail) ? 'attention' : '';
   function scheduleClauses(r) {
