@@ -1987,18 +1987,15 @@
           "dueAt": "2026-11-14T19:52:41+09:00",
           "actualCollectedAt": 1794702318883,
           "viewsCollectedAt": null,
-          "state": "partial",
+          "state": "captured",
           "isLate": true,
           "collectionDelaySeconds": 48757,
           "viewsStatus": null,
-          "missingMetrics": [
-            "likes",
-            "shares"
-          ],
+          "missingMetrics": [],
           "views": 7062,
-          "likes": null,
+          "likes": 58,
           "comments": 44,
-          "shares": null,
+          "shares": 9,
           "saves": 38
         },
         {
@@ -6355,5 +6352,5 @@
     "blockedReason": null,
     "activePosts": 9
   },
-  "syncedAt": "2026-12-08T08:54:55.912186+00:00"
+  "syncedAt": "2026-12-08T08:57:24.935779+00:00"
 }
