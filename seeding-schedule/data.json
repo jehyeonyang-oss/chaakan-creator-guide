@@ -512,7 +512,8 @@
       "kind": "미정",
       "status": "가이드전달",
       "source": "혜나’s pick",
-      "product": "클로이"
+      "product": "클로이",
+      "price": "60만"
     },
     {
       "handle": "yoonbingsu",
@@ -521,8 +522,8 @@
       "kind": "미정",
       "status": "확정",
       "source": "혜나’s pick",
-      "product": "클로이",
-      "price": "10만원"
+      "product": "시트롱",
+      "price": "10만"
     },
     {
       "handle": "ss___o1",
@@ -531,7 +532,8 @@
       "kind": "미정",
       "status": "확정",
       "source": "혜나’s pick",
-      "product": "시트롱"
+      "product": "시트롱",
+      "price": "40만"
     },
     {
       "handle": "heyimyeon",
@@ -997,7 +999,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-08T10:16:04+09:00",
+    "updatedAt": "2026-12-08T16:16:05+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
