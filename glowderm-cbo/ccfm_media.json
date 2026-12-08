@@ -24,12 +24,6 @@
       "name": "정방_멜라크림_어머님블프_김경빈_M20261117_aict1기_vim_fb_261118_04",
       "match_basis": "exact_filename"
     },
-    "52641191834347": {
-      "kind": "video",
-      "src": "ccfm_media/c9700e14b0826f91.mp4",
-      "name": "세로_멜라크림_토닝재발_김경빈_M20261117_aict1기_vim_fb_261118_05",
-      "match_basis": "exact_filename"
-    },
     "52642868484747": {
       "kind": "image",
       "src": "ccfm_media/237eedd972b37f99.webp",
@@ -202,6 +196,24 @@
       "kind": "image",
       "src": "ccfm_media/6c534716e5bf029b.webp",
       "name": "단일_멜라크림_블프특가(혜택변경)_정나라_M20261117 (3)_vim_fb_261127_03",
+      "match_basis": "exact_filename"
+    },
+    "52646499501147": {
+      "kind": "video",
+      "src": "ccfm_media/99318263dea15d34.mp4",
+      "name": "세로_멜라크림_관리실_김경빈_M20261203_aict1기_vim_fb_261207_04",
+      "match_basis": "exact_filename"
+    },
+    "52646498692747": {
+      "kind": "video",
+      "src": "ccfm_media/c4ef1a588c752d58.mp4",
+      "name": "세로_멜라크림_극접사설명_김경빈_M20261202_aict1기_vim_fb_261207_02",
+      "match_basis": "exact_filename"
+    },
+    "52646498704547": {
+      "kind": "video",
+      "src": "ccfm_media/9b3254cbfe92c3fb.mp4",
+      "name": "세로_멜라크림_기미실험_김경빈_M20261203_aict1기_vim_fb_261207_03",
       "match_basis": "exact_filename"
     }
   }
