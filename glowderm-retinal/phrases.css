@@ -60,3 +60,4 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.72)}
  .phrase{font-size:18px;margin-bottom:8px}.filters button{padding:5px 12px;font-size:13px}.selects{margin-left:0;width:100%}.selects label{flex:1}.selects select{max-width:none;width:100%}
  .handoff li{font-size:17px}footer{flex-direction:column}#close-viewer{top:8px;right:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb img{transition:none}}
+@media(max-width:700px){.words{display:none}.intro{padding:18px 0 16px}.topic-tabs{padding-top:14px!important}.filters{gap:5px}.filters button{padding:4px 11px;font-size:13px}}
