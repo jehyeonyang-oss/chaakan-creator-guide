@@ -10,14 +10,14 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 .brand{font-size:22px;font-weight:800;letter-spacing:-.8px;text-decoration:none;line-height:1.1}.brand span{display:block;font-size:9px;letter-spacing:2.2px;font-weight:700;color:var(--muted);margin-top:3px}
 .back{font-size:14px;font-weight:700;color:var(--accent);white-space:nowrap;text-decoration:none}
 /* hero: one short block */
-.intro{padding:18px 0 14px}
+.intro{padding:10px 0 8px}
 h1{font-size:clamp(28px,3.2vw,40px);line-height:1.2;letter-spacing:-1.2px;font-weight:800;margin:0 0 6px}h1 em{font-style:normal;color:var(--accent)}
 .lead{font-size:16px;color:var(--ink-2);margin:0}.scope{font-size:13px;color:var(--muted);margin:2px 0 0}
 /* toolbar: opaque, sticky */
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 12px}.section-head h2{margin:0;font-size:22px;letter-spacing:-.6px}.section-head>span{font-size:14px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 4px}.section-head h2{margin:0;font-size:22px;letter-spacing:-.6px}.section-head>span{font-size:14px;color:var(--muted)}
 #expressions{padding-top:6px}
 .toolbar{position:sticky;top:0;z-index:10;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding:10px 0;margin-bottom:16px;border-bottom:1px solid var(--line)}
-.controls{display:grid;grid-template-columns:1fr 170px 170px;gap:10px}.controls label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--muted);min-width:0}
+.controls{display:grid;grid-template-columns:1fr 170px 170px;gap:10px}.controls label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--muted);min-width:0}.controls label>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 input,select{width:100%;min-width:0;border:1.5px solid #c4c6cc;border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);font-size:16px}
 input:focus,select:focus{border-color:var(--accent);outline:none}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.filters button{font-size:14px;padding:5px 14px;border-color:#c4c6cc}.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -25,8 +25,8 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 /* cards */
 #list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
 .group{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;min-width:0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.frame{display:block;background:#fff}
-.frame img{width:100%;height:auto;display:block}
+.frame{display:block;height:280px;background:#fff;padding:0}
+.frame img{width:100%;height:100%;object-fit:contain;display:block}
 .frame.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:1;background:var(--ink);color:#fff}.frame.empty b{font-size:32px}.frame.empty span{font-size:13px}
 .g-body{padding:16px 20px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .g-body h3{margin:0;font-size:15px;font-weight:800;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.g-body h3 small{flex-basis:100%;font-size:13px;font-weight:500;color:var(--muted)}
@@ -52,6 +52,6 @@ dialog{border:0;border-radius:14px;max-width:92vw;width:600px;padding:22px;backg
 @media(max-width:700px){header.top,main,footer{padding-left:16px;padding-right:16px}.brand{font-size:20px}.back{font-size:13px}
  .intro{padding:12px 0 10px}.lead{font-size:15px}.section-head h2{font-size:20px}.section-head>button{font-size:13px;padding:7px 12px}
  .toolbar{position:static;box-shadow:none;clip-path:none}.controls{grid-template-columns:1fr 1fr}.search{grid-column:1/-1}
- #list{grid-template-columns:1fr;gap:16px}.g-body{padding:14px 16px 12px}.phrase{padding:12px 0}.phrase blockquote{font-size:21px}
+ #list{grid-template-columns:1fr;gap:16px}.frame{height:260px}.g-body{padding:14px 16px 12px}.phrase{padding:12px 0}.phrase blockquote{font-size:21px}
  .word-section,.handoff{padding:18px 16px}.words button{font-size:16px}.own-copy strong{font-size:17px}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
