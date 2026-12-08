@@ -279,10 +279,10 @@
       "account": "hi_soooooo",
       "product": "카민스 롱부츠 블랙 235",
       "fee": "12만 (원고 5만 + 2차 7만 · 세전 · 60일)",
-      "status": "발송완료",
-      "schedule": "3차로 이동 · 초안 11/12 · 게시 11/16~20",
-      "scheduleType": "예정",
-      "next": "11/12 초안 확인 · 회수 단면 샘플 전달 일정 확인",
+      "status": "게시완료",
+      "schedule": "12/2 20:00 게시 완료 · 광고코드 전달 완료",
+      "scheduleType": "완료",
+      "next": "게시 성과 자동 추적",
       "collaborationType": "유가",
       "events": [
         {
@@ -296,15 +296,22 @@
           "kind": "업로드",
           "detail": "3차 11/16~20 게시 예정",
           "certainty": "예정 범위 · 원문 확인"
+        },
+        {
+          "date": "2026-12-02",
+          "kind": "업로드",
+          "detail": "20:00 게시 완료 · 20:27 서울링크 확인",
+          "certainty": "확인"
         }
       ],
-      "postUrl": "",
+      "postUrl": "https://www.instagram.com/reel/DgdNlF3sIMy/",
       "guideUrl": "",
       "management": "서울링크",
-      "managementEvidence": "서울링크 협업·출고 진행 기록",
+      "managementEvidence": "서울링크 12/2 20:27 게시 확인 · https://slack.com/archives/C0CAJMG6A0J/p1796210840562849 · 원본 링크: 12/4 광고 원본 매칭 기록",
       "feeAmount": 120000,
       "feeStatus": "기존 합의 기록",
-      "feeEvidence": "기존 DM 전달·메일 협의 기록"
+      "feeEvidence": "기존 DM 전달·메일 협의 기록",
+      "postDate": "2026-12-02"
     },
     {
       "id": "kh:yeons_choi",
