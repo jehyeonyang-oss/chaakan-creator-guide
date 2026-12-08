@@ -75,7 +75,10 @@
     .then(response => { if (!response.ok) throw Error(); return response.json(); })
     .then(data => {
       items = Object.fromEntries(Object.entries(data.items || {}).filter(([, item]) =>
-        ['video', 'image'].includes(item.kind) && /^ccfm_media\/[a-f0-9]{16}\.(mp4|webp)$/.test(item.src)));
+        ['video', 'image'].includes(item.kind) && (
+          /^ccfm_media\/[a-f0-9]{16}\.(mp4|webp)$/.test(item.src) ||
+          /^https:\/\/raw\.githubusercontent\.com\/jehyeonyang-oss\/chaakan-creator-guide\/[a-f0-9]{40}\/glowderm-cbo\/ccfm_media\/[a-f0-9]{16}\.(mp4|webp)$/.test(item.src)
+        )));
       loaded = true;
       decorate();
     }).catch(() => { /* Performance remains available when media loading fails. */ });
