@@ -5172,7 +5172,17 @@
         "48h": null,
         "7d": null,
         "14d": null,
-        "latest": null
+        "latest": {
+          "views": null,
+          "likes": 57,
+          "comments": 18,
+          "shares": 25,
+          "saves": null,
+          "at": 1796721629588,
+          "viewsAt": null,
+          "metricStatus": {},
+          "viewsStatus": "reference_missing"
+        }
       },
       "rev": null,
       "salesTracking": "meta_only",
@@ -5185,8 +5195,8 @@
       "feeEvidence": "기존 DM 전달·메일 협의 기록",
       "managementEvidence": "서울링크 12/2 20:27 게시 확인 · https://slack.com/archives/C0CAJMG6A0J/p1796210840562849 · 원본 링크: 12/4 광고 원본 매칭 기록",
       "tracking": {
-        "state": "waiting",
-        "lastSuccessAt": null,
+        "state": "partial",
+        "lastSuccessAt": 1796721629588,
         "lastAttemptAt": 1796721602718,
         "dateUnverified": true,
         "errorType": null
@@ -6371,10 +6381,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1796721601788,
-    "finishedAt": 1796718001814,
-    "lastRun": "running",
+    "finishedAt": 1796721717746,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-08T09:20:14.451408+00:00"
+  "syncedAt": "2026-12-08T09:21:59.804618+00:00"
 }
