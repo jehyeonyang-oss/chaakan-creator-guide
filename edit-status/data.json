@@ -3350,7 +3350,7 @@
       "status": "종료",
       "sentDate": "2026-10-28",
       "postDate": "",
-      "deliveredDate": "2026-10-30",
+      "deliveredDate": "",
       "detail": "2026-10-28 출고",
       "schedule": "진행 종료",
       "scheduleType": "종료",
@@ -6291,5 +6291,5 @@
     "blockedReason": null,
     "activePosts": 9
   },
-  "syncedAt": "2026-12-08T07:20:09.566536+00:00"
+  "syncedAt": "2026-12-08T07:59:56.156332+00:00"
 }
