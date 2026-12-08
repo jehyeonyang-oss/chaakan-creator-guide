@@ -4988,6 +4988,7 @@
         }
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "25만 (원고 20만 + 2차 5만)",
       "feeStatus": "기존 합의 기록",
       "rights": "세부 활용 범위 추가 확인",
@@ -5040,6 +5041,7 @@
         }
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "기존 협의 조건 유지 · 세부 범위는 DM 기준",
@@ -5092,6 +5094,7 @@
         }
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "25만",
       "feeStatus": "확정",
       "rights": "세부 활용 범위 추가 확인",
@@ -5144,6 +5147,7 @@
         }
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "제품 협찬 · 게시 후 PA 코드 전달 예정",
@@ -5198,6 +5202,7 @@
         }
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "15만 (부가세 별도)",
       "feeStatus": "기존 합의 기록",
       "rights": "세부 활용 범위 추가 확인",
@@ -5252,6 +5257,7 @@
         }
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "170만 (세전 · 11/7 게시 후 정산 요청)",
       "feeStatus": "기존 합의 기록",
       "rights": "세부 활용 범위 추가 확인",
@@ -5306,6 +5312,7 @@
         }
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 90만 + VAT · 2차 활용료 별도 확인",
       "feeStatus": "원고료 확인 · 활용료 미확인",
       "rights": "세부 활용 범위 추가 확인",
@@ -5360,6 +5367,7 @@
         }
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "110만 (원고 100만 + 2차 활용 1달 10만)",
       "feeStatus": "기존 합의 기록",
       "rights": "세부 활용 범위 추가 확인",
@@ -5414,6 +5422,7 @@
         }
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "35만 (클린본·PA 코드·2차 활용 포함)",
       "feeStatus": "확정",
       "rights": "클린본·PA 코드·2차 활용 포함",
@@ -5453,6 +5462,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "12만 (원고 5만 + 2차 7만 · 세전 · 60일)",
       "feeStatus": "기존 합의 기록",
       "rights": "세부 활용 범위 추가 확인",
@@ -5486,6 +5496,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "20만 (광고코드·클린본·2차 포함)",
       "feeStatus": "기존 합의 기록",
       "rights": "세부 활용 범위 추가 확인",
@@ -5519,6 +5530,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "제품 제공 (원고료 없음 · 제품원가 미확인)",
       "feeStatus": "기존 협찬 기록 · DM 원문 추가 확인",
       "rights": "세부 활용 범위 추가 확인",
@@ -5552,6 +5564,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "PA 코드 제공 · 광고·2차 활용 60일",
@@ -5585,6 +5598,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "클린본·추가 컷·PA 코드·2차 활용 60일 협의",
@@ -5618,6 +5632,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "PA 코드 제공 · 광고·2차 활용 60일",
@@ -5651,6 +5666,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "기존 협의 조건 유지 · 세부 범위는 DM 기준",
@@ -5684,6 +5700,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "클린본·추가 컷·PA 코드·2차 활용 60일 협의",
@@ -5717,6 +5734,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "기존 협의 조건 유지 · 세부 범위는 DM 기준",
@@ -5750,6 +5768,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "제품 제공 (원고료 없음 · 제품원가 미확인)",
       "feeStatus": "기존 협찬 기록 · DM 원문 추가 확인",
       "rights": "세부 활용 범위 추가 확인",
@@ -5783,6 +5802,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "기존 협의 조건 유지 · 세부 범위는 DM 기준",
@@ -5816,6 +5836,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "제품 제공 (원고료 없음 · 제품원가 미확인)",
       "feeStatus": "기존 협찬 기록 · DM 원문 추가 확인",
       "rights": "세부 활용 범위 추가 확인",
@@ -5849,6 +5870,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "제품 2켤레·릴스 1편 · 클린본·추가 컷 제외 · 광고 활용 별도 협의",
@@ -5882,6 +5904,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "기존 협의 조건 유지 · 세부 범위는 DM 기준",
@@ -5915,6 +5938,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "클린본·추가 컷·PA 코드·2차 활용 60일 협의",
@@ -5948,6 +5972,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "기존 협의 조건 유지 · 세부 범위는 DM 기준",
@@ -5981,6 +6006,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "제품 제공 (원고료 없음 · 제품원가 미확인)",
       "feeStatus": "기존 협찬 기록 · DM 원문 추가 확인",
       "rights": "세부 활용 범위 추가 확인",
@@ -6014,6 +6040,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "제품 제공 (원고료 없음 · 제품원가 미확인)",
       "feeStatus": "기존 협찬 기록 · DM 원문 추가 확인",
       "rights": "세부 활용 범위 추가 확인",
@@ -6047,6 +6074,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "기존 협의 조건 유지 · 세부 범위는 DM 기준",
@@ -6080,6 +6108,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "제품 제공 (원고료 없음 · 제품원가 미확인)",
       "feeStatus": "기존 협찬 기록 · DM 원문 추가 확인",
       "rights": "세부 활용 범위 추가 확인",
@@ -6113,6 +6142,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "기존 협의 조건 유지 · 세부 범위는 DM 기준",
@@ -6146,6 +6176,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "무가 (제품제공)",
       "feeStatus": "기존 협찬 기록 · DM 원문 추가 확인",
       "rights": "세부 활용 범위 추가 확인",
@@ -6179,6 +6210,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "기존 협의 조건 유지 · 세부 범위는 DM 기준",
@@ -6212,6 +6244,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "릴스 1편만 · PA·2차 활용·클린본·추가 컷 제외",
@@ -6245,6 +6278,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "무가 (제품제공)",
       "feeStatus": "기존 협찬 기록 · DM 원문 추가 확인",
       "rights": "세부 활용 범위 추가 확인",
@@ -6278,6 +6312,7 @@
         "latest": null
       },
       "rev": null,
+      "salesTracking": "meta_only",
       "fee": "원고료 0원 · 제품 협찬",
       "feeStatus": "확정",
       "rights": "기존 협의 조건 유지 · 세부 범위는 DM 기준",
@@ -6297,5 +6332,5 @@
     "blockedReason": null,
     "activePosts": 9
   },
-  "syncedAt": "2026-12-08T08:20:04.972674+00:00"
+  "syncedAt": "2026-12-08T08:39:57.363099+00:00"
 }
