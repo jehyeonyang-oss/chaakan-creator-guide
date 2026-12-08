@@ -5143,6 +5143,40 @@
       }
     },
     {
+      "name": "희수",
+      "h": "hi_soooooo",
+      "src": "서울링크",
+      "sourceLabel": "",
+      "mine": false,
+      "date": "2026-12-02",
+      "posted": 1796137200000,
+      "isPosted": true,
+      "url": "https://www.instagram.com/reel/DgdNlF3sIMy/",
+      "code": "DgdNlF3sIMy",
+      "product": "카민스 롱부츠 블랙 235",
+      "cost": 137682.0,
+      "basis": 1796718001814,
+      "w": {
+        "24h": null,
+        "48h": null,
+        "7d": null,
+        "14d": null,
+        "latest": null
+      },
+      "rev": null,
+      "salesTracking": "meta_only",
+      "fee": "12만 (원고 5만 + 2차 7만 · 세전 · 60일)",
+      "feeStatus": "기존 합의 기록",
+      "rights": "세부 활용 범위 추가 확인",
+      "status": "게시완료",
+      "schedule": "12/2 20:00 게시 완료 · 광고코드 전달 완료",
+      "next": "게시 성과 자동 추적",
+      "feeEvidence": "기존 DM 전달·메일 협의 기록",
+      "managementEvidence": "서울링크 12/2 20:27 게시 확인 · https://slack.com/archives/C0CAJMG6A0J/p1796210840562849 · 원본 링크: 12/4 광고 원본 매칭 기록",
+      "tracking": null,
+      "missingSlots": {}
+    },
+    {
       "name": "강원지",
       "h": "eien_oshare",
       "src": "서울링크",
@@ -5465,40 +5499,6 @@
         "dateUnverified": true,
         "errorType": null
       },
-      "missingSlots": {}
-    },
-    {
-      "name": "희수",
-      "h": "hi_soooooo",
-      "src": "서울링크",
-      "sourceLabel": "",
-      "mine": false,
-      "date": "",
-      "posted": null,
-      "isPosted": false,
-      "url": "",
-      "code": "",
-      "product": "카민스 롱부츠 블랙 235",
-      "cost": 137682.0,
-      "basis": 1796718001814,
-      "w": {
-        "24h": null,
-        "48h": null,
-        "7d": null,
-        "14d": null,
-        "latest": null
-      },
-      "rev": null,
-      "salesTracking": "meta_only",
-      "fee": "12만 (원고 5만 + 2차 7만 · 세전 · 60일)",
-      "feeStatus": "기존 합의 기록",
-      "rights": "세부 활용 범위 추가 확인",
-      "status": "발송완료",
-      "schedule": "3차로 이동 · 초안 11/12 · 게시 11/16~20",
-      "next": "11/12 초안 확인 · 회수 단면 샘플 전달 일정 확인",
-      "feeEvidence": "기존 DM 전달·메일 협의 기록",
-      "managementEvidence": "서울링크 협업·출고 진행 기록",
-      "tracking": null,
       "missingSlots": {}
     },
     {
@@ -6359,5 +6359,5 @@
     "blockedReason": null,
     "activePosts": 9
   },
-  "syncedAt": "2026-12-08T08:41:39.983530+00:00"
+  "syncedAt": "2026-12-08T08:44:54.679328+00:00"
 }
