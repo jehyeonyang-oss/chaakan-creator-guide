@@ -5579,7 +5579,7 @@
           "comments": 133,
           "shares": 3141,
           "saves": 2655,
-          "at": 1796712120966,
+          "at": 1796797231652,
           "viewsAt": 1794469222025,
           "metricStatus": {},
           "viewsStatus": null
@@ -5597,7 +5597,7 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1796712120966,
+        "lastSuccessAt": 1796797231652,
         "lastAttemptAt": 1796797202919,
         "dateUnverified": false,
         "errorType": null
@@ -5634,7 +5634,7 @@
           "comments": 192,
           "shares": 880,
           "saves": 822,
-          "at": 1796712200961,
+          "at": 1796797352942,
           "viewsAt": 1794469208789,
           "metricStatus": {},
           "viewsStatus": null
@@ -5652,8 +5652,8 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1796712200961,
-        "lastAttemptAt": 1796712173395,
+        "lastSuccessAt": 1796797352942,
+        "lastAttemptAt": 1796797323437,
         "dateUnverified": false,
         "errorType": null
       },
@@ -6622,10 +6622,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1796797201977,
-    "finishedAt": 1796793838185,
-    "lastRun": "running",
+    "finishedAt": 1796797441282,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-09T06:21:39.151342+00:00"
+  "syncedAt": "2026-12-09T06:24:04.115570+00:00"
 }
