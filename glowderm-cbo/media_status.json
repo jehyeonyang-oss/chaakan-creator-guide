@@ -1,19 +1,15 @@
 {
-  "checked_at": "2026-12-09T09:30:32+09:00",
+  "checked_at": "2026-12-09T09:35:17+09:00",
   "status": "partial",
-  "available": 65,
+  "available": 64,
   "retained": 0,
   "unavailable_ids": [
     "52641219285747",
-    "52641222952147",
     "52642467180747",
-    "52642467302347",
     "52642467610747",
     "52642467710347",
     "52642467864547",
-    "52642473344747",
     "52642473380747",
-    "52642653680347",
     "52643055024547",
     "52643055050747",
     "52643055078347",
@@ -22,5 +18,5 @@
     "52643686222347",
     "52643715576747"
   ],
-  "warning": "17 current creatives have no validated media connection."
+  "warning": "13 current creatives have no validated media connection."
 }
