@@ -5469,7 +5469,7 @@
           "comments": 19,
           "shares": 1,
           "saves": 7,
-          "at": 1796711980012,
+          "at": 1796793630244,
           "viewsAt": 1795775834820,
           "metricStatus": {},
           "viewsStatus": "verified"
@@ -5487,7 +5487,7 @@
       "managementEvidence": "서울링크 진행 기록 + chaakan_md 협업 DM 대조",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1796711980012,
+        "lastSuccessAt": 1796793630244,
         "lastAttemptAt": 1796793603024,
         "dateUnverified": false,
         "errorType": null
@@ -5524,7 +5524,7 @@
           "comments": 20,
           "shares": 4,
           "saves": 4,
-          "at": 1796712049418,
+          "at": 1796793748536,
           "viewsAt": null,
           "metricStatus": {},
           "viewsStatus": "reference_missing"
@@ -5542,8 +5542,8 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1796712049418,
-        "lastAttemptAt": 1796712021043,
+        "lastSuccessAt": 1796793748536,
+        "lastAttemptAt": 1796793719319,
         "dateUnverified": false,
         "errorType": null
       },
@@ -6622,10 +6622,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1796793601911,
-    "finishedAt": 1796790118956,
-    "lastRun": "running",
+    "finishedAt": 1796793838185,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-09T05:21:38.197470+00:00"
+  "syncedAt": "2026-12-09T05:24:00.256899+00:00"
 }
