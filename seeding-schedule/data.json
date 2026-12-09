@@ -664,6 +664,105 @@
       "postUrl": "https://www.instagram.com/reel/Df92b4fv4dg/",
       "kind": "확정",
       "price": "20만 (2차 10만은 추후 진행 시)"
+    },
+    {
+      "handle": "somel3ve",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "클로이",
+      "price": "40만"
+    },
+    {
+      "handle": "alisswlle",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "클로이"
+    },
+    {
+      "handle": "suyxonnnn",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "클로이",
+      "price": "무가 (제품 제공)"
+    },
+    {
+      "handle": "pompomjii",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "클로이",
+      "price": "무가 (제품 제공)"
+    },
+    {
+      "handle": "z.z.e.n.n.i",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "클로이",
+      "price": "무가 (제품 제공)"
+    },
+    {
+      "handle": "love.letee",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "클로이",
+      "price": "무가 (제품 제공)"
+    },
+    {
+      "handle": "5eo_look",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "클로이",
+      "price": "무가 (제품 제공)"
+    },
+    {
+      "handle": "jhe.hje",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "제현 진행",
+      "product": "클로이",
+      "contact": "2026-12-08",
+      "price": "35만"
+    },
+    {
+      "handle": "_hyuniqlook",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "초안받음",
+      "source": "기존 컨택·진행",
+      "product": "포븐"
+    },
+    {
+      "handle": "xo0miin",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "가이드전달",
+      "source": "기존 컨택·진행",
+      "product": "포븐",
+      "price": "30만 (세전)"
     }
   ],
   "offline": [
@@ -1120,7 +1219,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-09T15:16:05+09:00",
+    "updatedAt": "2026-12-09T17:07:28+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
