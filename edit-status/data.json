@@ -5365,11 +5365,11 @@
       "feeEvidence": "서울링크 스레드 12/3 정산 안내 · HR 2026.12 10행 세전 250,000",
       "managementEvidence": "서울링크 10/26 확정·놀킨 입고 대기 기록",
       "tracking": {
-        "state": "partial",
+        "state": "error",
         "lastSuccessAt": 1796711862922,
         "lastAttemptAt": 1796790003214,
         "dateUnverified": false,
-        "errorType": null
+        "errorType": "ValueError"
       },
       "missingSlots": {
         "24h": "historical_unavailable",
@@ -6604,10 +6604,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1796790001921,
-    "finishedAt": 1796786588942,
-    "lastRun": "running",
+    "finishedAt": 1796790118956,
+    "lastRun": "stopped",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-09T04:21:38.792748+00:00"
+  "syncedAt": "2026-12-09T04:22:00.873995+00:00"
 }
