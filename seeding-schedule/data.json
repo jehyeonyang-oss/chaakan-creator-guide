@@ -757,10 +757,9 @@
       "draft": null,
       "post": null,
       "kind": "미정",
-      "status": "확정",
+      "status": "확인필요(시트 진행정보 없음)",
       "source": "혜나’s pick",
       "product": "클로이",
-      "price": "무가 (제품 제공)",
       "owner": "혜나"
     },
     {
@@ -768,10 +767,9 @@
       "draft": null,
       "post": null,
       "kind": "미정",
-      "status": "확정",
+      "status": "확인필요(시트 진행정보 없음)",
       "source": "혜나’s pick",
       "product": "클로이",
-      "price": "무가 (제품 제공)",
       "owner": "혜나"
     },
     {
@@ -779,10 +777,9 @@
       "draft": null,
       "post": null,
       "kind": "미정",
-      "status": "확정",
+      "status": "확인필요(시트 진행정보 없음)",
       "source": "혜나’s pick",
       "product": "클로이",
-      "price": "무가 (제품 제공)",
       "owner": "혜나"
     },
     {
@@ -790,10 +787,9 @@
       "draft": null,
       "post": null,
       "kind": "미정",
-      "status": "확정",
+      "status": "확인필요(시트 진행정보 없음)",
       "source": "혜나’s pick",
       "product": "클로이",
-      "price": "무가 (제품 제공)",
       "owner": "혜나"
     },
     {
@@ -1422,7 +1418,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-09T18:52:12+09:00",
+    "updatedAt": "2026-12-09T19:16:05+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
