@@ -184,7 +184,8 @@
       "contact": "2026-11-24",
       "draft": null,
       "post": null,
-      "kind": "미정"
+      "kind": "미정",
+      "source": "혜나’s pick"
     },
     {
       "handle": "ancotor._",
@@ -1119,7 +1120,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-09T10:16:04+09:00",
+    "updatedAt": "2026-12-09T15:16:05+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
