@@ -5239,7 +5239,7 @@
           "comments": null,
           "shares": 8,
           "saves": 30,
-          "at": 1796711723863,
+          "at": 1796786432363,
           "viewsAt": null,
           "metricStatus": {},
           "viewsStatus": "reference_missing"
@@ -5257,7 +5257,7 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1796711723863,
+        "lastSuccessAt": 1796786432363,
         "lastAttemptAt": 1796786403203,
         "dateUnverified": false,
         "errorType": null
@@ -5309,11 +5309,11 @@
       "feeEvidence": "인스타 DM · chaakan_mkt · 최종 협찬 조건 대조",
       "managementEvidence": "서울링크 진행 기록 + chaakan_mkt 협업 DM 대조",
       "tracking": {
-        "state": "captured",
+        "state": "error",
         "lastSuccessAt": 1796711795005,
-        "lastAttemptAt": 1796711765523,
+        "lastAttemptAt": 1796786520409,
         "dateUnverified": false,
-        "errorType": null
+        "errorType": "ValueError"
       },
       "missingSlots": {
         "24h": "historical_unavailable",
@@ -6601,10 +6601,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1796786401900,
-    "finishedAt": 1796782801983,
-    "lastRun": "running",
+    "finishedAt": 1796786588942,
+    "lastRun": "stopped",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-09T03:21:39.181873+00:00"
+  "syncedAt": "2026-12-09T03:23:10.930155+00:00"
 }
