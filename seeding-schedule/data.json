@@ -46,7 +46,14 @@
       "kind": "미정",
       "source": "제현 진행",
       "price": "55만 (릴스 45만 + PA 2개월 10만 포함)",
-      "owner": "제현"
+      "owner": "제현",
+      "ship": {
+        "status": "출고",
+        "date": "2026-12-04",
+        "order": "S261203114341",
+        "invoice": "537996617336",
+        "option": "245,브라운"
+      }
     },
     {
       "handle": "yo0junng",
@@ -575,7 +582,14 @@
       "source": "혜나’s pick",
       "product": "클로이",
       "price": "60만",
-      "owner": "혜나"
+      "owner": "혜나",
+      "ship": {
+        "status": "출고",
+        "date": "2026-12-04",
+        "order": "S261204115538",
+        "invoice": "537999036164",
+        "option": "230,브라운"
+      }
     },
     {
       "handle": "yoonbingsu",
@@ -802,7 +816,14 @@
       "product": "클로이",
       "contact": "2026-12-08",
       "price": "35만",
-      "owner": "제현"
+      "owner": "제현",
+      "ship": {
+        "status": "송장",
+        "date": "2026-12-09",
+        "order": "S261209142108",
+        "invoice": "538023421235",
+        "option": "245,블랙"
+      }
     },
     {
       "handle": "_hyuniqlook",
@@ -1418,7 +1439,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-09T19:16:05+09:00",
+    "updatedAt": "2026-12-09T19:19:44+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
