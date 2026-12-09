@@ -5028,7 +5028,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 39000.0,
+        "actualCollectedAt": 1796786932733
+      },
       "postUrl": "https://www.instagram.com/reel/Dgr6xxvy4OR/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=yerim_20261208_xvR4XQaSzmcbmiyjn6wd",
       "scheduleLog": []
@@ -6606,5 +6609,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-09T03:23:10.930155+00:00"
+  "syncedAt": "2026-12-09T03:29:57.313670+00:00"
 }
