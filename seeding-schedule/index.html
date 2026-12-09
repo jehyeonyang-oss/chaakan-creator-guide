@@ -57,7 +57,7 @@ a{color:inherit}
 <section aria-label="시딩 집행 계획"><h2>시딩 집행 계획</h2><div class="budget" id="execution-budget"></div><div class="sm" id="plan-summary"></div><details><summary class="sm" id="reference-summary">시트 참고 예산</summary><div class="grid" id="plan-budget"></div></details></section>
 <div class="tabs" id="tabs"><button data-t="all" class="on">전체</button><button data-t="on">온라인</button><button data-t="off">오프라인</button></div>
 <label class="sm"><input type="checkbox" id="hide" checked> 종료 건 숨기기</label>
-<section id="s-on"><h2>온라인 인플루언서</h2><div class="budget" id="ob"></div><div class="grid" id="oc"></div><div id="ot"></div></section>
+<section id="s-on"><h2>온라인 인플루언서</h2><div class="off-tools"><label>담당 <select id="online-owner"><option value="all">전체</option><option value="제현">제현</option><option value="혜나">혜나</option></select></label><span class="sm">담당별 구분 · 제품순 정렬</span></div><div class="budget" id="ob"></div><div class="grid" id="oc"></div><div id="ot"></div></section>
 <section id="s-off"><h2>오프라인 매장 (제현·나안)</h2><div class="off-tools"><label>담당 <select id="offline-owner"><option value="all">전체</option><option value="제현">제현</option><option value="나안">나안</option></select></label></div><div class="source-note" id="offline-source"></div><div class="budget" id="fb"></div><div class="grid" id="fc"></div><div id="ft"></div></section>
 <section><h2>타임라인</h2><div class="tl"><div class="lg"><span style="color:var(--on)">● 온라인</span><span style="color:var(--off)">● 오프라인</span><span>연한 글씨 = 예정(미확정)</span></div><div id="ax"></div></div></section>
 </main>
@@ -71,6 +71,7 @@ let D,tab='all';
 const won=n=>new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2}).format(n/10000)+'만 원';
 function feeTotal(r){
  if((!OK.includes(r.status)&&!r.status.startsWith('금액합의'))||!r.price)return null;
+ if(/^무가(?:\s|\(|$)/.test(r.price))return 0;
  if(/총액 확인/.test(r.price))return null;
  // Count explicit additive fees only; durations and parenthetical terms are not amounts.
  const parts=r.price.replace(/\([^)]*\)/g,'').split('+').map(s=>s.trim());
@@ -79,7 +80,8 @@ function feeTotal(r){
 }
 function feeCell(r){
  if(r.agreedPrice&&r.status==='보류(매장 변경)')return `<span class="sm">기존 합의 ${esc(r.agreedPrice)}<br>확정 합계 제외</span>`;
- if(!OK.includes(r.status)&&!r.status.startsWith('금액합의'))return '-';
+ if(!OK.includes(r.status)&&!r.status.startsWith('금액합의'))return r.cooperationType?'<span class=\"sm\">'+esc(r.cooperationType)+'</span>':'-';
+ if(/^무가(?:\s|\(|$)/.test(r.price||''))return '<span class=\"gifting\">무가 · 제품 제공</span>';
  const total=feeTotal(r);
  if(total===null)return `<span class="chk">${esc(r.price&&r.price!=='확인 안 됨'?r.price:'시트에 확정단가 없음')}</span>`;
  const detail=/[+(]/.test(r.price)?`<span class="sm">${esc(r.price)}</span>`:'';
@@ -134,6 +136,12 @@ const pl=r=>r.postUrl&&/^https:\/\/www\.instagram\.com\//.test(r.postUrl)?'<br><
 const dt=(v,r,need,field)=>v?`<span class="${r.kind==='확정'?'':'plan'}">${esc(md(v))}${r[field+'End']?'~'+esc(md(r[field+'End'])):''}${r.kind==='확정'?'':' (예정)'}</span>${r.kind!=='확정'&&(r[field+'End']||v)<D.asof?' <span class="chk">확인 필요</span>':''}`:need?'<span class="need">받아야 함</span>':'-';
 const card=(n,c,t,x,col)=>`<div class="card" style="--c:${col}"><h3><span>${n}</span><span>${c}${t?'/'+t:''}</span></h3>${t?`<div class="bar"><i style="width:${Math.min(100,c/t*100)}%"></i></div>`:''}<div class="sm">${x}</div></div>`;
 const tbl=(h,rows,lab)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div><div class="cs">${rows.map(r=>`<div class="c"><b>${r[0]}</b><div>${r[1]}</div><div>${r[2]}</div><div>확정 금액 ${r[3]}</div><div>${r.slice(4).map((x,i)=>lab[i]+' '+x).join(' · ')}</div></div>`).join('')}</div>`;
+const onlineOwner=r=>r.owner||(r.source==='혜나’s pick'?'혜나':'제현');
+function sortOnline(rows){
+ const products=[...Object.keys(D.onlineTargets||DEFAULT_TARGETS)];
+ const rank=r=>r.product==='제품 선택 대기'?products.length+1:products.includes(r.product)?products.indexOf(r.product):products.length;
+ return [...rows].sort((a,b)=>rank(a)-rank(b)||a.product.localeCompare(b.product,'ko')||Number(end(a.status))-Number(end(b.status))||a.handle.localeCompare(b.handle));
+}
 function cooperationSummary(rows,label){
  const free=rows.filter(r=>/^무가(?:\s|\(|$)/.test(r.price||'')||feeTotal(r)===0).length;
  const paid=rows.filter(r=>!/^무가(?:\s|\(|$)/.test(r.price||'')&&feeTotal(r)>0).length;
@@ -145,7 +153,8 @@ function render(){
  const hide=$('hide').checked,f=a=>hide?a.filter(r=>!end(r.status)):a;
  $('s-on').hidden=tab==='off';$('s-off').hidden=tab==='on';
  const owner=$('offline-owner').value,ownerOf=r=>r.owner||'제현';
- const on=D.online,off=D.offline.filter(r=>owner==='all'||ownerOf(r)===owner);
+ const selectedOwner=$('online-owner').value;
+ const on=D.online.filter(r=>selectedOwner==='all'||onlineOwner(r)===selectedOwner),off=D.offline.filter(r=>owner==='all'||ownerOf(r)===owner);
  const costs=(D.offlineCosts||[]).filter(c=>off.some(r=>r.handle===c.handle&&OK.includes(r.status)));
  const naanRows=D.offline.filter(r=>r.sourceKey==='naan-store-schedule');
  $('offline-source').innerHTML=naanRows.length?`<a href="https://kangnaan00.github.io/k7q3n8v/" target="_blank" rel="noopener">나안님 원본 일정표 ↗</a> · 서울·광주·대구 ${naanRows.length}명 통합 · 선입금은 원본 조건 표기이며 지급 완료 여부는 별도 확인`:'';
@@ -155,10 +164,18 @@ function render(){
  $('oc').innerHTML=[...Object.keys(T),'제품 선택 대기'].map(p=>{
   const a=on.filter(r=>r.product===p),c=a.filter(r=>OK.includes(r.status)),pending=p==='제품 선택 대기';
   const agreed=a.filter(r=>r.status.startsWith('금액합의')),review=a.filter(r=>r.status.startsWith('확인필요')).length;
-  const details=cooperationSummary(pending?agreed:c,pending?'금액합의 기준':'확정·진행 기준')+(pending?'':`게시완료 ${a.filter(r=>r.status==='게시완료').length} · `)+`전체 ${a.length}명`+(review?` · 확인 필요 ${review}명`:'');
+  const contacting=a.filter(r=>/^(컨택|견적)/.test(r.status)).length;
+  const details=cooperationSummary(pending?agreed:c,pending?'금액합의 기준':'확정·진행 기준')+(contacting?`컨택·협의 ${contacting}명 · `:'')+(pending?'':`게시완료 ${a.filter(r=>r.status==='게시완료').length} · `)+`전체 ${a.length}명`+(review?` · 확인 필요 ${review}명`:'');
   return card(p,pending?'금액합의 '+agreed.length:c.length,T[p],details,'var(--on)')}).join('');
- $('ot').innerHTML=tbl(['핸들','품번','상태','확정 금액','초안일','게시일'],f(on).map(r=>{const w=OK.includes(r.status),dn=r.status!=='게시완료';
-  return [ig(r.handle)+(r.source==='혜나’s pick'?'<br><span class="sm">혜나’s pick</span>':''),esc(r.product)+(retired.includes(r.product)?'<br><span class="sm">기존 진행 · 신규 모집 종료</span>':''),esc(r.status),feeCell(r),dt(r.draft,r,w&&dn,'draft'),dt(r.post,r,w,'post')+pl(r)]}),['초안','게시']);
+ $('ot').innerHTML=['제현','혜나'].map(name=>{
+  const rows=sortOnline(f(on).filter(r=>onlineOwner(r)===name));
+  if(!rows.length)return '';
+  const confirmed=rows.filter(r=>OK.includes(r.status)).length,contacting=rows.filter(r=>/^(컨택|견적)/.test(r.status)).length;
+  return `<section class="online-group" data-owner="${name}"><h3>${name} 진행 <span class="sm">확정·진행 ${confirmed}명 · 컨택·협의 ${contacting}명 · 전체 ${rows.length}명</span></h3>`+tbl(['핸들','품번','상태','협업 유형·확정 금액','초안일','게시일'],rows.map(r=>{
+   const w=OK.includes(r.status),dn=r.status!=='게시완료';
+   return [ig(r.handle),esc(r.product)+(retired.includes(r.product)?'<br><span class="sm">기존 진행 · 신규 모집 종료</span>':''),esc(r.status),feeCell(r),dt(r.draft,r,w&&dn,'draft'),dt(r.post,r,w,'post')+pl(r)]
+  }),['초안','게시'])+'</section>';
+ }).join('');
  const targets=D.offlineTargets||R;
  const regions=[...new Set(['서울','광주','대구',...Object.keys(targets),'전국/복수',...off.map(r=>r.region)])].filter(g=>owner==='all'||off.some(r=>r.region===g));
  $('fc').innerHTML=regions.map(g=>{const a=off.filter(r=>r.region===g),c=a.filter(r=>OK.includes(r.status)).length,n=a.filter(r=>/^(컨택|견적|금액합의)/.test(r.status)).length;
@@ -186,6 +203,7 @@ async function refresh(){
   render();
  }catch(error){$('sync').textContent=D?'새 일정을 불러오지 못했습니다. 마지막으로 확인한 일정을 표시합니다.':'일정을 불러오지 못했습니다. 잠시 후 다시 시도합니다.';}
 }
+$ ('online-owner').onchange=render;
 refresh();
 setInterval(()=>{if(!document.hidden)refresh()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
