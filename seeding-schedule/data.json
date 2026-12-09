@@ -695,16 +695,6 @@
       "price": "무가 (제품 제공)"
     },
     {
-      "handle": "pompomjii",
-      "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "확정",
-      "source": "혜나’s pick",
-      "product": "클로이",
-      "price": "무가 (제품 제공)"
-    },
-    {
       "handle": "z.z.e.n.n.i",
       "draft": null,
       "post": null,
@@ -763,6 +753,16 @@
       "source": "기존 컨택·진행",
       "product": "포븐",
       "price": "30만 (세전)"
+    },
+    {
+      "handle": "jjuvvilook",
+      "draft": null,
+      "post": null,
+      "kind": "미정",
+      "status": "확정",
+      "source": "혜나’s pick",
+      "product": "클로이",
+      "price": "20만 (세전)"
     }
   ],
   "offline": [
@@ -1219,7 +1219,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-09T17:07:28+09:00",
+    "updatedAt": "2026-12-09T18:16:05+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
