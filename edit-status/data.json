@@ -5048,7 +5048,7 @@
       "sentDate": "2026-11-17",
       "postDate": "2026-12-08",
       "deliveredDate": "2026-11-24",
-      "detail": "12/08 17:00 파일럿(트라이얼, 비팔로워 노출) 게시 · 팔로워 공유 2~3일 후 예정 · 할인코드 zabam2610(12/8~12/22) · 캡션 코드·링크 안내 · PA 코드 미수령",
+      "detail": "12/08 17:00 파일럿(트라이얼, 비팔로워 노출) 게시 · 팔로워 공유 2~3일 후 예정 · 할인코드 zabam2610(12/8~12/22) · 캡션 코드·링크 안내 · PA 코드 12/9 수령·PA 광고 게시(세트 PAUSED) · 정산 서류(개인) 12/9 수령 → 12/14(월) 지급 요청",
       "schedule": "12/08 파일럿(트라이얼) 게시 · 팔로워 공유 2~3일 후",
       "scheduleType": "완료",
       "next": "팔로워 공유 확인 → publicAt 기록·썸네일 생성 · 48시간·1주·2주 성과 추적",
@@ -5124,6 +5124,24 @@
           "comments": null,
           "shares": null,
           "saves": null
+        },
+        {
+          "slot": "latest",
+          "label": "최신 실측",
+          "dueAt": "",
+          "actualCollectedAt": 1796790180000,
+          "viewsCollectedAt": 1796790180000,
+          "metricStatus": {},
+          "state": "captured",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": "creator_insight",
+          "missingMetrics": [],
+          "views": 1107,
+          "likes": 4,
+          "comments": 0,
+          "shares": 4,
+          "saves": 4
         }
       ],
       "sales": {},
@@ -6609,5 +6627,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-09T04:31:24.057563+00:00"
+  "syncedAt": "2026-12-09T04:54:55.844737+00:00"
 }
