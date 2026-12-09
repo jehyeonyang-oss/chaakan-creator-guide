@@ -170,6 +170,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "2week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
         }
       },
       "phoneTrackingReady": true,
@@ -310,6 +316,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "1week": {
+          "revenue": 50920,
+          "purchases": 1,
+          "rev_utm": 0,
+          "rev_code": 50920
         }
       },
       "phoneTrackingReady": true,
@@ -2375,6 +2387,12 @@
           "purchases": 1,
           "rev_utm": 60720,
           "rev_code": 60720
+        },
+        "2week": {
+          "revenue": 60720,
+          "purchases": 1,
+          "rev_utm": 60720,
+          "rev_code": 60720
         }
       },
       "phoneTrackingReady": true,
@@ -3134,6 +3152,12 @@
           "rev_code": 0
         },
         "1week": {
+          "revenue": 111840,
+          "purchases": 2,
+          "rev_utm": 55920,
+          "rev_code": 111840
+        },
+        "2week": {
           "revenue": 111840,
           "purchases": 2,
           "rev_utm": 55920,
@@ -4237,6 +4261,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
         }
       },
       "phoneTrackingReady": true,
@@ -4506,7 +4536,14 @@
           "saves": 40
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -4910,7 +4947,14 @@
           "saves": 245
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -6635,5 +6679,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-09T08:21:40.175408+00:00"
+  "syncedAt": "2026-12-09T08:41:38.897380+00:00"
 }
