@@ -2497,8 +2497,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 28083.0,
-        "actualCollectedAt": 1796717108422
+        "views": 28227.0,
+        "actualCollectedAt": 1796803508703
       },
       "postUrl": "https://www.youtube.com/watch?v=VDMkpUBpl50",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=pkANQHPaAUggOeAD3Bp7",
@@ -3518,7 +3518,7 @@
       },
       "latestViews": {
         "views": 21000.0,
-        "actualCollectedAt": 1796630984290
+        "actualCollectedAt": 1796803524449
       },
       "postUrl": "https://www.instagram.com/reel/DfzIv-BuqWE/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=ThbU42cPXkikDJFVS49o",
@@ -3668,8 +3668,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 13000.0,
-        "actualCollectedAt": 1796630984290
+        "views": 14000.0,
+        "actualCollectedAt": 1796803524449
       },
       "postUrl": "https://www.instagram.com/reel/DgRz0ERxFcd/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=BCI31on1eY4VSbedG0Aa",
@@ -5061,18 +5061,22 @@
           "slot": "24h",
           "label": "파일럿 · 24시간",
           "dueAt": "2026-12-09T17:00:45+09:00",
-          "actualCollectedAt": null,
+          "actualCollectedAt": 1796803522371,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "partial",
           "isLate": false,
-          "collectionDelaySeconds": null,
+          "collectionDelaySeconds": 277,
           "viewsStatus": "trial_insights_required",
-          "missingMetrics": [],
+          "missingMetrics": [
+            "views",
+            "comments",
+            "shares"
+          ],
           "views": null,
-          "likes": null,
+          "likes": 5,
           "comments": null,
           "shares": null,
-          "saves": null
+          "saves": 5
         },
         {
           "slot": "48h",
@@ -5129,19 +5133,23 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796790180000,
-          "viewsCollectedAt": 1796790180000,
+          "actualCollectedAt": 1796803522371,
+          "viewsCollectedAt": null,
           "metricStatus": {},
-          "state": "captured",
+          "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": null,
-          "viewsStatus": "creator_insight",
-          "missingMetrics": [],
-          "views": 1107,
-          "likes": 4,
-          "comments": 0,
-          "shares": 4,
-          "saves": 4
+          "viewsStatus": "trial_insights_required",
+          "missingMetrics": [
+            "views",
+            "comments",
+            "shares"
+          ],
+          "views": null,
+          "likes": 5,
+          "comments": null,
+          "shares": null,
+          "saves": 5
         }
       ],
       "sales": {},
@@ -6627,5 +6635,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-09T07:24:19.462759+00:00"
+  "syncedAt": "2026-12-09T08:06:13.839784+00:00"
 }
