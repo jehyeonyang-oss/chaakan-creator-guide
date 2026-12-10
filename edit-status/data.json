@@ -5252,6 +5252,111 @@
           "reason": "크리에이터 전략: 트라이얼 릴 먼저, 2~3일 뒤 팔로워 공유. 공개 전 수치는 파일럿 기준"
         }
       ]
+    },
+    {
+      "name": "서하 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "jer._.y150",
+      "product": "컬리지 퍼안감 어그부츠 WTSDR4d251 카멜-Short 230",
+      "content": "컬리지 방한 부츠 착화 · 키작녀 겨울 필수템",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "2026-11-30",
+      "postDate": "2026-12-10",
+      "deliveredDate": "",
+      "detail": "담당 혜나님",
+      "schedule": "12/10 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "35만 (세전)",
+      "productCost": 12160.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-11T20:47:18+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-12T20:47:18+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-17T20:47:18+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-24T20:47:18+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/DgxFLGFyZxo/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=jer_20261210_Nla8M6SaYTyADqh35XEq",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -6726,5 +6831,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-10T16:20:03.460291+00:00"
+  "syncedAt": "2026-12-10T16:49:55.492949+00:00"
 }
