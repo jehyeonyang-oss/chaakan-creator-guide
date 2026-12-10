@@ -5644,13 +5644,13 @@
         "7d": null,
         "14d": null,
         "latest": {
-          "views": 84000.0,
-          "likes": 1906,
-          "comments": 133,
-          "shares": 3141,
-          "saves": 2655,
-          "at": 1796797231652,
-          "viewsAt": 1794469222025,
+          "views": 171000,
+          "likes": 1942,
+          "comments": 134,
+          "shares": 3189,
+          "saves": 2709,
+          "at": 1796872833993,
+          "viewsAt": 1796872895923,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -5666,8 +5666,8 @@
       "feeEvidence": "기존 DM 전달·메일 협의 기록",
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
-        "state": "partial",
-        "lastSuccessAt": 1796797231652,
+        "state": "captured",
+        "lastSuccessAt": 1796872833993,
         "lastAttemptAt": 1796872803336,
         "dateUnverified": false,
         "errorType": null
@@ -5700,11 +5700,11 @@
         "14d": null,
         "latest": {
           "views": 48000.0,
-          "likes": 731,
-          "comments": 192,
-          "shares": 880,
-          "saves": 822,
-          "at": 1796797352942,
+          "likes": 732,
+          "comments": 193,
+          "shares": 885,
+          "saves": 823,
+          "at": 1796872946799,
           "viewsAt": 1794469208789,
           "metricStatus": {},
           "viewsStatus": null
@@ -5722,8 +5722,8 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1796797352942,
-        "lastAttemptAt": 1796797323437,
+        "lastSuccessAt": 1796872946799,
+        "lastAttemptAt": 1796872916770,
         "dateUnverified": false,
         "errorType": null
       },
@@ -6692,10 +6692,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1796872801524,
-    "finishedAt": 1796869425420,
-    "lastRun": "running",
+    "finishedAt": 1796873041583,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-10T03:20:09.352451+00:00"
+  "syncedAt": "2026-12-10T03:24:10.448452+00:00"
 }
