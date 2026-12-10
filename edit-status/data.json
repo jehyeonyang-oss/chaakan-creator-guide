@@ -5439,7 +5439,19 @@
       "w": {
         "24h": null,
         "48h": null,
-        "7d": null,
+        "7d": {
+          "views": null,
+          "likes": 54,
+          "comments": 22,
+          "shares": 25,
+          "saves": 22,
+          "at": 1796898029646,
+          "viewsAt": null,
+          "metricStatus": {},
+          "viewsStatus": "reference_missing",
+          "isLate": false,
+          "collectionDelaySeconds": 383.47
+        },
         "14d": null,
         "latest": {
           "views": null,
@@ -5447,7 +5459,7 @@
           "comments": 22,
           "shares": 25,
           "saves": 22,
-          "at": 1796890830146,
+          "at": 1796898029646,
           "viewsAt": null,
           "metricStatus": {},
           "viewsStatus": "reference_missing"
@@ -5465,7 +5477,7 @@
       "managementEvidence": "서울링크 10/26 확정·놀킨 입고 대기 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1796890830146,
+        "lastSuccessAt": 1796898029646,
         "lastAttemptAt": 1796898002081,
         "dateUnverified": false,
         "errorType": null
@@ -6703,10 +6715,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1796898001252,
-    "finishedAt": 1796894401244,
-    "lastRun": "running",
+    "finishedAt": 1796898112690,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-10T10:21:38.450670+00:00"
+  "syncedAt": "2026-12-10T10:21:54.657148+00:00"
 }
