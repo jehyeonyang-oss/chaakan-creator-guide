@@ -5214,7 +5214,14 @@
           "saves": 5
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -6697,5 +6704,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-10T08:22:04.187400+00:00"
+  "syncedAt": "2026-12-10T08:41:39.607400+00:00"
 }
