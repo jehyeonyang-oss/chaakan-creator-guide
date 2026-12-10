@@ -319,12 +319,12 @@ footer .note{margin:0}
 <div class="minibar" id="minibar">
 <div class="mininner">
 <span class="minibrand">착한구두 촬영 가이드</span>
-<nav class="minilinks" aria-label="스텝 바로가기">
-<a href="#step1" data-sec="step1"><em>01</em><span>0~3초 훅</span></a>
-<a href="#step2" data-sec="step2"><em>02</em><span>3초 뒤 매장</span></a>
-<a href="#step3" data-sec="step3"><em>03</em><span>중간 신어보기</span></a>
-<a href="#step4" data-sec="step4"><em>04</em><span>마지막 신발 블록</span></a>
-<a href="#step5" data-sec="step5"><em>X</em><span>하지 마세요</span></a>
+<nav aria-label="스텝 바로가기" class="minilinks">
+<a data-sec="step1" href="#step1"><em>01</em><span>0~3초 훅</span></a>
+<a data-sec="step2" href="#step2"><em>02</em><span>3초 뒤 매장</span></a>
+<a data-sec="step3" href="#step3"><em>03</em><span>중간 신어보기</span></a>
+<a data-sec="step4" href="#step4"><em>04</em><span>마지막 신발 블록</span></a>
+<a data-sec="step5" href="#step5"><em>X</em><span>하지 마세요</span></a>
 </nav>
 </div>
 </div>
@@ -339,7 +339,7 @@ footer .note{margin:0}
 <div class="herovid">
 <figure class="herocard">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/hook_so0syl.jpg" src="assets/c/hook_so0syl.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/hook_so0syl.jpg" preload="metadata" src="assets/c/hook_so0syl.mp4"></video>
 <span class="tag">0~3초 훅</span>
 </div>
 <figcaption>
@@ -349,7 +349,7 @@ footer .note{margin:0}
 </figure>
 </div>
 </div>
-<nav class="stepper" aria-label="스텝 이동">
+<nav aria-label="스텝 이동" class="stepper">
 <ol>
 <li><a href="#step1"><span class="snum">01</span><span class="stitle">0~3초 훅</span></a></li>
 <li><a href="#step2"><span class="snum">02</span><span class="stitle">3초 뒤 매장</span></a></li>
@@ -360,11 +360,10 @@ footer .note{margin:0}
 </nav>
 </header>
 <main>
-<section id="step1" class="band" aria-labelledby="step1-h">
+<section aria-labelledby="step1-h" class="band" id="step1">
 <div class="inner">
 <div class="sechead"><span class="chip">STEP 01</span><h2 id="step1-h">훅: 셋 중 하나로 시작해요</h2></div>
-<div class="thumbnail-style-note" style="margin:16px 0;padding:14px 16px;border-left:3px solid #888;background:#f5f6f7;color:#242424;font-size:14px;line-height:1.8;overflow-wrap:anywhere"><strong>썸네일·첫 화면 안내</strong><br/>평소 자주 쓰시는 폰트·글자 크기·색상이 있다면 그대로 사용하셔도 괜찮아요.<br/>텍스트는 예시처럼 꼭 가운데에 넣지 않으셔도 돼요.<br/>따로 하고 싶은 멘트가 있다면 편하게 알려 주세요.</div>
-
+<div class="thumbnail-style-note" style="margin:16px 0;padding:14px 16px;border-left:3px solid #888;background:#f5f6f7;color:#242424;font-size:14px;line-height:1.8;overflow-wrap:anywhere"><strong>썸네일·첫 화면 안내</strong><br/>평소 자주 쓰시는 폰트·글자 크기·색상이 있다면 그대로 사용하셔도 괜찮아요.<br/>텍스트는 예시처럼 꼭 가운데에 넣지 않으셔도 돼요.<br/>따로 하고 싶은 멘트가 있다면 편하게 알려 주세요.</div><div class="thumbnail-copy-added" style="margin:16px 0;clear:both"><strong style="display:block;font-size:14px;margin-bottom:8px;color:#a8311f">추가 썸네일 멘트 예시</strong><div class="copy light" style="display:block;margin:10px 0;padding:12px 14px;background:#f6f2ea;color:#1c1b19;border-radius:10px;font-size:16px;font-weight:600;line-height:1.6;text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box">9900원으로 유명한 신발가게!</div><div class="copy light" style="display:block;margin:10px 0;padding:12px 14px;background:#f6f2ea;color:#1c1b19;border-radius:10px;font-size:16px;font-weight:600;line-height:1.6;text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box">키작녀를위한 겨울어그 부츠 추천</div><div class="copy light" style="display:block;margin:10px 0;padding:12px 14px;background:#f6f2ea;color:#1c1b19;border-radius:10px;font-size:16px;font-weight:600;line-height:1.6;text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box">pov : 어그5억시대에 초가성비 어그부츠 찾음</div></div>
 <p class="lede">매장 릴 25편을 초 단위로 뜯었어요. <strong>16편 중 15편이 첫 프레임(0~1초)에 자막이 떠 있었고</strong>, 시작 방식은 아래 셋 중 하나였어요. 영상은 실제 0~3초예요.</p>
 <div class="hookboxes">
 <div class="hookbox">
@@ -373,37 +372,31 @@ footer .note{margin:0}
 <p>25편 중 48%가 이걸로 시작. 옷·신발 여러 개를 0.5~1초씩 갈아 끼우며 보여줘요.</p>
 </div>
 <div class="cardgrid three">
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/hook_so0syl.jpg" src="assets/c/hook_so0syl.mp4"></video>
-
+<video loop="" muted="" playsinline="" poster="assets/p/hook_so0syl.jpg" preload="metadata" src="assets/c/hook_so0syl.mp4"></video>
 </div>
 <figcaption>
 <span class="who">SPA 매장 · <b class="views">44.7만</b></span>
 <span class="desc">착용샷 5컷 0.6초씩 → 4초에 매장으로</span>
-
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/hook_heeon.jpg" src="assets/c/hook_heeon.mp4"></video>
-
+<video loop="" muted="" playsinline="" poster="assets/p/hook_heeon.jpg" preload="metadata" src="assets/c/hook_heeon.mp4"></video>
 </div>
 <figcaption>
 <span class="who">SPA 매장 · <b class="views">23.3만</b></span>
 <span class="desc">거울 전신 3착장 0.9초씩</span>
-
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/hook_big8.jpg" src="assets/c/hook_big8.mp4"></video>
-
+<video loop="" muted="" playsinline="" poster="assets/p/hook_big8.jpg" preload="metadata" src="assets/c/hook_big8.mp4"></video>
 </div>
 <figcaption>
 <span class="who">SPA 매장 · <b class="views">29.6만</b></span>
 <span class="desc">0.2초 거울 → 카운터 로고 → 거울</span>
-
 </figcaption>
 </figure>
 </div>
@@ -413,37 +406,31 @@ footer .note{margin:0}
 <p>간판은 0.6~2.3초만. 바로 진열대·신발로.</p>
 </div>
 <div class="cardgrid three">
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/hook_jinsim.jpg" src="assets/c/hook_jinsim.mp4"></video>
-
+<video loop="" muted="" playsinline="" poster="assets/p/hook_jinsim.jpg" preload="metadata" src="assets/c/hook_jinsim.mp4"></video>
 </div>
 <figcaption>
 <span class="who">SPA 신발 · <b class="views">67.7만</b></span>
 <span class="desc">간판 0.6초 → 진열대 → 손에 든 신발 2.6초</span>
-
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/hook_jey.jpg" src="assets/c/hook_jey.mp4"></video>
-
+<video loop="" muted="" playsinline="" poster="assets/p/hook_jey.jpg" preload="metadata" src="assets/c/hook_jey.mp4"></video>
 </div>
 <figcaption>
 <span class="who">신발 편집숍 · <b class="views">41.6만</b></span>
 <span class="desc">"알고 계셨나요?" 자막 + 외관 2.3초</span>
-
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/hook_sson.jpg" src="assets/c/hook_sson.mp4"></video>
-
+<video loop="" muted="" playsinline="" poster="assets/p/hook_sson.jpg" preload="metadata" src="assets/c/hook_sson.mp4"></video>
 </div>
 <figcaption>
 <span class="who">스포츠 아울렛 · <b class="views">38.2만</b></span>
 <span class="desc">행사 배너 + "실시간" 자막</span>
-
 </figcaption>
 </figure>
 </div>
@@ -453,37 +440,31 @@ footer .note{margin:0}
 <p>뒤에 나올 컷을 0.3~0.5초씩 미리 흘려요. 훅에 넣은 컷은 본편에 꼭 다시 나와야 해요.</p>
 </div>
 <div class="cardgrid three">
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/mh_hook.jpg" src="assets/c/mh_hook.mp4"></video>
-
+<video loop="" muted="" playsinline="" poster="assets/p/mh_hook.jpg" preload="metadata" src="assets/c/mh_hook.mp4"></video>
 </div>
 <figcaption>
 <span class="who">신발·코디형 원본</span>
 <span class="desc">3.5초 7컷, 6컷이 본편 재등장</span>
-
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/hook_marg.jpg" src="assets/c/hook_marg.mp4"></video>
-
+<video loop="" muted="" playsinline="" poster="assets/p/hook_marg.jpg" preload="metadata" src="assets/c/hook_marg.mp4"></video>
 </div>
 <figcaption>
 <span class="who">SPA 매장 · <b class="views">10만</b></span>
 <span class="desc">4착장 0.4초씩 1.5초</span>
-
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/jd_hook.jpg" src="assets/c/jd_hook.mp4"></video>
-
+<video loop="" muted="" playsinline="" poster="assets/p/jd_hook.jpg" preload="metadata" src="assets/c/jd_hook.mp4"></video>
 </div>
 <figcaption>
 <span class="who">매장형 원본</span>
 <span class="desc">3초 5컷, 간판 단독 컷 없음</span>
-
 </figcaption>
 </figure>
 </div>
@@ -492,14 +473,14 @@ footer .note{margin:0}
 <div class="callout face"><strong>+ 첫 프레임부터 자막.</strong> 어느 훅을 고르든 0초에 글자가 떠 있어야 해요. 인사·언박싱·간판 단독으로 시작한 영상은 잘된 25편에 없었어요.</div>
 </div>
 </section>
-<section id="step2" class="band soft" aria-labelledby="step2-h">
+<section aria-labelledby="step2-h" class="band soft" id="step2">
 <div class="inner">
 <div class="sechead"><span class="chip">STEP 02</span><h2 id="step2-h">3초 뒤엔 매장 안이에요</h2></div>
 <p class="lede">잘된 영상은 <strong>매장 컷이 90% 이상</strong>이에요. 간판·외관은 <strong>1~2초</strong>만 잡고 바로 안으로 들어가요.</p>
 <div class="cardgrid">
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/jd_store.jpg" src="assets/c/jd_store.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/jd_store.jpg" preload="metadata" src="assets/c/jd_store.mp4"></video>
 <span class="tag">4~10초</span>
 </div>
 <figcaption>
@@ -508,9 +489,9 @@ footer .note{margin:0}
 <span class="when">외관 1~2초</span>
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/store_jey.jpg" src="assets/c/store_jey.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/store_jey.jpg" preload="metadata" src="assets/c/store_jey.mp4"></video>
 <span class="tag">2.8~9.7초</span>
 </div>
 <figcaption>
@@ -519,9 +500,9 @@ footer .note{margin:0}
 <span class="when">제품 3개 연속</span>
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/store_so0syl.jpg" src="assets/c/store_so0syl.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/store_so0syl.jpg" preload="metadata" src="assets/c/store_so0syl.mp4"></video>
 <span class="tag">4~11.3초</span>
 </div>
 <figcaption>
@@ -530,9 +511,9 @@ footer .note{margin:0}
 <span class="when">손 → 와이드 → 워크인</span>
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/store_gorilla.jpg" src="assets/c/store_gorilla.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/store_gorilla.jpg" preload="metadata" src="assets/c/store_gorilla.mp4"></video>
 <span class="tag">3~7.5초</span>
 </div>
 <figcaption>
@@ -544,14 +525,14 @@ footer .note{margin:0}
 </div>
 </div>
 </section>
-<section id="step3" class="band" aria-labelledby="step3-h">
+<section aria-labelledby="step3-h" class="band" id="step3">
 <div class="inner">
 <div class="sechead"><span class="chip">STEP 03</span><h2 id="step3-h">고르고 신어봐요 — 발이 화면에 있어야 해요</h2></div>
 <p class="lede">여기가 신발 영상의 승부처예요. <strong>전신컷은 발끝까지, 신발 안 보이는 앵글은 0초.</strong> 잘된 신발 영상은 발 클로즈업을 2~5컷 넣었어요.</p>
 <div class="cardgrid">
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/try_jinsim.jpg" src="assets/c/try_jinsim.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/try_jinsim.jpg" preload="metadata" src="assets/c/try_jinsim.mp4"></video>
 <span class="tag">3.7~8초</span>
 </div>
 <figcaption>
@@ -560,9 +541,9 @@ footer .note{margin:0}
 <span class="when">발 클로즈업 3컷 연속</span>
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/try_sson.jpg" src="assets/c/try_sson.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/try_sson.jpg" preload="metadata" src="assets/c/try_sson.mp4"></video>
 <span class="tag">15.3~19.2초</span>
 </div>
 <figcaption>
@@ -571,9 +552,9 @@ footer .note{margin:0}
 <span class="when">신은 발 → 걷는 발</span>
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/try_jey.jpg" src="assets/c/try_jey.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/try_jey.jpg" preload="metadata" src="assets/c/try_jey.mp4"></video>
 <span class="tag">37.2~40.8초</span>
 </div>
 <figcaption>
@@ -582,9 +563,9 @@ footer .note{margin:0}
 <span class="when">진열 → 착용 → 손</span>
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/jd_tryon.jpg" src="assets/c/jd_tryon.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/jd_tryon.jpg" preload="metadata" src="assets/c/jd_tryon.mp4"></video>
 <span class="tag">17~30초</span>
 </div>
 <figcaption>
@@ -597,14 +578,14 @@ footer .note{margin:0}
 <div class="callout rule"><span class="rulelabel">규칙</span>거울 셀피는 카메라를 <strong>허리 높이</strong>로 내려요. 실측 43만 영상은 <strong>얼굴을 자르고 발을 살린</strong> 목 아래~발 프레이밍이었어요. 반대로 무릎·종아리에서 잘리면 그 컷은 없는 컷이에요.</div>
 </div>
 </section>
-<section id="step4" class="band soft" aria-labelledby="step4-h">
+<section aria-labelledby="step4-h" class="band soft" id="step4">
 <div class="inner">
 <div class="sechead"><span class="chip">STEP 04</span><h2 id="step4-h">마지막 5~6초는 신발만</h2></div>
 <p class="lede">신발 단독 블록을 <strong>영상 끝에 5~6초 몰아서</strong> 넣고, 가격·굽 수치·매장 위치 자막으로 닫아요. 중간에 흩어 놓지 않아요.</p>
 <div class="cardgrid">
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/mh_shoeblock.jpg" src="assets/c/mh_shoeblock.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/mh_shoeblock.jpg" preload="metadata" src="assets/c/mh_shoeblock.mp4"></video>
 <span class="tag">22~28.2초</span>
 </div>
 <figcaption>
@@ -613,9 +594,9 @@ footer .note{margin:0}
 <span class="when">①②③④ 순서 고정</span>
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/end_jinsim.jpg" src="assets/c/end_jinsim.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/end_jinsim.jpg" preload="metadata" src="assets/c/end_jinsim.mp4"></video>
 <span class="tag">8.9~15.8초</span>
 </div>
 <figcaption>
@@ -624,9 +605,9 @@ footer .note{margin:0}
 <span class="when">시연 → CTA</span>
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/jd_closing.jpg" src="assets/c/jd_closing.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/jd_closing.jpg" preload="metadata" src="assets/c/jd_closing.mp4"></video>
 <span class="tag">30~36초</span>
 </div>
 <figcaption>
@@ -635,9 +616,9 @@ footer .note{margin:0}
 <span class="when">가격 자막으로 닫음</span>
 </figcaption>
 </figure>
-<figure class="card ">
+<figure class="card">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/end_big8.jpg" src="assets/c/end_big8.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/end_big8.jpg" preload="metadata" src="assets/c/end_big8.mp4"></video>
 <span class="tag">37.2~41.8초</span>
 </div>
 <figcaption>
@@ -650,32 +631,32 @@ footer .note{margin:0}
 <h3 class="subhead">신발 보이는 컷 4종 — 이 순서로</h3>
 <div class="cardgrid">
 <figure class="card imgcard">
-<div class="frame"><img src="assets/frames/mh2_topdown.jpg" alt="① 발밑 하이앵글 — 신은 채로 내려다보기" loading="lazy"></div>
+<div class="frame"><img alt="① 발밑 하이앵글 — 신은 채로 내려다보기" loading="lazy" src="assets/frames/mh2_topdown.jpg"/></div>
 <figcaption><span class="desc">① 발밑 하이앵글 — 신은 채로 내려다보기</span></figcaption>
 </figure>
 <figure class="card imgcard">
-<div class="frame"><img src="assets/frames/mh2_flat.jpg" alt="② 제품 단독 바닥컷 — 두 짝 비스듬히" loading="lazy"></div>
+<div class="frame"><img alt="② 제품 단독 바닥컷 — 두 짝 비스듬히" loading="lazy" src="assets/frames/mh2_flat.jpg"/></div>
 <figcaption><span class="desc">② 제품 단독 바닥컷 — 두 짝 비스듬히</span></figcaption>
 </figure>
 <figure class="card imgcard">
-<div class="frame"><img src="assets/frames/mh2_hand.jpg" alt="③ 손이 들어간 컷 — 손이 크기 기준" loading="lazy"></div>
+<div class="frame"><img alt="③ 손이 들어간 컷 — 손이 크기 기준" loading="lazy" src="assets/frames/mh2_hand.jpg"/></div>
 <figcaption><span class="desc">③ 손이 들어간 컷 — 손이 크기 기준</span></figcaption>
 </figure>
 <figure class="card imgcard">
-<div class="frame"><img src="assets/frames/mh2_walk.jpg" alt="④ 걷는 발등 + 코디 사진 2장 인서트" loading="lazy"></div>
+<div class="frame"><img alt="④ 걷는 발등 + 코디 사진 2장 인서트" loading="lazy" src="assets/frames/mh2_walk.jpg"/></div>
 <figcaption><span class="desc">④ 걷는 발등 + 코디 사진 2장 인서트</span></figcaption>
 </figure>
 </div>
 </div>
 </section>
-<section id="step5" class="band tint" aria-labelledby="step5-h">
+<section aria-labelledby="step5-h" class="band tint" id="step5">
 <div class="inner">
 <div class="sechead"><span class="chip bad">STEP X</span><h2 id="step5-h">이러면 넘겨요</h2></div>
 <p class="lede">조회수가 낮은 영상은 이렇게 했어요. <strong>이것만 피하세요.</strong></p>
 <div class="cardgrid">
 <figure class="card bad">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/mh_gap.jpg" src="assets/c/mh_gap.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/mh_gap.jpg" preload="metadata" src="assets/c/mh_gap.mp4"></video>
 <span class="tag">18.5~21.75초</span>
 </div>
 <figcaption>
@@ -686,7 +667,7 @@ footer .note{margin:0}
 </figure>
 <figure class="card bad">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/bad_nding.jpg" src="assets/c/bad_nding.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/bad_nding.jpg" preload="metadata" src="assets/c/bad_nding.mp4"></video>
 <span class="tag">2.4~8.1초</span>
 </div>
 <figcaption>
@@ -697,7 +678,7 @@ footer .note{margin:0}
 </figure>
 <figure class="card bad">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/bad_ha.jpg" src="assets/c/bad_ha.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/bad_ha.jpg" preload="metadata" src="assets/c/bad_ha.mp4"></video>
 <span class="tag">0~11.4초</span>
 </div>
 <figcaption>
@@ -708,7 +689,7 @@ footer .note{margin:0}
 </figure>
 <figure class="card bad">
 <div class="frame">
-<video muted loop playsinline preload="metadata" poster="assets/p/bad_forest.jpg" src="assets/c/bad_forest.mp4"></video>
+<video loop="" muted="" playsinline="" poster="assets/p/bad_forest.jpg" preload="metadata" src="assets/c/bad_forest.mp4"></video>
 <span class="tag">0~6초</span>
 </div>
 <figcaption>
@@ -725,29 +706,29 @@ footer .note{margin:0}
 </ul>
 </div>
 </section>
-<section id="check" class="band" aria-labelledby="check-h">
+<section aria-labelledby="check-h" class="band" id="check">
 <div class="inner">
 <div class="sechead"><h2 id="check-h">올리기 전에 체크</h2></div>
 <p class="lede" id="count">7개 중 0개 체크했어요.</p>
 <ul class="checklist">
-<li class="citem"><label><input type="checkbox"><span class="cbody"><span class="clabel c-hook">1 훅</span><span class="ctext">0~3초가 거울 셀피·매장/신발·몽타주 중 하나로 시작하고, 첫 프레임에 자막이 있나요?</span></span><span class="cnum" aria-hidden="true">01</span></label></li>
-<li class="citem"><label><input type="checkbox"><span class="cbody"><span class="clabel c-store">2 매장</span><span class="ctext">간판·외관은 2초 이내이고, 3초 뒤엔 매장 안인가요?</span></span><span class="cnum" aria-hidden="true">02</span></label></li>
-<li class="citem"><label><input type="checkbox"><span class="cbody"><span class="clabel c-try">3 신어보기</span><span class="ctext">전신컷이 전부 발끝까지 들어갔나요? (무릎·종아리에서 잘린 컷 0)</span></span><span class="cnum" aria-hidden="true">03</span></label></li>
-<li class="citem"><label><input type="checkbox"><span class="cbody"><span class="clabel c-try">3 신어보기</span><span class="ctext">신은 발 클로즈업·걷는 발 컷이 있나요?</span></span><span class="cnum" aria-hidden="true">04</span></label></li>
-<li class="citem"><label><input type="checkbox"><span class="cbody"><span class="clabel c-end">4 마지막</span><span class="ctext">끝에 신발 단독 블록 5~6초가 ①②③④ 순서로 있나요?</span></span><span class="cnum" aria-hidden="true">05</span></label></li>
-<li class="citem"><label><input type="checkbox"><span class="cbody"><span class="clabel c-end">4 마지막</span><span class="ctext">가격·굽 수치·매장 위치 자막이 들어갔나요?</span></span><span class="cnum" aria-hidden="true">06</span></label></li>
-<li class="citem"><label><input type="checkbox"><span class="cbody"><span class="clabel c-bad">X</span><span class="ctext">1.5초 넘는 정지컷, 타 브랜드 로고, 인사·언박싱 오프닝이 없나요?</span></span><span class="cnum" aria-hidden="true">07</span></label></li>
+<li class="citem"><label><input type="checkbox"/><span class="cbody"><span class="clabel c-hook">1 훅</span><span class="ctext">0~3초가 거울 셀피·매장/신발·몽타주 중 하나로 시작하고, 첫 프레임에 자막이 있나요?</span></span><span aria-hidden="true" class="cnum">01</span></label></li>
+<li class="citem"><label><input type="checkbox"/><span class="cbody"><span class="clabel c-store">2 매장</span><span class="ctext">간판·외관은 2초 이내이고, 3초 뒤엔 매장 안인가요?</span></span><span aria-hidden="true" class="cnum">02</span></label></li>
+<li class="citem"><label><input type="checkbox"/><span class="cbody"><span class="clabel c-try">3 신어보기</span><span class="ctext">전신컷이 전부 발끝까지 들어갔나요? (무릎·종아리에서 잘린 컷 0)</span></span><span aria-hidden="true" class="cnum">03</span></label></li>
+<li class="citem"><label><input type="checkbox"/><span class="cbody"><span class="clabel c-try">3 신어보기</span><span class="ctext">신은 발 클로즈업·걷는 발 컷이 있나요?</span></span><span aria-hidden="true" class="cnum">04</span></label></li>
+<li class="citem"><label><input type="checkbox"/><span class="cbody"><span class="clabel c-end">4 마지막</span><span class="ctext">끝에 신발 단독 블록 5~6초가 ①②③④ 순서로 있나요?</span></span><span aria-hidden="true" class="cnum">05</span></label></li>
+<li class="citem"><label><input type="checkbox"/><span class="cbody"><span class="clabel c-end">4 마지막</span><span class="ctext">가격·굽 수치·매장 위치 자막이 들어갔나요?</span></span><span aria-hidden="true" class="cnum">06</span></label></li>
+<li class="citem"><label><input type="checkbox"/><span class="cbody"><span class="clabel c-bad">X</span><span class="ctext">1.5초 넘는 정지컷, 타 브랜드 로고, 인사·언박싱 오프닝이 없나요?</span></span><span aria-hidden="true" class="cnum">07</span></label></li>
 </ul>
 </div>
 </section>
-<section id="full" class="band soft" aria-labelledby="full-h">
+<section aria-labelledby="full-h" class="band soft" id="full">
 <div class="inner">
 <div class="sechead"><h2 id="full-h">잘된 영상 전편 5편</h2></div>
 <p class="lede">누르면 소리와 함께 처음부터 재생돼요.</p>
 <div class="fullgrid">
 <article class="fullcase">
 <div class="frame">
-<video class="full" controls playsinline preload="none" poster="assets/p/full_jinsim_big.jpg" src="assets/v/full_jinsim.mp4"></video>
+<video class="full" controls="" playsinline="" poster="assets/p/full_jinsim_big.jpg" preload="none" src="assets/v/full_jinsim.mp4"></video>
 </div>
 <div class="fullinfo">
 <h3>SPA 신발</h3>
@@ -757,11 +738,11 @@ footer .note{margin:0}
 <li><b>중간</b><span>신은 발·측면·걷는 발 클로즈업 3연속</span></li>
 <li><b>마지막</b><span>뒤꿈치 접기 시연 → "자라 가면 무조건 신어보세요"</span></li>
 </ul>
-<a class="iglink" href="https://www.instagram.com/reel/DX5wyK4PBAC/" target="_blank" rel="noopener">인스타에서 보기 ↗</a>
+<a class="iglink" href="https://www.instagram.com/reel/DX5wyK4PBAC/" rel="noopener" target="_blank">인스타에서 보기 ↗</a>
 </div>
 </article><article class="fullcase">
 <div class="frame">
-<video class="full" controls playsinline preload="none" poster="assets/p/full_jey_big.jpg" src="assets/v/full_jey.mp4"></video>
+<video class="full" controls="" playsinline="" poster="assets/p/full_jey_big.jpg" preload="none" src="assets/v/full_jey.mp4"></video>
 </div>
 <div class="fullinfo">
 <h3>신발 편집숍</h3>
@@ -771,11 +752,11 @@ footer .note{margin:0}
 <li><b>중간</b><span>브랜드 코너 순회, 손에 든 신발 반복, 층 이동 POV</span></li>
 <li><b>마지막</b><span>이벤트 안내 → 외관 마무리</span></li>
 </ul>
-<a class="iglink" href="https://www.instagram.com/reel/DTXrOc1jw3k/" target="_blank" rel="noopener">인스타에서 보기 ↗</a>
+<a class="iglink" href="https://www.instagram.com/reel/DTXrOc1jw3k/" rel="noopener" target="_blank">인스타에서 보기 ↗</a>
 </div>
 </article><article class="fullcase">
 <div class="frame">
-<video class="full" controls playsinline preload="none" poster="assets/p/full_sson_big.jpg" src="assets/v/full_sson.mp4"></video>
+<video class="full" controls="" playsinline="" poster="assets/p/full_sson_big.jpg" preload="none" src="assets/v/full_sson.mp4"></video>
 </div>
 <div class="fullinfo">
 <h3>스포츠 아울렛</h3>
@@ -785,11 +766,11 @@ footer .note{margin:0}
 <li><b>중간</b><span>가격표 클로즈업 반복, 신은 발 → 걷는 발</span></li>
 <li><b>마지막</b><span>"오길 잘했다" 배너</span></li>
 </ul>
-<a class="iglink" href="https://www.instagram.com/reel/DUwwnBHgW2m/" target="_blank" rel="noopener">인스타에서 보기 ↗</a>
+<a class="iglink" href="https://www.instagram.com/reel/DUwwnBHgW2m/" rel="noopener" target="_blank">인스타에서 보기 ↗</a>
 </div>
 </article><article class="fullcase">
 <div class="frame">
-<video class="full" controls playsinline preload="none" poster="assets/p/full_jd_big.jpg" src="assets/v/full_jd.mp4"></video>
+<video class="full" controls="" playsinline="" poster="assets/p/full_jd_big.jpg" preload="none" src="assets/v/full_jd.mp4"></video>
 </div>
 <div class="fullinfo">
 <h3>매장 강조형 원본</h3>
@@ -799,11 +780,11 @@ footer .note{margin:0}
 <li><b>중간</b><span>매대 하이앵글 → 집는 손 → 거울 4자세</span></li>
 <li><b>마지막</b><span>쇼핑백 → 가격 자막</span></li>
 </ul>
-<a class="iglink" href="https://www.instagram.com/reel/DXT9HmoEu2Q/" target="_blank" rel="noopener">인스타에서 보기 ↗</a>
+<a class="iglink" href="https://www.instagram.com/reel/DXT9HmoEu2Q/" rel="noopener" target="_blank">인스타에서 보기 ↗</a>
 </div>
 </article><article class="fullcase">
 <div class="frame">
-<video class="full" controls playsinline preload="none" poster="assets/p/full_mh_big.jpg" src="assets/v/full_mh.mp4"></video>
+<video class="full" controls="" playsinline="" poster="assets/p/full_mh_big.jpg" preload="none" src="assets/v/full_mh.mp4"></video>
 </div>
 <div class="fullinfo">
 <h3>코디 강조형 원본</h3>
@@ -813,15 +794,15 @@ footer .note{margin:0}
 <li><b>중간</b><span>아이템 3개 × 전신→디테일→손</span></li>
 <li><b>마지막</b><span>신발 단독 블록 6.2초</span></li>
 </ul>
-<a class="iglink" href="https://www.instagram.com/p/DcvuagksrmI/" target="_blank" rel="noopener">인스타에서 보기 ↗</a>
+<a class="iglink" href="https://www.instagram.com/p/DcvuagksrmI/" rel="noopener" target="_blank">인스타에서 보기 ↗</a>
 </div>
 </article>
 </div>
 </div>
 </section>
-<section id="footer-tables" class="band" aria-labelledby="footer-tables-h">
+<section aria-labelledby="footer-tables-h" class="band" id="footer-tables">
 <div class="inner">
-<h2 id="footer-tables-h" class="sr-only">부록</h2>
+<h2 class="sr-only" id="footer-tables-h">부록</h2>
 <div class="tablegrid">
 <div class="tablewrap">
 <table class="fill">
@@ -835,8 +816,7 @@ footer .note{margin:0}
 </table>
 </div>
 <div class="tablewrap">
-<div data-guide-insights="20261016"><h3>다음 영상도 함께 더 좋게 만들어요</h3><p>이번 영상에서 어떤 장면에 반응이 좋았는지 함께 살펴보고, 다음 협업에서는 더 좋은 영상을 만들어가고 싶어요. 업로드 후 시청 지표를 인사이트 화면 캡처로 공유해 주시면 큰 도움이 됩니다.</p><p><b>함께 살펴볼 지표</b><br>시청 유지 그래프 · 평균 시청 시간 · 완료율 · 유입 경로</p></div>
-
+<div data-guide-insights="20261016"><h3>다음 영상도 함께 더 좋게 만들어요</h3><p>이번 영상에서 어떤 장면에 반응이 좋았는지 함께 살펴보고, 다음 협업에서는 더 좋은 영상을 만들어가고 싶어요. 업로드 후 시청 지표를 인사이트 화면 캡처로 공유해 주시면 큰 도움이 됩니다.</p><p><b>함께 살펴볼 지표</b><br/>시청 유지 그래프 · 평균 시청 시간 · 완료율 · 유입 경로</p></div>
 </div>
 <div class="tablewrap wide">
 <table class="collab">
