@@ -5759,8 +5759,8 @@
           "comments": 21,
           "shares": 2360,
           "saves": 1403,
-          "at": 1796800832142,
-          "viewsAt": 1796800910280,
+          "at": 1796876431300,
+          "viewsAt": 1796876512518,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -5777,7 +5777,7 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1796800832142,
+        "lastSuccessAt": 1796876431300,
         "lastAttemptAt": 1796876402351,
         "dateUnverified": false,
         "errorType": null
@@ -5831,11 +5831,11 @@
       "feeEvidence": "10/26 인스타 DM 수락 원문 · 서울링크 전달 기록",
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
-        "state": "partial",
+        "state": "error",
         "lastSuccessAt": 1796800961028,
-        "lastAttemptAt": 1796800927418,
+        "lastAttemptAt": 1796876528729,
         "dateUnverified": true,
-        "errorType": null
+        "errorType": "RuntimeError"
       },
       "missingSlots": {}
     },
@@ -6692,10 +6692,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1796876401230,
-    "finishedAt": 1796873041583,
-    "lastRun": "running",
+    "finishedAt": 1796876662410,
+    "lastRun": "stopped",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-10T04:21:38.553287+00:00"
+  "syncedAt": "2026-12-10T04:24:25.201459+00:00"
 }
