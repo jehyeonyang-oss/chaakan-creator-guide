@@ -5144,18 +5144,22 @@
           "slot": "48h",
           "label": "파일럿 · 48시간",
           "dueAt": "2026-12-10T17:00:45+09:00",
-          "actualCollectedAt": null,
+          "actualCollectedAt": 1796892619796,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "partial",
           "isLate": false,
-          "collectionDelaySeconds": null,
+          "collectionDelaySeconds": 2974,
           "viewsStatus": "trial_insights_required",
-          "missingMetrics": [],
+          "missingMetrics": [
+            "views",
+            "comments",
+            "shares"
+          ],
           "views": null,
-          "likes": null,
+          "likes": 5,
           "comments": null,
           "shares": null,
-          "saves": null
+          "saves": 5
         },
         {
           "slot": "1week",
@@ -5195,7 +5199,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796803522371,
+          "actualCollectedAt": 1796892619796,
           "viewsCollectedAt": null,
           "metricStatus": {},
           "state": "partial",
@@ -6704,5 +6708,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-10T08:41:39.607400+00:00"
+  "syncedAt": "2026-12-10T08:51:09.491841+00:00"
 }
