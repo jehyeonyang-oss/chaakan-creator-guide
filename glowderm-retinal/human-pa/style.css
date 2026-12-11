@@ -227,3 +227,14 @@ dialog::backdrop{background:rgba(20,27,31,.72)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film img{transition:none}}
 @media print{.topbar,.filters,.calculator,.filmstrip,button,dialog{display:none}section{padding:24px 0}}
+
+.sumgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.sumcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+.sumcard h3{margin:0 0 10px}
+.sumcard ul{margin:0;padding-left:18px}
+.sumcard li{font-size:15.5px;margin:6px 0;overflow-wrap:anywhere}
+.brief{min-width:0}
+.brief td,.brief th{vertical-align:top;text-align:left;padding:10px 12px}
+.brief td:first-child{white-space:nowrap;font-weight:700}
+@media (max-width:900px){.sumgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.sumcard{padding:20px}}
