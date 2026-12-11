@@ -4126,6 +4126,12 @@
           "purchases": 1,
           "rev_utm": 0,
           "rev_code": 55820
+        },
+        "2week": {
+          "revenue": 55820,
+          "purchases": 1,
+          "rev_utm": 0,
+          "rev_code": 55820
         }
       },
       "phoneTrackingReady": true,
@@ -4415,6 +4421,12 @@
       ],
       "sales": {
         "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        },
+        "1week": {
           "revenue": 0,
           "purchases": 0,
           "rev_utm": 0,
@@ -5090,7 +5102,14 @@
           "saves": 220
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -6838,5 +6857,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-11T08:22:05.628978+00:00"
+  "syncedAt": "2026-12-11T08:41:39.747476+00:00"
 }
