@@ -6229,11 +6229,11 @@
       "feeEvidence": "10/26 인스타 DM 수락 원문 · 서울링크 전달 기록",
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
-        "state": "partial",
+        "state": "error",
         "lastSuccessAt": 1796977231082,
         "lastAttemptAt": 1797052802697,
         "dateUnverified": true,
-        "errorType": null
+        "errorType": "RuntimeError"
       },
       "missingSlots": {}
     },
@@ -7090,10 +7090,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797052801608,
-    "finishedAt": 1797049313558,
-    "lastRun": "running",
+    "finishedAt": 1797052923006,
+    "lastRun": "stopped",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-12T05:21:38.770866+00:00"
+  "syncedAt": "2026-12-12T05:22:05.990440+00:00"
 }
