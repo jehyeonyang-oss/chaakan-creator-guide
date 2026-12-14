@@ -6054,6 +6054,111 @@
       "postUrl": "https://www.instagram.com/reel/Dg4cHtKRfoE/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=0sso0e_20261213_jehyeon",
       "scheduleLog": []
+    },
+    {
+      "name": "혀니 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "_hyuniqlook",
+      "product": "포븐 퍼안감 밴딩 어그 슬리퍼 베이지 240",
+      "content": "포븐 슬리퍼 착화 (파일럿 2편)",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "2026-12-02",
+      "postDate": "2026-12-11",
+      "deliveredDate": "",
+      "detail": "담당 혜나님 · 12/11 11:22 파일럿(트라이얼) 2번 게시, 본 업로드 대기",
+      "schedule": "12/11 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "35만",
+      "productCost": 7476.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-12T11:22:12+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-13T11:22:12+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-18T11:22:12+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-25T11:22:12+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/DgypTEXSj9P/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=hyuniqlook_20261211_hyenapick",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -7541,5 +7646,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T04:39:57.457866+00:00"
+  "syncedAt": "2026-12-14T04:52:30.586145+00:00"
 }
