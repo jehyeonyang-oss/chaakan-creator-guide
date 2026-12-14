@@ -255,3 +255,12 @@ body.plan{--paper:#fff;--sand:#f3f4f6;--yellow:#e5e7eb;--yellow-soft:#f7f8fa;--y
 .plan .film img,.plan .poster{background:#e5e7eb}
 .plan .calcinputs input,.plan .textbtn{border-color:var(--line-strong)}
 .plan .page-label{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+
+/* Keep candidate columns readable; the table wrapper scrolls on small screens. */
+.plan #seeding .tablewrap table{min-width:1040px;table-layout:fixed}
+.plan #seeding .tablewrap th:nth-child(1){width:140px}
+.plan #seeding .tablewrap th:nth-child(2){width:210px}
+.plan #seeding .tablewrap th:nth-child(3){width:230px}
+.plan #seeding .tablewrap th:nth-child(4){width:150px}
+.plan #seeding .tablewrap th:nth-child(5){width:180px}
+.plan #seeding .tablewrap th:nth-child(6){width:130px}
