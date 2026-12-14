@@ -6448,7 +6448,7 @@
           "dueAt": "2026-12-11T17:17:18+09:00",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "missed",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
@@ -6465,7 +6465,7 @@
           "dueAt": "2026-12-12T17:17:18+09:00",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "missed",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
@@ -8127,5 +8127,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T08:46:38.664375+00:00"
+  "syncedAt": "2026-12-14T08:56:38.725795+00:00"
 }
