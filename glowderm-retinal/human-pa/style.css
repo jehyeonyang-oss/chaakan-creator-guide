@@ -248,3 +248,10 @@ details.more[open]>summary::before{transform:rotate(90deg)}
 .tasks .task{padding:12px 16px;row-gap:4px}
 .tasks .task>span:last-child b{font-size:16px}
 .tasks .task small{margin-top:2px}
+
+/* 2026-12-14: standalone seeding plan, white and neutral-gray surfaces. */
+body.plan{--paper:#fff;--sand:#f3f4f6;--yellow:#e5e7eb;--yellow-soft:#f7f8fa;--yellow-line:#dfe3e8;--line:#e5e7eb;--line-strong:#cbd1d8}
+.plan .topbar{background:rgba(255,255,255,.96)}
+.plan .film img,.plan .poster{background:#e5e7eb}
+.plan .calcinputs input,.plan .textbtn{border-color:var(--line-strong)}
+.plan .page-label{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
