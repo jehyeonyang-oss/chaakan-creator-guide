@@ -6311,6 +6311,42 @@
       "postUrl": "https://www.instagram.com/reel/Dg1hFS2xo4k/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=manjzangi_20261212_hyenapick",
       "scheduleLog": []
+    },
+    {
+      "name": "유민현",
+      "track": "26FW",
+      "campaign": "",
+      "account": "_0ik.kk",
+      "product": "포븐 퍼안감 밴딩 어그 슬리퍼",
+      "content": "포븐 슬리퍼 착화 (파일럿 A 공개)",
+      "stage": "영상 초안",
+      "status": "영상초안",
+      "sentDate": "2026-12-05",
+      "postDate": "2026-12-10",
+      "deliveredDate": "",
+      "detail": "chaakan_kr 진행 · PA 코드 수령",
+      "schedule": "12/10 파일럿→12/14 공개",
+      "scheduleType": "예정",
+      "next": "PA 집행",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "5만",
+      "productCost": 7476.0,
+      "engagement": [],
+      "sales": {},
+      "phoneTrackingReady": false,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=oik_20261210_foven",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -7798,5 +7834,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T07:20:03.454699+00:00"
+  "syncedAt": "2026-12-14T07:21:38.507012+00:00"
 }
