@@ -6563,7 +6563,7 @@
           "dueAt": "2026-12-12T21:00:08+09:00",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "missed",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
@@ -6578,18 +6578,20 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-12-13T21:00:08+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
-          "isLate": false,
-          "collectionDelaySeconds": null,
+          "actualCollectedAt": 1797240027714,
+          "viewsCollectedAt": 1797240051954,
+          "state": "partial",
+          "isLate": true,
+          "collectionDelaySeconds": 76819,
           "viewsStatus": null,
-          "missingMetrics": [],
-          "views": null,
+          "missingMetrics": [
+            "likes"
+          ],
+          "views": 11000,
           "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "comments": 19,
+          "shares": 23,
+          "saves": 36
         },
         {
           "slot": "1week",
@@ -6624,6 +6626,26 @@
           "comments": null,
           "shares": null,
           "saves": null
+        },
+        {
+          "slot": "latest",
+          "label": "최신 실측",
+          "dueAt": "",
+          "actualCollectedAt": 1797240027714,
+          "viewsCollectedAt": 1797240051954,
+          "metricStatus": {},
+          "state": "partial",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [
+            "likes"
+          ],
+          "views": 11000,
+          "likes": null,
+          "comments": 19,
+          "shares": 23,
+          "saves": 36
         }
       ],
       "sales": {},
@@ -6723,7 +6745,7 @@
       "code": "DgkNTxHNdhO",
       "product": "카민스 롱부츠 블랙 230",
       "cost": 267682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -6777,7 +6799,7 @@
       "code": "DgkHzxEI76A",
       "product": "카민스 블랙 240",
       "cost": 17682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -6842,7 +6864,7 @@
       "code": "Dge48VDzlj8",
       "product": "놀킨 미들부츠 블랙 235",
       "cost": 265596.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -6907,7 +6929,7 @@
       "code": "DgdNlF3sIMy",
       "product": "카민스 롱부츠 블랙 235",
       "cost": 137682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -6957,7 +6979,7 @@
       "code": "DgEEsyDuBLd",
       "product": "풀문 카멜 245",
       "cost": 12160.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7012,7 +7034,7 @@
       "code": "DgELUN3ygXO",
       "product": "풀문 카멜 235",
       "cost": 162160.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7067,7 +7089,7 @@
       "code": "DfbSggjhxof",
       "product": "카민스 롱부츠 블랙 235",
       "cost": 1717682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7122,7 +7144,7 @@
       "code": "DfZQrptB7vg",
       "product": "카민스 롱부츠 블랙 230",
       "cost": 917682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7177,7 +7199,7 @@
       "code": "DfPCtrYvwhP",
       "product": "카민스 롱부츠 블랙 225",
       "cost": 1117682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7232,7 +7254,7 @@
       "code": "Dfj2F47y77R",
       "product": "카민스 롱부츠 블랙 250",
       "cost": 367682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7263,7 +7285,7 @@
       "tracking": {
         "state": "error",
         "lastSuccessAt": 1797081632706,
-        "lastAttemptAt": 1797214881564,
+        "lastAttemptAt": 1797240002922,
         "dateUnverified": true,
         "errorType": "RuntimeError"
       },
@@ -7282,7 +7304,7 @@
       "code": "",
       "product": "카민스 롱부츠 블랙 230",
       "cost": 217682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7316,7 +7338,7 @@
       "code": "",
       "product": "카민스 블랙 250 + 풀문 핑크 250",
       "cost": 29842,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7350,7 +7372,7 @@
       "code": "",
       "product": "카민스 블랙 220 + 풀문 카멜 220",
       "cost": 29842.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7384,7 +7406,7 @@
       "code": "",
       "product": "풀문 카멜 240",
       "cost": 12160.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7418,7 +7440,7 @@
       "code": "",
       "product": "풀문 핑크 240",
       "cost": 12160.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7452,7 +7474,7 @@
       "code": "",
       "product": "풀문 카멜 235",
       "cost": 12160.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7486,7 +7508,7 @@
       "code": "",
       "product": "풀문 블랙 230",
       "cost": 12160.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7520,7 +7542,7 @@
       "code": "",
       "product": "카민스 블랙 240",
       "cost": 17682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7554,7 +7576,7 @@
       "code": "",
       "product": "카민스 블랙 240",
       "cost": 17682,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7588,7 +7610,7 @@
       "code": "",
       "product": "카민스 블랙 230",
       "cost": 17682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7622,7 +7644,7 @@
       "code": "",
       "product": "카민스 블랙 240 + 풀문 카멜 240",
       "cost": 29842,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7656,7 +7678,7 @@
       "code": "",
       "product": "카민스 블랙 225 + 풀문 블랙 225",
       "cost": 29842.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7690,7 +7712,7 @@
       "code": "",
       "product": "카민스 블랙 230",
       "cost": 17682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7724,7 +7746,7 @@
       "code": "",
       "product": "풀문 블랙 220",
       "cost": 12160.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7758,7 +7780,7 @@
       "code": "",
       "product": "카민스 블랙 245",
       "cost": 17682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7792,7 +7814,7 @@
       "code": "",
       "product": "카민스 블랙 220 + 풀문 블랙 220",
       "cost": 29842,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7826,7 +7848,7 @@
       "code": "",
       "product": "카민스 블랙 225 + 풀문 카멜 230",
       "cost": 29842,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7860,7 +7882,7 @@
       "code": "",
       "product": "카민스 블랙 245 + 풀문 블루 245",
       "cost": 29842.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7894,7 +7916,7 @@
       "code": "",
       "product": "카민스 블랙 245 + 풀문 블랙 240",
       "cost": 29842,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7928,7 +7950,7 @@
       "code": "",
       "product": "카민스 롱부츠 블랙 235",
       "cost": 17682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7962,7 +7984,7 @@
       "code": "",
       "product": "카민스 블랙 230 + 풀문 카멜 230",
       "cost": 29842,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -7996,7 +8018,7 @@
       "code": "",
       "product": "카민스 블랙 240",
       "cost": 17682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -8030,7 +8052,7 @@
       "code": "",
       "product": "카민스 블랙 235",
       "cost": 17682.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -8064,7 +8086,7 @@
       "code": "",
       "product": "카민스 블랙 240 + 풀문 카멜 240",
       "cost": 29842,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -8098,7 +8120,7 @@
       "code": "",
       "product": "풀문 카멜 250 (없으면 블랙 250)",
       "cost": 12160.0,
-      "basis": 1797236401459,
+      "basis": 1797240001662,
       "w": {
         "24h": null,
         "48h": null,
@@ -8121,11 +8143,11 @@
     }
   ],
   "seoulTracking": {
-    "checkedAt": 1797236401459,
+    "checkedAt": 1797240001662,
     "finishedAt": 1797236510089,
-    "lastRun": "complete",
+    "lastRun": "running",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T09:00:10.010894+00:00"
+  "syncedAt": "2026-12-14T09:21:24.615994+00:00"
 }
