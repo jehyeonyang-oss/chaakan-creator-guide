@@ -8144,10 +8144,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797240001662,
-    "finishedAt": 1797236510089,
-    "lastRun": "running",
+    "finishedAt": 1797240118903,
+    "lastRun": "stopped",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T09:21:24.615994+00:00"
+  "syncedAt": "2026-12-14T09:22:02.309669+00:00"
 }
