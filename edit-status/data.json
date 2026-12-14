@@ -5949,6 +5949,111 @@
       "postUrl": "https://www.instagram.com/reel/DgzchoPMRSr/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=minddyaa_20261211_hyenapick",
       "scheduleLog": []
+    },
+    {
+      "name": "소영",
+      "track": "26FW",
+      "campaign": "",
+      "account": "0sso0e",
+      "product": "페탈 커스텀 멀티웨이 롱부츠 블랙 레더 털안감 250",
+      "content": "페탈 퍼 레더 착화",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "2026-11-20",
+      "postDate": "2026-12-13",
+      "deliveredDate": "2026-11-26",
+      "detail": "12/12 초안 2차 통과·12/13 게시",
+      "schedule": "12/13 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "30만 (세전, PA·2차 3개월 포함)",
+      "productCost": 18480.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-14T17:22:30+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-15T17:22:30+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-20T17:22:30+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-27T17:22:30+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/Dg4cHtKRfoE/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=0sso0e_20261213_jehyeon",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -7436,5 +7541,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T04:32:00.315110+00:00"
+  "syncedAt": "2026-12-14T04:39:57.457866+00:00"
 }
