@@ -6872,6 +6872,111 @@
       "postUrl": "https://www.instagram.com/reel/Dg6-Of7z_Bp/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=rapjangseo_20261214_hyenapick",
       "scheduleLog": []
+    },
+    {
+      "name": "다유 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "ju.dayuu_",
+      "product": "시트롱 퍼안감 플랫폼 방한화 베이지 230",
+      "content": "시트롱 방한화 착화",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "",
+      "postDate": "2026-12-14",
+      "deliveredDate": "",
+      "detail": "12/14 19:57 게시 확인 · 코드 judayuu2610 · 원고료 대신 이벤트 3켤레(시트 비고, DM 확인 전)",
+      "schedule": "12/14 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "이벤트 3켤레(원고료 대체)",
+      "productCost": 12160.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-15T20:17:55+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-16T20:17:55+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-21T20:17:55+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-28T20:17:55+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/p/Dg7U39oSHvE/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=judayuu_20261214_hyenapick",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -8359,5 +8464,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T11:20:03.881749+00:00"
+  "syncedAt": "2026-12-14T11:41:40.072659+00:00"
 }
