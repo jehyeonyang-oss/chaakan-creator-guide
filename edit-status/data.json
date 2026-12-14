@@ -188,8 +188,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 52000.0,
-        "actualCollectedAt": 1796976547341
+        "views": 64000.0,
+        "actualCollectedAt": 1797235748753
       },
       "postUrl": "https://www.instagram.com/p/DgH3EikB4Zs/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=bslYKDDFQshwngUriI9J",
@@ -1749,7 +1749,7 @@
       },
       "latestViews": {
         "views": 541000.0,
-        "actualCollectedAt": 1796976486772
+        "actualCollectedAt": 1797235688905
       },
       "postUrl": "https://www.instagram.com/reel/DfHepfrgwT5/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_HdDXlRc5JDKyCMv5u1Qm",
@@ -2070,8 +2070,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 7410.0,
-        "actualCollectedAt": 1796976517431
+        "views": 7438.0,
+        "actualCollectedAt": 1797235719003
       },
       "postUrl": "https://www.instagram.com/reel/DfJ_IItTUrJ/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_TA4NNEx5gxiIftamrnXi",
@@ -4956,18 +4956,18 @@
           "slot": "1week",
           "label": "7일",
           "dueAt": "2026-12-14T17:09:51+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
+          "actualCollectedAt": 1797235820207,
+          "viewsCollectedAt": 1797235844115,
+          "state": "captured",
           "isLate": false,
-          "collectionDelaySeconds": null,
+          "collectionDelaySeconds": 29,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 35000,
+          "likes": 56,
+          "comments": 90,
+          "shares": 163,
+          "saves": 301
         },
         {
           "slot": "2week",
@@ -4990,19 +4990,19 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796806523857,
-          "viewsCollectedAt": 1796806549262,
+          "actualCollectedAt": 1797235820207,
+          "viewsCollectedAt": 1797235844115,
           "metricStatus": {},
           "state": "captured",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": 26000,
-          "likes": 50,
-          "comments": 73,
-          "shares": 160,
-          "saves": 282
+          "views": 35000,
+          "likes": 56,
+          "comments": 90,
+          "shares": 163,
+          "saves": 301
         }
       ],
       "sales": {
@@ -5814,7 +5814,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 12000.0,
+        "actualCollectedAt": 1797235663021
+      },
       "postUrl": "https://www.instagram.com/reel/DgzUqSHvfBD/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=yo0junng_20261211_jehyeon",
       "scheduleLog": []
@@ -5945,7 +5948,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 3191.0,
+        "actualCollectedAt": 1797235610989
+      },
       "postUrl": "https://www.instagram.com/reel/DgzchoPMRSr/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=minddyaa_20261211_hyenapick",
       "scheduleLog": []
@@ -6310,7 +6316,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 7933.0,
+        "actualCollectedAt": 1797235585031
+      },
       "postUrl": "https://www.instagram.com/reel/Dg1hFS2xo4k/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=manjzangi_20261212_hyenapick",
       "scheduleLog": []
@@ -6415,7 +6424,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 1681.0,
+        "actualCollectedAt": 1797235637048
+      },
       "postUrl": "https://www.instagram.com/reel/DgwtJBgTOmi/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=oik_20261210_foven",
       "scheduleLog": []
@@ -7906,5 +7918,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T08:06:38.327596+00:00"
+  "syncedAt": "2026-12-14T08:11:03.895023+00:00"
 }
