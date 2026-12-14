@@ -6653,11 +6653,11 @@
         "14d": null,
         "latest": {
           "views": null,
-          "likes": 57,
-          "comments": 26,
-          "shares": 26,
-          "saves": 23,
-          "at": 1797049230489,
+          "likes": 59,
+          "comments": 30,
+          "shares": 27,
+          "saves": 25,
+          "at": 1797236428194,
           "viewsAt": null,
           "metricStatus": {},
           "viewsStatus": "reference_missing"
@@ -6674,11 +6674,11 @@
       "feeEvidence": "서울링크 스레드 12/3 정산 안내 · HR 2026.12 10행 세전 250,000",
       "managementEvidence": "서울링크 10/26 확정·놀킨 입고 대기 기록",
       "tracking": {
-        "state": "error",
-        "lastSuccessAt": 1797049230489,
+        "state": "partial",
+        "lastSuccessAt": 1797236428194,
         "lastAttemptAt": 1797236402135,
         "dateUnverified": false,
-        "errorType": "RuntimeError"
+        "errorType": null
       },
       "missingSlots": {
         "24h": "historical_unavailable",
@@ -7913,10 +7913,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797236401459,
-    "finishedAt": 1797232801457,
-    "lastRun": "running",
+    "finishedAt": 1797236510089,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T08:21:39.009179+00:00"
+  "syncedAt": "2026-12-14T08:21:52.667556+00:00"
 }
