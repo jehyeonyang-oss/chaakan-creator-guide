@@ -39,14 +39,14 @@ if(daily&&days&&cpa&&phaseCost&&totalCost&&orders){
 // 실행 체크리스트 복사
 const checklist=`[글로우덤 레티날 · 국내 무가 시딩 실행 체크리스트]
 □ 시딩용 제품 사용법·촬영 가이드·확정 오퍼와 랜딩 준비
-□ 1차 발송 상한 20명, 제품 재고·배송비 확정
+□ 후보 2명 조건 확인, 발송 규모·제품 재고·배송비 확정(상한 20명 제안)
 □ 릴스1 + 동일편집 클린본1 + 원본6종 + 사용기록 합의
 □ 광고 사용권·PA 기간(90일 제안), 재편집 범위 합의
 □ 협찬 표시·자동DM·UTM·할인코드 조건 확인
 □ 실사/AI 브랜드 광고 A/B 후 동일 영상 PA 비교
 □ 구매 CPA·ROAS·확정 순매출·취소환불 대조
 □ 예산·손실 한도·필요 표본을 집행 전 확정
-모집 수량·기간·예산은 제안. 아직 발송·광고 집행하지 않음.`;
+모집 수량·기간·예산은 제안. 실제 진행 상태와 결과는 관리 시트에 기록.`;
 const copyBtn=$('#copyPlan'),copyStatus=$('#copyStatus'),copyFallback=$('#copyFallback');
 if(copyBtn){
   const status=t=>{if(copyStatus)copyStatus.textContent=t};
@@ -57,9 +57,17 @@ if(copyBtn){
   const closeCopy=$('#closeCopy');if(closeCopy&&copyFallback)closeCopy.addEventListener('click',()=>copyFallback.close());
 }
 
-// 섹션 pill 네비 active 표시 (기획안 페이지)
+// Keep the current section accurate when returning to the top or resizing.
 const pills=$$('.pills a'),pillBar=$('.pills-in');
-if(pills.length&&'IntersectionObserver' in window){
-  const io=new IntersectionObserver(entries=>{for(const x of entries)if(x.isIntersecting){pills.forEach(a=>{const on=a.hash==='#'+x.target.id;a.classList.toggle('active',on);if(on){a.setAttribute('aria-current','true');if(pillBar)pillBar.scrollTo({left:a.offsetLeft-pillBar.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')})}},{rootMargin:'-30% 0px -60% 0px'});
-  $$('main>section[id]').forEach(s=>io.observe(s));
+if(pills.length){
+  const sections=$$('main>section[id]');let active=null,pending=false;
+  const sync=()=>{
+    pending=false;const threshold=($('.topbar')?.offsetHeight||0)+28;
+    let next=null;for(const section of sections){if(section.getBoundingClientRect().top<=threshold)next='#'+section.id;else break}
+    if(next===active)return;active=next;
+    for(const a of pills){const on=a.hash===next;a.classList.toggle('active',on);if(on){a.setAttribute('aria-current','true');if(pillBar)pillBar.scrollTo({left:a.offsetLeft-pillBar.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')}
+    if(!next&&pillBar)pillBar.scrollTo({left:0,behavior:'auto'});
+  };
+  const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(sync)}};
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);schedule();
 }

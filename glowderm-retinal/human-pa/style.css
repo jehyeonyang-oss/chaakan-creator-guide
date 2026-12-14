@@ -264,3 +264,49 @@ body.plan{--paper:#fff;--sand:#f3f4f6;--yellow:#e5e7eb;--yellow-soft:#f7f8fa;--y
 .plan #seeding .tablewrap th:nth-child(4){width:150px}
 .plan #seeding .tablewrap th:nth-child(5){width:180px}
 .plan #seeding .tablewrap th:nth-child(6){width:130px}
+
+/* 12/14: operating evidence -> content hypothesis -> controlled pilot. */
+.plan .strategy-hero{padding:36px 0 28px;max-width:960px}
+.plan .strategy-hero h1{font-size:clamp(38px,4.3vw,56px);line-height:1.16;margin:16px 0}
+.plan .strategy-hero .lead{max-width:800px;font-size:18px}
+.strategy-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
+.strategy-actions a{display:inline-block;border:1px solid var(--line-strong);border-radius:8px;padding:9px 16px;text-decoration:none;font-size:15px;font-weight:700}
+.strategy-actions a.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.plan .strategy-section{padding:48px 0}
+.plan .strategy-section .sectionhead{margin-bottom:24px}
+.metric-ribbon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:22px 0}
+.metric-ribbon>div{padding:0 22px;border-left:1px solid var(--line)}
+.metric-ribbon>div:first-child{padding-left:0;border-left:0}
+.metric-ribbon dt{font-size:14px;font-weight:600;color:var(--muted)}
+.metric-ribbon dd{margin:6px 0 0;font-size:clamp(25px,2.7vw,35px);font-weight:800;line-height:1.25;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric-ribbon dd span{font-size:16px;margin-left:4px;letter-spacing:0}
+.metric-note{font-size:14px;color:var(--muted);max-width:92ch;margin:16px 0 26px}
+.ops-list article{display:grid;grid-template-columns:280px minmax(0,1fr);gap:30px;border-top:1px solid var(--line);padding:24px 0}
+.ops-label span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.ops-label h3{font-size:20px;max-width:16em}
+.ops-list p{margin:0 0 10px;font-size:16px}
+.ops-list p.meta{font-size:14px;color:var(--muted);margin-bottom:0}
+.reason-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.reason-grid article{border-top:3px solid var(--navy);padding:20px 0 0}
+.reason-grid h3{font-size:21px}
+.reason-grid p{font-size:16px;line-height:1.8}
+.reason-grid small{display:block;font-size:14px;line-height:1.7}
+.pilot-bridge{margin:34px 0 20px;padding:28px;background:#f7f8fa;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:30px}
+.pilot-bridge p{font-size:17px;margin-bottom:0}
+.pilot-bridge ol{margin:0;padding-left:22px}
+.pilot-bridge li{padding-left:5px;margin:0 0 14px}
+.pilot-bridge li:last-child{margin-bottom:0}
+.pilot-bridge li b,.pilot-bridge li span{display:block}
+.pilot-bridge li span{font-size:14px;color:var(--muted)}
+.plan #references .filmstrip{margin:20px 0 28px}
+.plan #ccfm .tablewrap table{min-width:680px}
+.seeding-management{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:20px 0 28px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:#f7f8fa}
+.seeding-management h3{font-size:20px;margin-bottom:6px}.seeding-management p{font-size:15px;margin:0;color:var(--muted)}
+.seeding-management>a{flex:none;background:var(--navy);color:#fff;text-decoration:none;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700}
+@media(max-width:900px){.ops-list article{grid-template-columns:220px minmax(0,1fr)}.reason-grid{gap:20px}.metric-ribbon>div{padding:0 12px}.metric-ribbon dd{font-size:27px}}
+@media(max-width:640px){
+ .plan .strategy-hero{padding:36px 0}.plan .strategy-hero .lead{font-size:17px}.plan .strategy-section{padding:44px 0}
+ .metric-ribbon{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 0;padding:20px 0}.metric-ribbon>div{padding:0 14px}.metric-ribbon>div:nth-child(odd){padding-left:0;border-left:0}.metric-ribbon dd{font-size:28px}.metric-ribbon dd span{font-size:14px}
+ .ops-list article,.reason-grid,.pilot-bridge{grid-template-columns:minmax(0,1fr);gap:12px}.ops-list article{padding:22px 0}.ops-label h3{margin:0}.reason-grid{gap:26px}.pilot-bridge{padding:20px;gap:24px}.metric-note{font-size:13px}
+ .seeding-management{align-items:stretch;flex-direction:column;padding:20px;gap:16px}.seeding-management>a{text-align:center}
+}
