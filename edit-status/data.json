@@ -6767,6 +6767,111 @@
       "postUrl": "https://www.instagram.com/reel/Dg6-E44zZ7P/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=yuyeoon_20261214_hyenapick",
       "scheduleLog": []
+    },
+    {
+      "name": "서랍장 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "rapjangseo",
+      "product": "풀문 키높이 퍼안감 방한 부츠 WTSDR4i006 카멜 240 + 방수 스프레이",
+      "content": "풀문 방한부츠 키높이 착화 + 스프레이",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "2026-12-10",
+      "postDate": "2026-12-14",
+      "deliveredDate": "",
+      "detail": "12/14 16:59 게시 확인 · 코드 rapjangseo2610 · PA 광고 생성(세트 OFF, 반응 보고 ON) · 원고료 미확인",
+      "schedule": "12/14 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "미확인",
+      "productCost": 12160.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-15T16:59:00+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-16T16:59:00+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-21T16:59:00+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-28T16:59:00+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/Dg6-Of7z_Bp/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=rapjangseo_20261214_hyenapick",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -8254,5 +8359,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T09:31:05.493716+00:00"
+  "syncedAt": "2026-12-14T10:06:38.810761+00:00"
 }
