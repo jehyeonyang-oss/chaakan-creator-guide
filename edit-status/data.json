@@ -4545,18 +4545,18 @@
           "slot": "1week",
           "label": "7일",
           "dueAt": "2026-12-13T19:24:53+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
-          "isLate": false,
-          "collectionDelaySeconds": null,
+          "actualCollectedAt": 1797213324953,
+          "viewsCollectedAt": 1797213370039,
+          "state": "captured",
+          "isLate": true,
+          "collectionDelaySeconds": 55831,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 7291,
+          "likes": 147,
+          "comments": 116,
+          "shares": 46,
+          "saves": 63
         },
         {
           "slot": "2week",
@@ -4579,19 +4579,19 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796729419270,
-          "viewsCollectedAt": 1796729443048,
+          "actualCollectedAt": 1797213324953,
+          "viewsCollectedAt": 1797213370039,
           "metricStatus": {},
           "state": "captured",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": 5140,
-          "likes": 117,
-          "comments": 102,
-          "shares": 25,
-          "saves": 40
+          "views": 7291,
+          "likes": 147,
+          "comments": 116,
+          "shares": 46,
+          "saves": 63
         }
       ],
       "sales": {
@@ -5482,18 +5482,20 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-12-13T17:32:42+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
-          "isLate": false,
-          "collectionDelaySeconds": null,
+          "actualCollectedAt": 1797213324031,
+          "viewsCollectedAt": 1797213370275,
+          "state": "partial",
+          "isLate": true,
+          "collectionDelaySeconds": 62562,
           "viewsStatus": null,
-          "missingMetrics": [],
-          "views": null,
+          "missingMetrics": [
+            "likes"
+          ],
+          "views": 5214,
           "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "comments": 14,
+          "shares": 41,
+          "saves": 62
         },
         {
           "slot": "1week",
@@ -5533,8 +5535,8 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797064520710,
-          "viewsCollectedAt": 1797064559397,
+          "actualCollectedAt": 1797213324031,
+          "viewsCollectedAt": 1797213370275,
           "metricStatus": {},
           "state": "partial",
           "isLate": false,
@@ -5543,11 +5545,11 @@
           "missingMetrics": [
             "likes"
           ],
-          "views": 4378,
+          "views": 5214,
           "likes": null,
           "comments": 14,
-          "shares": 32,
-          "saves": 46
+          "shares": 41,
+          "saves": 62
         }
       ],
       "sales": {},
@@ -7303,5 +7305,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T01:56:39.627980+00:00"
+  "syncedAt": "2026-12-14T01:59:57.273020+00:00"
 }
