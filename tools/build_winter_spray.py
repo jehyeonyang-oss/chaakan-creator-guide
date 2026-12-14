@@ -1,6 +1,7 @@
 """Create companion spray guides; retain each product's scenes 3–5 content."""
 import re
 from pathlib import Path
+from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTS = {'college': '컬리지', 'chloe': '클로이', 'foven': '포븐', 'citron': '시트롱'}
@@ -9,6 +10,43 @@ SWITCH = '<p class="hint guide-version"><a href="spray.html">방수스프레이 
 
 def scene(body, number):
     return re.search(rf'<section class="scene" id="st{number}">.*?</section>', body, re.S)[0]
+
+
+def thumbnail_examples(body):
+    """Return the existing nested copy group without reserializing its HTML."""
+    class CopyGroupParser(HTMLParser):
+        def __init__(self, source):
+            super().__init__(convert_charrefs=False)
+            self.source = source
+            self.lines = source.splitlines(keepends=True)
+            self.depth = 0
+            self.groups = []
+
+        def source_offset(self):
+            line, column = self.getpos()
+            return sum(map(len, self.lines[:line - 1])) + column
+
+        def handle_starttag(self, tag, attrs):
+            if tag != 'div':
+                return
+            if self.depth:
+                self.depth += 1
+            elif 'thumbnail-copy-added' in dict(attrs).get('class', '').split():
+                self.start = self.source_offset()
+                self.depth = 1
+
+        def handle_endtag(self, tag):
+            if tag == 'div' and self.depth:
+                self.depth -= 1
+                if not self.depth:
+                    end = self.source.index('>', self.source_offset()) + 1
+                    self.groups.append(self.source[self.start:end])
+
+    parser = CopyGroupParser(scene(body, 1))
+    parser.feed(parser.source)
+    parser.close()
+    assert not parser.depth and len(parser.groups) <= 1, 'Invalid thumbnail copy group'
+    return ''.join(parser.groups)
 
 
 def video(asset, label, source='Dfgrs-3PbHQ'):
@@ -66,7 +104,9 @@ def build():
         body = body.replace('인트로에서만 2~3벌을 빠르게 넘기고, 나머지는 1벌이면 충분해요.', '코디는 1벌이면 충분해요.')
         body = body.replace('</header>', '<div class="box"><b>함께 촬영할 제품</b>전달받은 방수스프레이를 준비해 주세요. 분사·마무리 장면에서 용기 앞면이 잘 보이게 찍어 주세요.</div></header>', 1)
         body = body.replace('<b>참고 영상</b>', '<b>신은 모습·신발 강조 컷 참고 영상</b>', 1)
-        for number, replacement in ((1, FIRST), (2, SECOND), (6, LAST)):
+        # Keep product-specific thumbnail examples when replacing the first scene.
+        first = FIRST.replace("</div></div></section>", thumbnail_examples(original) + "</div></div></section>", 1)
+        for number, replacement in ((1, first), (2, SECOND), (6, LAST)):
             body = body.replace(scene(body, number), replacement)
         # Only timing badges change: keep all instructions, examples and captions in 3–5 intact.
         timings = {3: '스프레이·비교 다음 · 약 3초 · 둘 중 하나', 4: '신은 모습 바로 다음 · 약 2~3초', 5: '컷마다 2~3초'}
