@@ -6535,6 +6535,111 @@
       "postUrl": "https://www.instagram.com/reel/DgwtJBgTOmi/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=oik_20261210_foven",
       "scheduleLog": []
+    },
+    {
+      "name": "노이 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "noeyuib",
+      "product": "시트롱 퍼안감 플랫폼 방한화 블랙 250",
+      "content": "시트롱 방한화 착화",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "2026-12-01",
+      "postDate": "2026-12-11",
+      "deliveredDate": "",
+      "detail": "담당 혜나님 · 12/11 21:00 게시 · 12/14 사용자 링크로 등록",
+      "schedule": "12/11 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "20만",
+      "productCost": 12160.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-12T21:00:08+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-13T21:00:08+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-18T21:00:08+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-25T21:00:08+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/Dgzrb6zhjAL/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=noeyuib_20261211_hyenapick",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -8022,5 +8127,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-14T08:41:38.694184+00:00"
+  "syncedAt": "2026-12-14T08:46:38.664375+00:00"
 }
