@@ -1,5 +1,5 @@
 {
-  "attempted_at": "2026-12-15T09:35:01+09:00",
+  "attempted_at": "2026-12-15T11:57:09+09:00",
   "status": "collected",
-  "publish_status": "success"
+  "publish_status": "local_only"
 }
