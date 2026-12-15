@@ -6153,14 +6153,14 @@
       "campaign": "",
       "account": "_hyuniqlook",
       "product": "포븐 퍼안감 밴딩 어그 슬리퍼 베이지 240",
-      "content": "포븐 슬리퍼 착화 (파일럿 2편)",
+      "content": "포븐 슬리퍼 착화 (공개 릴)",
       "stage": "게시 완료",
       "status": "게시완료",
       "sentDate": "2026-12-02",
-      "postDate": "2026-12-11",
+      "postDate": "2026-12-14",
       "deliveredDate": "",
-      "detail": "담당 혜나님 · 12/11 11:22 파일럿(트라이얼) 2번 게시, 본 업로드 대기",
-      "schedule": "12/11 게시 완료",
+      "detail": "담당 혜나님 · 12/14 22:31 공개 릴 게시 · 12/11 파일럿 2편은 추적 제외",
+      "schedule": "12/14 게시 완료",
       "scheduleType": "완료",
       "next": "48시간·1주·2주 성과 추적",
       "guideUrl": "",
@@ -6171,10 +6171,10 @@
         {
           "slot": "24h",
           "label": "24시간",
-          "dueAt": "2026-12-12T11:22:12+09:00",
+          "dueAt": "2026-12-15T22:31:02+09:00",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "missed",
+          "state": "pending",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
@@ -6188,28 +6188,24 @@
         {
           "slot": "48h",
           "label": "48시간",
-          "dueAt": "2026-12-13T11:22:12+09:00",
-          "actualCollectedAt": 1797224119449,
+          "dueAt": "2026-12-16T22:31:02+09:00",
+          "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "partial",
-          "isLate": true,
-          "collectionDelaySeconds": 95587,
-          "viewsStatus": "reference_missing",
-          "missingMetrics": [
-            "views",
-            "likes",
-            "shares"
-          ],
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
           "views": null,
           "likes": null,
-          "comments": 2,
+          "comments": null,
           "shares": null,
-          "saves": 16
+          "saves": null
         },
         {
           "slot": "1week",
           "label": "7일",
-          "dueAt": "2026-12-18T11:22:12+09:00",
+          "dueAt": "2026-12-21T22:31:02+09:00",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
           "state": "pending",
@@ -6226,7 +6222,7 @@
         {
           "slot": "2week",
           "label": "14일",
-          "dueAt": "2026-12-25T11:22:12+09:00",
+          "dueAt": "2026-12-28T22:31:02+09:00",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
           "state": "pending",
@@ -6239,38 +6235,9 @@
           "comments": null,
           "shares": null,
           "saves": null
-        },
-        {
-          "slot": "latest",
-          "label": "최신 실측",
-          "dueAt": "",
-          "actualCollectedAt": 1797224119449,
-          "viewsCollectedAt": null,
-          "metricStatus": {},
-          "state": "partial",
-          "isLate": false,
-          "collectionDelaySeconds": null,
-          "viewsStatus": "reference_missing",
-          "missingMetrics": [
-            "views",
-            "likes",
-            "shares"
-          ],
-          "views": null,
-          "likes": null,
-          "comments": 2,
-          "shares": null,
-          "saves": 16
         }
       ],
-      "sales": {
-        "48h": {
-          "revenue": 0,
-          "purchases": 0,
-          "rev_utm": 0,
-          "rev_code": 0
-        }
-      },
+      "sales": {},
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -6281,7 +6248,7 @@
         "actualCollectedAt": null
       },
       "latestViews": null,
-      "postUrl": "https://www.instagram.com/reel/DgypTEXSj9P/",
+      "postUrl": "https://www.instagram.com/reel/Dg7kKyyS5TT/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=hyuniqlook_20261211_hyenapick",
       "scheduleLog": []
     },
@@ -8464,5 +8431,5 @@
     "blockedReason": null,
     "activePosts": 10
   },
-  "syncedAt": "2026-12-15T01:23:38.937893+00:00"
+  "syncedAt": "2026-12-15T01:36:38.065542+00:00"
 }
