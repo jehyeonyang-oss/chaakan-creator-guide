@@ -7100,13 +7100,13 @@
         },
         "14d": null,
         "latest": {
-          "views": 994,
-          "likes": 35,
+          "views": 999,
+          "likes": 36,
           "comments": 2,
           "shares": 2,
           "saves": 2,
-          "at": 1797214836140,
-          "viewsAt": 1797214863369,
+          "at": 1797312677965,
+          "viewsAt": 1797312702969,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -7122,11 +7122,11 @@
       "feeEvidence": "인스타 DM · chaakan_mkt · 최종 협찬 조건 대조",
       "managementEvidence": "서울링크 진행 기록 + chaakan_mkt 협업 DM 대조",
       "tracking": {
-        "state": "error",
-        "lastSuccessAt": 1797214836140,
+        "state": "captured",
+        "lastSuccessAt": 1797312677965,
         "lastAttemptAt": 1797312650091,
         "dateUnverified": false,
-        "errorType": "RuntimeError"
+        "errorType": null
       },
       "missingSlots": {
         "24h": "historical_unavailable",
@@ -8446,10 +8446,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797312542423,
-    "finishedAt": 1797312108787,
-    "lastRun": "running",
+    "finishedAt": 1797312715434,
+    "lastRun": "error",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-15T05:31:39.349003+00:00"
+  "syncedAt": "2026-12-15T05:32:10.354149+00:00"
 }
