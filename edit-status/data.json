@@ -7364,6 +7364,78 @@
       "postUrl": "https://www.instagram.com/reel/Dg9nOdtSLzp/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=haeone_20261215_hyenapick",
       "scheduleLog": []
+    },
+    {
+      "name": "수빈 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "whatcoloristhewavelet",
+      "product": "페탈 커스텀 멀티웨이 롱부츠",
+      "content": "페탈 롱부츠 착화",
+      "stage": "배송 완료",
+      "status": "영상초안",
+      "sentDate": "2026-12-07",
+      "postDate": "2026-12-14",
+      "deliveredDate": "2026-12-11",
+      "detail": "담당 혜나님 · 70만",
+      "schedule": "12/14 게시",
+      "scheduleType": "예정",
+      "next": "게시 등록·PA 반응 확인",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "70만 (VAT 여부 미확인)",
+      "productCost": 18480.0,
+      "engagement": [],
+      "sales": {},
+      "phoneTrackingReady": false,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=whatcolor_20261214_hyenapick",
+      "scheduleLog": []
+    },
+    {
+      "name": "연선 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "ximximxeonxeon",
+      "product": "시트롱 퍼안감 플랫폼 방한화",
+      "content": "시트롱 방한부츠 착화",
+      "stage": "배송 완료",
+      "status": "영상초안",
+      "sentDate": "2026-12-03",
+      "postDate": "2026-12-15",
+      "deliveredDate": "2026-12-05",
+      "detail": "담당 혜나님 · 4만",
+      "schedule": "12/15 게시",
+      "scheduleType": "예정",
+      "next": "게시 등록·PA 반응 확인",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "4만 (VAT 여부 미확인)",
+      "productCost": 12160.0,
+      "engagement": [],
+      "sales": {},
+      "phoneTrackingReady": false,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=ximxim_20261215_hyenapick",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -8871,5 +8943,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-15T08:59:07.551169+00:00"
+  "syncedAt": "2026-12-15T09:16:42.217568+00:00"
 }
