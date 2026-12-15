@@ -4014,6 +4014,12 @@
           "purchases": 1,
           "rev_utm": 0,
           "rev_code": 71920
+        },
+        "2week": {
+          "revenue": 71920,
+          "purchases": 1,
+          "rev_utm": 0,
+          "rev_code": 71920
         }
       },
       "phoneTrackingReady": true,
@@ -5319,6 +5325,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
         }
       },
       "phoneTrackingReady": true,
@@ -6132,7 +6144,14 @@
           "saves": 8
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -6645,7 +6664,14 @@
           "saves": 36
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -8530,5 +8556,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-15T08:20:03.481957+00:00"
+  "syncedAt": "2026-12-15T08:41:39.524676+00:00"
 }
