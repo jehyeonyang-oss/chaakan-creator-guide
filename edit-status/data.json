@@ -9256,10 +9256,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797366002082,
-    "finishedAt": 1797362402066,
-    "lastRun": "running",
+    "finishedAt": 1797366116574,
+    "lastRun": "stopped",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-15T20:21:37.928852+00:00"
+  "syncedAt": "2026-12-15T20:21:58.207734+00:00"
 }
