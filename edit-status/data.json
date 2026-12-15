@@ -1041,8 +1041,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 4636.0,
-        "actualCollectedAt": 1797063186221
+        "views": 4706.0,
+        "actualCollectedAt": 1797322525155
       },
       "postUrl": "https://www.instagram.com/reel/Df92b4fv4dg/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_mgrNt0KWX0fj4QkhvyU8",
@@ -1195,8 +1195,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 391000.0,
-        "actualCollectedAt": 1797063013311
+        "views": 395000.0,
+        "actualCollectedAt": 1797322473608
       },
       "postUrl": "https://www.instagram.com/reel/DfHXE3Tz6hv/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=fw26_20261020_Hr3WtSf5V3DkIrcGKL4b",
@@ -1413,7 +1413,7 @@
       },
       "latestViews": {
         "views": 88000.0,
-        "actualCollectedAt": 1797063160061
+        "actualCollectedAt": 1797322499323
       },
       "postUrl": "https://www.instagram.com/reel/DfoiaXDRSSD/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261020_jYhsKvAZ0jyV6JfhktiW",
@@ -2409,8 +2409,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 4974.0,
-        "actualCollectedAt": 1797062842994
+        "views": 5033.0,
+        "actualCollectedAt": 1797322197737
       },
       "postUrl": "https://www.instagram.com/reel/DgH-K58z2uQ/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261023_daily__inn",
@@ -2984,8 +2984,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 9942.0,
-        "actualCollectedAt": 1797062987381
+        "views": 10000.0,
+        "actualCollectedAt": 1797322447599
       },
       "postUrl": "https://www.instagram.com/reel/DgPn5sJJ5r6/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=contact_20261029_amu__s2__",
@@ -3574,7 +3574,7 @@
       },
       "latestViews": {
         "views": 21000.0,
-        "actualCollectedAt": 1797062933295
+        "actualCollectedAt": 1797322395486
       },
       "postUrl": "https://www.instagram.com/reel/DfzIv-BuqWE/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=ThbU42cPXkikDJFVS49o",
@@ -3736,7 +3736,7 @@
       },
       "latestViews": {
         "views": 14000.0,
-        "actualCollectedAt": 1797062933295
+        "actualCollectedAt": 1797322395486
       },
       "postUrl": "https://www.instagram.com/reel/DgRz0ERxFcd/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=BCI31on1eY4VSbedG0Aa",
@@ -5186,8 +5186,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 99000.0,
-        "actualCollectedAt": 1797062868908
+        "views": 102000.0,
+        "actualCollectedAt": 1797322343765
       },
       "postUrl": "https://www.instagram.com/reel/Dgr6xxvy4OR/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=yerim_20261208_xvR4XQaSzmcbmiyjn6wd",
@@ -5260,18 +5260,20 @@
           "slot": "1week",
           "label": "파일럿 · 7일",
           "dueAt": "2026-12-15T17:00:45+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
+          "actualCollectedAt": 1797322521240,
+          "viewsCollectedAt": 1797322545003,
+          "state": "partial",
           "isLate": false,
-          "collectionDelaySeconds": null,
-          "viewsStatus": "trial_insights_required",
-          "missingMetrics": [],
-          "views": null,
-          "likes": null,
+          "collectionDelaySeconds": 876,
+          "viewsStatus": null,
+          "missingMetrics": [
+            "comments"
+          ],
+          "views": 1354,
+          "likes": 14,
           "comments": null,
-          "shares": null,
-          "saves": null
+          "shares": 5,
+          "saves": 7
         },
         {
           "slot": "2week",
@@ -5294,23 +5296,21 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1796892619796,
-          "viewsCollectedAt": null,
+          "actualCollectedAt": 1797322521240,
+          "viewsCollectedAt": 1797322545003,
           "metricStatus": {},
           "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": null,
-          "viewsStatus": "trial_insights_required",
+          "viewsStatus": null,
           "missingMetrics": [
-            "views",
-            "comments",
-            "shares"
+            "comments"
           ],
-          "views": null,
-          "likes": 5,
+          "views": 1354,
+          "likes": 14,
           "comments": null,
-          "shares": null,
-          "saves": 5
+          "shares": 5,
+          "saves": 7
         }
       ],
       "sales": {
@@ -5330,7 +5330,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 1353.0,
+        "actualCollectedAt": 1797322369679
+      },
       "postUrl": "https://www.instagram.com/reel/DgrhqBhvuAR/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=zabam_20261208_Oe89kXycGJ5O8XtieMSE",
       "scheduleLog": [
@@ -6661,18 +6664,18 @@
           "slot": "24h",
           "label": "24시간",
           "dueAt": "2026-12-15T16:57:41+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
+          "actualCollectedAt": 1797322521994,
+          "viewsCollectedAt": 1797322545593,
+          "state": "captured",
           "isLate": false,
-          "collectionDelaySeconds": null,
+          "collectionDelaySeconds": 1060,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 10000,
+          "likes": 39,
+          "comments": 32,
+          "shares": 17,
+          "saves": 45
         },
         {
           "slot": "48h",
@@ -6724,6 +6727,24 @@
           "comments": null,
           "shares": null,
           "saves": null
+        },
+        {
+          "slot": "latest",
+          "label": "최신 실측",
+          "dueAt": "",
+          "actualCollectedAt": 1797322521994,
+          "viewsCollectedAt": 1797322545593,
+          "metricStatus": {},
+          "state": "captured",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": 10000,
+          "likes": 39,
+          "comments": 32,
+          "shares": 17,
+          "saves": 45
         }
       ],
       "sales": {},
@@ -8463,5 +8484,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-15T08:11:38.941255+00:00"
+  "syncedAt": "2026-12-15T08:16:38.753190+00:00"
 }
