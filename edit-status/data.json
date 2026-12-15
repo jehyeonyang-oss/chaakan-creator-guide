@@ -7049,6 +7049,111 @@
       "postUrl": "https://www.instagram.com/p/Dg7U39oSHvE/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=judayuu_20261214_hyenapick",
       "scheduleLog": []
+    },
+    {
+      "name": "아로미 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "roselee_aromi",
+      "product": "포븐 퍼안감 밴딩 어그 슬리퍼",
+      "content": "포븐 슬리퍼 착화",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "",
+      "postDate": "2026-12-15",
+      "deliveredDate": "",
+      "detail": "담당 혜나님 · 소수엔터 · 70만 VAT 별도",
+      "schedule": "12/15 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "70만 (VAT 별도)",
+      "productCost": 7476.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-16T15:16:46+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-17T15:16:46+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-22T15:16:46+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-29T15:16:46+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/p/Dg9Woc7Ahfy/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=aromi_20261215_hyenapick",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -8556,5 +8661,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-15T08:41:39.524676+00:00"
+  "syncedAt": "2026-12-15T08:45:12.918266+00:00"
 }
