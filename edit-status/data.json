@@ -7963,15 +7963,15 @@
         "7d": null,
         "14d": null,
         "latest": {
-          "views": null,
+          "views": 5509,
           "likes": 16,
           "comments": 17,
           "shares": 7,
           "saves": 18,
-          "at": 1797312570564,
-          "viewsAt": null,
+          "at": 1797387707763,
+          "viewsAt": 1797387744164,
           "metricStatus": {},
-          "viewsStatus": "reference_missing"
+          "viewsStatus": null
         }
       },
       "rev": null,
@@ -7985,8 +7985,8 @@
       "feeEvidence": "https://slack.com/archives/C0CAJMG6A0J/p1796793881548919",
       "managementEvidence": "서울링크 12/3 18:36 게시 확인 · https://slack.com/archives/C0CAJMG6A0J/p1796290567736159 · 광고코드 12/3 18:23 수신",
       "tracking": {
-        "state": "partial",
-        "lastSuccessAt": 1797312570564,
+        "state": "captured",
+        "lastSuccessAt": 1797387707763,
         "lastAttemptAt": 1797387680073,
         "dateUnverified": false,
         "errorType": null
@@ -9256,10 +9256,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797387601129,
-    "finishedAt": 1797384001101,
-    "lastRun": "running",
+    "finishedAt": 1797387759825,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-16T02:21:39.187385+00:00"
+  "syncedAt": "2026-12-16T02:22:41.540656+00:00"
 }
