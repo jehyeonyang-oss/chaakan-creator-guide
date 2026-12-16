@@ -5889,8 +5889,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 12000.0,
-        "actualCollectedAt": 1797235663021
+        "views": 17000.0,
+        "actualCollectedAt": 1797409334020
       },
       "postUrl": "https://www.instagram.com/reel/DgzUqSHvfBD/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=yo0junng_20261211_jehyeon",
@@ -6030,8 +6030,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 3191.0,
-        "actualCollectedAt": 1797235610989
+        "views": 3423.0,
+        "actualCollectedAt": 1797409281250
       },
       "postUrl": "https://www.instagram.com/reel/DgzchoPMRSr/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=minddyaa_20261211_hyenapick",
@@ -6575,8 +6575,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 1681.0,
-        "actualCollectedAt": 1797235637048
+        "views": 8708.0,
+        "actualCollectedAt": 1797409307438
       },
       "postUrl": "https://www.instagram.com/reel/DgwtJBgTOmi/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=oik_20261210_foven",
@@ -8113,6 +8113,111 @@
       "postUrl": "https://www.instagram.com/reel/Dg9qEggBsd8/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=hyeanll_20261215_hyenapick",
       "scheduleLog": []
+    },
+    {
+      "name": "희은",
+      "track": "26FW",
+      "campaign": "",
+      "account": "x.eun319",
+      "product": "풀문 키높이 퍼안감 방한 부츠 핑크 250",
+      "content": "풀문 부츠 착화 · 핑크 키높이 +7cm",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "2026-11-30",
+      "postDate": "2026-12-15",
+      "deliveredDate": "2026-12-04",
+      "detail": "12/15 게시 확인 · 할인코드 xeun2610",
+      "schedule": "12/15 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "10만 (PA·자동DM·공동작업자 포함)",
+      "productCost": 12160.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-16T22:14:18+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-17T22:14:18+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-22T22:14:18+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-29T22:14:18+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/Dg-HGoqtmAl/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=xeun319_20261215_jehyeon",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -9620,5 +9725,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-16T08:21:39.601508+00:00"
+  "syncedAt": "2026-12-16T08:23:22.763825+00:00"
 }
