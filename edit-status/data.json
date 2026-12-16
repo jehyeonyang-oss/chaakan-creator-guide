@@ -6857,13 +6857,13 @@
       "sentDate": "2026-12-10",
       "postDate": "2026-12-14",
       "deliveredDate": "",
-      "detail": "12/14 16:59 게시 확인 · 코드 rapjangseo2610 · PA 광고 생성(세트 OFF, 반응 보고 ON) · 원고료 미확인",
+      "detail": "12/14 16:59 게시 확인 · 코드 rapjangseo2610 · PA 광고 생성(세트 OFF, 반응 보고 ON) · 원고료 60만 원",
       "schedule": "12/14 게시 완료",
       "scheduleType": "완료",
       "next": "48시간·1주·2주 성과 추적",
       "guideUrl": "",
       "expires": "",
-      "fee": "미확인",
+      "fee": "60만",
       "productCost": 12160.0,
       "engagement": [
         {
@@ -7133,16 +7133,18 @@
           "dueAt": "2026-12-16T15:16:46+09:00",
           "actualCollectedAt": 1797405366371,
           "viewsCollectedAt": 1797405340099,
-          "state": "captured",
+          "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": 3560,
           "viewsStatus": null,
-          "missingMetrics": [],
+          "missingMetrics": [
+            "saves"
+          ],
           "views": 10000,
           "likes": 145,
           "comments": 45,
           "shares": 40,
-          "saves": 107
+          "saves": null
         },
         {
           "slot": "48h",
@@ -9597,5 +9599,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-16T07:46:46.020265+00:00"
+  "syncedAt": "2026-12-16T07:56:39.556923+00:00"
 }
