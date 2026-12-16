@@ -8225,13 +8225,13 @@
         },
         "14d": null,
         "latest": {
-          "views": 999,
+          "views": 1002,
           "likes": 36,
           "comments": 2,
           "shares": 2,
           "saves": 2,
-          "at": 1797312677965,
-          "viewsAt": 1797312702969,
+          "at": 1797391349809,
+          "viewsAt": 1797391375623,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -8248,8 +8248,8 @@
       "managementEvidence": "서울링크 진행 기록 + chaakan_mkt 협업 DM 대조",
       "tracking": {
         "state": "captured",
-        "lastSuccessAt": 1797312677965,
-        "lastAttemptAt": 1797312650091,
+        "lastSuccessAt": 1797391349809,
+        "lastAttemptAt": 1797391320404,
         "dateUnverified": false,
         "errorType": null
       },
@@ -8727,7 +8727,7 @@
           "comments": 15,
           "shares": 20,
           "saves": 36,
-          "at": 1797265230968,
+          "at": 1797391230658,
           "viewsAt": 1794469194615,
           "metricStatus": {},
           "viewsStatus": null
@@ -8744,11 +8744,11 @@
       "feeEvidence": "10/26 인스타 DM 수락 원문 · 서울링크 전달 기록",
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
-        "state": "error",
-        "lastSuccessAt": 1797265230968,
+        "state": "partial",
+        "lastSuccessAt": 1797391230658,
         "lastAttemptAt": 1797391201860,
         "dateUnverified": true,
-        "errorType": "RuntimeError"
+        "errorType": null
       },
       "missingSlots": {}
     },
@@ -9571,10 +9571,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797391201141,
-    "finishedAt": 1797387759825,
-    "lastRun": "running",
+    "finishedAt": 1797391389313,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-16T03:21:41.384567+00:00"
+  "syncedAt": "2026-12-16T03:23:15.456337+00:00"
 }
