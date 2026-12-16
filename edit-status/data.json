@@ -2519,8 +2519,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 28930.0,
-        "actualCollectedAt": 1797321906590
+        "views": 29047.0,
+        "actualCollectedAt": 1797408716422
       },
       "postUrl": "https://www.youtube.com/watch?v=VDMkpUBpl50",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=pkANQHPaAUggOeAD3Bp7",
@@ -6761,18 +6761,18 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-12-16T16:57:41+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
+          "actualCollectedAt": 1797408696218,
+          "viewsCollectedAt": 1797408725494,
+          "state": "captured",
           "isLate": false,
-          "collectionDelaySeconds": null,
+          "collectionDelaySeconds": 835,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 11000,
+          "likes": 40,
+          "comments": 33,
+          "shares": 18,
+          "saves": 52
         },
         {
           "slot": "1week",
@@ -6812,19 +6812,19 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797322521994,
-          "viewsCollectedAt": 1797322545593,
+          "actualCollectedAt": 1797408696218,
+          "viewsCollectedAt": 1797408725494,
           "metricStatus": {},
           "state": "captured",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": 10000,
-          "likes": 39,
-          "comments": 32,
-          "shares": 17,
-          "saves": 45
+          "views": 11000,
+          "likes": 40,
+          "comments": 33,
+          "shares": 18,
+          "saves": 52
         }
       ],
       "sales": {},
@@ -7773,7 +7773,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 16000.0,
+        "actualCollectedAt": 1797408745010
+      },
       "postUrl": "https://www.instagram.com/reel/Dg9qdv7hw3z/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=gainnee_20261215_hyenapick",
       "scheduleLog": []
@@ -9599,5 +9602,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-16T07:56:39.556923+00:00"
+  "syncedAt": "2026-12-16T08:13:01.999745+00:00"
 }
