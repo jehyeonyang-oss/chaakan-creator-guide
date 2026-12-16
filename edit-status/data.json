@@ -7754,6 +7754,111 @@
       "postUrl": "https://www.instagram.com/reel/Dg9qdv7hw3z/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=gainnee_20261215_hyenapick",
       "scheduleLog": []
+    },
+    {
+      "name": "Eunn은 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "sun._.726n",
+      "product": "포븐 퍼안감 밴딩 어그 슬리퍼",
+      "content": "포븐 슬리퍼 코디",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "",
+      "postDate": "2026-12-15",
+      "deliveredDate": "",
+      "detail": "12/15 게시 확인 · 할인코드 sun726n2610 · 원고료 cp1 스레드 확인 필요",
+      "schedule": "12/15 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "미확인",
+      "productCost": 14952.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-16T21:17:34+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-17T21:17:34+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-22T21:17:34+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2026-12-29T21:17:34+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/Dg-ADDmT-CH/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=sun726n_20261215_hyenapick",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -9261,5 +9366,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-16T02:22:41.540656+00:00"
+  "syncedAt": "2026-12-16T02:59:47.712981+00:00"
 }
