@@ -6914,18 +6914,18 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-12-16T16:59:00+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
-          "isLate": false,
-          "collectionDelaySeconds": null,
+          "actualCollectedAt": 1797412523995,
+          "viewsCollectedAt": 1797412549223,
+          "state": "captured",
+          "isLate": true,
+          "collectionDelaySeconds": 4583,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 10000,
+          "likes": 24,
+          "comments": 118,
+          "shares": 6,
+          "saves": 22
         },
         {
           "slot": "1week",
@@ -6965,21 +6965,19 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797322520240,
-          "viewsCollectedAt": null,
+          "actualCollectedAt": 1797412523995,
+          "viewsCollectedAt": 1797412549223,
           "metricStatus": {},
-          "state": "partial",
+          "state": "captured",
           "isLate": false,
           "collectionDelaySeconds": null,
-          "viewsStatus": "reference_missing",
-          "missingMetrics": [
-            "views"
-          ],
-          "views": null,
-          "likes": 22,
-          "comments": 100,
-          "shares": 4,
-          "saves": 17
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": 10000,
+          "likes": 24,
+          "comments": 118,
+          "shares": 6,
+          "saves": 22
         }
       ],
       "sales": {
@@ -7674,18 +7672,18 @@
           "slot": "24h",
           "label": "24시간",
           "dueAt": "2026-12-16T17:46:25+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
+          "actualCollectedAt": 1797412522726,
+          "viewsCollectedAt": 1797412546934,
+          "state": "captured",
           "isLate": false,
-          "collectionDelaySeconds": null,
+          "collectionDelaySeconds": 1737,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 2113,
+          "likes": 25,
+          "comments": 12,
+          "shares": 4,
+          "saves": 14
         },
         {
           "slot": "48h",
@@ -7737,6 +7735,24 @@
           "comments": null,
           "shares": null,
           "saves": null
+        },
+        {
+          "slot": "latest",
+          "label": "최신 실측",
+          "dueAt": "",
+          "actualCollectedAt": 1797412522726,
+          "viewsCollectedAt": 1797412546934,
+          "metricStatus": {},
+          "state": "captured",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": 2113,
+          "likes": 25,
+          "comments": 12,
+          "shares": 4,
+          "saves": 14
         }
       ],
       "sales": {},
@@ -7779,18 +7795,18 @@
           "slot": "24h",
           "label": "24시간",
           "dueAt": "2026-12-16T18:05:04+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
+          "actualCollectedAt": 1797412521231,
+          "viewsCollectedAt": 1797412545887,
+          "state": "captured",
           "isLate": false,
-          "collectionDelaySeconds": null,
+          "collectionDelaySeconds": 617,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 16000,
+          "likes": 271,
+          "comments": 9,
+          "shares": 53,
+          "saves": 81
         },
         {
           "slot": "48h",
@@ -7842,6 +7858,24 @@
           "comments": null,
           "shares": null,
           "saves": null
+        },
+        {
+          "slot": "latest",
+          "label": "최신 실측",
+          "dueAt": "",
+          "actualCollectedAt": 1797412521231,
+          "viewsCollectedAt": 1797412545887,
+          "metricStatus": {},
+          "state": "captured",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": 16000,
+          "likes": 271,
+          "comments": 9,
+          "shares": 53,
+          "saves": 81
         }
       ],
       "sales": {},
@@ -9797,5 +9831,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-16T08:51:24.227049+00:00"
+  "syncedAt": "2026-12-16T09:16:38.776534+00:00"
 }
