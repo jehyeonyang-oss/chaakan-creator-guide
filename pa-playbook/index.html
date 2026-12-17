@@ -14,7 +14,7 @@ h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:-.045em}h2{font-size:23px;lett
 header span,p,.muted{color:var(--sub);font-size:15px}
 nav{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--rule);display:flex;gap:28px}
 a{color:var(--blue);text-decoration:none}nav a{font-size:15px;font-weight:bold;padding:10px 0;color:var(--sub);border-bottom:3px solid transparent}
-nav a:hover,body:has(#compare:target) a[href="#compare"],body:has(#queue:target) a[href="#queue"],body:has(#results:target) a[href="#results"],body:has(#how:target) a[href="#how"],body:not(:has(section:target)) a[href="#rules"],body:has(#rules:target) a[href="#rules"]{color:var(--blue);border-color:var(--blue)}
+nav a:hover,body:has(#trend:target) a[href="#trend"],body:has(#compare:target) a[href="#compare"],body:has(#queue:target) a[href="#queue"],body:has(#results:target) a[href="#results"],body:has(#how:target) a[href="#how"],body:not(:has(section:target)) a[href="#rules"],body:has(#rules:target) a[href="#rules"]{color:var(--blue);border-color:var(--blue)}
 section{margin-top:35px}
 #rules{margin-top:21px}
 #rules h2{font-size:clamp(23px,3.1vw,33px);line-height:1.32;margin-bottom:10px}
@@ -34,7 +34,7 @@ input:focus-visible+label,summary:focus-visible,a:focus-visible{outline:3px soli
 #compare:has(#m1:checked) .v1,#compare:has(#m2:checked) .v2,#compare:has(#m3:checked) .v3{display:block}
 .view>p{font-size:14px;margin:10px 0;color:var(--ink)}
 .plot{margin:7px 0 12px;--gap:28px}
-.line{display:grid;grid-template-columns:70px 82px minmax(0,1fr) 81px;gap:var(--gap);align-items:center;min-height:37px;text-align:right}
+.line{display:grid;grid-template-columns:185px 64px minmax(0,1fr) 81px;gap:var(--gap);align-items:center;min-height:37px;text-align:right}
 .line strong,.axis span:first-child{text-align:left}
 .axis{color:var(--sub);font-size:14px;min-height:31px}
 .axis div{display:flex;justify-content:space-between;align-items:center}
@@ -53,7 +53,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{font-family:Arial;content:"+";color:var(--blue);font-size:18px;font-weight:500;line-height:1}
 details[open]>summary:after{content:"−"}
 details>p{margin-bottom:12px}
-.head,.entry summary{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr 18px;text-align:right;gap:9px;align-items:center}
+.head,.entry summary{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 18px;text-align:right;gap:9px;align-items:center}
 .head{font-size:14px;color:var(--sub);padding:10px 0;background:#f3f6fa;margin-top:12px}
 .head span:first-child,.entry strong{text-align:left;padding-left:9px} .entry summary:after{text-align:center}
 .entry summary{font-weight:400;font-size:15px;padding:11px 0}
@@ -90,253 +90,377 @@ header,main,nav{padding-inline:10px}.band strong,.band>b,.band span{font-size:12
 .line{grid-template-columns:38px 40px minmax(0,1fr) 47px;gap:9px;font-size:12px}
 .axis,.axis div span{font-size:11px}.head,.entry summary{font-size:12px}
 }
+
+.post{display:inline-block;font-family:Arial,sans-serif;letter-spacing:0;white-space:nowrap;font-weight:600;text-decoration:underline;text-decoration-color:#96b5ec;text-underline-offset:3px}
+.post:hover{color:#093680;text-decoration-color:currentColor}
+.post:after{content:' ↗';font-size:.78em}
+.target summary>span:nth-of-type(2){font-weight:bold;color:#066750}
+#trend{border-top:1px solid var(--rule);padding-top:19px;margin-top:22px}
+#trend .panel{display:none}
+#trend:has(#t1:checked) .one,#trend:has(#t2:checked) .two,#trend:has(#t3:checked) .three,#trend:has(#t4:checked) .four{display:block}
+.readout,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 25px;font-size:15px}
+.readout{margin:16px 0 8px}
+.legend{font-size:14px;color:var(--sub);gap:6px 20px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend span:before{content:'';display:inline-block}
+.legend .fitted:before{width:23px;border-top:2px solid var(--blue)}
+.legend .benchmark:before{width:23px;border-top:2px dashed #067059}
+.legend .early:before,.legend .late:before{width:9px;height:9px;background:var(--ink);border:2px solid var(--ink);border-radius:50%}
+.legend .late:before{background:#fff}
+.scatter{height:255px;position:relative;margin:17px 24px 33px 53px;border-left:1px solid var(--rule)}
+.gridline,.tick,.dot,.scatter svg{position:absolute}
+.gridline{width:100%;border-top:1px solid var(--rule);font-size:13px;color:var(--sub)}
+.gridline span{position:absolute;right:calc(100% + 9px);transform:translateY(-50%)}
+.goal{color:#006651;font-weight:bold;border-top:2px dashed #118369}
+.tick{top:calc(100% + 10px);transform:translateX(-50%);font-size:13px;color:var(--sub)}
+.scatter svg{width:100%;height:100%;pointer-events:none;overflow:hidden}
+.scatter line{stroke:var(--blue);stroke-width:2.5}
+.dot{transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.dot:before{content:'';width:10px;height:10px;background:var(--ink);border:2px solid #fff;border-radius:50%}
+.dot.mixed:before{background:#fff;border:2.5px solid var(--ink);width:8px;height:8px}
+.dot:hover,.dot:focus-visible{box-shadow:0 0 0 3px #84baff;z-index:1}
+.xlabel,.hovertext{text-align:center;font-size:14px}
+.hovertext{padding:7px;color:var(--ink);background:#f2f6fb;margin:8px 0 12px;border-radius:6px}
+#rules details{margin-top:12px;border-top:0}#rules summary{color:var(--blue);padding:6px 0;font-size:15px}
+@media(max-width:760px){
+.head,.entry summary{grid-template-columns:minmax(0,1fr) 13% 14% 14% 14% 17px}
+.head{font-size:13px}.entry summary{font-size:14px}
+}
+@media(max-width:640px){
+.line{grid-template-columns:minmax(0,1fr) 62px;gap:2px 16px;padding:6px 0}
+.line strong{grid-column:1;grid-row:1}
+.line>span{grid-row:1;grid-column:2}
+.line .track{grid-row:2;grid-column:1;height:17px}
+.line b{grid-row:2;grid-column:2}
+.line.axis{grid-template-columns:1fr 62px;min-height:0;gap:5px 16px}
+.line.axis>span:first-child{text-align:left;grid-column:1;grid-row:1}
+.line.axis>span:nth-child(2){grid-column:2;grid-row:1}
+.line.axis div{grid-column:1;grid-row:2}
+.line.axis div span:last-child{visibility:visible}
+.line.axis>span:last-child{grid-column:2;grid-row:2}
+.head,.entry summary{grid-template-columns:repeat(4,minmax(0,1fr)) 22px;gap:5px 2px;padding-inline:3px}
+.head span:first-child,.entry strong{grid-column:1/5;grid-row:1;padding:0}
+.head span:first-child{display:none}
+.head span:not(:first-child),.entry summary>span{grid-row:2;text-align:left}
+.entry summary:after{grid-column:5;grid-row:1/3;font-size:21px}
+.entry summary{font-size:14px}.entry summary span:last-of-type{font-size:13px}
+.head{padding-block:6px}
+.entry .post{padding:2px 0}
+#trend .controls label{font-size:13px;white-space:nowrap}
+.readout,.legend{font-size:13px;gap:5px 12px}
+.scatter{height:218px;margin-right:18px;margin-left:45px}
+.tick,.gridline{font-size:12px}
+.hovertext{font-size:13px}
+.dot{width:12px;height:12px}
+.dot:before{width:8px;height:8px;border:1px solid white}
+.dot.mixed:before{width:6px;height:6px;border:2px solid var(--ink)}
+}
+@media(max-width:374px){#trend .controls label{font-size:12px}.readout{gap:4px 7px;font-size:12px}}
+
+.leaders{display:flex;flex-wrap:wrap;gap:9px 24px;padding:0;list-style:none;margin:10px 0}
+.leaders li{margin:0;font-size:15px}
+.leaders li span{display:block;font-size:14px;color:var(--sub)}
+.leaders b{color:#066750}
+.plot.benchmark .track:before{content:'';position:absolute;height:100%;left:calc(2.5 * var(--step));border-left:2px dashed #067059;z-index:1}
+@media(max-width:640px){
+.leaders{display:grid;gap:6px}
+.leaders li{font-size:14px;display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;gap:6px}
+.leaders li span{font-size:13px;text-align:right}
+.leaders b{text-align:right}
+}
+@media(max-width:374px){.leaders li,.leaders li span{font-size:12px}}
 </style></head>
 <body>
-<header><h1>착한구두 파트너십 광고(PA)</h1><span>광고 집계 2026.12.17 10:37 기준</span></header>
-<nav aria-label="바로가기"><a href="#rules">판단 기준</a><a href="#compare">그래프</a><a href="#queue">대기 9</a><a href="#results">집행 21</a><a href="#how">절차</a></nav>
+<header><h1>착한구두 파트너십 광고(PA)</h1><span>광고 집계 2026.12.17 13:07 기준</span></header>
+<nav aria-label="바로가기"><a href="#rules">판단 기준</a><a href="#trend">경향</a><a href="#compare">비교</a><a href="#queue">대기 13</a><a href="#results">집행 21</a><a href="#how">절차</a></nav>
 <main>
 <section id="rules">
-<h2>공유·저장 141건 이상인 영상 5개 중<br>매출이 광고비 이상인 건 3개입니다</h2>
-<p>원고료까지 포함하면 5개 중 2개입니다. 24시간 반응만으로 수익을 예측하기는 어렵습니다.</p>
-<div class="bands"><div class="band loss"><strong>62건 이하</strong><b>집행 안 함</b><span>3건 중 <b>1건</b></span></div><div class="band edge"><strong>63~140건</strong><b>48시간에 재확인</b><span>비교 사례 없음</span></div><div class="band win"><strong>141건 이상</strong><b>집행 후보</b><span>5건 중 <b>3건</b></span></div></div>
-<p>구간별 수치는 집행한 영상 중 매출이 광고비 이상인 건수입니다. 공유나 저장이 숨겨져 있으면 보류합니다. 언박싱은 별도로 봅니다.</p>
+<h2>전체 21건 중 3건이<br>내부 기준 ROAS 250% 이상입니다</h2>
+<p>광고비 1만 원당 매출 2만 5천 원이 내부 기준입니다. 매출은 메타 광고 클릭 후 1일 이내 구매 기준입니다.</p>
+<details><summary>내부 기준 250%와 자동 정지 165%</summary>
+<p><b>250%는 내부 손익 판단 기준입니다.</b> 광고비 대비 매출(ROAS)은 매출 ÷ 광고비 × 100으로 계산합니다. 250%면 매출의 40%를 광고비로 쓴 셈입니다. 실제 손익은 원가·할인·수수료·배송비·원고료 등에 따라 달라집니다.</p>
+<p><b>165%는 자동 정지 조건 중 하나입니다.</b> 과거 원가율 31.5%에 수수료와 배송비를 추정해 정한 잠정값입니다. 현재는 보호 기간 이후 최근 3일 ROAS가 165% 미만이고 구매 없이 쓴 금액이 상품가를 넘었을 때 두 번 확인해 정지합니다.</p>
+<p>일 예산 3만 원에서 5만 원으로 올릴 때도 250%를 씁니다. 이때는 어제까지 이틀간 구매 3건 이상, 구매당 광고비 2만 2천 원 이하 등 다른 조건도 함께 봅니다.</p></details>
+<ul class="leaders"><li><a class="post" href="https://www.instagram.com/reel/DgkD5LYTyXw/" target="_blank" rel="noopener noreferrer" aria-label="@wonyj_j 인스타그램 게시물 열기">@wonyj_j</a> <b>324.7%</b><span>44시간 44분에 측정</span></li><li><a class="post" href="https://www.instagram.com/p/DgH3EikB4Zs/" target="_blank" rel="noopener noreferrer" aria-label="@minkko.ng 인스타그램 게시물 열기">@minkko.ng</a> <b>267.2%</b><span>언박싱 별도</span></li><li><a class="post" href="https://www.instagram.com/reel/DgZ_JxbI7M8/" target="_blank" rel="noopener noreferrer" aria-label="@jjukkumi_look 인스타그램 게시물 열기">@jjukkumi_look</a> <b>255.0%</b><span>24시간 합계 없음</span></li></ul>
+<div class="bands"><div class="band loss"><strong>62건 이하</strong><b>집행 안 함</b><span>3건 중 <b>0건</b></span></div><div class="band edge"><strong>63~140건</strong><b>48시간에 재확인</b><span>비교 사례 없음</span></div><div class="band win"><strong>141건 이상</strong><b>집행 후보</b><span>5건 중 <b>0건</b></span></div></div>
+<p>공개 후 24시간의 공유·저장 합계별로 <b>ROAS 250% 이상</b>인 건수를 표시했습니다. 집행 21건 중 제때 합계를 확인한 일반 영상은 8건입니다. 공유나 저장이 숨겨져 있으면 보류하고, 언박싱은 따로 봅니다.</p>
+</section>
+<section id="trend">
+<h2>반응이 많을수록 광고 효율도 높을까?</h2>
+<p>24시간 표본에서는 반응이 많은 영상의 광고 효율이 높은 편입니다. 48시간 표본에서는 뚜렷한 순위 관계가 보이지 않습니다.</p>
+<div class="controls" role="radiogroup" aria-label="경향 비교">
+<input name="trend" type="radio" id="t1" checked><label for="t1">24시간</label>
+<input name="trend" type="radio" id="t2"><label for="t2">광고 전만</label>
+<input name="trend" type="radio" id="t3"><label for="t3">48시간</label>
+<input name="trend" type="radio" id="t4"><label for="t4">팔로워</label>
+</div>
+<div class="legend"><span class="early">광고 전 측정</span><span class="late">광고 영향 가능</span><span class="fitted">추세선</span><span class="benchmark">내부 기준 250%</span></div>
+<div class="panel one"><div class="readout"><b>24시간 8건</b><span>순위상관 <b>+0.32</b></span><span>250% 이상 <b>0건</b></span></div><div class="scatter" role="group" aria-label="반응과 광고비 대비 매출 산점도"><div class="gridline " style="top:100.0%"><span>0%</span></div><div class="gridline " style="top:71.42857142857143%"><span>100%</span></div><div class="gridline " style="top:42.85714285714286%"><span>200%</span></div><div class="gridline goal" style="top:28.57142857142857%"><span>250%</span></div><div class="gridline " style="top:14.28571428571429%"><span>300%</span></div><span class="tick" style="left:4.436153244612769%">40</span><span class="tick" style="left:22.861123637025337%">100</span><span class="tick" style="left:45.178148053139125%">300</span><span class="tick" style="left:69.73618994176597%">1,000</span><span class="tick" style="left:92.17494379659057%">3,000</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="7.657620298876004" y1="88.14803013639715" x2="91.02641533777171" y2="50.58056960853281" vector-effect="non-scaling-stroke"/></svg><a class="dot " href="https://www.instagram.com/reel/DgzUqSHvfBD/" target="_blank" rel="noopener noreferrer" style="left:7.657620298876004%;top:70.06303251349348%" aria-label="@yo0junng · 47건 · 104.8% 게시물 열기" data-tip="@yo0junng · 47건 · 104.8%"></a><a class="dot mixed" href="https://www.instagram.com/reel/DgxFLGFyZxo/" target="_blank" rel="noopener noreferrer" style="left:8.079017236739238%;top:100.0%" aria-label="@jer._.y150 · 48건 · 0.0% 게시물 열기" data-tip="@jer._.y150 · 48건 · 0.0%"></a><a class="dot " href="https://www.instagram.com/reel/Dg4cHtKRfoE/" target="_blank" rel="noopener noreferrer" style="left:12.218011174815679%;top:100.0%" aria-label="@0sso0e · 59건 · 0.0% 게시물 열기" data-tip="@0sso0e · 59건 · 0.0%"></a><a class="dot " href="https://www.instagram.com/reel/DfYmFnWPEqg/" target="_blank" rel="noopener noreferrer" style="left:39.94480142749215%;top:32.95193943140787%" aria-label="@jo_hyeseo · 232건 · 234.7% 게시물 열기" data-tip="@jo_hyeseo · 232건 · 234.7%"></a><a class="dot " href="https://www.instagram.com/reel/DgXFB1tyZ8q/" target="_blank" rel="noopener noreferrer" style="left:40.11947793886138%;top:66.38525219917325%" aria-label="@hwian.log · 234건 · 117.7% 게시물 열기" data-tip="@hwian.log · 234건 · 117.7%"></a><a class="dot mixed" href="https://www.instagram.com/reel/Dg9nE0ZtNFn/" target="_blank" rel="noopener noreferrer" style="left:40.11947793886138%;top:100.0%" aria-label="@rosienyang_ · 234건 · 0.0% 게시물 열기" data-tip="@rosienyang_ · 234건 · 0.0%"></a><a class="dot mixed" href="https://www.instagram.com/reel/Dgr6xxvy4OR/" target="_blank" rel="noopener noreferrer" style="left:52.18034759044157%;top:81.07025964375461%" aria-label="@ye_instar_ · 423건 · 66.3% 게시물 열기" data-tip="@ye_instar_ · 423건 · 66.3%"></a><a class="dot mixed" href="https://www.instagram.com/reel/DfMrQ14SbIf/" target="_blank" rel="noopener noreferrer" style="left:91.02641533777171%;top:51.033725179499875%" aria-label="@dlghdtj · 2,836건 · 171.4% 게시물 열기" data-tip="@dlghdtj · 2,836건 · 171.4%"></a></div><p class="xlabel">공유 + 저장 합계 · 로그 눈금</p><p class="hovertext" aria-live="polite">점에 마우스를 올리면 수치가 보이고, 누르면 게시물이 열립니다.</p></div><div class="panel two"><div class="readout"><b>광고 시작 전 4건</b><span>순위상관 <b>+0.60</b></span><span>250% 이상 <b>0건</b></span></div><div class="scatter" role="group" aria-label="반응과 광고비 대비 매출 산점도"><div class="gridline " style="top:100.0%"><span>0%</span></div><div class="gridline " style="top:71.42857142857143%"><span>100%</span></div><div class="gridline " style="top:42.85714285714286%"><span>200%</span></div><div class="gridline goal" style="top:28.57142857142857%"><span>250%</span></div><div class="gridline " style="top:14.28571428571429%"><span>300%</span></div><span class="tick" style="left:4.436153244612769%">40</span><span class="tick" style="left:22.861123637025337%">100</span><span class="tick" style="left:45.178148053139125%">300</span><span class="tick" style="left:69.73618994176597%">1,000</span><span class="tick" style="left:92.17494379659057%">3,000</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="7.657620298876004" y1="86.13306212249019" x2="40.11947793886138" y2="50.94412620095268" vector-effect="non-scaling-stroke"/></svg><a class="dot " href="https://www.instagram.com/reel/DgzUqSHvfBD/" target="_blank" rel="noopener noreferrer" style="left:7.657620298876004%;top:70.06303251349348%" aria-label="@yo0junng · 47건 · 104.8% 게시물 열기" data-tip="@yo0junng · 47건 · 104.8%"></a><a class="dot " href="https://www.instagram.com/reel/Dg4cHtKRfoE/" target="_blank" rel="noopener noreferrer" style="left:12.218011174815679%;top:100.0%" aria-label="@0sso0e · 59건 · 0.0% 게시물 열기" data-tip="@0sso0e · 59건 · 0.0%"></a><a class="dot " href="https://www.instagram.com/reel/DfYmFnWPEqg/" target="_blank" rel="noopener noreferrer" style="left:39.94480142749215%;top:32.95193943140787%" aria-label="@jo_hyeseo · 232건 · 234.7% 게시물 열기" data-tip="@jo_hyeseo · 232건 · 234.7%"></a><a class="dot " href="https://www.instagram.com/reel/DgXFB1tyZ8q/" target="_blank" rel="noopener noreferrer" style="left:40.11947793886138%;top:66.38525219917325%" aria-label="@hwian.log · 234건 · 117.7% 게시물 열기" data-tip="@hwian.log · 234건 · 117.7%"></a></div><p class="xlabel">공유 + 저장 합계 · 로그 눈금</p><p class="hovertext" aria-live="polite">점에 마우스를 올리면 수치가 보이고, 누르면 게시물이 열립니다.</p></div><div class="panel three"><div class="readout"><b>48시간 6건</b><span>순위상관 <b>-0.03</b></span><span>250% 이상 <b>1건</b></span></div><div class="scatter" role="group" aria-label="반응과 광고비 대비 매출 산점도"><div class="gridline " style="top:100.0%"><span>0%</span></div><div class="gridline " style="top:71.42857142857143%"><span>100%</span></div><div class="gridline " style="top:42.85714285714286%"><span>200%</span></div><div class="gridline goal" style="top:28.57142857142857%"><span>250%</span></div><div class="gridline " style="top:14.28571428571429%"><span>300%</span></div><span class="tick" style="left:4.436153244612769%">40</span><span class="tick" style="left:22.861123637025337%">100</span><span class="tick" style="left:45.178148053139125%">300</span><span class="tick" style="left:69.73618994176597%">1,000</span><span class="tick" style="left:92.17494379659057%">3,000</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="13.21513709758353" y1="57.04641578969367" x2="95.10131559998457" y2="37.36844365934322" vector-effect="non-scaling-stroke"/></svg><a class="dot mixed" href="https://www.instagram.com/reel/Dg4cHtKRfoE/" target="_blank" rel="noopener noreferrer" style="left:13.21513709758353%;top:100.0%" aria-label="@0sso0e · 62건 · 0.0% 게시물 열기" data-tip="@0sso0e · 62건 · 0.0%"></a><a class="dot mixed" href="https://www.instagram.com/reel/DgkD5LYTyXw/" target="_blank" rel="noopener noreferrer" style="left:29.967570876209493%;top:7.237503574164883%" aria-label="@wonyj_j · 142건 · 324.7% 게시물 열기" data-tip="@wonyj_j · 142건 · 324.7%"></a><a class="dot mixed" href="https://www.instagram.com/reel/Dgo95z2vpaW/" target="_blank" rel="noopener noreferrer" style="left:53.07623155810032%;top:33.53347704966979%" aria-label="@the.norang · 442건 · 232.6% 게시물 열기" data-tip="@the.norang · 442건 · 232.6%"></a><a class="dot " href="https://www.instagram.com/reel/DfYmFnWPEqg/" target="_blank" rel="noopener noreferrer" style="left:63.479048875665065%;top:32.95193943140787%" aria-label="@jo_hyeseo · 736건 · 234.7% 게시물 열기" data-tip="@jo_hyeseo · 736건 · 234.7%"></a><a class="dot " href="https://www.instagram.com/reel/DfPAY7LPRIU/" target="_blank" rel="noopener noreferrer" style="left:66.63339159357166%;top:59.3234058242146%" aria-label="@skarndthf · 859건 · 142.4% 게시물 열기" data-tip="@skarndthf · 859건 · 142.4%"></a><a class="dot mixed" href="https://www.instagram.com/reel/DfMrQ14SbIf/" target="_blank" rel="noopener noreferrer" style="left:95.10131559998457%;top:51.033725179499875%" aria-label="@dlghdtj · 3,462건 · 171.4% 게시물 열기" data-tip="@dlghdtj · 3,462건 · 171.4%"></a></div><p class="xlabel">공유 + 저장 합계 · 로그 눈금</p><p class="hovertext" aria-live="polite">점에 마우스를 올리면 수치가 보이고, 누르면 게시물이 열립니다.</p></div><div class="panel four"><div class="readout"><b>팔로워 8건</b><span>순위상관 <b>-0.51</b></span><span>250% 이상 <b>0건</b></span></div><div class="scatter" role="group" aria-label="반응과 광고비 대비 매출 산점도"><div class="gridline " style="top:100.0%"><span>0%</span></div><div class="gridline " style="top:71.42857142857143%"><span>100%</span></div><div class="gridline " style="top:42.85714285714286%"><span>200%</span></div><div class="gridline goal" style="top:28.57142857142857%"><span>250%</span></div><div class="gridline " style="top:14.28571428571429%"><span>300%</span></div><span class="tick" style="left:2.151571924364095%">1,000</span><span class="tick" style="left:24.59642385366625%">3,000</span><span class="tick" style="left:49.20396711640454%">1만</span><span class="tick" style="left:71.66107560641557%">3만</span><span class="tick" style="left:96.272910788361%">10만</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="21.195026423188605" y1="63.24753735632511" x2="92.46389507191502" y2="92.4714021044826" vector-effect="non-scaling-stroke"/></svg><a class="dot " href="https://www.instagram.com/reel/DgXFB1tyZ8q/" target="_blank" rel="noopener noreferrer" style="left:21.195026423188605%;top:66.38525219917325%" aria-label="@hwian.log · 2,540명 · 117.7% 게시물 열기" data-tip="@hwian.log · 2,540명 · 117.7%"></a><a class="dot " href="https://www.instagram.com/reel/DgzUqSHvfBD/" target="_blank" rel="noopener noreferrer" style="left:26.438640306604956%;top:70.06303251349348%" aria-label="@yo0junng · 3,283명 · 104.8% 게시물 열기" data-tip="@yo0junng · 3,283명 · 104.8%"></a><a class="dot mixed" href="https://www.instagram.com/reel/DfMrQ14SbIf/" target="_blank" rel="noopener noreferrer" style="left:37.753752943596204%;top:51.033725179499875%" aria-label="@dlghdtj · 5,711명 · 171.4% 게시물 열기" data-tip="@dlghdtj · 5,711명 · 171.4%"></a><a class="dot " href="https://www.instagram.com/reel/Dg4cHtKRfoE/" target="_blank" rel="noopener noreferrer" style="left:39.88933341274105%;top:100.0%" aria-label="@0sso0e · 6,340명 · 0.0% 게시물 열기" data-tip="@0sso0e · 6,340명 · 0.0%"></a><a class="dot " href="https://www.instagram.com/reel/DfYmFnWPEqg/" target="_blank" rel="noopener noreferrer" style="left:51.15216741004817%;top:32.95193943140787%" aria-label="@jo_hyeseo · 11,000명 · 234.7% 게시물 열기" data-tip="@jo_hyeseo · 11,000명 · 234.7%"></a><a class="dot mixed" href="https://www.instagram.com/reel/Dg9nE0ZtNFn/" target="_blank" rel="noopener noreferrer" style="left:56.081744209238586%;top:100.0%" aria-label="@rosienyang_ · 14,000명 · 0.0% 게시물 열기" data-tip="@rosienyang_ · 14,000명 · 0.0%"></a><a class="dot mixed" href="https://www.instagram.com/reel/Dgr6xxvy4OR/" target="_blank" rel="noopener noreferrer" style="left:77.54186946608543%;top:81.07025964375461%" aria-label="@ye_instar_ · 40,000명 · 66.3% 게시물 열기" data-tip="@ye_instar_ · 40,000명 · 66.3%"></a><a class="dot mixed" href="https://www.instagram.com/reel/DgxFLGFyZxo/" target="_blank" rel="noopener noreferrer" style="left:92.46389507191502%;top:100.0%" aria-label="@jer._.y150 · 83,000명 · 0.0% 게시물 열기" data-tip="@jer._.y150 · 83,000명 · 0.0%"></a></div><p class="xlabel">팔로워 수 · 로그 눈금</p><p class="hovertext" aria-live="polite">점에 마우스를 올리면 수치가 보이고, 누르면 게시물이 열립니다.</p></div>
+<p class="note">세로축은 누적 ROAS입니다. ‘광고 전만’은 24시간 반응을 측정한 뒤에 광고비가 발생한 사례입니다. 표본이 작고 광고 기간이 달라 결과를 일반화하기 어렵습니다.</p>
+<details><summary>그래프 읽는 법</summary><p>오른쪽일수록 반응이나 팔로워가 많고 위로 갈수록 광고비 대비 매출이 높습니다. 점 하나는 게시물 한 건입니다. 빈 원은 반응 측정 전 또는 같은 시간대에 광고비가 발생한 사례입니다. 팔로워는 24시간 비교 대상의 계정별 최근 확인값입니다.</p><p>파란 선은 가로축 값에 1을 더해 로그로 변환한 뒤 매출 비율에 맞춘 직선입니다. 순위상관은 값의 크기 대신 순서로 계산하므로 일부 큰 값의 영향으로 추세선 방향과 다를 수 있습니다.</p></details>
 </section>
 <section id="compare">
 <h2>24시간 반응과 광고 성과 · 8건</h2>
-<p class="ex">공유·저장 합계는 <b>234건</b>으로 같아도 광고비 대비 매출은 로지냥 0.0%, 휘안 117.7%였습니다.</p>
+<p class="ex">공유·저장 합계는 <b>234건</b>으로 같아도 광고비 대비 매출은 <a class="post" href="https://www.instagram.com/reel/DgXFB1tyZ8q/" target="_blank" rel="noopener noreferrer" aria-label="@hwian.log 인스타그램 게시물 열기">@hwian.log</a> 117.7%, <a class="post" href="https://www.instagram.com/reel/Dg9nE0ZtNFn/" target="_blank" rel="noopener noreferrer" aria-label="@rosienyang_ 인스타그램 게시물 열기">@rosienyang_</a> 0.0%였습니다.</p>
+<p class="note">공유·저장 141건 이상 5건 중 광고비 이상의 매출은 3건, 원고료까지 포함한 비용 이상의 매출은 2건입니다. 내부 기준 250%를 충족한 건 0건입니다.</p>
+<p><b>계정명을 누르면 해당 게시물이 새 탭에서 열립니다.</b></p>
 <div class="controls" role="radiogroup" aria-label="비교 기준">
 <input name="mode" type="radio" id="m1" checked><label for="m1">광고비만</label>
 <input name="mode" type="radio" id="m2"><label for="m2">원고료 포함</label>
 <input name="mode" type="radio" id="m3"><label for="m3">팔로워 순</label>
 </div>
-<div class="view v1"><p>매출 ÷ 광고비 × 100</p><div class="plot" style="--step:33.33333333%"><div class="line axis"><span>이름</span><span>합계</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span></div><span>매출 비율</span></div><div class="line over"><strong>유정</strong><span>47</span>
-          <div class="track"><i style="width:36.0563407%"></i></div><b>108.2%</b></div><div class="line under"><strong>제르</strong><span>48</span>
-          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong>소영</strong><span>59</span>
-          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong>조혜서</strong><span>232</span>
-          <div class="track"><i style="width:78.2227373%"></i></div><b>234.7%</b></div><div class="line under"><strong>로지냥</strong><span>234</span>
-          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong>휘안</strong><span>234</span>
-          <div class="track"><i style="width:39.2172058%"></i></div><b>117.7%</b></div><div class="line under"><strong>예인</strong><span>423</span>
-          <div class="track"><i style="width:22.0846971%"></i></div><b>66.3%</b></div><div class="line over"><strong>홍서</strong><span>2,836</span>
-          <div class="track"><i style="width:57.1273206%"></i></div><b>171.4%</b></div></div></div> <div class="view v2"><p>매출 ÷ (광고비 + 원고료) × 100</p><div class="plot" style="--step:33.33333333%"><div class="line axis"><span>이름</span><span>합계</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span></div><span>매출 비율</span></div><div class="line under"><strong>유정</strong><span>47</span>
-          <div class="track"><i style="width:19.3712506%"></i></div><b>58.1%</b></div><div class="line under"><strong>제르</strong><span>48</span>
-          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong>소영</strong><span>59</span>
-          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong>조혜서</strong><span>232</span>
-          <div class="track"><i style="width:58.6657410%"></i></div><b>176.0%</b></div><div class="line under"><strong>로지냥</strong><span>234</span>
-          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong>휘안</strong><span>234</span>
-          <div class="track"><i style="width:22.0949287%"></i></div><b>66.3%</b></div><div class="line under"><strong>예인</strong><span>423</span>
-          <div class="track"><i style="width:10.3466023%"></i></div><b>31.0%</b></div><div class="line over"><strong>홍서</strong><span>2,836</span>
-          <div class="track"><i style="width:53.5626649%"></i></div><b>160.7%</b></div></div></div> <div class="view v3"><p>팔로워 수 순으로 본 매출 ÷ 광고비 × 100</p><div class="plot" style="--step:33.33333333%"><div class="line axis"><span>이름</span><span>팔로워</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span></div><span>매출 비율</span></div><div class="line over"><strong>휘안</strong><span>2,540</span>
-          <div class="track"><i style="width:39.2172058%"></i></div><b>117.7%</b></div><div class="line over"><strong>유정</strong><span>3,283</span>
-          <div class="track"><i style="width:36.0563407%"></i></div><b>108.2%</b></div><div class="line over"><strong>홍서</strong><span>5,711</span>
-          <div class="track"><i style="width:57.1273206%"></i></div><b>171.4%</b></div><div class="line under"><strong>소영</strong><span>6,340</span>
-          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong>조혜서</strong><span>11,000</span>
-          <div class="track"><i style="width:78.2227373%"></i></div><b>234.7%</b></div><div class="line under"><strong>로지냥</strong><span>14,000</span>
-          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong>예인</strong><span>40,000</span>
-          <div class="track"><i style="width:22.0846971%"></i></div><b>66.3%</b></div><div class="line under"><strong>제르</strong><span>83,000</span>
+<div class="view v1"><p>매출 ÷ 광고비 × 100</p><div class="plot benchmark" style="--step:33.33333333%"><div class="line axis"><span>계정</span><span>합계</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span></div><span>매출 비율</span></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DgzUqSHvfBD/" target="_blank" rel="noopener noreferrer" aria-label="@yo0junng 인스타그램 게시물 열기">@yo0junng</a></strong><span>47</span>
+          <div class="track"><i style="width:34.9264621%"></i></div><b>104.8%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/DgxFLGFyZxo/" target="_blank" rel="noopener noreferrer" aria-label="@jer._.y150 인스타그램 게시물 열기">@jer._.y150</a></strong><span>48</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/Dg4cHtKRfoE/" target="_blank" rel="noopener noreferrer" aria-label="@0sso0e 인스타그램 게시물 열기">@0sso0e</a></strong><span>59</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DfYmFnWPEqg/" target="_blank" rel="noopener noreferrer" aria-label="@jo_hyeseo 인스타그램 게시물 열기">@jo_hyeseo</a></strong><span>232</span>
+          <div class="track"><i style="width:78.2227373%"></i></div><b>234.7%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DgXFB1tyZ8q/" target="_blank" rel="noopener noreferrer" aria-label="@hwian.log 인스타그램 게시물 열기">@hwian.log</a></strong><span>234</span>
+          <div class="track"><i style="width:39.2172058%"></i></div><b>117.7%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/Dg9nE0ZtNFn/" target="_blank" rel="noopener noreferrer" aria-label="@rosienyang_ 인스타그램 게시물 열기">@rosienyang_</a></strong><span>234</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/Dgr6xxvy4OR/" target="_blank" rel="noopener noreferrer" aria-label="@ye_instar_ 인스타그램 게시물 열기">@ye_instar_</a></strong><span>423</span>
+          <div class="track"><i style="width:22.0846971%"></i></div><b>66.3%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DfMrQ14SbIf/" target="_blank" rel="noopener noreferrer" aria-label="@dlghdtj 인스타그램 게시물 열기">@dlghdtj</a></strong><span>2,836</span>
+          <div class="track"><i style="width:57.1273206%"></i></div><b>171.4%</b></div></div></div> <div class="view v2"><p>매출 ÷ (광고비 + 원고료) × 100</p><div class="plot " style="--step:33.33333333%"><div class="line axis"><span>계정</span><span>합계</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span></div><span>매출 비율</span></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/DgzUqSHvfBD/" target="_blank" rel="noopener noreferrer" aria-label="@yo0junng 인스타그램 게시물 열기">@yo0junng</a></strong><span>47</span>
+          <div class="track"><i style="width:19.0403271%"></i></div><b>57.1%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/DgxFLGFyZxo/" target="_blank" rel="noopener noreferrer" aria-label="@jer._.y150 인스타그램 게시물 열기">@jer._.y150</a></strong><span>48</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/Dg4cHtKRfoE/" target="_blank" rel="noopener noreferrer" aria-label="@0sso0e 인스타그램 게시물 열기">@0sso0e</a></strong><span>59</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DfYmFnWPEqg/" target="_blank" rel="noopener noreferrer" aria-label="@jo_hyeseo 인스타그램 게시물 열기">@jo_hyeseo</a></strong><span>232</span>
+          <div class="track"><i style="width:58.6657410%"></i></div><b>176.0%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/DgXFB1tyZ8q/" target="_blank" rel="noopener noreferrer" aria-label="@hwian.log 인스타그램 게시물 열기">@hwian.log</a></strong><span>234</span>
+          <div class="track"><i style="width:22.0949287%"></i></div><b>66.3%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/Dg9nE0ZtNFn/" target="_blank" rel="noopener noreferrer" aria-label="@rosienyang_ 인스타그램 게시물 열기">@rosienyang_</a></strong><span>234</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/Dgr6xxvy4OR/" target="_blank" rel="noopener noreferrer" aria-label="@ye_instar_ 인스타그램 게시물 열기">@ye_instar_</a></strong><span>423</span>
+          <div class="track"><i style="width:10.3466023%"></i></div><b>31.0%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DfMrQ14SbIf/" target="_blank" rel="noopener noreferrer" aria-label="@dlghdtj 인스타그램 게시물 열기">@dlghdtj</a></strong><span>2,836</span>
+          <div class="track"><i style="width:53.5626649%"></i></div><b>160.7%</b></div></div></div> <div class="view v3"><p>팔로워 수 순으로 본 매출 ÷ 광고비 × 100</p><div class="plot benchmark" style="--step:33.33333333%"><div class="line axis"><span>계정</span><span>팔로워</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span></div><span>매출 비율</span></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DgXFB1tyZ8q/" target="_blank" rel="noopener noreferrer" aria-label="@hwian.log 인스타그램 게시물 열기">@hwian.log</a></strong><span>2,540</span>
+          <div class="track"><i style="width:39.2172058%"></i></div><b>117.7%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DgzUqSHvfBD/" target="_blank" rel="noopener noreferrer" aria-label="@yo0junng 인스타그램 게시물 열기">@yo0junng</a></strong><span>3,283</span>
+          <div class="track"><i style="width:34.9264621%"></i></div><b>104.8%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DfMrQ14SbIf/" target="_blank" rel="noopener noreferrer" aria-label="@dlghdtj 인스타그램 게시물 열기">@dlghdtj</a></strong><span>5,711</span>
+          <div class="track"><i style="width:57.1273206%"></i></div><b>171.4%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/Dg4cHtKRfoE/" target="_blank" rel="noopener noreferrer" aria-label="@0sso0e 인스타그램 게시물 열기">@0sso0e</a></strong><span>6,340</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DfYmFnWPEqg/" target="_blank" rel="noopener noreferrer" aria-label="@jo_hyeseo 인스타그램 게시물 열기">@jo_hyeseo</a></strong><span>11,000</span>
+          <div class="track"><i style="width:78.2227373%"></i></div><b>234.7%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/Dg9nE0ZtNFn/" target="_blank" rel="noopener noreferrer" aria-label="@rosienyang_ 인스타그램 게시물 열기">@rosienyang_</a></strong><span>14,000</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/Dgr6xxvy4OR/" target="_blank" rel="noopener noreferrer" aria-label="@ye_instar_ 인스타그램 게시물 열기">@ye_instar_</a></strong><span>40,000</span>
+          <div class="track"><i style="width:22.0846971%"></i></div><b>66.3%</b></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/DgxFLGFyZxo/" target="_blank" rel="noopener noreferrer" aria-label="@jer._.y150 인스타그램 게시물 열기">@jer._.y150</a></strong><span>83,000</span>
           <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div></div></div>
-<p class="note"><b>세로선 100%</b>에서 매출과 선택한 비용이 같습니다. 제품 원가와 별도 활용료는 빠져 있어 실제 이익은 알 수 없습니다.</p>
-<p class="note">집행 21건 중 공개 후 24~25시간에 공유와 저장을 모두 확인한 일반 영상 8건만 비교했습니다. 홍서·예인·로지냥·제르의 반응에는 이미 시작한 광고의 영향이 섞였을 수 있습니다. 집행 기간도 서로 다릅니다.</p>
+<p class="note"><b>회색선 100%</b>에서 매출과 선택한 비용이 같습니다. 녹색 점선은 광고비만 기준으로 250%입니다. 제품 원가와 별도 활용료는 빠져 있어 실제 이익은 알 수 없습니다.</p>
+<p class="note">집행 21건 중 공개 후 24~25시간에 공유와 저장을 모두 확인한 일반 영상 8건만 비교했습니다. 광고가 먼저 시작됐거나 측정과 같은 시간대에 시작한 계정은 <a class="post" href="https://www.instagram.com/reel/DfMrQ14SbIf/" target="_blank" rel="noopener noreferrer" aria-label="@dlghdtj 인스타그램 게시물 열기">@dlghdtj</a>·<a class="post" href="https://www.instagram.com/reel/Dgr6xxvy4OR/" target="_blank" rel="noopener noreferrer" aria-label="@ye_instar_ 인스타그램 게시물 열기">@ye_instar_</a>·<a class="post" href="https://www.instagram.com/reel/Dg9nE0ZtNFn/" target="_blank" rel="noopener noreferrer" aria-label="@rosienyang_ 인스타그램 게시물 열기">@rosienyang_</a>·<a class="post" href="https://www.instagram.com/reel/DgxFLGFyZxo/" target="_blank" rel="noopener noreferrer" aria-label="@jer._.y150 인스타그램 게시물 열기">@jer._.y150</a>입니다. 집행 기간도 서로 다릅니다.</p>
 <details><summary>48시간 반응으로 다시 보기 · 6건</summary>
 <p>공개 후 48~49시간에 확인한 공유·저장 합계와 누적 광고비 대비 매출입니다. 24시간과 비교 대상이 달라집니다.</p>
-<div class="plot" style="--step:25.00000000%"><div class="line axis"><span>이름</span><span>합계</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span><span>400%</span></div><span>매출 비율</span></div><div class="line under"><strong>소영</strong><span>62</span>
-          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong>원</strong><span>142</span>
-          <div class="track"><i style="width:82.8805408%"></i></div><b>331.5%</b></div><div class="line over"><strong>연노랑</strong><span>442</span>
-          <div class="track"><i style="width:60.4587540%"></i></div><b>241.8%</b></div><div class="line over"><strong>조혜서</strong><span>736</span>
-          <div class="track"><i style="width:58.6670530%"></i></div><b>234.7%</b></div><div class="line over"><strong>스칸</strong><span>859</span>
-          <div class="track"><i style="width:35.5920199%"></i></div><b>142.4%</b></div><div class="line over"><strong>홍서</strong><span>3,462</span>
-          <div class="track"><i style="width:42.8454905%"></i></div><b>171.4%</b></div></div><p>홍서·소영·연노랑·원의 반응에는 이미 시작한 광고의 영향이 섞였을 수 있습니다.</p></details>
+<div class="plot benchmark" style="--step:25.00000000%"><div class="line axis"><span>계정</span><span>합계</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span><span>400%</span></div><span>매출 비율</span></div><div class="line under"><strong><a class="post" href="https://www.instagram.com/reel/Dg4cHtKRfoE/" target="_blank" rel="noopener noreferrer" aria-label="@0sso0e 인스타그램 게시물 열기">@0sso0e</a></strong><span>62</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DgkD5LYTyXw/" target="_blank" rel="noopener noreferrer" aria-label="@wonyj_j 인스타그램 게시물 열기">@wonyj_j</a></strong><span>142</span>
+          <div class="track"><i style="width:81.1671844%"></i></div><b>324.7%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/Dgo95z2vpaW/" target="_blank" rel="noopener noreferrer" aria-label="@the.norang 인스타그램 게시물 열기">@the.norang</a></strong><span>442</span>
+          <div class="track"><i style="width:58.1582076%"></i></div><b>232.6%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DfYmFnWPEqg/" target="_blank" rel="noopener noreferrer" aria-label="@jo_hyeseo 인스타그램 게시물 열기">@jo_hyeseo</a></strong><span>736</span>
+          <div class="track"><i style="width:58.6670530%"></i></div><b>234.7%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DfPAY7LPRIU/" target="_blank" rel="noopener noreferrer" aria-label="@skarndthf 인스타그램 게시물 열기">@skarndthf</a></strong><span>859</span>
+          <div class="track"><i style="width:35.5920199%"></i></div><b>142.4%</b></div><div class="line over"><strong><a class="post" href="https://www.instagram.com/reel/DfMrQ14SbIf/" target="_blank" rel="noopener noreferrer" aria-label="@dlghdtj 인스타그램 게시물 열기">@dlghdtj</a></strong><span>3,462</span>
+          <div class="track"><i style="width:42.8454905%"></i></div><b>171.4%</b></div></div><p>광고가 먼저 시작됐거나 측정과 같은 시간대에 시작한 계정은 <a class="post" href="https://www.instagram.com/reel/DfMrQ14SbIf/" target="_blank" rel="noopener noreferrer" aria-label="@dlghdtj 인스타그램 게시물 열기">@dlghdtj</a>·<a class="post" href="https://www.instagram.com/reel/Dg4cHtKRfoE/" target="_blank" rel="noopener noreferrer" aria-label="@0sso0e 인스타그램 게시물 열기">@0sso0e</a>·<a class="post" href="https://www.instagram.com/reel/Dgo95z2vpaW/" target="_blank" rel="noopener noreferrer" aria-label="@the.norang 인스타그램 게시물 열기">@the.norang</a>·<a class="post" href="https://www.instagram.com/reel/DgkD5LYTyXw/" target="_blank" rel="noopener noreferrer" aria-label="@wonyj_j 인스타그램 게시물 열기">@wonyj_j</a>입니다.</p></details>
 <details><summary>지표별 상관계수와 표본 수</summary>
 <p>반응이 클수록 매출 비율도 높은지 살펴봅니다. +1에 가까우면 같은 방향, −1에 가까우면 반대 방향입니다. 사례가 적어 예측에 쓰기 어렵습니다.</p>
-<table><thead><tr><th>지표</th><th>건수</th><th>비율<br>순위</th><th>비율<br>선형</th><th>매출<br>순위</th><th>광고비<br>순위</th></tr></thead><tbody><tr><th>24시간 합계</th><td>8</td><td>+0.32</td><td>+0.42</td><td>+0.32</td><td>+0.40</td></tr><tr><th>48시간 합계</th><td>6</td><td>-0.09</td><td>-0.03</td><td>+0.71</td><td>+0.89</td></tr><tr><th>공유</th><td>8</td><td>+0.44</td><td>+0.41</td><td>+0.44</td><td>+0.48</td></tr><tr><th>저장</th><td>8</td><td>+0.39</td><td>+0.43</td><td>+0.39</td><td>+0.52</td></tr><tr><th>반응당 고료</th><td>8</td><td>-0.49</td><td>-0.47</td><td>-0.49</td><td>-0.45</td></tr><tr><th>팔로워</th><td>8</td><td>-0.51</td><td>-0.45</td><td>-0.51</td><td>-0.21</td></tr><tr><th>합계 ÷ 팔로워</th><td>8</td><td>+0.78</td><td>+0.44</td><td>+0.78</td><td>+0.52</td></tr></tbody></table>
+<table><thead><tr><th>지표</th><th>건수</th><th>비율<br>순위</th><th>비율<br>선형</th><th>매출<br>순위</th><th>광고비<br>순위</th></tr></thead><tbody><tr><th>24시간 합계</th><td>8</td><td>+0.32</td><td>+0.42</td><td>+0.32</td><td>+0.40</td></tr><tr><th>48시간 합계</th><td>6</td><td>-0.03</td><td>-0.02</td><td>+0.71</td><td>+0.89</td></tr><tr><th>공유</th><td>8</td><td>+0.44</td><td>+0.41</td><td>+0.44</td><td>+0.48</td></tr><tr><th>저장</th><td>8</td><td>+0.39</td><td>+0.43</td><td>+0.39</td><td>+0.52</td></tr><tr><th>반응당 고료</th><td>8</td><td>-0.49</td><td>-0.47</td><td>-0.49</td><td>-0.45</td></tr><tr><th>팔로워</th><td>8</td><td>-0.51</td><td>-0.44</td><td>-0.51</td><td>-0.21</td></tr><tr><th>합계 ÷ 팔로워</th><td>8</td><td>+0.78</td><td>+0.44</td><td>+0.78</td><td>+0.52</td></tr></tbody></table>
 <p>비율은 매출 ÷ 광고비입니다. 순위는 스피어만, 선형은 피어슨 상관계수입니다. 48시간 합계 외에는 24시간 비교 대상을 사용했습니다. 팔로워는 계정별로 확인한 날짜가 다르고 만 단위 표시는 근삿값입니다.</p>
 </details>
 </section>
-<section id="queue"><h2>집행 전 · 9건</h2>
-<p><b>추가 확인</b>　가인 · 아름 · 자밤 · 혀니</p><p>공유와 저장은 24시간 기준입니다. 이름을 누르면 측정 시각과 다음 확인 시점을 볼 수 있습니다.</p>
-<div class="head"><span>이름</span><span>공유</span><span>저장</span><span>24h 합계</span><span>48h 합계</span></div><details class="entry"><summary><strong>가인</strong><span>53</span><span>81</span><span>134</span><span>—</span></summary>
-      <div class="info"><div><b>@gainn_ee</b> · 48시간에 다시 확인
+<section id="queue"><h2>집행 전 · 13건</h2>
+<p><b>추가 확인</b>　<a class="post" href="https://www.instagram.com/reel/Dg9qdv7hw3z/" target="_blank" rel="noopener noreferrer" aria-label="@gainn_ee 인스타그램 게시물 열기">@gainn_ee</a> · <a class="post" href="https://www.instagram.com/reel/Dg7kKyyS5TT/" target="_blank" rel="noopener noreferrer" aria-label="@_hyuniqlook 인스타그램 게시물 열기">@_hyuniqlook</a> · <a class="post" href="https://www.instagram.com/reel/Dg1hFS2xo4k/" target="_blank" rel="noopener noreferrer" aria-label="@manjzangi 인스타그램 게시물 열기">@manjzangi</a> · <a class="post" href="https://www.instagram.com/p/Dg9Woc7Ahfy/" target="_blank" rel="noopener noreferrer" aria-label="@roselee_aromi 인스타그램 게시물 열기">@roselee_aromi</a> · <a class="post" href="https://www.instagram.com/reel/DgrhqBhvuAR/" target="_blank" rel="noopener noreferrer" aria-label="@za.b.am 인스타그램 게시물 열기">@za.b.am</a></p><p>공유와 저장은 24시간 기준입니다. 계정명은 게시물을 열고, ＋는 세부 내역을 펼칩니다.</p>
+<div class="head"><span>계정</span><span>공유</span><span>저장</span><span>24h 합계</span><span>48h 합계</span></div><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg9qdv7hw3z/" target="_blank" rel="noopener noreferrer" aria-label="@gainn_ee 인스타그램 게시물 열기">@gainn_ee</a></strong><span>53</span><span>81</span><span>134</span><span>—</span></summary>
+      <div class="info"><div><b>48시간에 다시 확인</b>
         <p>24시간 기준 · 24시간 10분<br>공유 53 + 저장 81 · 합계 134</p>
         <p>48시간 기준 · 미측정<br>미측정</p></div>
       <div>미집행 · 원고료 <b>600,000원</b> · 반응당 4,478원<br>
         광고비 <b>0원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>유연</strong><span>17</span><span>45</span><span>62</span><span>70</span></summary>
-      <div class="info"><div><b>@yu.yeoon</b> · 집행 안 함 · 48시간 및 1주 후 재검토
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg6-E44zZ7P/" target="_blank" rel="noopener noreferrer" aria-label="@yu.yeoon 인스타그램 게시물 열기">@yu.yeoon</a></strong><span>17</span><span>45</span><span>62</span><span>70</span></summary>
+      <div class="info"><div><b>집행 안 함 · 48시간 및 1주 후 재검토</b>
         <p>24시간 기준 · 24시간 18분<br>공유 17 + 저장 45 · 합계 62</p>
         <p>48시간 기준 · 48시간 14분<br>공유 18 + 저장 52 · 합계 70</p></div>
       <div>미집행 · 원고료 <b>500,000원</b> · 반응당 8,065원<br>
         광고비 <b>0원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>유민현</strong><span>21</span><span>25</span><span>46</span><span>51</span></summary>
-      <div class="info"><div><b>@_0ik.kk</b> · 집행 안 함 · 48시간 및 1주 후 재검토
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DgwtJBgTOmi/" target="_blank" rel="noopener noreferrer" aria-label="@_0ik.kk 인스타그램 게시물 열기">@_0ik.kk</a></strong><span>21</span><span>25</span><span>46</span><span>51</span></summary>
+      <div class="info"><div><b>집행 안 함 · 48시간 및 1주 후 재검토</b>
         <p>24시간 기준 · 24시간 55분<br>공유 21 + 저장 25 · 합계 46</p>
         <p>48시간 기준 · 48시간 25분<br>공유 22 + 저장 29 · 합계 51</p></div>
       <div>미집행 · 원고료 <b>50,000원</b> · 반응당 1,087원<br>
         광고비 <b>0원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>해원</strong><span>11</span><span>32</span><span>43</span><span>—</span></summary>
-      <div class="info"><div><b>@h.aeone</b> · 집행 안 함 · 48시간 및 1주 후 재검토
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg9nOdtSLzp/" target="_blank" rel="noopener noreferrer" aria-label="@h.aeone 인스타그램 게시물 열기">@h.aeone</a></strong><span>11</span><span>32</span><span>43</span><span>—</span></summary>
+      <div class="info"><div><b>집행 안 함 · 48시간 및 1주 후 재검토</b>
         <p>24시간 기준 · 24시간 09분<br>공유 11 + 저장 32 · 합계 43</p>
         <p>48시간 기준 · 미측정<br>미측정</p></div>
       <div>미집행 · 원고료 <b>200,000원</b> · 반응당 4,651원<br>
         광고비 <b>0원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>랩장서</strong><span>4</span><span>17</span><span>21</span><span>—</span></summary>
-      <div class="info"><div><b>@rapjangseo</b> · 집행 안 함 · 48시간 및 1주 후 재검토
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg6-Of7z_Bp/" target="_blank" rel="noopener noreferrer" aria-label="@rapjangseo 인스타그램 게시물 열기">@rapjangseo</a></strong><span>4</span><span>17</span><span>21</span><span>—</span></summary>
+      <div class="info"><div><b>집행 안 함 · 48시간 및 1주 후 재검토</b>
         <p>24시간 기준 · 24시간 16분<br>공유 4 + 저장 17 · 합계 21</p>
         <p>48시간 기준 · 49시간 16분 · 비교 제외<br>공유 6 + 저장 22 · 합계 28</p></div>
       <div>미집행 · 원고료 <b>무가</b> · 반응당 0원<br>
         광고비 <b>0원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>연선</strong><span>4</span><span>14</span><span>18</span><span>—</span></summary>
-      <div class="info"><div><b>@ximximxeonxeon</b> · 집행 안 함 · 48시간 및 1주 후 재검토
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/p/Dg9oIalyORx/" target="_blank" rel="noopener noreferrer" aria-label="@ximximxeonxeon 인스타그램 게시물 열기">@ximximxeonxeon</a></strong><span>4</span><span>14</span><span>18</span><span>—</span></summary>
+      <div class="info"><div><b>집행 안 함 · 48시간 및 1주 후 재검토</b>
         <p>24시간 기준 · 24시간 29분<br>공유 4 + 저장 14 · 합계 18</p>
         <p>48시간 기준 · 미측정<br>미측정</p></div>
       <div>미집행 · 원고료 <b>40,000원</b> · 반응당 2,222원<br>
         광고비 <b>0원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>아름</strong><span>40</span><span>—</span><span>—</span><span>—</span></summary>
-      <div class="info"><div><b>@roselee_aromi</b> · 합계 미확인 · 2주차에 인사이트 확인
-        <p>24시간 기준 · 24시간 59분 · 비교 제외<br>공유 40 + 저장 — · 합계 —</p>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg93--hvnXk/" target="_blank" rel="noopener noreferrer" aria-label="@starh_yel 인스타그램 게시물 열기">@starh_yel</a></strong><span>68</span><span>24</span><span>지연</span><span>—</span></summary>
+      <div class="info"><div><b>시각 불일치</b>
+        <p>24시간 기준 · 37시간 29분 · 비교 제외<br>공유 68 + 저장 24 · 합계 92</p>
         <p>48시간 기준 · 미측정<br>미측정</p></div>
-      <div>광고 미연결 · 원고료 <b>700,000원</b> · 반응당 —<br>
+      <div>미집행 · 원고료 <b>300,000원</b> · 반응당 3,261원<br>
         광고비 <b>0원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>자밤</strong><span>—</span><span>5</span><span>—</span><span>—</span></summary>
-      <div class="info"><div><b>@za.b.am</b> · 합계 미확인 · 2주차에 인사이트 확인
-        <p>24시간 기준 · 24시간 05분 · 비교 제외<br>공유 — + 저장 5 · 합계 —</p>
-        <p>48시간 기준 · 48시간 50분 · 비교 제외<br>공유 — + 저장 5 · 합계 —</p></div>
-      <div>미집행 · 원고료 <b>100,000원</b> · 반응당 —<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg-ADDmT-CH/" target="_blank" rel="noopener noreferrer" aria-label="@sun._.726n 인스타그램 게시물 열기">@sun._.726n</a></strong><span>18</span><span>37</span><span>지연</span><span>—</span></summary>
+      <div class="info"><div><b>시각 불일치</b>
+        <p>24시간 기준 · 36시간 15분 · 비교 제외<br>공유 18 + 저장 37 · 합계 55</p>
+        <p>48시간 기준 · 미측정<br>미측정</p></div>
+      <div>미집행 · 원고료 <b>무가</b> · 반응당 0원<br>
         광고비 <b>0원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>혀니</strong><span>—</span><span>20</span><span>—</span><span>—</span></summary>
-      <div class="info"><div><b>@_hyuniqlook</b> · 합계 미확인 · 2주차에 인사이트 확인
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg7kKyyS5TT/" target="_blank" rel="noopener noreferrer" aria-label="@_hyuniqlook 인스타그램 게시물 열기">@_hyuniqlook</a></strong><span>—</span><span>20</span><span>—</span><span>—</span></summary>
+      <div class="info"><div><b>합계 미확인 · 2주차에 인사이트 확인</b>
         <p>24시간 기준 · 24시간 14분 · 비교 제외<br>공유 — + 저장 20 · 합계 —</p>
         <p>48시간 기준 · 59시간 02분 · 비교 제외<br>공유 — + 저장 21 · 합계 —</p></div>
       <div>미집행 · 원고료 <b>350,000원</b> · 반응당 —<br>
         광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg1hFS2xo4k/" target="_blank" rel="noopener noreferrer" aria-label="@manjzangi 인스타그램 게시물 열기">@manjzangi</a></strong><span>—</span><span>31</span><span>—</span><span>—</span></summary>
+      <div class="info"><div><b>합계 미확인 · 2주차에 인사이트 확인</b>
+        <p>24시간 기준 · 47시간 57분 · 비교 제외<br>공유 — + 저장 31 · 합계 —</p>
+        <p>48시간 기준 · 48시간 02분 · 비교 제외<br>확인 필요</p></div>
+      <div>미집행 · 원고료 <b>400,000원</b> · 반응당 —<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/p/Dg9Woc7Ahfy/" target="_blank" rel="noopener noreferrer" aria-label="@roselee_aromi 인스타그램 게시물 열기">@roselee_aromi</a></strong><span>40</span><span>—</span><span>—</span><span>—</span></summary>
+      <div class="info"><div><b>합계 미확인 · 2주차에 인사이트 확인</b>
+        <p>24시간 기준 · 24시간 59분 · 비교 제외<br>공유 40 + 저장 — · 합계 —</p>
+        <p>48시간 기준 · 미측정<br>미측정</p></div>
+      <div>미집행 · 원고료 <b>700,000원</b> · 반응당 —<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg-HGoqtmAl/" target="_blank" rel="noopener noreferrer" aria-label="@x.eun319 인스타그램 게시물 열기">@x.eun319</a></strong><span>—</span><span>—</span><span>—</span><span>—</span></summary>
+      <div class="info"><div><b>미측정</b>
+        <p>24시간 기준 · 35시간 21분 · 비교 제외<br>공유 — + 저장 — · 합계 —</p>
+        <p>48시간 기준 · 미측정<br>미측정</p></div>
+      <div>미집행 · 원고료 <b>100,000원</b> · 반응당 —<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DgrhqBhvuAR/" target="_blank" rel="noopener noreferrer" aria-label="@za.b.am 인스타그램 게시물 열기">@za.b.am</a></strong><span>—</span><span>5</span><span>—</span><span>—</span></summary>
+      <div class="info"><div><b>합계 미확인 · 2주차에 인사이트 확인</b>
+        <p>24시간 기준 · 24시간 05분 · 비교 제외<br>공유 — + 저장 5 · 합계 —</p>
+        <p>48시간 기준 · 48시간 50분 · 비교 제외<br>공유 — + 저장 5 · 합계 —</p></div>
+      <div>미집행 · 원고료 <b>100,000원</b> · 반응당 —<br>
+        광고비 <b>0원</b> · 구매 0건<br>
         매출 <b>0원</b><br>팔로워 —</div></div></details></section>
 <section id="results"><h2>집행 기록 · 21건</h2>
-<p>이름을 누르면 측정 시각과 광고비·구매·매출이 보입니다. 지연된 값은 24시간 합계에서 제외했습니다. ‘—’는 미확인 또는 계산 불가입니다.</p>
-<div class="head"><span>이름</span><span>24h 합계</span><span>광고비만</span><span>고료 포함</span><span>상태</span></div><details class="entry"><summary><strong>홍서</strong><span>2,836</span><span>171.4%</span><span>160.7%</span><span>정지</span></summary>
-      <div class="info"><div><b>@dlghdtj</b> · 141건 이상
-        <p>24시간 기준 · 24시간 03분<br>공유 1,308 + 저장 1,528 · 합계 2,836</p>
-        <p>48시간 기준 · 48시간 03분<br>공유 1,712 + 저장 1,750 · 합계 3,462</p></div>
-      <div>정지 · 원고료 <b>120,000원</b> · 반응당 42원<br>
-        광고비 <b>1,803,125원</b> · 구매 48건<br>
-        매출 <b>3,090,231원</b><br>팔로워 5,711명 (12/06)</div></div></details><details class="entry"><summary><strong>예인</strong><span>423</span><span>66.3%</span><span>31.0%</span><span>정지</span></summary>
-      <div class="info"><div><b>@ye_instar_</b> · 141건 이상
-        <p>24시간 기준 · 24시간 05분<br>공유 203 + 저장 220 · 합계 423</p>
-        <p>48시간 기준 · 49시간 10분 · 비교 제외<br>공유 203 + 저장 220 · 합계 423</p></div>
-      <div>정지 · 원고료 <b>200,000원</b> · 반응당 473원<br>
-        광고비 <b>176,291원</b> · 구매 1건<br>
-        매출 <b>116,800원</b><br>팔로워 40,000명 (12/15)</div></div></details><details class="entry"><summary><strong>로지냥</strong><span>234</span><span>0.0%</span><span>0.0%</span><span>집행 중</span></summary>
-      <div class="info"><div><b>@rosienyang_</b> · 141건 이상
-        <p>24시간 기준 · 24시간 12분<br>공유 79 + 저장 155 · 합계 234</p>
-        <p>48시간 기준 · 미측정<br>미측정</p></div>
-      <div>집행 중 · 원고료 <b>250,000원</b> · 반응당 1,068원<br>
-        광고비 <b>33,437원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 14,000명 (12/16)</div></div></details><details class="entry"><summary><strong>휘안</strong><span>234</span><span>117.7%</span><span>66.3%</span><span>정지</span></summary>
-      <div class="info"><div><b>@hwian.log</b> · 141건 이상
-        <p>24시간 기준 · 24시간 20분<br>공유 126 + 저장 108 · 합계 234</p>
-        <p>48시간 기준 · 91시간 40분 · 비교 제외<br>공유 160 + 저장 122 · 합계 282</p></div>
-      <div>정지 · 원고료 <b>100,000원</b> · 반응당 427원<br>
-        광고비 <b>129,042원</b> · 구매 2건<br>
-        매출 <b>151,820원</b><br>팔로워 2,540명 (12/14)</div></div></details><details class="entry"><summary><strong>조혜서</strong><span>232</span><span>234.7%</span><span>176.0%</span><span>정지</span></summary>
-      <div class="info"><div><b>@jo_hyeseo</b> · 141건 이상
+<p>광고비 대비 매출이 높은 순입니다. 계정명으로 게시물을 열고 ＋로 세부 내역을 확인하세요. 지연된 값은 24시간 합계에서 제외했습니다. ‘—’는 미확인 또는 계산 불가입니다.</p>
+<div class="head"><span>계정</span><span>24h 합계</span><span>광고비만</span><span>고료 포함</span><span>상태</span></div><details class="entry target"><summary><strong><a class="post" href="https://www.instagram.com/reel/DgkD5LYTyXw/" target="_blank" rel="noopener noreferrer" aria-label="@wonyj_j 인스타그램 게시물 열기">@wonyj_j</a></strong><span>지연</span><span>324.7%</span><span>250.3%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>시각 불일치</b>
+        <p>24시간 기준 · 44시간 44분 · 비교 제외<br>공유 45 + 저장 96 · 합계 141</p>
+        <p>48시간 기준 · 48시간 04분<br>공유 45 + 저장 97 · 합계 142</p></div>
+      <div>집행 중 · 원고료 <b>150,000원</b> · 반응당 1,064원<br>
+        광고비 <b>505,113원</b> · 구매 23건<br>
+        매출 <b>1,639,944원</b><br>팔로워 5,184명 (12/12)</div></div></details><details class="entry target"><summary><strong><a class="post" href="https://www.instagram.com/p/DgH3EikB4Zs/" target="_blank" rel="noopener noreferrer" aria-label="@minkko.ng 인스타그램 게시물 열기">@minkko.ng</a></strong><span>—</span><span>267.2%</span><span>215.9%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>언박싱 별도</b>
+        <p>24시간 기준 · 24시간 10분 · 비교 제외<br>공유 16 + 저장 — · 합계 —</p>
+        <p>48시간 기준 · 48시간 10분 · 비교 제외<br>공유 22 + 저장 — · 합계 —</p></div>
+      <div>집행 중 · 원고료 <b>400,000원</b> · 반응당 —<br>
+        광고비 <b>1,683,631원</b> · 구매 76건<br>
+        매출 <b>4,499,039원</b><br>팔로워 37,000명 (12/08)</div></div></details><details class="entry target"><summary><strong><a class="post" href="https://www.instagram.com/reel/DgZ_JxbI7M8/" target="_blank" rel="noopener noreferrer" aria-label="@jjukkumi_look 인스타그램 게시물 열기">@jjukkumi_look</a></strong><span>—</span><span>255.0%</span><span>180.2%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>미측정</b>
+        <p>24시간 기준 · 미측정<br>미측정</p>
+        <p>48시간 기준 · 64시간 34분 · 비교 제외<br>공유 24 + 저장 55 · 합계 79</p></div>
+      <div>집행 중 · 원고료 <b>150,000원</b> · 반응당 —<br>
+        광고비 <b>361,416원</b> · 구매 14건<br>
+        매출 <b>921,508원</b><br>팔로워 34,000명 (12/15)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DfYmFnWPEqg/" target="_blank" rel="noopener noreferrer" aria-label="@jo_hyeseo 인스타그램 게시물 열기">@jo_hyeseo</a></strong><span>232</span><span>234.7%</span><span>176.0%</span><span>정지</span></summary>
+      <div class="info"><div><b>141건 이상</b>
         <p>24시간 기준 · 24시간 03분<br>공유 78 + 저장 154 · 합계 232</p>
         <p>48시간 기준 · 48시간 08분<br>공유 375 + 저장 361 · 합계 736</p></div>
       <div>정지 · 원고료 <b>600,000원</b> · 반응당 2,586원<br>
         광고비 <b>1,799,839원</b> · 구매 64건<br>
-        매출 <b>4,223,650원</b><br>팔로워 11,000명 (11/23)</div></div></details><details class="entry"><summary><strong>소영</strong><span>59</span><span>0.0%</span><span>0.0%</span><span>세트 정지</span></summary>
-      <div class="info"><div><b>@0sso0e</b> · 62건 이하
-        <p>24시간 기준 · 24시간 03분<br>공유 51 + 저장 8 · 합계 59</p>
-        <p>48시간 기준 · 48시간 23분<br>공유 54 + 저장 8 · 합계 62</p></div>
-      <div>세트 정지 · 원고료 <b>300,000원</b> · 반응당 5,085원<br>
-        광고비 <b>53,615원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 6,340명 (12/15)</div></div></details><details class="entry"><summary><strong>제르</strong><span>48</span><span>0.0%</span><span>0.0%</span><span>정지</span></summary>
-      <div class="info"><div><b>@jer._.y150</b> · 62건 이하
-        <p>24시간 기준 · 24시간 03분<br>공유 15 + 저장 33 · 합계 48</p>
-        <p>48시간 기준 · 49시간 08분 · 비교 제외<br>공유 18 + 저장 37 · 합계 55</p></div>
-      <div>정지 · 원고료 <b>350,000원</b> · 반응당 7,292원<br>
-        광고비 <b>82,179원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 83,000명 (12/12)</div></div></details><details class="entry"><summary><strong>유정</strong><span>47</span><span>108.2%</span><span>58.1%</span><span>집행 중</span></summary>
-      <div class="info"><div><b>@yo0junng</b> · 62건 이하
-        <p>24시간 기준 · 24시간 24분<br>공유 21 + 저장 26 · 합계 47</p>
-        <p>48시간 기준 · 65시간 14분 · 비교 제외<br>공유 36 + 저장 29 · 합계 65</p></div>
-      <div>집행 중 · 원고료 <b>120,000원</b> · 반응당 2,553원<br>
-        광고비 <b>139,319원</b> · 구매 3건<br>
-        매출 <b>150,700원</b><br>팔로워 3,283명 (12/14)</div></div></details><details class="entry"><summary><strong>스칸</strong><span>지연</span><span>142.4%</span><span>135.0%</span><span>정지</span></summary>
-      <div class="info"><div><b>@skarndthf</b> · 시각 불일치
-        <p>24시간 기준 · 28시간 00분 · 비교 제외<br>공유 374 + 저장 322 · 합계 696</p>
-        <p>48시간 기준 · 48시간 05분<br>공유 471 + 저장 388 · 합계 859</p></div>
-      <div>정지 · 원고료 <b>150,000원</b> · 반응당 216원<br>
-        광고비 <b>2,767,711원</b> · 구매 54건<br>
-        매출 <b>3,940,337원</b><br>팔로워 1,612명 (11/16)</div></div></details><details class="entry"><summary><strong>연노랑</strong><span>지연</span><span>241.8%</span><span>241.8%</span><span>집행 중</span></summary>
-      <div class="info"><div><b>@the.norang</b> · 시각 불일치
+        매출 <b>4,223,650원</b><br>팔로워 11,000명 (11/23)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dgo95z2vpaW/" target="_blank" rel="noopener noreferrer" aria-label="@the.norang 인스타그램 게시물 열기">@the.norang</a></strong><span>지연</span><span>232.6%</span><span>232.6%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>시각 불일치</b>
         <p>24시간 기준 · 25시간 05분 · 비교 제외<br>공유 133 + 저장 245 · 합계 378</p>
         <p>48시간 기준 · 48시간 46분<br>공유 160 + 저장 282 · 합계 442</p></div>
       <div>집행 중 · 원고료 <b>무가</b> · 반응당 0원<br>
-        광고비 <b>200,674원</b> · 구매 7건<br>
-        매출 <b>485,300원</b><br>팔로워 3,938명 (12/14)</div></div></details><details class="entry"><summary><strong>주응</strong><span>지연</span><span>106.8%</span><span>74.6%</span><span>정지</span></summary>
-      <div class="info"><div><b>@woongyange</b> · 시각 불일치
-        <p>24시간 기준 · 26시간 42분 · 비교 제외<br>공유 97 + 저장 93 · 합계 190</p>
-        <p>48시간 기준 · 49시간 40분 · 비교 제외<br>공유 141 + 저장 100 · 합계 241</p></div>
-      <div>정지 · 원고료 <b>350,000원</b> · 반응당 1,842원<br>
-        광고비 <b>809,177원</b> · 구매 16건<br>
-        매출 <b>864,357원</b><br>팔로워 15,000명 (11/18)</div></div></details><details class="entry"><summary><strong>원</strong><span>지연</span><span>331.5%</span><span>254.4%</span><span>집행 중</span></summary>
-      <div class="info"><div><b>@wonyj_j</b> · 시각 불일치
-        <p>24시간 기준 · 44시간 44분 · 비교 제외<br>공유 45 + 저장 96 · 합계 141</p>
-        <p>48시간 기준 · 48시간 04분<br>공유 45 + 저장 97 · 합계 142</p></div>
-      <div>집행 중 · 원고료 <b>150,000원</b> · 반응당 1,064원<br>
-        광고비 <b>494,671원</b> · 구매 23건<br>
-        매출 <b>1,639,944원</b><br>팔로워 5,184명 (12/12)</div></div></details><details class="entry"><summary><strong>노이</strong><span>—</span><span>0.0%</span><span>0.0%</span><span>세트 정지</span></summary>
-      <div class="info"><div><b>@noeyuib</b> · 미측정
+        광고비 <b>208,612원</b> · 구매 7건<br>
+        매출 <b>485,300원</b><br>팔로워 3,938명 (12/14)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DgNAK0zy5ze/" target="_blank" rel="noopener noreferrer" aria-label="@2heeeeeedung 인스타그램 게시물 열기">@2heeeeeedung</a></strong><span>—</span><span>176.5%</span><span>92.9%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>미측정</b>
         <p>24시간 기준 · 미측정<br>미측정</p>
-        <p>48시간 기준 · 69시간 20분 · 비교 제외<br>공유 23 + 저장 36 · 합계 59</p></div>
-      <div>세트 정지 · 원고료 <b>200,000원</b> · 반응당 —<br>
-        광고비 <b>49,521원</b> · 구매 0건<br>
-        매출 <b>0원</b><br>팔로워 13,000명 (12/14)</div></div></details><details class="entry"><summary><strong>마주</strong><span>—</span><span>131.1%</span><span>104.1%</span><span>정지</span></summary>
-      <div class="info"><div><b>@mazoolook</b> · 미측정
-        <p>24시간 기준 · 미측정<br>미측정</p>
-        <p>48시간 기준 · 64시간 37분 · 비교 제외<br>공유 195 + 저장 319 · 합계 514</p></div>
-      <div>정지 · 원고료 <b>200,000원</b> · 반응당 —<br>
-        광고비 <b>771,861원</b> · 구매 15건<br>
-        매출 <b>1,011,835원</b><br>팔로워 8,468명 (12/06)</div></div></details><details class="entry"><summary><strong>민꽁</strong><span>—</span><span>269.5%</span><span>217.4%</span><span>집행 중</span></summary>
-      <div class="info"><div><b>@minkko.ng</b> · 언박싱 별도
-        <p>24시간 기준 · 24시간 10분 · 비교 제외<br>공유 16 + 저장 — · 합계 —</p>
-        <p>48시간 기준 · 48시간 10분 · 비교 제외<br>공유 22 + 저장 — · 합계 —</p></div>
-      <div>집행 중 · 원고료 <b>400,000원</b> · 반응당 —<br>
-        광고비 <b>1,669,445원</b> · 구매 76건<br>
-        매출 <b>4,499,039원</b><br>팔로워 37,000명 (12/08)</div></div></details><details class="entry"><summary><strong>야치</strong><span>—</span><span>168.2%</span><span>142.7%</span><span>정지</span></summary>
-      <div class="info"><div><b>@yachiichii</b> · 합계 미확인
+        <p>48시간 기준 · 116시간 44분 · 비교 제외<br>공유 — + 저장 120 · 합계 —</p></div>
+      <div>집행 중 · 원고료 <b>250,000원</b> · 반응당 —<br>
+        광고비 <b>277,690원</b> · 구매 9건<br>
+        매출 <b>490,100원</b><br>팔로워 7,768명 (12/10)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DfMrQ14SbIf/" target="_blank" rel="noopener noreferrer" aria-label="@dlghdtj 인스타그램 게시물 열기">@dlghdtj</a></strong><span>2,836</span><span>171.4%</span><span>160.7%</span><span>정지</span></summary>
+      <div class="info"><div><b>141건 이상</b>
+        <p>24시간 기준 · 24시간 03분<br>공유 1,308 + 저장 1,528 · 합계 2,836</p>
+        <p>48시간 기준 · 48시간 03분<br>공유 1,712 + 저장 1,750 · 합계 3,462</p></div>
+      <div>정지 · 원고료 <b>120,000원</b> · 반응당 42원<br>
+        광고비 <b>1,803,125원</b> · 구매 48건<br>
+        매출 <b>3,090,231원</b><br>팔로워 5,711명 (12/06)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/p/DgJq_aRTVzu/" target="_blank" rel="noopener noreferrer" aria-label="@yachiichii 인스타그램 게시물 열기">@yachiichii</a></strong><span>—</span><span>168.2%</span><span>142.7%</span><span>정지</span></summary>
+      <div class="info"><div><b>합계 미확인</b>
         <p>24시간 기준 · 24시간 17분 · 비교 제외<br>공유 214 + 저장 — · 합계 —</p>
         <p>48시간 기준 · 48시간 17분 · 비교 제외<br>공유 320 + 저장 — · 합계 —</p></div>
       <div>정지 · 원고료 <b>100,000원</b> · 반응당 —<br>
         광고비 <b>559,058원</b> · 구매 14건<br>
-        매출 <b>940,417원</b><br>팔로워 2,645명 (12/10)</div></div></details><details class="entry"><summary><strong>유요</strong><span>—</span><span>166.6%</span><span>123.5%</span><span>정지</span></summary>
-      <div class="info"><div><b>@u.yo0x</b> · 미측정
+        매출 <b>940,417원</b><br>팔로워 2,645명 (12/10)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DfHXE3Tz6hv/" target="_blank" rel="noopener noreferrer" aria-label="@u.yo0x 인스타그램 게시물 열기">@u.yo0x</a></strong><span>—</span><span>166.6%</span><span>123.5%</span><span>정지</span></summary>
+      <div class="info"><div><b>미측정</b>
         <p>24시간 기준 · 미측정<br>미측정</p>
         <p>48시간 기준 · 64시간 17분 · 비교 제외<br>공유 3,278 + 저장 3,970 · 합계 7,248</p></div>
       <div>정지 · 원고료 <b>700,000원</b> · 반응당 —<br>
         광고비 <b>2,004,837원</b> · 구매 47건<br>
-        매출 <b>3,340,820원</b><br>팔로워 27,000명 (11/15)</div></div></details><details class="entry"><summary><strong>윤선</strong><span>—</span><span>142.8%</span><span>94.7%</span><span>정지</span></summary>
-      <div class="info"><div><b>@ynseonn</b> · 합계 미확인
+        매출 <b>3,340,820원</b><br>팔로워 27,000명 (11/15)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dge6MtGPNEM/" target="_blank" rel="noopener noreferrer" aria-label="@ynseonn 인스타그램 게시물 열기">@ynseonn</a></strong><span>—</span><span>142.8%</span><span>94.7%</span><span>정지</span></summary>
+      <div class="info"><div><b>합계 미확인</b>
         <p>24시간 기준 · 25시간 10분 · 비교 제외<br>공유 — + 저장 22 · 합계 —</p>
         <p>48시간 기준 · 48시간 05분 · 비교 제외<br>공유 — + 저장 22 · 합계 —</p></div>
       <div>정지 · 원고료 <b>100,000원</b> · 반응당 —<br>
         광고비 <b>196,435원</b> · 구매 4건<br>
-        매출 <b>280,600원</b><br>팔로워 11,000명 (12/10)</div></div></details><details class="entry"><summary><strong>주다유</strong><span>—</span><span>44.6%</span><span>44.6%</span><span>집행 중</span></summary>
-      <div class="info"><div><b>@ju.dayuu_</b> · 합계 미확인
+        매출 <b>280,600원</b><br>팔로워 11,000명 (12/10)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DfPAY7LPRIU/" target="_blank" rel="noopener noreferrer" aria-label="@skarndthf 인스타그램 게시물 열기">@skarndthf</a></strong><span>지연</span><span>142.4%</span><span>135.0%</span><span>정지</span></summary>
+      <div class="info"><div><b>시각 불일치</b>
+        <p>24시간 기준 · 28시간 00분 · 비교 제외<br>공유 374 + 저장 322 · 합계 696</p>
+        <p>48시간 기준 · 48시간 05분<br>공유 471 + 저장 388 · 합계 859</p></div>
+      <div>정지 · 원고료 <b>150,000원</b> · 반응당 216원<br>
+        광고비 <b>2,767,711원</b> · 구매 54건<br>
+        매출 <b>3,940,337원</b><br>팔로워 1,612명 (11/16)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DfoiaXDRSSD/" target="_blank" rel="noopener noreferrer" aria-label="@mazoolook 인스타그램 게시물 열기">@mazoolook</a></strong><span>—</span><span>131.1%</span><span>104.1%</span><span>정지</span></summary>
+      <div class="info"><div><b>미측정</b>
+        <p>24시간 기준 · 미측정<br>미측정</p>
+        <p>48시간 기준 · 64시간 37분 · 비교 제외<br>공유 195 + 저장 319 · 합계 514</p></div>
+      <div>정지 · 원고료 <b>200,000원</b> · 반응당 —<br>
+        광고비 <b>771,861원</b> · 구매 15건<br>
+        매출 <b>1,011,835원</b><br>팔로워 8,468명 (12/06)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DgXFB1tyZ8q/" target="_blank" rel="noopener noreferrer" aria-label="@hwian.log 인스타그램 게시물 열기">@hwian.log</a></strong><span>234</span><span>117.7%</span><span>66.3%</span><span>정지</span></summary>
+      <div class="info"><div><b>141건 이상</b>
+        <p>24시간 기준 · 24시간 20분<br>공유 126 + 저장 108 · 합계 234</p>
+        <p>48시간 기준 · 91시간 40분 · 비교 제외<br>공유 160 + 저장 122 · 합계 282</p></div>
+      <div>정지 · 원고료 <b>100,000원</b> · 반응당 427원<br>
+        광고비 <b>129,042원</b> · 구매 2건<br>
+        매출 <b>151,820원</b><br>팔로워 2,540명 (12/14)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DfHepfrgwT5/" target="_blank" rel="noopener noreferrer" aria-label="@woongyange 인스타그램 게시물 열기">@woongyange</a></strong><span>지연</span><span>106.8%</span><span>74.6%</span><span>정지</span></summary>
+      <div class="info"><div><b>시각 불일치</b>
+        <p>24시간 기준 · 26시간 42분 · 비교 제외<br>공유 97 + 저장 93 · 합계 190</p>
+        <p>48시간 기준 · 49시간 40분 · 비교 제외<br>공유 141 + 저장 100 · 합계 241</p></div>
+      <div>정지 · 원고료 <b>350,000원</b> · 반응당 1,842원<br>
+        광고비 <b>809,177원</b> · 구매 16건<br>
+        매출 <b>864,357원</b><br>팔로워 15,000명 (11/18)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DgzUqSHvfBD/" target="_blank" rel="noopener noreferrer" aria-label="@yo0junng 인스타그램 게시물 열기">@yo0junng</a></strong><span>47</span><span>104.8%</span><span>57.1%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>62건 이하</b>
+        <p>24시간 기준 · 24시간 24분<br>공유 21 + 저장 26 · 합계 47</p>
+        <p>48시간 기준 · 65시간 14분 · 비교 제외<br>공유 36 + 저장 29 · 합계 65</p></div>
+      <div>집행 중 · 원고료 <b>120,000원</b> · 반응당 2,553원<br>
+        광고비 <b>143,826원</b> · 구매 3건<br>
+        매출 <b>150,700원</b><br>팔로워 3,283명 (12/14)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dgr6xxvy4OR/" target="_blank" rel="noopener noreferrer" aria-label="@ye_instar_ 인스타그램 게시물 열기">@ye_instar_</a></strong><span>423</span><span>66.3%</span><span>31.0%</span><span>정지</span></summary>
+      <div class="info"><div><b>141건 이상</b>
+        <p>24시간 기준 · 24시간 05분<br>공유 203 + 저장 220 · 합계 423</p>
+        <p>48시간 기준 · 49시간 10분 · 비교 제외<br>공유 203 + 저장 220 · 합계 423</p></div>
+      <div>정지 · 원고료 <b>200,000원</b> · 반응당 473원<br>
+        광고비 <b>176,291원</b> · 구매 1건<br>
+        매출 <b>116,800원</b><br>팔로워 40,000명 (12/15)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/p/Dg7U39oSHvE/" target="_blank" rel="noopener noreferrer" aria-label="@ju.dayuu_ 인스타그램 게시물 열기">@ju.dayuu_</a></strong><span>—</span><span>42.5%</span><span>42.5%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>합계 미확인</b>
         <p>24시간 기준 · 24시간 27분 · 비교 제외<br>공유 — + 저장 197 · 합계 —</p>
         <p>48시간 기준 · 61시간 15분 · 비교 제외<br>공유 — + 저장 323 · 합계 —</p></div>
       <div>집행 중 · 원고료 <b>무가</b> · 반응당 —<br>
-        광고비 <b>73,830원</b> · 구매 1건<br>
-        매출 <b>32,900원</b><br>팔로워 3,228명 (12/17)</div></div></details><details class="entry"><summary><strong>쭈꾸미</strong><span>—</span><span>242.5%</span><span>169.9%</span><span>집행 중</span></summary>
-      <div class="info"><div><b>@jjukkumi_look</b> · 미측정
+        광고비 <b>77,463원</b> · 구매 1건<br>
+        매출 <b>32,900원</b><br>팔로워 3,228명 (12/17)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg9nE0ZtNFn/" target="_blank" rel="noopener noreferrer" aria-label="@rosienyang_ 인스타그램 게시물 열기">@rosienyang_</a></strong><span>234</span><span>0.0%</span><span>0.0%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>141건 이상</b>
+        <p>24시간 기준 · 24시간 12분<br>공유 79 + 저장 155 · 합계 234</p>
+        <p>48시간 기준 · 미측정<br>미측정</p></div>
+      <div>집행 중 · 원고료 <b>250,000원</b> · 반응당 1,068원<br>
+        광고비 <b>37,908원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 14,000명 (12/16)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dg4cHtKRfoE/" target="_blank" rel="noopener noreferrer" aria-label="@0sso0e 인스타그램 게시물 열기">@0sso0e</a></strong><span>59</span><span>0.0%</span><span>0.0%</span><span>세트 정지</span></summary>
+      <div class="info"><div><b>62건 이하</b>
+        <p>24시간 기준 · 24시간 03분<br>공유 51 + 저장 8 · 합계 59</p>
+        <p>48시간 기준 · 48시간 23분<br>공유 54 + 저장 8 · 합계 62</p></div>
+      <div>세트 정지 · 원고료 <b>300,000원</b> · 반응당 5,085원<br>
+        광고비 <b>53,615원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 6,340명 (12/15)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/DgxFLGFyZxo/" target="_blank" rel="noopener noreferrer" aria-label="@jer._.y150 인스타그램 게시물 열기">@jer._.y150</a></strong><span>48</span><span>0.0%</span><span>0.0%</span><span>정지</span></summary>
+      <div class="info"><div><b>62건 이하</b>
+        <p>24시간 기준 · 24시간 03분<br>공유 15 + 저장 33 · 합계 48</p>
+        <p>48시간 기준 · 49시간 08분 · 비교 제외<br>공유 18 + 저장 37 · 합계 55</p></div>
+      <div>정지 · 원고료 <b>350,000원</b> · 반응당 7,292원<br>
+        광고비 <b>82,179원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 83,000명 (12/12)</div></div></details><details class="entry"><summary><strong><a class="post" href="https://www.instagram.com/reel/Dgzrb6zhjAL/" target="_blank" rel="noopener noreferrer" aria-label="@noeyuib 인스타그램 게시물 열기">@noeyuib</a></strong><span>—</span><span>0.0%</span><span>0.0%</span><span>세트 정지</span></summary>
+      <div class="info"><div><b>미측정</b>
         <p>24시간 기준 · 미측정<br>미측정</p>
-        <p>48시간 기준 · 64시간 34분 · 비교 제외<br>공유 24 + 저장 55 · 합계 79</p></div>
-      <div>집행 중 · 원고료 <b>150,000원</b> · 반응당 —<br>
-        광고비 <b>351,154원</b> · 구매 13건<br>
-        매출 <b>851,608원</b><br>팔로워 34,000명 (12/15)</div></div></details><details class="entry"><summary><strong>희듕</strong><span>—</span><span>178.4%</span><span>93.4%</span><span>집행 중</span></summary>
-      <div class="info"><div><b>@2heeeeeedung</b> · 미측정
-        <p>24시간 기준 · 미측정<br>미측정</p>
-        <p>48시간 기준 · 116시간 44분 · 비교 제외<br>공유 — + 저장 120 · 합계 —</p></div>
-      <div>집행 중 · 원고료 <b>250,000원</b> · 반응당 —<br>
-        광고비 <b>274,738원</b> · 구매 9건<br>
-        매출 <b>490,100원</b><br>팔로워 7,768명 (12/10)</div></div></details></section>
+        <p>48시간 기준 · 69시간 20분 · 비교 제외<br>공유 23 + 저장 36 · 합계 59</p></div>
+      <div>세트 정지 · 원고료 <b>200,000원</b> · 반응당 —<br>
+        광고비 <b>49,521원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 13,000명 (12/14)</div></div></details></section>
 <section id="how"><h2>광고 집행 절차</h2>
 <ol>
 <li><b>게시 확인과 등록</b>　릴스 탭에서 게시물을 확인하고 당일 추적을 등록합니다. 광고 코드를 받아도 공개 후 하루를 기다립니다. 파일럿은 전체 공개 시점부터 계산합니다.</li>
@@ -349,4 +473,14 @@ header,main,nav{padding-inline:10px}.band strong,.band>b,.band span{font-size:12
 <p>공개 시각부터 예정된 측정 시각까지 각각 24시간, 48시간을 두고 이후 1시간 이내의 기록만 비교합니다. 반응당 고료는 원고료를 24시간 측정란의 공유·저장 합계로 나눈 값입니다. 0원 매출과 광고 미집행을 구분합니다.</p>
 </details>
 </section><footer><a href="#rules">판단 기준으로 돌아가기 ↑</a></footer>
-</main></body></html>
+</main><script>
+document.querySelectorAll('.panel').forEach(panel=>{
+ const output=panel.querySelector('.hovertext');
+ if(!output)return;
+ const hint=output.textContent;
+ panel.querySelectorAll('.dot').forEach(dot=>{
+  for(const type of ['mouseenter','focus'])dot.addEventListener(type,()=>output.textContent=dot.dataset.tip);
+  for(const type of ['mouseleave','blur'])dot.addEventListener(type,()=>output.textContent=hint);
+ });
+});
+</script></body></html>
