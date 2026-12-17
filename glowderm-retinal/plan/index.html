@@ -19,8 +19,16 @@
 .allocation b:last-child{background:#ffe16d;color:#382b00}
 .tracks .actions{flex-shrink:0}.tracks p{max-width:48em}.tracks .actions a{min-width:126px}
 @media(max-width:760px){.tracks>div{flex-direction:column;align-items:stretch;gap:12px}.tracks .actions{width:100%}.tracks .actions a{min-width:0}.allocation b{font-size:15px}}
+#neck{margin:25px 0 36px;scroll-margin-top:85px}.neck-shortcut{margin-top:16px;width:fit-content}
+.neck-lead{background:#f1f6f2;border-radius:15px;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;overflow:hidden}
+.neck-lead>div{padding:29px}.neck-lead .neck-flag{font-size:14px;font-weight:700;color:#14665b}
+.neck-lead h3{margin:10px 0 16px;line-height:1.25;font-size:clamp(26px,3vw,36px)}
+.neck-lead h3+p{color:var(--ink);font-size:18px;font-weight:700}.neck-lead p+p,.neck-refs p{margin-top:10px}
+.neck-sketch{display:block;width:100%;height:auto;stroke:none;stroke-width:1}.neck-refs{margin-top:22px;padding:22px 0;border-block:1px solid var(--hair)}
+.neck-refs p{font-size:15px}.neck-refs .external{margin-top:14px}
+@media(max-width:740px){.neck-lead{grid-template-columns:1fr}.neck-lead>div{padding:20px}.neck-lead p{font-size:15px}.neck-lead h3+p{font-size:17px}.neck-sketch{max-height:238px}#neck .steps>div{grid-template-columns:64px 1fr}}
 </style>
-<script src="plan.js" defer></script>
+<script src="plan.js?v=neck1" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -136,6 +144,7 @@
   <div class="intro">
     <h2 id="seed-h">인스타 무가 시딩</h2>
     <p>20명에게 한 편씩 제안합니다. 레티날 단독 실사용 12명, 조합 정보 5명, 멜라크림 루틴 3명으로 나눠 어떤 영상이 저장과 공유로 이어지는지 봅니다.</p>
+    <a class="inline neck-shortcut" href="#neck">단독 실사용 추가안 · 목주름 관리템 보기</a>
   </div>
   <div class="spread">
     <div class="roster">
@@ -166,6 +175,43 @@
       <div><p><b>화장품 조합 정보 · 5명</b>“레티날과 뭐가 잘 맞을까?” 평소 쓰는 펩타이드 제품이나 보습크림 한 가지를 고릅니다. 성분표에서 매트릭실을 찾아보거나, 두 제형을 각각 보여주며 고른 이유를 설명합니다.</p><div class="actions"><a data-out="조합 정보" href="../shoot/reels/#pair">조합 가이드</a></div></div>
       <div><p><b>레티날·멜라크림 루틴 · 3명</b>“화장대에 크림이 두 개 남은 이유” 직접 써 본 두 제품을 서로 다른 장면에 담습니다. 레티날 사용감을 먼저 들려주고, 멜라크림은 실제로 쓰는 맥락에서 짧게 소개합니다.</p><div class="actions"><a data-out="멜라크림 루틴" href="../shoot/reels/#mela">루틴 가이드</a></div></div>
     </div>
+    <section id="neck" aria-labelledby="neck-title">
+      <div class="neck-lead">
+        <div><p class="neck-flag">단독 실사용 12명 중 선택 · 촬영 전 확인</p>
+          <h3 id="neck-title">넥크림을 찾게 된 순간<br>목주름 관리템 기획</h3>
+          <p>“목걸이 길이 보려고 찍은 옆모습인데, 목선부터 보이더라고요.”</p>
+          <p>본인이 겪은 일이라면 이 한마디로 시작합니다. 목걸이나 셔츠 깃처럼 평소 손이 가는 물건을 첫 장면에 두고, 저녁에 크림을 고르는 이유로 이어갑니다.</p>
+        </div><svg class="neck-sketch" viewBox="0 0 360 246" role="img" aria-label="거울 앞에서 목걸이 길이를 확인하는 첫 장면의 구도 예시" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f0ebe1"/><stop offset="1" stop-color="#d4e4dc"/></linearGradient><linearGradient id="skin" x1=".25" x2=".65" y2="1"><stop stop-color="#dfaf95"/><stop offset=".51" stop-color="#f2c7a9"/><stop offset="1" stop-color="#f8d6ba"/></linearGradient></defs>
+<path fill="url(#paper)" d="M0 0H360V246H0z"/><ellipse cx="141" cy="53" rx="191" ry="208" fill="#f8f2e5"/>
+<path d="M111 -15Q119 58 96 92Q80 113 94 136L244 119Q296 97 285 -6Z" fill="#3d302b"/>
+<path d="M140 12Q149 100 125 119C94 133 40 139 21 164L0 246H360L339 166C328 147 278 135 251 124Q223 109 238 8Z" fill="url(#skin)" stroke="#b17a68" stroke-width="1.5"/>
+<path d="M141 28L226 11Q214 63 142 88Z" fill="#d79e83" opacity=".67"/>
+<path d="M100 -10Q103 18 119 33Q131 46 163 48Q193 48 225 17Q241 19 245 -2" stroke="#945d51" stroke-width="1.4" fill="#f5c9ab"/>
+<path d="M252 -2C240 39 279 79 247 118C274 101 290 62 276 -2" fill="#47332b"/>
+<path d="M22 161L86 135Q130 223 238 246H0ZM292 138L341 160L360 246H198Q280 185 292 138" fill="#174b46"/>
+<path d="M113 124Q149 180 189 196Q230 176 261 128" fill="none" stroke="#997013" stroke-width="2"/><path d="M113 123Q149 179 189 195Q230 175 261 127" stroke="#fff1a8" stroke-width="1.5" fill="none"/>
+<path d="M135 164Q165 162 182 172M199 172Q212 163 240 162" stroke="#c88f78" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="189" cy="202" r="8" fill="#e4af39" stroke="#99661a" stroke-width="1.3"/><circle cx="187" cy="200" r="4" fill="#ffea90"/>
+<path d="M247 240Q224 223 207 218Q198 216 198 209Q201 205 209 207L229 211L201 200Q190 194 196 190Q198 187 203 189L249 202L225 188Q219 179 230 180Q273 193 283 207L309 247H246Z" fill="#f5c9ac" stroke="#b47e68" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M200 192l5 1 1 4-7-2z" fill="#fff1e4"/>
+<path d="M20 48V20H48M312 20H340V48M20 198V226H48M312 226H340V198" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
+      </div>
+      <dl class="steps">
+        <div><dt>0–3초</dt><dd><b>목걸이를 채우는 순간.</b> 거울 앞에서 펜던트 길이를 보는 옆모습을 담습니다. 고개를 과하게 숙이거나 목주름을 강조하지 않습니다.</dd></div>
+        <div><dt>3–8초</dt><dd><b>“넥크림 고를 때 뭐부터 보세요?”</b> 본인이 확인하는 사용 부위나 끈적임 같은 기준 한 가지를 이야기합니다.</dd></div>
+        <div><dt>8–18초</dt><dd><b>노란 크림을 손끝으로.</b> 튜브에서 한 번 쓰는 양을 덜고 실이 늘어나는 모습을 담습니다. 목 도포 장면은 글로우덤의 목 사용 안내가 확인된 뒤에만 추가합니다.</dd></div>
+        <div><dt>18–25초</dt><dd><b>직접 써 본 느낌으로 마무리.</b> 바른 뒤 남는 느낌을 들려주고 ‘글로우덤 레티날 크림’ 라벨을 보여줍니다. 기간을 붙인 전후 비교는 뺍니다.</dd></div>
+      </dl>
+      <p class="callout"><b>촬영 전 확인</b> ‘넥크림·목주름 관리템’은 검색 주제입니다. 목 사용 안내 확인 전에는 이 주제로 섭외·게시하지 않고 기존 단독 편으로 진행합니다. 목주름 개선 문구나 전후 사진은 해당 부위 시험 근거를 별도로 확인합니다.</p>
+      <div class="external"><a href="../shoot/reels/#neck">촬영안 미리보기</a><a href="../film/#direction">후속 편집 기준</a></div>
+      <div class="neck-refs">
+        <h4>셀리맥스는 어떤 제품을 목에 쓰라고 할까?</h4>
+        <p><b>레티날 샷 타이트닝 듀얼 크림</b> 미국 공식 사용법에 얼굴과 목이 함께 나옵니다. 한 제품을 저녁 루틴 속에서 소개하는 방식을 참고합니다.</p>
+        <p><b>레티날 샷 타이트닝 부스터</b> 공식 안내에는 얼굴과 관심 부위가 나옵니다. 목주름 광고를 보고 구입한 사용자의 후기는 구매 동기를 보여줍니다. 두 제품의 사용법과 효능은 구분합니다.</p>
+        <div class="external"><a href="https://celimax.us/products/the-vita-a-retinal-shot-tightening-dual-cream">듀얼 크림 사용법</a><a href="https://celimax.us/products/the-vita-a-retinal-shot-tightening-booster">부스터 사용법</a><a href="https://unpa.me/reviews/441810">목주름 고민 구매 후기</a><a href="https://www.facebook.com/ads/library/?id=1121721667375147">듀얼 크림 광고</a><a href="https://www.facebook.com/ads/library/?id=1563809121859243">부스터 광고</a></div>
+      </div>
+    </section>
     <div class="opening-plan">
       <h4>조합 정보형 5명 안에서 선택할 첫 3초</h4>
       <p>세 번째 참고 릴스는 랩핑 마스크와 스킨팩 위에 노란 크림을 보여줍니다. 글로우덤은 손등 위 색 변화와 세 단계 전환만 활용합니다.</p>
@@ -269,7 +315,7 @@
       <div><dt>근거 확인 · 6</dt><dd><span>레티날입문용</span> · <span>데일리 주름개선크림</span> · <span>이마주름크림</span> · <span>모공탄력크림</span> · <span>저자극 모공크림</span> · <span>고함량 순수 레티날</span></dd></div>
       <div><dt>이번엔 보류 · 7</dt><dd><span>낮에도 바르는 레티날</span> · <span>피부과화장품</span> · <span>검버섯크림</span> · <span>모공 리셋</span> · <span>볼륨샷</span> · <span>주름극복크림</span> · <span>눈가 팔자 집중케어</span></dd></div>
     </dl>
-    <p class="fine">‘눈밑지’는 검색 맥락에서만 참고합니다. ‘레티날입문용’은 광고에 배정하지 않습니다. 넥크림·목주름크림도 목 사용 근거가 확인될 때까지 보류합니다.</p>
+    <p class="fine">‘눈밑지’는 검색 맥락에서만 참고합니다. ‘레티날입문용’은 광고에 배정하지 않습니다. 넥크림·목주름 관리는 인스타 촬영 후보입니다. 목 사용 안내 확인 전에는 광고 집행을 보류합니다.</p>
   </section>
   <section class="block">
     <div class="subhead"><h3>두 편에 공통으로 쓰는 15초</h3><p>한 사람의 얼굴과 목소리를 이어 씁니다. 사진과 자막은 예시입니다.</p></div>

@@ -11,18 +11,25 @@ let dismiss;
 function selectSection(scroll) {
   clearTimeout(dismiss);
   statusMessage.textContent = '';
-  const current = nav.find(link => link.hash === location.hash) || nav[0];
+  const neck = location.hash === '#neck';
+  const current = nav.find(link => link.hash === (neck ? '#seeding' : location.hash)) || nav[0];
   nav.forEach(link => {
     if (link === current) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
   panels.forEach(panel => { panel.hidden = `#${panel.id}` !== current.hash; });
   document.title = `${pick(current.hash + ' h2').textContent} · 글로우덤 레티날 크림`;
-  if (scroll) window.scrollTo(0, 0);
+  if (neck) {
+    const focusNeck = () => { if (location.hash === '#neck') pick('#neck').scrollIntoView({block:'start'}); };
+    focusNeck();
+    document.fonts.ready.then(focusNeck);
+    if (document.readyState !== 'complete') window.addEventListener('load',focusNeck,{once:true});
+  } else if (scroll) window.scrollTo(0, 0);
   if (current.hash === '#ccfm') loadResults();
 }
 
 for (const link of document.querySelectorAll('main a')) {
+  if (link.getAttribute('href') === '#neck') continue;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.insertAdjacentHTML('beforeend', icon('open'));
