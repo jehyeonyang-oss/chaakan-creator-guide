@@ -2449,7 +2449,7 @@
           "dueAt": "",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "partial",
+          "state": "done",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": "historical_unavailable",
@@ -2466,7 +2466,7 @@
           "dueAt": "",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "partial",
+          "state": "done",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": "historical_unavailable",
@@ -3790,7 +3790,7 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-11-16T20:36:42+09:00",
-          "actualCollectedAt": null,
+          "actualCollectedAt": 1797470212248,
           "viewsCollectedAt": null,
           "state": "missed",
           "isLate": false,
@@ -3799,7 +3799,7 @@
           "missingMetrics": [],
           "views": null,
           "likes": null,
-          "comments": null,
+          "comments": 2,
           "shares": null,
           "saves": null
         },
@@ -6308,7 +6308,14 @@
           "saves": 21
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -6581,10 +6588,10 @@
       ],
       "sales": {
         "48h": {
-          "revenue": 0,
-          "purchases": 0,
-          "rev_utm": 0,
-          "rev_code": 0
+          "revenue": 35900,
+          "purchases": 1,
+          "rev_utm": null,
+          "rev_code": null
         }
       },
       "phoneTrackingReady": true,
@@ -7127,7 +7134,14 @@
           "saves": 323
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -7637,7 +7651,14 @@
           "saves": 48
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -9925,5 +9946,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-17T00:35:59.202899+00:00"
+  "syncedAt": "2026-12-17T01:19:55.979367+00:00"
 }
