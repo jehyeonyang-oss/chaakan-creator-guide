@@ -1,1 +1,5 @@
-{"attempted_at": "2026-12-17T18:44:22+09:00", "status": "collected"}
+{
+  "attempted_at": "2026-12-17T18:44:22+09:00",
+  "status": "collected",
+  "publish_status": "local_only"
+}
