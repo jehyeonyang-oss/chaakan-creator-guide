@@ -3790,7 +3790,7 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-11-16T20:36:42+09:00",
-          "actualCollectedAt": 1797470212248,
+          "actualCollectedAt": 1797496820609,
           "viewsCollectedAt": null,
           "state": "missed",
           "isLate": false,
@@ -7268,7 +7268,14 @@
           "saves": 114
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -7391,7 +7398,14 @@
           "saves": 155
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 126880,
+          "purchases": 4,
+          "rev_utm": 126880,
+          "rev_code": 63440
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -7521,7 +7535,14 @@
           "saves": 32
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -9951,5 +9972,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-17T08:20:03.682731+00:00"
+  "syncedAt": "2026-12-17T08:41:38.504395+00:00"
 }
