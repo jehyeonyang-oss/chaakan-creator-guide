@@ -15,19 +15,59 @@ const kst=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
 const sum=(rows,key)=>rows.length&&rows.every(r=>Number.isFinite(r[key]))?rows.reduce((s,r)=>s+r[key],0):null;
 const inside=(str,[s,e])=>str>=s&&str<=e;
 const rangeDays=([s,e])=>Math.round((Date.parse(e)-Date.parse(s))/86400000)+1;
+const attributed=(rows,key,spend)=>{
+ const events=key==='meta'?rows:rows.map(d=>d.by_window?.[key]||{});
+ const purchases=sum(events,'purchases'),revenue=sum(events,'revenue');
+ return {purchases,revenue,cart:sum(events,'cart'),checkout:sum(events,'checkout'),roas:div(revenue,spend),cpa:div(spend,purchases),computed:key==='meta'&&rows.some(x=>x.revenue_computed)};
+};
+const orders=v=>v==null?'—':num(v)+'건';
+const signed=(v,unit)=>v==null?'—':(v>0?'+':'')+num(v)+unit;
+const difference=(a,b,k)=>a[k]==null||b[k]==null?null:a[k]-b[k];
+function attribution(ads,r){
+ const {meta,'7d_click':seven,'1d_view':view,'1d_ev':ev}=r.attrib;
+ const card=(k,label,x)=>`<div data-window="${k}"><b>${label}</b><strong>${pct(x.roas)}</strong><span>구매 ${orders(x.purchases)} · ${won(x.revenue)}${x.computed?'*':''}</span><span>CPA ${won(x.cpa)}</span></div>`;
+ const diff=ads.flatMap(a=>a.daily.filter(d=>inside(d.date,period)).map(d=>({a,d,p:d.by_window?.['1d_click'],s:d.by_window?.['7d_click']})))
+   .filter(({d,p,s})=>[d,s].some(x=>['purchases','revenue'].some(k=>p?.[k]!=null&&x?.[k]!=null&&p[k]!==x[k])))
+   .sort((a,b)=>b.d.date.localeCompare(a.d.date));
+ const pair=x=>orders(x?.purchases)+' · '+won(x?.revenue)+(x?.revenue_computed?'*':'');
+ const line=x=>pair(x)+' · '+pct(x.roas);
+ const delta=x=>signed(difference(x,r,'purchases'),'건')+' / '+signed(difference(x,r,'revenue'),'원');
+ const details=diff.length?disclosure('attribution-details',`구매 수치가 달라진 날짜와 소재 · ${diff.length}건`,table(['노출일','소구 · 광고 ID 끝 6자리','계정','클릭 후 1일','Meta 기본','클릭 후 7일'],diff.map(({d,a,p,s})=>[md(d.date),esc(theme(a))+' · '+esc(a.id.slice(-6)),esc(a.label),pair(p),pair(d),pair(s)]),'기여 기간별 구매 차이')):'';
+ const warning=r.spend!=null&&(r.purchases==null||r.revenue==null)?blank('클릭 후 1일 자료가 일부 없어 해당 합계를 — 로 표시합니다.'):'';
+ $('attribution').innerHTML=`<div class="attribution-grid">${card('1d_click','클릭 후 1일 ROAS',r)}${card('meta','Meta 기본 ROAS',meta)}${card('7d_click','클릭 후 7일 ROAS',seven)}</div>
+ ${warning}<div class="attribution-meta">${r.spend!=null?`<div><b>클릭 후 1일 대비</b><span>Meta 기본 ${delta(meta)}</span><span>클릭 후 7일 ${delta(seven)}</span></div>`:''}
+ <div><span>조회 후 1일　${line(view)}</span><span>참여 조회 후 1일　${line(ev)}</span></div></div>
+ <p class="hint">클릭 후 7일에는 첫 1일이 포함됩니다. Meta 기본은 클릭 7일·조회 1일·참여 조회 1일을 반영합니다. 기준별 수치는 합산하지 않습니다.${meta.computed?' * Meta 기본 구매금액은 ROAS로 역산했습니다.':''}</p>${details}`;
+}
 const totals=(ads,period)=>{
  const rows=ads.flatMap(a=>a.daily.filter(d=>inside(d.date,period)));
  const r={};
- for(const k of ['spend','impressions','clicks','purchases','revenue','cart','checkout','lpv'])r[k]=rows.length?sum(rows,k):null;
+ for(const k of ['spend','impressions','clicks','lpv'])r[k]=rows.length?sum(rows,k):null;
+ const attrib=Object.fromEntries(['1d_click','7d_click','meta','1d_view','1d_ev'].map(key=>[key,attributed(rows,key,r.spend)]));
+ Object.assign(r,attrib['1d_click']);
  const videos=rows.filter(x=>x.vplay!=null||x.v3!=null);
  for(const k of ['vplay','v3','v25','v50','v75','v95','v100'])r[k]=sum(videos,k);
- return {...r,computed:rows.some(x=>x.revenue_computed),videoImp:sum(videos,'impressions'),ctr:div(r.clicks,r.impressions),cpm:div(r.spend==null?null:r.spend*1000,r.impressions),cpc:div(r.spend,r.clicks),cpa:div(r.spend,r.purchases),aov:div(r.revenue,r.purchases),roas:div(r.revenue,r.spend),cvr:div(r.purchases,r.clicks),atc:div(r.cart,r.lpv),hook:div(r.v3,sum(videos,'impressions')),arrival:div(r.lpv,r.clicks),pay:div(r.purchases,r.checkout)};
+ return {...r,attrib,videoImp:sum(videos,'impressions'),ctr:div(r.clicks,r.impressions),cpm:div(r.spend==null?null:r.spend*1000,r.impressions),cpc:div(r.spend,r.clicks),aov:div(r.revenue,r.purchases),cvr:div(r.purchases,r.clicks),atc:div(r.cart,r.lpv),hook:div(r.v3,sum(videos,'impressions')),arrival:div(r.lpv,r.clicks),pay:div(r.purchases,r.checkout)};
 };
 const acct=a=>({'984589474000645':'CCFM 1계정','1752054442892598':'CCFM 2계정'}[a.id]||a.label);
 const productName={'34':'레티날 크림','17':'기미크림','28':'팩클렌저'};
 const product=a=>/레티날/.test(a.name)?'34':/기미크림|멜라크림/.test(a.name)?'17':/클렌저/.test(a.name)?'28':productName[a.current_product_no]?String(a.current_product_no):'unknown';
 const theme=a=>a.name.split('_')[2]||a.name;
-const format=a=>a.name.startsWith('세로_')?'영상':a.name.startsWith('단일_')?'이미지':'기타';
+const format=a=>a.media_kind==='image'?'이미지':a.media_kind==='video'||a.daily.some(x=>x.vplay>0||x.v3>0)?'영상':'형식 미확인';
+const lengthGroup=a=>format(a)!=='영상'?format(a):!(a.duration_seconds>0)?'길이 미확인':a.duration_seconds<10?'10초 미만':'10초 이상';
+const adFormat=a=>format(a)+(format(a)==='영상'&&a.duration_seconds>0?' · '+a.duration_seconds.toFixed(1)+'초':'');
+function formats(ads){
+ const rows=ranked(ads,format,period),byTime=ranked(ads.filter(a=>format(a)==='영상'),lengthGroup,period);
+ const paid=x=>x.items.filter(a=>a.daily.some(d=>d.spend>0&&inside(d.date,period))).length;
+ const metrics=(x,sub=false)=>[`<span class="${sub?'subformat':'mainformat'}">${x.key}</span> <small>${paid(x)}개</small>`,`<b>${pct(x.roas)}</b>`,orders(x.purchases),won(x.spend),won(x.revenue),won(x.cpa),pct(x.cvr,2),pct(x.ctr,2),won(x.cpc),pct(x.attrib.meta.roas),pct(x.attrib['7d_click'].roas),num(x.clicks),num(x.lpv),num(x.cart),num(x.checkout),won(x.cpm)];
+ const body=['이미지','영상','형식 미확인'].flatMap(k=>{
+  const x=rows.find(v=>v.key===k);
+  return !x?[]:[metrics(x),...(k==='영상'?['10초 미만','10초 이상','길이 미확인'].flatMap(t=>{const v=byTime.find(y=>y.key===t);return v?[metrics(v,true)]:[]}):[])];
+ });
+ $('format-list').innerHTML=body.length?table(['형식','1일 ROAS','구매','지출','구매금액','CPA','구매 / 클릭','링크 CTR','CPC','기본 ROAS','7일 ROAS','클릭','LPV','담기','결제 시작','CPM'],body,'형식별 성과')+
+ blank('영상 합계에 길이별 행이 포함됩니다. 전달 파일과 재생 기록으로 분류하고 길이는 전달본을 기준으로 봅니다. 광고 수는 지출이 있는 광고 ID 기준입니다.') : blank('선택한 조건에 지출이 있는 광고가 없습니다.');
+}
+
 const group=(ads,f)=>{const m=new Map();for(const a of ads){const key=f(a);if(!m.has(key))m.set(key,[]);m.get(key).push(a)}return [...m]};
 const ranked=(ads,f,p)=>group(ads,f).map(([key,items])=>({key,items,...totals(items,p)})).filter(r=>r.spend>0).sort((a,b)=>b.spend-a.spend);
 const blank=s=>`<p class="hint">${esc(s)}</p>`;
@@ -69,7 +109,7 @@ function funnel(r,b){
  const phase=[['랜딩 미도달',r.arrival],['조회 후 미담기',r.atc],['담기 후 미결제 시작',div(r.checkout,r.cart)],['결제 시작 후 미구매',r.pay]];
  const gap=phase.map(([k,v])=>`${k} <b>${v==null||v>1?'—':pct(1-v)}</b>`).join('　');
  $('flow').innerHTML=`<div class="flow">${lines(stages)}</div><div class="gapline">${gap}</div>
- <p class="hint">Meta 이벤트 합계 기준입니다. 같은 사람의 이동 경로를 추적한 이탈률은 아닙니다. 조회 후 구매·중복 행동 등으로 단계 비율이 100%를 넘으면 해당 이탈 추정치는 표시하지 않습니다. 페이지 체류 시간은 웹 분석 연동 전입니다.</p>
+ <p class="hint">Meta 이벤트 합계 기준입니다. 같은 사람의 이동 경로를 추적한 이탈률은 아닙니다. 중복 행동 등으로 단계 비율이 100%를 넘으면 해당 이탈 추정치는 표시하지 않습니다. 페이지 체류 시간은 웹 분석 연동 전입니다.</p>
  <h3>영상 시청 유지율</h3>
  ${r.vplay==null?blank('선택 소재에 영상 재생 데이터가 없습니다.'):`<div class="flow video">${lines([['영상 노출','videoImp'],['재생','vplay'],['3초','v3'],['25%','v25'],['50%','v50'],['75%','v75'],['95%','v95'],['완주','v100']],true)}</div>
  <p class="hint">3초 시청 / 영상 노출 ${pct(r.hook)} · 재생 대비 3초 미도달 ${r.vplay>0&&r.v3!=null&&r.v3<=r.vplay?pct(1-r.v3/r.vplay):'—'} · 영상 재생 지표가 확인된 행만 합산합니다. 3초와 25% 지점의 순서는 영상 길이에 따라 달라집니다.</p>`}`;
@@ -80,13 +120,13 @@ function trend(ads){
  const high=Math.max(1,...samples.map(r=>r.spend));
  const highBuy=Math.max(1,...samples.map(r=>r.purchases));
  $('trend').innerHTML=`<div class="plot">${samples.map((r,i)=>{
-  const desc=`${md(days[i])} · 지출 ${won(r.spend)} · 구매 ${num(r.purchases)}건 · ROAS ${pct(r.roas)}`;
+  const desc=`${md(days[i])} · 지출 ${won(r.spend)} · 클릭 후 1일 구매 ${orders(r.purchases)} · 1일 ROAS ${pct(r.roas)} · 기본 ${pct(r.attrib.meta.roas)} · 7일 ${pct(r.attrib['7d_click'].roas)}`;
   return `<button class="${inside(days[i],period)?'lit':''}" title="${desc}" aria-label="${desc}" data-day="${days[i]}"><span>${num(r.purchases)}</span><div><i style="height:${100*r.spend/high}%"></i><em style="height:${100*r.purchases/highBuy}%"></em></div><small>${md(days[i])}</small></button>`;
  }).join('')}</div><p id="plot-note" class="hint">날짜를 누르면 그날의 지출과 구매 성과가 표시됩니다.</p>`+
- disclosure('day-list','14일간 일별 수치',table(['날짜','지출','구매','매출','ROAS','CPM','링크 CTR','CPC','LPV','담기','결제 시작','CPA'],samples.map((r,i)=>[md(days[i]),won(r.spend),num(r.purchases),won(r.revenue),pct(r.roas),won(r.cpm),pct(r.ctr,2),won(r.cpc),num(r.lpv),num(r.cart),num(r.checkout),won(r.cpa)]).reverse(),'일별 성과'));
+ disclosure('day-list','14일간 일별 수치',table(['날짜','지출','1일 구매','1일 매출','1일 ROAS','기본 ROAS','7일 ROAS','CPM','링크 CTR','CPC','LPV','담기','결제 시작','CPA'],samples.map((r,i)=>[md(days[i]),won(r.spend),num(r.purchases),won(r.revenue),pct(r.roas),pct(r.attrib.meta.roas),pct(r.attrib['7d_click'].roas),won(r.cpm),pct(r.ctr,2),won(r.cpc),num(r.lpv),num(r.cart),num(r.checkout),won(r.cpa)]).reverse(),'일별 성과'));
 }
-const detailCols=['지출','구매','구매금액','ROAS','CPA','링크 CTR','CPC','CPM','노출','링크 클릭','LPV','담기','담기 / LPV','결제 시작','구매 / 클릭','객단가','영상 3초율','완주 / 재생'];
-const values=r=>[won(r.spend),num(r.purchases),won(r.revenue)+(r.computed?'*':''),pct(r.roas),won(r.cpa),pct(r.ctr,2),won(r.cpc),won(r.cpm),num(r.impressions),num(r.clicks),num(r.lpv),num(r.cart),pct(r.atc),num(r.checkout),pct(r.cvr,2),won(r.aov),pct(r.hook),pct(div(r.v100,r.vplay))];
+const detailCols=['지출','1일 ROAS','기본 ROAS','7일 ROAS','1일 구매','구매금액','CPA','링크 CTR','CPC','CPM','노출','링크 클릭','LPV','담기','담기 / LPV','결제 시작','구매 / 클릭','객단가','영상 3초율','완주 / 재생'];
+const values=r=>[won(r.spend),pct(r.roas),pct(r.attrib.meta.roas),pct(r.attrib['7d_click'].roas),num(r.purchases),won(r.revenue),won(r.cpa),pct(r.ctr,2),won(r.cpc),won(r.cpm),num(r.impressions),num(r.clicks),num(r.lpv),num(r.cart),pct(r.atc),num(r.checkout),pct(r.cvr,2),won(r.aov),pct(r.hook),pct(div(r.v100,r.vplay))];
 function creatives(ads,r){
  const themes=ranked(ads,theme,period);
  const buyer=themes.filter(x=>x.purchases).sort((a,b)=>b.purchases-a.purchases||b.revenue-a.revenue)[0];
@@ -94,12 +134,11 @@ function creatives(ads,r){
  const line=(x,title)=>`<div><small>${title}</small><strong>${esc(x.key)}</strong>${won(x.spend)} · 클릭 ${num(x.clicks)} · 담기 ${num(x.cart)} · 구매 ${num(x.purchases)} · ROAS ${pct(x.roas)}</div>`;
  $('focus').innerHTML=(buyer?line(buyer,'구매 건수 1위'):'')+(miss?line(miss,'무구매 중 지출 1위'):'');
  const rows=themes.map(x=>[`<button class="pick" data-pick="${esc(x.key)}">${esc(x.key)}</button> <small>${x.items.length}개</small>`,...values(x)]);
- $('groups').innerHTML=!rows.length?blank('선택 기간에 지출이 확인된 소재가 없습니다.'):table(['소구별 합계',...detailCols],rows,'소구별 성과')+
- disclosure('format-list','영상과 이미지 비교',table(['형식',...detailCols],ranked(ads,format,period).map(x=>[x.key,...values(x)]),'형식별 성과')+blank('광고명 앞부분의 세로·단일을 영상·이미지로 분류합니다. 이름이 다르면 기타로 표시합니다.'));
+ $('groups').innerHTML=!rows.length?blank('선택 기간에 지출이 확인된 소재가 없습니다.'):table(['소구별 합계',...detailCols],rows,'소구별 성과');
  const list=ads.map(a=>({...a,...totals([a],period)})).filter(a=>a.active||a.spend!=null).sort((a,b)=>b.spend-a.spend);
  $('ads-count').textContent=`소재별 성과 · ${list.length}개`;
- $('ad-head').innerHTML=['소재 / 계정','현재 상태',...detailCols].map(v=>`<th>${v}</th>`).join('');
- $('ads').innerHTML=list.map(a=>`<tr data-ad-id="${esc(a.id)}"><td class="name-cell">${esc(a.name)} / ${esc(a.label)}<small> · 현재 랜딩 ${esc(productName[a.current_product_no]||'미확인')}</small></td><td>${tags(a.active?'활성':'비활성',a.active?'on':'')}</td>${values(a).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="20">해당 소재가 없습니다.</td></tr>`;
+ $('ad-head').innerHTML=['소재 / 계정','형식 · 길이','현재 상태',...detailCols].map(v=>`<th>${v}</th>`).join('');
+ $('ads').innerHTML=list.map(a=>`<tr data-ad-id="${esc(a.id)}"><td class="name-cell">${esc(a.name)} / ${esc(a.label)}<small> · 현재 랜딩 ${esc(productName[a.current_product_no]||'미확인')}</small></td><td>${adFormat(a)}</td><td>${tags(a.active?'활성':'비활성',a.active?'on':'')}</td>${values(a).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${detailCols.length+3}">해당 소재가 없습니다.</td></tr>`;
  window.CCFMMedia?.decorate();
 }
 function deliveries(ads){
@@ -160,7 +199,7 @@ function review(){
  const leads=currently.filter(x=>x.purchases>0).sort((a,b)=>b.purchases-a.purchases||b.revenue-a.revenue);
  const risks=currently.filter(x=>x.purchases===0);
  const lead=leads[0],risk=risks[0];
- $('week-focus').innerHTML=`<b>레티날 주간 점검 · ${span(recent)}</b>${lead?`<p>구매가 가장 많았던 <strong>${esc(lead.key)}</strong>　${won(lead.spend)} · 구매 ${num(lead.purchases)}건 · CPA ${won(lead.cpa)} · ROAS ${pct(lead.roas)}</p>`:'<p>주간 구매 기록이 없습니다.</p>'}${risk?`<p>구매 없이 지출이 가장 컸던 <strong>${esc(risk.key)}</strong>　${won(risk.spend)} · 클릭 ${num(risk.clicks)} · 담기 ${num(risk.cart)} · 현재 활성 ${risk.items.filter(a=>a.active).length}개</p>`:''}`;
+ $('week-focus').innerHTML=`<b>레티날 주간 점검 · 클릭 후 1일 · ${span(recent)}</b>${lead?`<p>구매가 가장 많았던 <strong>${esc(lead.key)}</strong>　${won(lead.spend)} · 구매 ${num(lead.purchases)}건 · CPA ${won(lead.cpa)} · ROAS ${pct(lead.roas)}</p>`:currently.some(x=>x.purchases==null)?'<p>클릭 후 1일 구매 집계가 불완전합니다.</p>':'<p>주간 구매 기록이 없습니다.</p>'}${risk?`<p>구매 없이 지출이 가장 컸던 <strong>${esc(risk.key)}</strong>　${won(risk.spend)} · 클릭 ${num(risk.clicks)} · 담기 ${num(risk.cart)} · 현재 활성 ${risk.items.filter(a=>a.active).length}개</p>`:''}`;
  const suggest=(txt,status,body,refs)=>`<article><h3>${txt}</h3><div>${status}</div><div>${body}<p class="refs">${refs}</p></div></article>`;
  const short=(items,dates=window14)=>{const r=totals(items,dates);return r.spend!=null?`${won(r.spend)} · LPV ${num(r.lpv)} · 담기 ${num(r.cart)} · 구매 ${num(r.purchases)} · ROAS ${pct(r.roas)}`:'해당 기간 집행 수치 미확인'};
  const live=items=>items.filter(a=>a.active).length;
@@ -180,7 +219,7 @@ function review(){
   suggest('시술 통증 변형',tags('OFF 보고 · 활성 '+live(t)+'개'),`클릭 이후 담기율 개선을 요청했습니다. 대행사가 12/14 이미지 중단을 보고했으나 같은 소구 내 변형별 상태는 구분해 봐야 합니다.<br>${short(t)}`,link('1797233776.803169','12/14 보고')+'　'+link('1796959064.238959','개선 요청')),
   suggest('랜딩 변경과 영상 교체',tags('내부 변경 보고'),`12/8 히든 페이지 상품명·썸네일에 실크림을 강조하고 배너를 상단으로 옮겼습니다. 12/9 영상 중단 시 대체 소재를 바로 투입해 달라고 요청했습니다. 전환 개선 원인은 별도 검증이 필요합니다.<br><b>손등실</b>　${note(/^손등실$/)}`,link('1796718044.383249','12/8 랜딩')+'　'+link('1796794097.844129','12/9 영상'))
  ];
- $('cases').innerHTML=`<p class="hint">내부 검토 기록 2026.12.08 – 12.15 · 수치만 매일 재대조 · 레티날 전 계정 ${span(window14)} 마감 합계 · 활성은 ${md(data.today)} 수집 시점</p><div class="cases">${action.slice(0,3).join('')}</div>`+disclosure('more-cases','제형·시술 통증·랜딩 관련 요청 3건',`<div class="cases">${action.slice(3).join('')}</div>`);
+ $('cases').innerHTML=`<p class="hint">내부 검토 기록 2026.12.08 – 12.15 · 수치만 매일 재대조 · 레티날 전 계정 ${span(window14)} 마감 합계 · 클릭 후 1일 · 활성은 ${md(data.today)} 수집 시점</p><div class="cases">${action.slice(0,3).join('')}</div>`+disclosure('more-cases','제형·시술 통증·랜딩 관련 요청 3건',`<div class="cases">${action.slice(3).join('')}</div>`);
  if(data.today>'2026-12-29')$('cases').innerHTML=disclosure('dec-cases','2026년 12월 내부 검토와 최근 집행 대조',$('cases').innerHTML);
  $('discrepancy').innerHTML=disclosure('weekend','12/11 – 13 주말 보고와 Meta 클릭 수치 비교',`<p>레티날 2계정 광고비 312,839원은 일치했습니다. CCFM 보고는 CTR 4.06%·CPC 3,638원, 12/15 Meta 수집은 링크 클릭 95회·CTR 4.49%·CPC 3,293원입니다. 클릭 정의와 집계 시점을 확인하기 전까지 두 값을 따로 봅니다. ${link('1797233776.803169','보고 원문')}</p>`);
 }
@@ -224,18 +263,21 @@ function render(){
  const mode=$('period').value;
  period=({today:[data.today,data.today],yesterday:[end,end],week,twoweeks:[offset(end,-13),end]})[mode];
  const prior=mode==='week'?[offset(end,-13),offset(end,-7)]:mode==='yesterday'?[offset(end,-1),offset(end,-1)]:null;
- const ads=all.filter(a=>($('account').value==='all'||a.account===$('account').value)&&($('product').value==='all'||product(a)===$('product').value)&&($('status').value==='all'||a.active===($('status').value==='active'))&&($('landing').value==='all'||(productName[a.current_product_no]?String(a.current_product_no):'unknown')===$('landing').value)&&a.name.toLowerCase().includes($('search').value.trim().toLowerCase()));
+ const fmt=$('format').value;
+ const ads=all.filter(a=>(fmt==='all'||format(a)===fmt||lengthGroup(a)===fmt)&&($('account').value==='all'||a.account===$('account').value)&&($('product').value==='all'||product(a)===$('product').value)&&($('status').value==='all'||a.active===($('status').value==='active'))&&($('landing').value==='all'||(productName[a.current_product_no]?String(a.current_product_no):'unknown')===$('landing').value)&&a.name.toLowerCase().includes($('search').value.trim().toLowerCase()));
  const r=totals(ads,period),prev=prior&&totals(ads,prior);
  const productLabel=$('product').selectedOptions[0].text;
  $('scope').textContent=`${productLabel} · ${span(period)}${mode==='today'?' 부분 집계':''}`;
  $('comparison').textContent=prior?`직전 ${span(prior)} 대비`:mode==='today'?'수집 시점까지 · 종일 수치와 비교 제외':'마감 14일 합산';
+ if(r.spend!=null)$('comparison').textContent='지출 '+won(r.spend)+' · '+$('comparison').textContent;
+ attribution(ads,r);formats(ads);
  $('metrics').innerHTML=report(r,prev);
- $('note').textContent=!ads.length?'조건에 맞는 소재가 없습니다.':r.spend==null?'선택 기간에 보고된 지출 행이 없습니다.':`기간 내 집행 ${ads.filter(a=>totals([a],period).spend>0).length}개 · ${r.computed||prev?.computed?'* ROAS 역산 매출 포함 · ':''}— 는 자료가 없거나 분모가 0인 항목입니다.`;
+ $('note').textContent=!ads.length?'조건에 맞는 소재가 없습니다.':r.spend==null?'선택 기간에 보고된 지출 행이 없습니다.':`기간 내 집행 ${ads.filter(a=>totals([a],period).spend>0).length}개 · — 는 자료가 없거나 분모가 0인 항목입니다.`;
  const y=totals(ads,[end,end]),t=totals(ads,[data.today,data.today]);
- $('quick').innerHTML=[[`어제 마감 ${md(end)}`,y,'yesterday'],[`오늘 ${md(data.today)} ${data.collected_at.slice(11,16)}까지`,t,'today'],['최근 7일 마감',totals(ads,week),'week']].map(([k,x,m])=>`<button data-period="${m}" aria-pressed="${m===mode}"><b>${esc(k)}</b><span>${won(x.spend)} · 구매 ${num(x.purchases)} · ROAS ${pct(x.roas)}</span></button>`).join('');
+ $('quick').innerHTML=[[`어제 마감 ${md(end)}`,y,'yesterday'],[`오늘 ${md(data.today)} ${data.collected_at.slice(11,16)}까지`,t,'today'],['최근 7일 마감',totals(ads,week),'week']].map(([k,x,m])=>`<button data-period="${m}" aria-pressed="${m===mode}"><b>${esc(k)}</b><span>${won(x.spend)} · 1일 구매 ${orders(x.purchases)} · ROAS ${pct(x.roas)}</span></button>`).join('');
  $('cards').innerHTML=data.accounts.map(a=>{
   const active=a.ads.filter(x=>x.active),total=totals(a.ads,period);
-  return `<div><b>${esc(acct(a))}</b>　현재 활성 ${active.length}개<p>${a.ads.length?`지출 ${won(total.spend)} · 구매 ${num(total.purchases)} · 매출 ${won(total.revenue)} · ROAS ${pct(total.roas)}`:'수집 범위 내 집행 자료 없음'}</p><small>현재 활성 소재 지출 ${won(totals(active,period).spend)} · 비활성 ${won(totals(a.ads.filter(x=>!x.active),period).spend)}</small></div>`;
+  return `<div><b>${esc(acct(a))}</b>　현재 활성 ${active.length}개<p>${a.ads.length?`지출 ${won(total.spend)} · 구매 ${num(total.purchases)} · 매출 ${won(total.revenue)} · 1일 ROAS ${pct(total.roas)} · 기본 ${pct(total.attrib.meta.roas)} · 7일 ${pct(total.attrib['7d_click'].roas)}`:'수집 범위 내 집행 자료 없음'}</p><small>현재 활성 소재 지출 ${won(totals(active,period).spend)} · 비활성 ${won(totals(a.ads.filter(x=>!x.active),period).spend)}</small></div>`;
  }).join('');
  health();brief(r,prev);trend(ads);funnel(r,prev);creatives(ads,r);deliveries(ads);storeBlock();journal();review();
  for(const id of open)if(id&&$(id))$(id).open=true;
@@ -262,9 +304,9 @@ async function refresh(){
   console.error('CCFM',err);
  }finally{$('refresh').disabled=false}
 }
-for(const id of ['period','product','account','landing','status','search'])$(id).addEventListener('input',render);
+for(const id of ['period','product','account','landing','status','format','search'])$(id).addEventListener('input',render);
 $('refresh').onclick=refresh;
-$('reset').onclick=()=>{for(const id of ['account','landing','status'])$(id).value='all';$('product').value='34';$('period').value='week';$('search').value='';render()};
+$('reset').onclick=()=>{for(const id of ['account','landing','status','format'])$(id).value='all';$('product').value='34';$('period').value='week';$('search').value='';render()};
 document.addEventListener('click',e=>{
  const btn=e.target.closest('button');if(!btn)return;
  const {ops,period,pick,day}=btn.dataset;

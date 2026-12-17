@@ -65,3 +65,24 @@
 #brief span{display:block;margin:4px 0 0}#week-focus p{margin:4px 0 0}.jump{row-gap:8px}
 @media(max-width:760px){.jump{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:20px}.jump a{font-size:13px}.controls #reset{height:29px}.sync #health{margin:2px 0}.panel #quick button{padding:8px 10px}.panel #quick button span{font-size:11.5px}}
 .skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:fixed;left:-999px}
+
+.attribution-title{margin-top:22px}.attribution-title h2{margin:0}
+.attribution-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-variant-numeric:tabular-nums}
+.attribution-grid>div{display:grid;gap:4px;background:#f3f7f6;color:#334e4d;padding:17px 20px;border-radius:10px}
+.attribution-grid b{font-size:14px}.attribution-grid strong{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.04em;margin:3px 0 6px}
+.attribution-grid>div:first-child{color:#fff;background:#164f45}.attribution-grid span{font-size:13px}
+.attribution-meta{font-size:13px;line-height:1.8;color:#415e59;padding-top:13px}.attribution-meta b,.mainformat{color:#155645;font-weight:700}
+#attribution .hint{margin:3px 0 12px}#formats,.metric-heading{margin-top:24px}#formats{scroll-margin-top:18px}
+#formats .sheet :is(td,th){padding:10px 12px}#formats .sheet td:first-child{min-width:136px}
+#formats .sheet tr:has(.subformat) td{font-size:12px;color:#48635e;background:#f6f9f8}
+#formats .sheet tr:has(.subformat) b{font-weight:500}.subformat:before{content:"↳ ";color:#61817c;margin-right:4px}
+#formats .sheet td:nth-child(2){color:#146855}
+@media(max-width:760px){
+.attribution-grid{grid-template-columns:1fr;gap:5px}.attribution-grid>div{grid-template-columns:minmax(104px,1fr) auto;align-items:center;padding:11px 13px;gap:2px 4px}
+.attribution-grid strong{grid-column:1;grid-row:2;font-size:23px;margin:0}.attribution-grid span{font-size:12px;text-align:right}.attribution-grid b{font-size:12px}
+.attribution-meta{font-size:12px}.attribution-title{margin-top:14px}
+#formats .sheet :is(td,th){padding:8px}#formats .sheet td:first-child{min-width:108px;white-space:nowrap}
+}
+@media(max-width:365px){.attribution-grid>div{padding:10px 8px;grid-template-columns:minmax(90px,1fr) auto}.attribution-grid span{font-size:11px}}
+.attribution-meta>div{display:flex;gap:0 20px;flex-wrap:wrap}
+@media(max-width:760px){.attribution-meta>div{display:grid}.attribution-meta>div+div{margin-top:5px}.controls input#search{grid-row:4;grid-column:1}.controls button#reset{grid-row:4;grid-column:2;height:39px}}

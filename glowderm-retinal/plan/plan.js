@@ -75,9 +75,13 @@ function renderResults(data,health) {
   const rows = data.accounts.flatMap(a=>a.ads).filter(retinal)
     .flatMap(a=>a.daily.filter(d=>d.date>=start && d.date<=end));
   if (!rows.length || !data.collected_at) throw Error('No rows');
-  const sum = key => rows.every(d=>Number.isFinite(d[key])) ? rows.reduce((s,d)=>s+d[key],0) : null;
-  const [cost,imp,click,buy,rev,view,cart,pay] =
-    ['spend','impressions','clicks','purchases','revenue','lpv','cart','checkout'].map(sum);
+  const sum = (key,windowKey) => {
+    const values = rows.map(d=>windowKey ? d.by_window?.[windowKey]?.[key] : d[key]);
+    return values.every(Number.isFinite) ? values.reduce((a,b)=>a+b,0) : null;
+  };
+  const [cost,imp,click,view] = ['spend','impressions','clicks','lpv'].map(k=>sum(k));
+  const [buy,rev,cart,pay] = ['purchases','revenue','cart','checkout'].map(k=>sum(k,'1d_click'));
+  const baseROAS = ratio(sum('revenue'),cost), weekROAS = ratio(sum('revenue','7d_click'),cost);
   const entries = [
     ['광고비',won(cost)],['구매',num(buy)+(buy==null?'':'건')],['CPA',won(ratio(cost,buy))],['ROAS',pct(ratio(rev,cost))],
     ['CPM',won(ratio(cost,imp,1000))],['링크 CTR',pct(ratio(click,imp),2)],['링크 CPC',won(ratio(cost,click))],['구매 / 클릭',pct(ratio(buy,click),2)]
@@ -101,9 +105,9 @@ function renderResults(data,health) {
   const old = Date.now()-Date.parse(data.collected_at)>30*3600*1000;
   const state = health && health.status!=='collected' ? '최근 조회 실패 · ' : old ? '갱신 지연 · ' : '';
   const collected = data.collected_at.slice(0,16).replace('T',' ');
-  pick('#period').textContent = `${state}${start.slice(5).replace('-','/')} – ${end.slice(5).replace('-','/')} 마감 7일 · 전체 계정 · ${collected} 수집 (한국 시간)`;
+  pick('#period').textContent = `${state}${start.slice(5).replace('-','/')} – ${end.slice(5).replace('-','/')} 마감 7일 · 클릭 후 1일 · 전체 계정 · ${collected} 수집 (한국 시간)`;
   const estimated = rows.some(r=>r.revenue_computed) ? ' · 역산한 매출 포함' : '';
-  pick('#source').textContent = `Meta 구매금액 ${won(rev)}${estimated} · 클릭 7일, 조회 1일, 참여 조회 1일 · 노출일 기준. 지연 전환에 따라 수치가 바뀔 수 있습니다.`;
+  pick('#source').textContent = `클릭 후 1일 구매금액 ${won(rev)} · Meta 기본 ROAS ${pct(baseROAS)}${estimated} · 클릭 후 7일 ROAS ${pct(weekROAS)}. 노출일 기준이며 지연 전환에 따라 달라질 수 있습니다.`;
 }
 async function loadResults() {
   const fetchJSON = async name => {
