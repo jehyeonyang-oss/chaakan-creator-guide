@@ -17,6 +17,7 @@ a{color:var(--blue);text-decoration:none}nav a{font-size:15px;font-weight:bold;p
 nav a:hover,body:has(#trend:target) a[href="#trend"],body:has(#compare:target) a[href="#compare"],body:has(#queue:target) a[href="#queue"],body:has(#results:target) a[href="#results"],body:has(#how:target) a[href="#how"],body:not(:has(section:target)) a[href="#rules"],body:has(#rules:target) a[href="#rules"]{color:var(--blue);border-color:var(--blue)}
 section{margin-top:35px}
 #rules{margin-top:21px}
+.guard-note{margin-top:10px;padding:10px 14px;border-left:3px solid var(--blue);background:var(--soft);color:var(--ink)}
 #rules h2{font-size:clamp(23px,3.1vw,33px);line-height:1.32;margin-bottom:10px}
 .bands{display:grid;grid-template-columns:repeat(3,1fr);background:#f3f6fa;border-radius:10px;overflow:hidden;margin:14px 0 9px}
 .band{display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px 19px;gap:5px 8px}
@@ -177,9 +178,11 @@ header,main,nav{padding-inline:10px}.band strong,.band>b,.band span{font-size:12
 <section id="rules">
 <h2>전체 21건 중 3건이<br>내부 기준 ROAS 250% 이상입니다</h2>
 <p>광고비 1만 원당 매출 2만 5천 원이 내부 기준입니다. 매출은 메타 광고 클릭 후 1일 이내 구매 기준입니다.</p>
-<details><summary>내부 목표 250%와 자동 정지 조건 200% 미만</summary>
+<p class="guard-note"><b>자동 정지 기준은 품번별로 다릅니다.</b> 200%와 해당 품번의 손익분기 ROAS 중 높은 값을 씁니다.</p>
+<details><summary>내부 목표와 자동 정지 조건 자세히 보기</summary>
 <p><b>250%는 내부 운영 목표입니다.</b> 광고비 대비 매출(ROAS)은 매출 ÷ 광고비 × 100으로 계산합니다. 250%면 매출의 40%를 광고비로 쓴 셈입니다. 실제 손익은 원가·할인·수수료·배송비·원고료 등에 따라 달라집니다.</p>
-<p><b>200% 미만이면 구매 공백도 확인합니다.</b> 보호 기간이 끝난 뒤 오늘 포함 최근 3일 ROAS가 200% 미만이고 마지막 구매 이후 지출이 상품가를 넘으면 두 번 확인해 정지합니다. 200% 이상 250% 미만은 목표에 못 미쳐도 이 조건으로 정지하지 않습니다.</p>
+<p><b>정지 여부는 최근 3일 실적으로 판단합니다.</b> 오늘 포함 3일의 구매 매출을 같은 기간 광고비로 나눕니다. 보호 기간이 끝난 뒤 이 값이 품번별 기준보다 낮고, 마지막 구매 이후 지출이 상품가를 넘어야 정지 검토 대상입니다. 기준과 같으면 유지합니다.</p>
+<p>품번별 손익분기는 자사몰 정가에서 20% 쿠폰을 한 번 적용한 단품 주문 기준입니다. 품번이 확인되지 않으면 200%를 씁니다. 아래 그래프의 250% 선은 누적 광고 성과를 비교하기 위한 내부 목표입니다.</p>
 <p>일 예산 3만 원에서 5만 원으로 올릴 때도 250%를 씁니다. 이때는 어제까지 이틀간 구매 3건 이상, 구매당 광고비 2만 2천 원 이하 등 다른 조건도 함께 봅니다.</p></details>
 <ul class="leaders"><li><a class="post" href="https://www.instagram.com/reel/DgkD5LYTyXw/" target="_blank" rel="noopener noreferrer" aria-label="@wonyj_j 인스타그램 게시물 열기">@wonyj_j</a> <b>324.7%</b><span>44시간 44분에 측정</span></li><li><a class="post" href="https://www.instagram.com/p/DgH3EikB4Zs/" target="_blank" rel="noopener noreferrer" aria-label="@minkko.ng 인스타그램 게시물 열기">@minkko.ng</a> <b>267.2%</b><span>언박싱 별도</span></li><li><a class="post" href="https://www.instagram.com/reel/DgZ_JxbI7M8/" target="_blank" rel="noopener noreferrer" aria-label="@jjukkumi_look 인스타그램 게시물 열기">@jjukkumi_look</a> <b>255.0%</b><span>24시간 합계 없음</span></li></ul>
 <div class="bands"><div class="band loss"><strong>62건 이하</strong><b>집행 안 함</b><span>3건 중 <b>0건</b></span></div><div class="band edge"><strong>63~140건</strong><b>48시간에 재확인</b><span>비교 사례 없음</span></div><div class="band win"><strong>141건 이상</strong><b>집행 후보</b><span>5건 중 <b>0건</b></span></div></div>
@@ -466,7 +469,7 @@ header,main,nav{padding-inline:10px}.band strong,.band>b,.band span{font-size:12
 <li><b>게시 확인과 등록</b>　릴스 탭에서 게시물을 확인하고 당일 추적을 등록합니다. 광고 코드를 받아도 공개 후 하루를 기다립니다. 파일럿은 전체 공개 시점부터 계산합니다.</li>
 <li><b>반응 확인</b>　24시간 공유와 저장을 더합니다. 63~140건이면 공개 후 48시간에 다시 확인합니다. 숨긴 항목은 2주차에 인사이트 화면을 요청합니다.</li>
 <li><b>집행 결정 후 시작</b>　코드를 적용한 광고 한 건만 게시하고 일 3만 원으로 시작합니다. 코드와 상품 링크, 집행 상태를 확인하고 성과 추적과 자동 정지·증액 설정을 점검합니다.</li>
-<li><b>자동 정지 조건 확인</b>　신규 집행은 합계 141건 이상이면 72시간, 미만이면 48시간 동안 자동 정지를 유예합니다. 이후 마지막 구매 뒤 지출이 상품가를 넘고 오늘 포함 3일간 광고비 대비 매출이 200% 미만이면 5~25분 간격으로 두 번 확인해 정지합니다.</li>
+<li><b>자동 정지 조건 확인</b>　신규 집행은 합계 141건 이상이면 72시간, 미만이면 48시간 동안 자동 정지를 유예합니다. 이후 마지막 구매 뒤 지출이 상품가를 넘고 오늘 포함 3일간 ROAS가 품번별 기준 미만이면 5~25분 간격으로 두 번 확인합니다. 정지 직전에 실적과 집행 상태를 다시 조회합니다.</li>
 </ol>
 <details><summary>집계 범위와 계산 방법</summary>
 <p>메타 광고에서 클릭 후 1일 안에 발생한 웹사이트 구매와 매출을 사용합니다. 같은 게시물에 연결된 광고는 편집본을 포함해 누적으로 합산하고 원고료는 한 번만 더합니다. 원고료 포함 비율도 전체 비용을 반영한 수익률은 아닙니다.</p>
