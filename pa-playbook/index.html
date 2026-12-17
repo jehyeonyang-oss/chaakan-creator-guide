@@ -1,79 +1,352 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>메타 PA 실행안</title>
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>파트너십 광고(PA) 집행 기준과 결과 · 착한구두</title>
 <style>
-:root{--bg:#fafaf9;--card:#fff;--fg:#1c1917;--muted:#78716c;--line:#e7e5e4;--soft:#f5f5f4;--accent:#1d4ed8;
---loss:#d03b3b;--loss-bg:#fdecec;--edge:#b45309;--edge-bg:#fef3c7;--win:#0a7f0a;--win-bg:#e6f6e6;--exc:#57534e;--exc-bg:#ececeb;--unbox:#6d28d9;--unbox-bg:#ede9fe;--hid:#0369a1;--hid-bg:#e0f2fe}
-*{box-sizing:border-box}html{background:var(--bg)}
-body{margin:0 auto;padding:28px 16px 56px;max-width:1120px;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.01em}
-h1{font-size:26px;letter-spacing:-.03em;margin:0 0 4px}.meta{color:var(--muted);font-size:13px;margin:0 0 20px}
-h2{font-size:17px;margin:40px 0 12px;display:flex;align-items:baseline;gap:10px}h2 small{font-weight:400;color:var(--muted);font-size:13px}
-.lead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;font-size:17px;line-height:1.5}
-.lead b{color:var(--accent)}.lead p{margin:6px 0 0;font-size:14px;color:var(--muted)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;border-top:4px solid var(--c)}
-.tile .v{font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1.1}.tile .l{font-size:13px;color:var(--muted);margin-top:4px}
-.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--bb);color:var(--bc)}
-.b-loss{--bb:var(--loss-bg);--bc:var(--loss)}.b-edge{--bb:var(--edge-bg);--bc:var(--edge)}.b-win{--bb:var(--win-bg);--bc:var(--win)}.b-exc{--bb:var(--exc-bg);--bc:var(--exc)}.b-unbox{--bb:var(--unbox-bg);--bc:var(--unbox)}.b-hidden{--bb:var(--hid-bg);--bc:var(--hid)}.b-check{--bb:var(--edge-bg);--bc:var(--edge)}.b-none{--bb:var(--soft);--bc:var(--muted)}
-.st{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid var(--line);white-space:nowrap}
-.st-on{color:var(--win);border-color:var(--win)}.st-off{color:var(--muted)}.st-wait{color:var(--edge);border-color:var(--edge)}.st-rej{color:var(--loss);border-color:var(--loss)}
-.wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:auto;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;background:var(--soft);padding:10px 12px;white-space:nowrap}
-td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle;white-space:nowrap}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
-.bands td{white-space:normal}.bands td:nth-child(3),.bands td:nth-child(4){min-width:240px;font-size:13px}
-tr.mute td{opacity:.55}.dim{color:var(--muted);font-weight:400}small{color:var(--muted);font-weight:400}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.steps li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.steps .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:700;font-size:13px;display:grid;place-items:center}
-.steps b{display:block;font-size:14px}.steps div span{font-size:13px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.wcard,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.wcard{border-left:4px solid var(--c)}.w-loss{--c:var(--loss)}.w-hidden{--c:var(--hid)}.w-edge{--c:var(--edge)}.w-win{--c:var(--win)}
-.card-top{display:flex;gap:6px;justify-content:space-between;align-items:center;margin-bottom:8px}.card-name{font-weight:600;font-size:15px}
-.big{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums}.big small{display:block;font-size:12px;letter-spacing:0;margin-top:4px}
-.next{font-size:13px;color:var(--muted)}
-.cards{display:none;grid-template-columns:1fr;gap:10px}.kv{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:4px 10px;font-size:13px;margin:8px 0}.kv span{color:var(--muted)}.kv b{font-variant-numeric:tabular-nums}
-.card-pa{font-size:13px;border-top:1px solid var(--line);padding-top:8px}.card.mute{opacity:.6}
-.chart-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 8px;margin-top:12px}
-.chart{width:100%;height:auto;display:block;font-family:inherit}
-.chart-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 6px;font-size:13px}
-.sw{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.sw.ring{background:transparent;border:2.5px solid}.sw.dash{background:transparent;border:2px dashed var(--fg)}.sw.diamond{background:transparent;border:1.8px solid var(--fg);border-radius:0;transform:rotate(45deg) scale(.8)}
-h3{font-size:15px;margin:28px 0 10px}
-details{margin-top:24px;color:var(--muted);font-size:13px}summary{cursor:pointer}
-@media(max-width:640px){.tiles,.steps,.grid{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr);gap:8px}.tile{padding:12px}.tile .v{font-size:26px}
-#prec-table{display:none}.cards{display:grid}h1{font-size:22px}.lead{font-size:15px}}
-</style></head><body>
-<h1>메타 PA 실행안</h1>
-<p class="meta">크리에이터 게시물을 메타 파트너십 광고(PA)로 돌릴지 정하는 기준과 절차 · 갱신 2026-12-17 09:28</p>
-<div class="lead"><b>게시 24시간 공유+저장 합계로 정한다.</b> 62 이하는 켜지 않고, 141 이상은 켠다.<p>저장이 숨겨져 있으면 보류하고 2주차에 인사이트를 요청한다. 언박싱형(민꽁)은 이 구간을 적용하지 않고 따로 본다.</p></div>
-<div class="tiles">
-<div class="tile" style="--c:var(--win)"><div class="v">11</div><div class="l">켠다 · 141 이상</div></div>
-<div class="tile" style="--c:var(--loss)"><div class="v">9</div><div class="l">안 켠다 · 62 이하</div></div>
-<div class="tile" style="--c:var(--hid)"><div class="v">8</div><div class="l">보류 · 저장 숨김·경계</div></div>
+:root{--ink:#162942;--sub:#506279;--blue:#1754be;--soft:#eff5ff;--rule:#dbe3ee;--rust:#a4401b}
+*{box-sizing:border-box}
+html{scroll-padding-top:62px}
+body{margin:0;color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums;word-break:keep-all}
+header,nav,main{max-width:996px;margin:auto;padding-inline:26px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 15px;flex-wrap:wrap;padding-block:25px 11px}
+h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:-.045em}h2{font-size:23px;letter-spacing:-.04em;margin-bottom:7px}
+header span,p,.muted{color:var(--sub);font-size:15px}
+nav{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--rule);display:flex;gap:28px}
+a{color:var(--blue);text-decoration:none}nav a{font-size:15px;font-weight:bold;padding:10px 0;color:var(--sub);border-bottom:3px solid transparent}
+nav a:hover,body:has(#compare:target) a[href="#compare"],body:has(#queue:target) a[href="#queue"],body:has(#results:target) a[href="#results"],body:has(#how:target) a[href="#how"],body:not(:has(section:target)) a[href="#rules"],body:has(#rules:target) a[href="#rules"]{color:var(--blue);border-color:var(--blue)}
+section{margin-top:35px}
+#rules{margin-top:21px}
+#rules h2{font-size:clamp(23px,3.1vw,33px);line-height:1.32;margin-bottom:10px}
+.bands{display:grid;grid-template-columns:repeat(3,1fr);background:#f3f6fa;border-radius:10px;overflow:hidden;margin:14px 0 9px}
+.band{display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px 19px;gap:5px 8px}
+.band+.band{border-left:2px solid white}.band strong{font-size:21px;letter-spacing:-.045em}.band>b{font-size:15px}
+.band span{grid-column:1/-1;font-size:15px}.win{background:#164caa;color:white}
+#compare{border-top:1px solid var(--rule);padding-top:21px;margin-top:21px}
+#compare>h2{margin-bottom:6px}
+.ex{font-size:16px;color:var(--ink)}
+.controls{display:inline-flex;gap:3px;margin-top:15px;padding:4px;background:#edf1f7;border-radius:9px}
+.controls label{font-size:15px;font-weight:bold;display:grid;place-items:center;border-radius:6px;padding:7px 15px;cursor:pointer;color:#465972}
+input{position:absolute;opacity:0;width:1px;height:1px}
+input:focus-visible+label,summary:focus-visible,a:focus-visible{outline:3px solid #bc6710;outline-offset:2px}
+.controls input:checked+label{background:white;color:var(--blue);box-shadow:0 1px 4px #17294124}
+.view{display:none}
+#compare:has(#m1:checked) .v1,#compare:has(#m2:checked) .v2,#compare:has(#m3:checked) .v3{display:block}
+.view>p{font-size:14px;margin:10px 0;color:var(--ink)}
+.plot{margin:7px 0 12px;--gap:28px}
+.line{display:grid;grid-template-columns:70px 82px minmax(0,1fr) 81px;gap:var(--gap);align-items:center;min-height:37px;text-align:right}
+.line strong,.axis span:first-child{text-align:left}
+.axis{color:var(--sub);font-size:14px;min-height:31px}
+.axis div{display:flex;justify-content:space-between;align-items:center}
+.axis div span{width:0;display:flex;justify-content:center;font-size:13px}
+.axis div span:nth-child(2){color:var(--ink);font-weight:700}
+.track{position:relative;display:flex;align-items:center;height:100%;border-right:1px solid var(--rule);background:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px var(--step))}
+.track:after{content:"";position:absolute;left:var(--step);height:100%;border-left:2px solid #324157}
+.track i{display:block;height:16px;background:var(--bar);border-radius:0 4px 4px 0}
+.over{--bar:var(--blue)}.under{--bar:var(--rust)}.line b{color:var(--bar)}
+.line:not(.axis):hover,.entry:hover>summary{background:#f1f6fc}
+.track i[style="width:0.0000000%"]::after{content:"";display:block;width:6px;height:6px;border:2px solid var(--rust);border-radius:100%;background:white;transform:translate(-45%,3px)}
+.note{font-size:14px;color:var(--sub);margin:10px 0 16px}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;font-weight:bold;padding:14px 0;display:flex;align-items:center;justify-content:space-between;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary:after{font-family:Arial;content:"+";color:var(--blue);font-size:18px;font-weight:500;line-height:1}
+details[open]>summary:after{content:"−"}
+details>p{margin-bottom:12px}
+.head,.entry summary{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr 18px;text-align:right;gap:9px;align-items:center}
+.head{font-size:14px;color:var(--sub);padding:10px 0;background:#f3f6fa;margin-top:12px}
+.head span:first-child,.entry strong{text-align:left;padding-left:9px} .entry summary:after{text-align:center}
+.entry summary{font-weight:400;font-size:15px;padding:11px 0}
+.entry[open] summary{color:var(--blue)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--soft);font-size:15px;padding:16px;line-height:1.8;overflow-wrap:anywhere}
+.info p{font-size:14px;margin-top:6px}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;text-align:right;font-size:15px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left}
+ol,ul{padding-left:1.3em}li{margin-bottom:8px}
+footer{border-top:1px solid var(--rule);margin-top:28px;padding:15px 0 44px;text-align:right}
+@media(max-width:850px){
+.band{display:flex;flex-direction:column;align-items:flex-start;padding:11px 14px}
+}
+@media(max-width:640px){
+header,main,nav{padding-inline:16px}header{padding-top:15px;padding-bottom:5px}header span{font-size:13px}
+h1{font-size:19px}h2{font-size:20px}nav{justify-content:space-between;gap:5px}nav a{font-size:14px}
+#rules{margin-top:16px}#rules h2{font-size:clamp(18px,5.15vw,22px)}
+.bands{display:block}.band{display:grid;grid-template-columns:1fr 1.25fr 1.16fr;padding:11px 10px;gap:3px}
+.band+.band{border-left:0;border-top:2px solid white}
+.band strong{font-size:16px}.band>b,.band span{font-size:14px}.band span{grid-column:auto;text-align:right}
+p,.ex,.muted{font-size:14px}.controls{width:100%}.controls label{flex:1;font-size:14px;padding:8px 1px}
+.line{grid-template-columns:44px 45px minmax(0,1fr) 56px;gap:13px;min-height:36px;font-size:14px}
+.axis,.axis div span{font-size:12px}.axis div span:last-child{visibility:hidden}
+.axis div span:first-child{justify-content:flex-start}
+.track i{height:14px}.info{grid-template-columns:1fr;padding:12px}
+.head,.entry summary{grid-template-columns:1fr 1fr 1fr 1fr 1.08fr 19px;gap:3px;font-size:13px}
+.head{font-size:12px}.head span:first-child,.entry strong{padding-left:2px}.entry summary span:last-of-type{font-size:12px}
+table{font-size:13px}td,th{padding:6px 1px}summary{font-size:15px}
+}
+@media(max-width:374px){
+#rules h2{font-size:18px}.entry summary:after{font-size:15px}
+header,main,nav{padding-inline:10px}.band strong,.band>b,.band span{font-size:12px}
+.line{grid-template-columns:38px 40px minmax(0,1fr) 47px;gap:9px;font-size:12px}
+.axis,.axis div span{font-size:11px}.head,.entry summary{font-size:12px}
+}
+</style></head>
+<body>
+<header><h1>착한구두 파트너십 광고(PA)</h1><span>광고 집계 2026.12.17 10:37 기준</span></header>
+<nav aria-label="바로가기"><a href="#rules">판단 기준</a><a href="#compare">그래프</a><a href="#queue">대기 9</a><a href="#results">집행 21</a><a href="#how">절차</a></nav>
+<main>
+<section id="rules">
+<h2>공유·저장 141건 이상인 영상 5개 중<br>매출이 광고비 이상인 건 3개입니다</h2>
+<p>원고료까지 포함하면 5개 중 2개입니다. 24시간 반응만으로 수익을 예측하기는 어렵습니다.</p>
+<div class="bands"><div class="band loss"><strong>62건 이하</strong><b>집행 안 함</b><span>3건 중 <b>1건</b></span></div><div class="band edge"><strong>63~140건</strong><b>48시간에 재확인</b><span>비교 사례 없음</span></div><div class="band win"><strong>141건 이상</strong><b>집행 후보</b><span>5건 중 <b>3건</b></span></div></div>
+<p>구간별 수치는 집행한 영상 중 매출이 광고비 이상인 건수입니다. 공유나 저장이 숨겨져 있으면 보류합니다. 언박싱은 별도로 봅니다.</p>
+</section>
+<section id="compare">
+<h2>24시간 반응과 광고 성과 · 8건</h2>
+<p class="ex">공유·저장 합계는 <b>234건</b>으로 같아도 광고비 대비 매출은 로지냥 0.0%, 휘안 117.7%였습니다.</p>
+<div class="controls" role="radiogroup" aria-label="비교 기준">
+<input name="mode" type="radio" id="m1" checked><label for="m1">광고비만</label>
+<input name="mode" type="radio" id="m2"><label for="m2">원고료 포함</label>
+<input name="mode" type="radio" id="m3"><label for="m3">팔로워 순</label>
 </div>
-
-<h2>1. 판정 구간</h2>
-<div class="wrap"><table class="bands"><tr><th>판정</th><th class=r>24시간 공유+저장</th><th>해당 선례</th><th>PA 결과</th></tr><tr><td><span class="badge b-loss">켜지 않음</span></td><td class=r><b>62 이하</b></td><td>유민현 46 · 유정 47 · 제르 48 · 노이 59 · 유연 62</td><td>켠 3건(유정·제르·노이) 1일 클릭 구매 0~3건, 전부 손실 또는 본전 미달</td></tr><tr><td><span class="badge b-edge">경계</span></td><td class=r><b>63 ~ 140</b></td><td>선례 없음</td><td>켜기로 했으면 보호 48시간(12/16)</td></tr><tr><td><span class="badge b-win">켠다</span></td><td class=r><b>141 이상</b></td><td>원 141 · 주응 190 · 조혜서 232 · 휘안 234 · 연노랑 378 · 스칸 696 · 홍서 2,836 · 유요 7,248</td><td>매출 15만 ~ 423만, 전부 광고비 회수</td></tr><tr><td><span class="badge b-exc">예외</span></td><td class=r><b>—</b></td><td>예인 423 → 손실(광고비 18만·구매 1)</td><td>합계만으로 못 거르는 경우 있음. 켜되 보호 기간(141 이상 72시간·그 미만 48시간) 뒤 자동 판정</td></tr><tr><td><span class="badge b-unbox">언박싱형</span></td><td class=r><b>구간 적용 안 함</b></td><td>민꽁 — 24시간 공유 16·저장 숨김인데 PA 매출 422만</td><td>초기 공유·저장이 낮아도 광고에서 전환되는 별개 유형. 선례 1건이라 구간 미정</td></tr></table></div>
-<p class="meta" style="margin-top:8px">공유만 보면 아름(39)이 중간권으로 보이지만 합계로 보면 손실 구간에 가깝다. 예인처럼 합계가 높아도 손실인 경우가 있어, 켠 뒤에는 보호 기간이 끝나야 자동 정지가 작동한다. 보호는 합계 141 이상이면 72시간, 그 미만(경계 구간)이면 48시간(12/16 변경). 자동 정지 조건은 '마지막 구매 뒤 지출이 상품가를 넘고 최근 3일 ROAS 165% 미만'. 12/16 소영·노이는 이 조건 전이라 사람이 껐다.</p>
-
-<h2>2. 반응과 매출의 관계 <small>선례 17건 · 민꽁 제외 · 표본 작음</small></h2><div class="lead" style="font-size:15px"><b>공유+저장 합계는 "손실이냐 아니냐"를 가르는 문턱값이지, 많을수록 ROAS가 올라가는 지표는 아니다.</b><p>62 이하는 전부 광고비를 못 건졌고 141 이상은 예인 하나 빼고 전부 건졌다. 그런데 141을 넘긴 뒤로는 합계가 20배 커져도 ROAS는 140~370% 사이에서 흩어진다(ROAS 순위상관 +0.14). 합계가 큰 건이 매출도 큰 이유는 그 건에 광고비를 더 태웠기 때문이다(48시간 합계↔광고비 순위상관 +0.84). 조회수는 9건뿐이고 홍서 한 건이 끌어올린 수치라 설명력이 약하다.</p><p>반례 2건: 쭈꾸미(65시간 값 79, ROAS 227%)·유정(47, 광고비만 135%·고료 포함 65%). 경계 구간을 48시간 값으로 다시 보는 이유다.</p></div><div class="chart-wrap"><p class="meta chart-legend"><span class="sw" style="background:var(--accent)"></span>광고비 회수 <span class="sw" style="background:#a8a29e"></span>손실 <span class="sw ring" style="border-color:var(--accent)"></span>24시간 값 없음·48시간 값 <span class="sw dash"></span>예외 <span class="sw diamond"></span>언박싱형 · 점 위에 마우스를 올리면 수치</p><svg viewBox="0 0 680 380" role="img" aria-label="24시간 공유+저장 합계와 ROAS 산점도" class="chart"><rect x="52.0" y="22" width="149.4" height="318" fill="var(--loss-bg)" opacity=".6"/><rect x="276.2" y="22" width="387.8" height="318" fill="var(--win-bg)" opacity=".5"/><text x="58.0" y="36" font-size="11" fill="var(--muted)">62 이하 · 안 켬</text><text x="238.8" y="334" font-size="11" fill="var(--muted)" text-anchor="middle">63~140</text><text x="658.0" y="36" font-size="11" fill="var(--muted)" text-anchor="end">141 이상 · 켠다</text><line x1="52" x2="664" y1="260.5" y2="260.5" stroke="var(--line)" stroke-width="1"/><text x="44" y="264.5" font-size="11" fill="var(--muted)" text-anchor="end">100%</text><line x1="52" x2="664" y1="181.0" y2="181.0" stroke="var(--line)" stroke-width="1"/><text x="44" y="185.0" font-size="11" fill="var(--muted)" text-anchor="end">200%</text><line x1="52" x2="664" y1="101.5" y2="101.5" stroke="var(--line)" stroke-width="1"/><text x="44" y="105.5" font-size="11" fill="var(--muted)" text-anchor="end">300%</text><line x1="52" x2="664" y1="22.0" y2="22.0" stroke="var(--line)" stroke-width="1"/><text x="44" y="26.0" font-size="11" fill="var(--muted)" text-anchor="end">400%</text><line x1="52" x2="664" y1="340.0" y2="340.0" stroke="var(--line)"/><text x="44" y="344.0" font-size="11" fill="var(--muted)" text-anchor="end">0%</text><text x="664" y="255.5" font-size="11" fill="var(--muted)" text-anchor="end">광고비 회수선</text><text x="98.5" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">20</text><text x="181.9" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">50</text><text x="244.9" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">100</text><text x="308.0" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">200</text><text x="391.4" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">500</text><text x="454.5" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">1,000</text><text x="517.5" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">2,000</text><text x="600.9" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">5,000</text><text x="358.0" y="375" font-size="12" fill="var(--muted)" text-anchor="middle">게시 24시간 공유+저장 합계 (로그 눈금)</text><g><title>유정 · 합계 47 · ROAS 135%</title><circle cx="176.2" cy="232.7" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/></g><text x="176.2" y="221.7" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">유정</text><g><title>제르 · 합계 48 · ROAS 0%</title><circle cx="178.1" cy="340.0" r="7" fill="#a8a29e" stroke="var(--card)" stroke-width="1.5"/></g><text x="178.1" y="329.0" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">제르</text><g><title>노이 · 합계 59 (48시간 값) · ROAS 0%</title><circle cx="196.9" cy="340.0" r="7" fill="var(--card)" stroke="#a8a29e" stroke-width="2.5"/></g><g><title>쭈꾸미 · 합계 79 (48시간 값) · ROAS 227%</title><circle cx="223.5" cy="159.4" r="7" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/></g><text x="223.5" y="148.4" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">쭈꾸미</text><g><title>원 · 합계 141 · ROAS 371%</title><circle cx="276.2" cy="45.0" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/></g><text x="276.2" y="66.0" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">원</text><g><title>주응 · 합계 190 · ROAS 107%</title><circle cx="303.3" cy="255.1" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/></g><text x="303.3" y="276.1" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">주응</text><g><title>조혜서 · 합계 232 · ROAS 235%</title><circle cx="321.5" cy="153.4" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/></g><text x="321.5" y="142.4" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">조혜서</text><g><title>휘안 · 합계 234 · ROAS 118%</title><circle cx="322.3" cy="246.5" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/></g><text x="322.3" y="235.5" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">휘안</text><g><title>연노랑 · 합계 378 · ROAS 228%</title><circle cx="365.9" cy="158.9" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/></g><text x="365.9" y="147.9" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">연노랑</text><g><title>예인 · 합계 423 · ROAS 66% · 예외</title><circle cx="376.2" cy="287.3" r="7" fill="#a8a29e" stroke="var(--fg)" stroke-width="2" stroke-dasharray="3 2"/></g><text x="376.2" y="276.3" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">예인</text><g><title>마주 · 합계 514 (48시간 값) · ROAS 131%</title><circle cx="393.9" cy="235.8" r="7" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/></g><text x="393.9" y="224.8" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">마주</text><g><title>스칸 · 합계 696 · ROAS 142%</title><circle cx="421.5" cy="226.8" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/></g><text x="421.5" y="215.8" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">스칸</text><g><title>홍서 · 합계 2,836 · ROAS 171%</title><circle cx="549.3" cy="203.8" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="1.5"/></g><text x="549.3" y="192.8" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">홍서</text><g><title>유요 · 합계 7,248 (48시간 값) · ROAS 167%</title><circle cx="634.7" cy="207.5" r="7" fill="var(--card)" stroke="var(--accent)" stroke-width="2.5"/></g><text x="634.7" y="196.5" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">유요</text><g><title>민꽁 · 언박싱형 · 24시간 공유만 16(저장 숨김) · ROAS 268%</title><path d="M78.2 118.6 l8 8 l-8 8 l-8 -8z" fill="var(--card)" stroke="var(--fg)" stroke-width="1.8"/></g><text x="78.2" y="114.6" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">민꽁</text></svg></div><div class="wrap" style="margin-top:12px"><table><tr><th>지표</th><th class=r>n</th><th class=r>ROAS 순위상관</th><th class=r>ROAS 선형상관</th><th class=r>매출 순위상관</th><th class=r>광고비 순위상관</th></tr><tr><td><b>24h 공유+저장</b></td><td class=r>10</td><td class=r style="color:var(--muted)"><b>+0.14</b></td><td class=r style="color:var(--muted)"><b>+0.05</b></td><td class=r style="color:var(--fg)"><b>+0.41</b></td><td class=r style="color:var(--accent)"><b>+0.65</b></td></tr><tr><td><b>48h 공유+저장</b></td><td class=r>14</td><td class=r style="color:var(--fg)"><b>+0.43</b></td><td class=r style="color:var(--muted)"><b>+0.10</b></td><td class=r style="color:var(--accent)"><b>+0.79</b></td><td class=r style="color:var(--accent)"><b>+0.84</b></td></tr><tr><td><b>24h 공유</b></td><td class=r>11</td><td class=r style="color:var(--muted)"><b>+0.15</b></td><td class=r style="color:var(--muted)"><b>+0.02</b></td><td class=r style="color:var(--fg)"><b>+0.42</b></td><td class=r style="color:var(--accent)"><b>+0.65</b></td></tr><tr><td><b>24h 저장</b></td><td class=r>12</td><td class=r style="color:var(--muted)"><b>+0.18</b></td><td class=r style="color:var(--muted)"><b>+0.09</b></td><td class=r style="color:var(--fg)"><b>+0.38</b></td><td class=r style="color:var(--fg)"><b>+0.41</b></td></tr><tr><td><b>24h 조회</b></td><td class=r>9</td><td class=r style="color:var(--muted)"><b>+0.18</b></td><td class=r style="color:var(--muted)"><b>+0.24</b></td><td class=r style="color:var(--fg)"><b>+0.33</b></td><td class=r style="color:var(--fg)"><b>+0.47</b></td></tr><tr><td><b>합계당 고료</b></td><td class=r>10</td><td class=r style="color:var(--muted)"><b>-0.30</b></td><td class=r style="color:var(--fg)"><b>-0.46</b></td><td class=r style="color:var(--muted)"><b>-0.25</b></td><td class=r style="color:var(--fg)"><b>-0.37</b></td></tr></table></div><p class="meta" style="margin-top:8px">순위상관(스피어만)은 순서만, 선형상관(피어슨)은 크기까지 본다. 1에 가까울수록 같이 움직임. 표본이 9~14건이라 ±0.3 안쪽은 "관계 없음"으로 읽는 게 안전하다. 매출·광고비는 클릭 후 1일 귀속, 12/16 14:07 기준. 저장 숨김 건은 해당 지표에서만 제외.</p><h3>팔로워 수는?</h3><div class="lead" style="font-size:15px"><b>팔로워가 많다고 ROAS가 높지 않다. 오히려 반대 방향이다(ROAS 순위상관 -0.23, n=17).</b><p>팔로워 8.3만 제르는 손실, 1,612 스칸·3,938 연노랑·5,184 원은 회수했다. 팔로워는 공유+저장 합계와도 거의 무관하다(48시간 합계 순위상관 -0.25). 팔로워 대비 합계(합계÷팔로워)로 보면 ROAS와의 관계가 더 뚜렷하다(순위상관 +0.46, n=14): 작은 계정이라도 팔로워 대비 반응이 큰 게시물이 광고비를 건졌다.</p></div><div class="chart-wrap"><p class="meta chart-legend"><span class="sw" style="background:var(--accent)"></span>광고비 회수 <span class="sw" style="background:#a8a29e"></span>손실 <span class="sw ring" style="border-color:var(--accent)"></span>24시간 값 없음·48시간 값 <span class="sw dash"></span>예외 <span class="sw diamond"></span>언박싱형 · 점 위에 마우스를 올리면 수치</p><svg viewBox="0 0 680 380" role="img" aria-label="팔로워 수와 공유+저장 합계 버블차트(원 크기 = 광고비)" class="chart"><rect x="52" y="22.0" width="612" height="207.3" fill="var(--win-bg)" opacity=".5"/><rect x="52" y="263.7" width="612" height="76.3" fill="var(--loss-bg)" opacity=".6"/><text x="58" y="36.0" font-size="11" fill="var(--muted)">141 이상 · 켠다</text><text x="58" y="334.0" font-size="11" fill="var(--muted)">62 이하 · 안 켬</text><line x1="52" x2="664" y1="340.0" y2="340.0" stroke="var(--line)" stroke-width="1"/><text x="44" y="344.0" font-size="11" fill="var(--muted)" text-anchor="end">10</text><line x1="52" x2="664" y1="243.7" y2="243.7" stroke="var(--line)" stroke-width="1"/><text x="44" y="247.7" font-size="11" fill="var(--muted)" text-anchor="end">100</text><line x1="52" x2="664" y1="147.3" y2="147.3" stroke="var(--line)" stroke-width="1"/><text x="44" y="151.3" font-size="11" fill="var(--muted)" text-anchor="end">1,000</text><line x1="52" x2="664" y1="51.0" y2="51.0" stroke="var(--line)" stroke-width="1"/><text x="44" y="55.0" font-size="11" fill="var(--muted)" text-anchor="end">1만</text><text x="52.0" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">1,000</text><text x="144.1" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">2,000</text><text x="265.9" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">5,000</text><text x="358.0" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">1만</text><text x="450.1" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">2만</text><text x="571.9" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">5만</text><text x="664.0" y="358" font-size="11" fill="var(--muted)" text-anchor="middle">10만</text><text x="358.0" y="375" font-size="12" fill="var(--muted)" text-anchor="middle">가로 = 팔로워 수 · 세로 = 공유+저장 합계 (둘 다 로그 눈금) · 원 크기 = 쓴 광고비</text><g><title>스칸 · 팔로워 1,612 · 합계 696 · 광고비 277만 · ROAS 142%</title><circle cx="115.5" cy="162.5" r="26.0" fill="var(--accent)" fill-opacity=".55" stroke="var(--accent)" stroke-width="1.5"/></g><g><title>유요 · 팔로워 27,000 · 합계 7,248 (48시간 값) · 광고비 200만 · ROAS 167%</title><circle cx="490.0" cy="64.5" r="22.9" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="2.5"/></g><g><title>홍서 · 팔로워 5,711 · 합계 2,836 · 광고비 180만 · ROAS 171%</title><circle cx="283.6" cy="103.7" r="22.0" fill="var(--accent)" fill-opacity=".55" stroke="var(--accent)" stroke-width="1.5"/></g><g><title>조혜서 · 팔로워 11,000 · 합계 232 · 광고비 180만 · ROAS 235%</title><circle cx="370.7" cy="208.5" r="21.9" fill="var(--accent)" fill-opacity=".55" stroke="var(--accent)" stroke-width="1.5"/></g><g><title>민꽁 · 팔로워 37,000 · 합계 16 (공유만) · 광고비 157만 · ROAS 268%</title><path d="M531.9 299.5 L552.7 320.3 L531.9 341.2 L511.0 320.3Z" fill="var(--accent)" fill-opacity=".18" stroke="var(--fg)" stroke-width="1.8"/></g><g><title>주응 · 팔로워 15,000 · 합계 190 · 광고비 81만 · ROAS 107%</title><circle cx="411.9" cy="216.8" r="16.4" fill="var(--accent)" fill-opacity=".55" stroke="var(--accent)" stroke-width="1.5"/></g><g><title>마주 · 팔로워 8,468 · 합계 514 (48시간 값) · 광고비 77만 · ROAS 131%</title><circle cx="335.9" cy="175.2" r="16.1" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="2.5"/></g><g><title>원 · 팔로워 5,184 · 합계 141 · 광고비 42만 · ROAS 371%</title><circle cx="270.7" cy="229.3" r="13.2" fill="var(--accent)" fill-opacity=".55" stroke="var(--accent)" stroke-width="1.5"/></g><g><title>쭈꾸미 · 팔로워 34,000 · 합계 79 (48시간 값) · 광고비 31만 · ROAS 227%</title><circle cx="520.6" cy="253.5" r="12.0" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" stroke-width="2.5"/></g><g><title>예인 · 팔로워 40,000 · 합계 423 · 광고비 18만 · ROAS 66%</title><circle cx="542.2" cy="183.3" r="10.3" fill="#a8a29e" fill-opacity=".55" stroke="var(--fg)" stroke-width="2" stroke-dasharray="3 2"/></g><g><title>연노랑 · 팔로워 3,938 · 합계 378 · 광고비 15만 · ROAS 228%</title><circle cx="234.2" cy="188.0" r="9.9" fill="var(--accent)" fill-opacity=".55" stroke="var(--accent)" stroke-width="1.5"/></g><g><title>휘안 · 팔로워 2,540 · 합계 234 · 광고비 13만 · ROAS 118%</title><circle cx="175.9" cy="208.1" r="9.5" fill="var(--accent)" fill-opacity=".55" stroke="var(--accent)" stroke-width="1.5"/></g><g><title>유정 · 팔로워 3,283 · 합계 47 · 광고비 11만 · ROAS 135%</title><circle cx="210.0" cy="275.3" r="9.2" fill="var(--accent)" fill-opacity=".55" stroke="var(--accent)" stroke-width="1.5"/></g><g><title>제르 · 팔로워 83,000 · 합계 48 · 광고비 8만 · ROAS 0%</title><circle cx="639.2" cy="274.4" r="8.6" fill="#a8a29e" fill-opacity=".55" stroke="#a8a29e" stroke-width="1.5"/></g><g><title>노이 · 팔로워 13,000 · 합계 59 (48시간 값) · 광고비 4만 · ROAS 0%</title><circle cx="392.9" cy="265.7" r="7.6" fill="#a8a29e" fill-opacity=".18" stroke="#a8a29e" stroke-width="2.5"/></g><text x="115.5" y="132.5" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">스칸</text><text x="490.0" y="37.6" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">유요</text><text x="283.6" y="77.8" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">홍서</text><text x="370.7" y="182.5" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">조혜서</text><text x="531.9" y="295.5" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">민꽁</text><text x="411.9" y="196.5" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">주응</text><text x="335.9" y="155.1" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">마주</text><text x="270.7" y="212.1" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">원</text><text x="520.6" y="237.5" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">쭈꾸미</text><text x="542.2" y="169.0" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">예인</text><text x="234.2" y="174.1" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">연노랑</text><text x="175.9" y="194.6" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">휘안</text><text x="210.0" y="262.0" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">유정</text><text x="639.2" y="261.8" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">제르</text><text x="392.9" y="254.2" font-size="12" font-weight="600" fill="var(--fg)" text-anchor="middle">노이</text></svg></div><div class="wrap" style="margin-top:12px"><table><tr><th>지표</th><th class=r>n</th><th class=r>ROAS 순위상관</th><th class=r>ROAS 선형상관</th><th class=r>매출 순위상관</th><th class=r>광고비 순위상관</th><th class=r>24h 합계 순위상관</th><th class=r>48h 합계 순위상관</th></tr><tr><td><b>팔로워</b></td><td class=r>17</td><td class=r style="color:var(--muted)"><b>-0.23</b></td><td class=r style="color:var(--fg)"><b>-0.41</b></td><td class=r style="color:var(--muted)"><b>-0.21</b></td><td class=r style="color:var(--muted)"><b>-0.05</b></td><td class=r style="color:var(--muted)"><b>-0.20</b></td><td class=r style="color:var(--muted)"><b>-0.25</b></td></tr><tr><td><b>합계÷팔로워</b></td><td class=r>14</td><td class=r style="color:var(--fg)"><b>+0.46</b></td><td class=r style="color:var(--muted)"><b>+0.10</b></td><td class=r style="color:var(--accent)"><b>+0.66</b></td><td class=r style="color:var(--accent)"><b>+0.64</b></td><td class=r style="color:var(--accent)"><b>+0.65</b></td><td class=r style="color:var(--accent)"><b>+0.83</b></td></tr></table></div><p class="meta" style="margin-top:8px">팔로워 수 출처: 서치폰 프로필 화면 판독, 크리에이터별 최신 캡처(11/15~12/15, 측정일 제각각). 합계÷팔로워의 합계는 24시간 값, 없으면 48시간 값. 민꽁은 공유만 16으로 버블에만 표시하고 계산에서 제외.</p>
-
-<h2>3. 실행 절차</h2>
-<ol class="steps"><li><span class="n">1</span><div><b>업로드 확인</b><span>DM 말고 프로필 릴스탭에서 게시물 직접 확인</span></div></li><li><span class="n">2</span><div><b>추적 등록</b><span>당일 등록. 24h·48h·1주·2주 자동 측정 시작</span></div></li><li><span class="n">3</span><div><b>PA 코드 수령</b><span>코드 기록만. 받았다고 바로 켜지 않음</span></div></li><li><span class="n">4</span><div><b>24시간 실측</b><span>서치폰 판독: 조회·좋아요·댓글·공유·저장</span></div></li><li><span class="n">5</span><div><b>판정</b><span>공유+저장 합계로 구간 적용. 저장 숨김은 보류</span></div></li><li><span class="n">6</span><div><b>광고 생성</b><span>광고관리자 화면에서 코드 붙여넣기. 새 광고 1건만 게시</span></div></li><li><span class="n">7</span><div><b>세트 켜기</b><span>일 3만원으로 시작</span></div></li><li><span class="n">8</span><div><b>보호장치</b><span>손실 자동 정지(보호 141 이상 72h · 그 미만 48h)·자동 증액·대시보드 매핑</span></div></li><li><span class="n">9</span><div><b>확인</b><span>코드·상품 링크·상태를 다시 읽어 기록</span></div></li></ol>
-
-<h2>4. 지금 대기·보류 <small>6명</small></h2>
-<div class="grid"><div class="wcard w-hidden"><div class="card-top"><span class="badge b-hidden">보류</span></div><div class="card-name">아름 <small>@roselee_aromi</small> · 70만</div><div class="big">40<small>공유만 · 저장 숨김</small></div><div class="next">12/17 15:16 48시간 값으로 재판단</div></div><div class="wcard w-loss"><div class="card-top"><span class="badge b-loss">켜지 않음</span></div><div class="card-name">유연 <small>@yu.yeoon</small> · 50만</div><div class="big">62<small>공유+저장</small></div><div class="next">48시간·1주 값 뒤 재검토</div></div><div class="wcard w-loss"><div class="card-top"><span class="badge b-loss">켜지 않음</span></div><div class="card-name">해원 <small>@h.aeone</small> · 20만</div><div class="big">43<small>공유+저장</small></div><div class="next">48시간·1주 값 뒤 재검토</div></div><div class="wcard w-loss"><div class="card-top"><span class="badge b-loss">켜지 않음</span></div><div class="card-name">랩장서 <small>@rapjangseo</small> · 무가</div><div class="big">21<small>공유+저장</small></div><div class="next">48시간·1주 값 뒤 재검토</div></div><div class="wcard w-loss"><div class="card-top"><span class="badge b-loss">켜지 않음</span></div><div class="card-name">연선 <small>@ximximxeonxeon</small> · 4만</div><div class="big">18<small>공유+저장</small></div><div class="next">48시간·1주 값 뒤 재검토</div></div><div class="wcard w-hidden"><div class="card-top"><span class="badge b-hidden">보류</span></div><div class="card-name">혀니 <small>@_hyuniqlook</small> · 35만</div><div class="big">20<small>저장만 · 공유 숨김</small></div><div class="next">공유 숨김. 2주차 인사이트 요청</div></div></div>
-
-<h2>5. 선례 전체 <small>29건 · 합계 내림차순 · 성과는 클릭 후 1일 귀속</small></h2>
-<div class="wrap" id="prec-table"><table><tr><th>구간</th><th>크리에이터</th><th class=r>고료</th><th class=r>공유</th><th class=r>저장</th><th class=r>합계</th><th class=r>합계당 고료</th><th>PA 결과 (광고비 → 매출, ROAS)</th><th>상태</th></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>유요</b> <small>@u.yo0x</small></td><td class=r>70만</td><td class=r>3,278</td><td class=r>3,970</td><td class=r><b>7,248</b> <small class="dim">64h 값</small></td><td class=r>97원</td><td>200.5만 → 334.1만 <b>167%</b></td><td><span class="st st-off">정지</span></td></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>홍서</b> <small>@dlghdtj</small></td><td class=r>12만</td><td class=r>1,308</td><td class=r>1,528</td><td class=r><b>2,836</b> </td><td class=r>42원</td><td>180.3만 → 309.0만 <b>171%</b></td><td><span class="st st-off">정지</span></td></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>스칸</b> <small>@skarndthf</small></td><td class=r>15만</td><td class=r>374</td><td class=r>322</td><td class=r><b>696</b> <small class="dim">28h 값</small></td><td class=r>216원</td><td>276.8만 → 394.0만 <b>142%</b></td><td><span class="st st-off">정지</span></td></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>마주</b> <small>@mazoolook</small></td><td class=r>20만</td><td class=r>195</td><td class=r>319</td><td class=r><b>514</b> <small class="dim">65h 값</small></td><td class=r>389원</td><td>77.2만 → 101.2만 <b>131%</b></td><td><span class="st st-off">정지</span></td></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>예인</b> <small>@ye_instar_</small></td><td class=r>20만</td><td class=r>203</td><td class=r>220</td><td class=r><b>423</b> </td><td class=r>473원</td><td>17.6만 → 11.7만 <b>66%</b></td><td><span class="st st-off">정지</span></td></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>연노랑</b> <small>@the.norang</small></td><td class=r>무가</td><td class=r>133</td><td class=r>245</td><td class=r><b>378</b> </td><td class=r>무가</td><td>16.1만 → 34.5만 <b>214%</b></td><td><span class="st st-on">집행 중</span></td></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>휘안</b> <small>@hwian.log</small></td><td class=r>10만</td><td class=r>126</td><td class=r>108</td><td class=r><b>234</b> </td><td class=r>427원</td><td>12.9만 → 15.2만 <b>118%</b></td><td><span class="st st-off">정지</span></td></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>로지냥</b> <small>@rosienyang_</small></td><td class=r>25만</td><td class=r>79</td><td class=r>155</td><td class=r><b>234</b> </td><td class=r>1,068원</td><td>0.9만 → 무가 <b>0%</b></td><td><span class="st st-on">집행 중</span></td></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>조혜서</b> <small>@jo_hyeseo</small></td><td class=r>60만</td><td class=r>78</td><td class=r>154</td><td class=r><b>232</b> </td><td class=r>2,586원</td><td>180.0만 → 422.4만 <b>235%</b></td><td><span class="st st-off">정지</span></td></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>주응</b> <small>@woongyange</small></td><td class=r>35만</td><td class=r>97</td><td class=r>93</td><td class=r><b>190</b> <small class="dim">27h 값</small></td><td class=r>1,842원</td><td>80.9만 → 86.4만 <b>107%</b></td><td><span class="st st-wait">대기</span></td></tr><tr><td><span class="badge b-win">켠다</span></td><td><b>원</b> <small>@wonyj_j</small></td><td class=r>15만</td><td class=r>45</td><td class=r>96</td><td class=r><b>141</b> <small class="dim">45h 값</small></td><td class=r>1,064원</td><td>44.4만 → 157.1만 <b>354%</b></td><td><span class="st st-on">집행 중</span></td></tr><tr><td><span class="badge b-edge">경계</span></td><td><b>gainn_ee</b> <small>@gainn_ee</small></td><td class=r>60만</td><td class=r>53</td><td class=r>81</td><td class=r><b>134</b> </td><td class=r>4,478원</td><td><span class="dim">집행 안 함</span></td><td><span class="st st-wait">대기</span></td></tr><tr><td><span class="badge b-edge">경계</span></td><td><b>쭈꾸미</b> <small>@jjukkumi_look</small></td><td class=r>15만</td><td class=r>24</td><td class=r>55</td><td class=r><b>79</b> <small class="dim">65h 값</small></td><td class=r>1,899원</td><td>31.6만 → 81.2만 <b>257%</b></td><td><span class="st st-on">집행 중</span></td></tr><tr><td><span class="badge b-loss">켜지 않음</span></td><td><b>유연</b> <small>@yu.yeoon</small></td><td class=r>50만</td><td class=r>17</td><td class=r>45</td><td class=r><b>62</b> </td><td class=r>8,065원</td><td><span class="dim">집행 안 함</span></td><td><span class="st st-wait">대기</span></td></tr><tr><td><span class="badge b-loss">켜지 않음</span></td><td><b>노이</b> <small>@noeyuib</small></td><td class=r>20만</td><td class=r>23</td><td class=r>36</td><td class=r><b>59</b> <small class="dim">69h 값</small></td><td class=r>3,390원</td><td>4.9만 → 무가 <b>0%</b></td><td><span class="st st-wait">대기</span></td></tr><tr><td><span class="badge b-loss">켜지 않음</span></td><td><b>소영</b> <small>@0sso0e</small></td><td class=r>30만</td><td class=r>51</td><td class=r>8</td><td class=r><b>59</b> </td><td class=r>5,085원</td><td>5.3만 → 무가 <b>0%</b></td><td><span class="st st-wait">대기</span></td></tr><tr><td><span class="badge b-loss">켜지 않음</span></td><td><b>제르</b> <small>@jer._.y150</small></td><td class=r>35만</td><td class=r>15</td><td class=r>33</td><td class=r><b>48</b> </td><td class=r>7,292원</td><td>8.2만 → 무가 <b>0%</b></td><td><span class="st st-off">정지</span></td></tr><tr><td><span class="badge b-loss">켜지 않음</span></td><td><b>유정</b> <small>@yo0junng</small></td><td class=r>12만</td><td class=r>21</td><td class=r>26</td><td class=r><b>47</b> </td><td class=r>2,553원</td><td>11.9만 → 15.1만 <b>126%</b></td><td><span class="st st-on">집행 중</span></td></tr><tr><td><span class="badge b-loss">켜지 않음</span></td><td><b>유민현</b> <small>@_0ik.kk</small></td><td class=r>5만</td><td class=r>21</td><td class=r>25</td><td class=r><b>46</b> </td><td class=r>1,087원</td><td><span class="dim">집행 안 함</span></td><td><span class="st st-wait">대기</span></td></tr><tr><td><span class="badge b-loss">켜지 않음</span></td><td><b>해원</b> <small>@h.aeone</small></td><td class=r>20만</td><td class=r>11</td><td class=r>32</td><td class=r><b>43</b> </td><td class=r>4,651원</td><td><span class="dim">집행 안 함</span></td><td><span class="st st-wait">대기</span></td></tr><tr><td><span class="badge b-loss">켜지 않음</span></td><td><b>랩장서</b> <small>@rapjangseo</small></td><td class=r>무가</td><td class=r>4</td><td class=r>17</td><td class=r><b>21</b> </td><td class=r>무가</td><td><span class="dim">집행 안 함</span></td><td><span class="st st-wait">대기</span></td></tr><tr><td><span class="badge b-loss">켜지 않음</span></td><td><b>연선</b> <small>@ximximxeonxeon</small></td><td class=r>4만</td><td class=r>4</td><td class=r>14</td><td class=r><b>18</b> </td><td class=r>2,222원</td><td><span class="dim">집행 안 함</span></td><td><span class="st st-wait">대기</span></td></tr><tr><td><span class="badge b-hidden">보류</span></td><td><b>야치</b> <small>@yachiichii</small></td><td class=r>10만</td><td class=r>214</td><td class=r><span class="dim">숨김</span></td><td class=r><b><span class="dim">합계 불가</span></b> </td><td class=r><span class="dim">—</span></td><td>55.9만 → 94.0만 <b>168%</b></td><td><span class="st st-off">정지</span></td></tr><tr><td><span class="badge b-hidden">보류</span></td><td><b>희듕</b> <small>@2heeeeeedung</small></td><td class=r>25만</td><td class=r><span class="dim">숨김</span></td><td class=r>120</td><td class=r><b><span class="dim">합계 불가</span></b> <small class="dim">117h 값</small></td><td class=r><span class="dim">—</span></td><td>25.2만 → 39.4만 <b>157%</b></td><td><span class="st st-on">집행 중</span></td></tr><tr><td><span class="badge b-hidden">보류</span></td><td><b>윤선</b> <small>@ynseonn</small></td><td class=r>10만</td><td class=r><span class="dim">숨김</span></td><td class=r>22</td><td class=r><b><span class="dim">합계 불가</span></b> </td><td class=r><span class="dim">—</span></td><td>19.6만 → 28.1만 <b>143%</b></td><td><span class="st st-off">정지</span></td></tr><tr><td><span class="badge b-hidden">보류</span></td><td><b>자밤</b> <small>@za.b.am</small></td><td class=r>10만</td><td class=r><span class="dim">숨김</span></td><td class=r>5</td><td class=r><b><span class="dim">합계 불가</span></b> </td><td class=r><span class="dim">—</span></td><td><span class="dim">집행 안 함</span></td><td><span class="st st-wait">대기</span></td></tr><tr><td><span class="badge b-hidden">보류</span></td><td><b>주다유</b> <small>@ju.dayuu_</small></td><td class=r>무가</td><td class=r><span class="dim">숨김</span></td><td class=r>197</td><td class=r><b><span class="dim">합계 불가</span></b> </td><td class=r><span class="dim">—</span></td><td>5.2만 → 3.3만 <b>64%</b></td><td><span class="st st-on">집행 중</span></td></tr><tr><td><span class="badge b-hidden">보류</span></td><td><b>혀니</b> <small>@_hyuniqlook</small></td><td class=r>35만</td><td class=r><span class="dim">숨김</span></td><td class=r>20</td><td class=r><b><span class="dim">합계 불가</span></b> </td><td class=r><span class="dim">—</span></td><td><span class="dim">집행 안 함</span></td><td><span class="st st-wait">대기</span></td></tr><tr class="mute"><td><span class="badge b-unbox">언박싱형</span></td><td><b>민꽁</b> <small>@minkko.ng</small></td><td class=r>40만</td><td class=r>16</td><td class=r><span class="dim">숨김</span></td><td class=r><b><span class="dim">합계 불가</span></b> </td><td class=r><span class="dim">—</span></td><td>159.8만 → 431.9만 <b>270%</b></td><td><span class="st st-on">집행 중</span></td></tr></table></div>
-<div class="cards"><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-off">정지</span></div><div class="card-name">유요 <small>@u.yo0x</small></div><div class="kv"><span>고료</span><b>70만</b><span>공유</span><b>3,278</b><span>저장</span><b>3,970</b><span>합계</span><b>7,248</b><span>합계당</span><b>97원</b></div><div class="card-pa">200.5만 → 334.1만 <b>167%</b></div></div><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-off">정지</span></div><div class="card-name">홍서 <small>@dlghdtj</small></div><div class="kv"><span>고료</span><b>12만</b><span>공유</span><b>1,308</b><span>저장</span><b>1,528</b><span>합계</span><b>2,836</b><span>합계당</span><b>42원</b></div><div class="card-pa">180.3만 → 309.0만 <b>171%</b></div></div><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-off">정지</span></div><div class="card-name">스칸 <small>@skarndthf</small></div><div class="kv"><span>고료</span><b>15만</b><span>공유</span><b>374</b><span>저장</span><b>322</b><span>합계</span><b>696</b><span>합계당</span><b>216원</b></div><div class="card-pa">276.8만 → 394.0만 <b>142%</b></div></div><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-off">정지</span></div><div class="card-name">마주 <small>@mazoolook</small></div><div class="kv"><span>고료</span><b>20만</b><span>공유</span><b>195</b><span>저장</span><b>319</b><span>합계</span><b>514</b><span>합계당</span><b>389원</b></div><div class="card-pa">77.2만 → 101.2만 <b>131%</b></div></div><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-off">정지</span></div><div class="card-name">예인 <small>@ye_instar_</small></div><div class="kv"><span>고료</span><b>20만</b><span>공유</span><b>203</b><span>저장</span><b>220</b><span>합계</span><b>423</b><span>합계당</span><b>473원</b></div><div class="card-pa">17.6만 → 11.7만 <b>66%</b></div></div><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-on">집행 중</span></div><div class="card-name">연노랑 <small>@the.norang</small></div><div class="kv"><span>고료</span><b>무가</b><span>공유</span><b>133</b><span>저장</span><b>245</b><span>합계</span><b>378</b><span>합계당</span><b>무가</b></div><div class="card-pa">16.1만 → 34.5만 <b>214%</b></div></div><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-off">정지</span></div><div class="card-name">휘안 <small>@hwian.log</small></div><div class="kv"><span>고료</span><b>10만</b><span>공유</span><b>126</b><span>저장</span><b>108</b><span>합계</span><b>234</b><span>합계당</span><b>427원</b></div><div class="card-pa">12.9만 → 15.2만 <b>118%</b></div></div><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-on">집행 중</span></div><div class="card-name">로지냥 <small>@rosienyang_</small></div><div class="kv"><span>고료</span><b>25만</b><span>공유</span><b>79</b><span>저장</span><b>155</b><span>합계</span><b>234</b><span>합계당</span><b>1,068원</b></div><div class="card-pa">0.9만 → 무가 <b>0%</b></div></div><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-off">정지</span></div><div class="card-name">조혜서 <small>@jo_hyeseo</small></div><div class="kv"><span>고료</span><b>60만</b><span>공유</span><b>78</b><span>저장</span><b>154</b><span>합계</span><b>232</b><span>합계당</span><b>2,586원</b></div><div class="card-pa">180.0만 → 422.4만 <b>235%</b></div></div><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-wait">대기</span></div><div class="card-name">주응 <small>@woongyange</small></div><div class="kv"><span>고료</span><b>35만</b><span>공유</span><b>97</b><span>저장</span><b>93</b><span>합계</span><b>190</b><span>합계당</span><b>1,842원</b></div><div class="card-pa">80.9만 → 86.4만 <b>107%</b></div></div><div class="card"><div class="card-top"><span class="badge b-win">켠다</span><span class="st st-on">집행 중</span></div><div class="card-name">원 <small>@wonyj_j</small></div><div class="kv"><span>고료</span><b>15만</b><span>공유</span><b>45</b><span>저장</span><b>96</b><span>합계</span><b>141</b><span>합계당</span><b>1,064원</b></div><div class="card-pa">44.4만 → 157.1만 <b>354%</b></div></div><div class="card"><div class="card-top"><span class="badge b-edge">경계</span><span class="st st-wait">대기</span></div><div class="card-name">gainn_ee <small>@gainn_ee</small></div><div class="kv"><span>고료</span><b>60만</b><span>공유</span><b>53</b><span>저장</span><b>81</b><span>합계</span><b>134</b><span>합계당</span><b>4,478원</b></div><div class="card-pa"><span class="dim">집행 안 함</span></div></div><div class="card"><div class="card-top"><span class="badge b-edge">경계</span><span class="st st-on">집행 중</span></div><div class="card-name">쭈꾸미 <small>@jjukkumi_look</small></div><div class="kv"><span>고료</span><b>15만</b><span>공유</span><b>24</b><span>저장</span><b>55</b><span>합계</span><b>79</b><span>합계당</span><b>1,899원</b></div><div class="card-pa">31.6만 → 81.2만 <b>257%</b></div></div><div class="card"><div class="card-top"><span class="badge b-loss">켜지 않음</span><span class="st st-wait">대기</span></div><div class="card-name">유연 <small>@yu.yeoon</small></div><div class="kv"><span>고료</span><b>50만</b><span>공유</span><b>17</b><span>저장</span><b>45</b><span>합계</span><b>62</b><span>합계당</span><b>8,065원</b></div><div class="card-pa"><span class="dim">집행 안 함</span></div></div><div class="card"><div class="card-top"><span class="badge b-loss">켜지 않음</span><span class="st st-wait">대기</span></div><div class="card-name">노이 <small>@noeyuib</small></div><div class="kv"><span>고료</span><b>20만</b><span>공유</span><b>23</b><span>저장</span><b>36</b><span>합계</span><b>59</b><span>합계당</span><b>3,390원</b></div><div class="card-pa">4.9만 → 무가 <b>0%</b></div></div><div class="card"><div class="card-top"><span class="badge b-loss">켜지 않음</span><span class="st st-wait">대기</span></div><div class="card-name">소영 <small>@0sso0e</small></div><div class="kv"><span>고료</span><b>30만</b><span>공유</span><b>51</b><span>저장</span><b>8</b><span>합계</span><b>59</b><span>합계당</span><b>5,085원</b></div><div class="card-pa">5.3만 → 무가 <b>0%</b></div></div><div class="card"><div class="card-top"><span class="badge b-loss">켜지 않음</span><span class="st st-off">정지</span></div><div class="card-name">제르 <small>@jer._.y150</small></div><div class="kv"><span>고료</span><b>35만</b><span>공유</span><b>15</b><span>저장</span><b>33</b><span>합계</span><b>48</b><span>합계당</span><b>7,292원</b></div><div class="card-pa">8.2만 → 무가 <b>0%</b></div></div><div class="card"><div class="card-top"><span class="badge b-loss">켜지 않음</span><span class="st st-on">집행 중</span></div><div class="card-name">유정 <small>@yo0junng</small></div><div class="kv"><span>고료</span><b>12만</b><span>공유</span><b>21</b><span>저장</span><b>26</b><span>합계</span><b>47</b><span>합계당</span><b>2,553원</b></div><div class="card-pa">11.9만 → 15.1만 <b>126%</b></div></div><div class="card"><div class="card-top"><span class="badge b-loss">켜지 않음</span><span class="st st-wait">대기</span></div><div class="card-name">유민현 <small>@_0ik.kk</small></div><div class="kv"><span>고료</span><b>5만</b><span>공유</span><b>21</b><span>저장</span><b>25</b><span>합계</span><b>46</b><span>합계당</span><b>1,087원</b></div><div class="card-pa"><span class="dim">집행 안 함</span></div></div><div class="card"><div class="card-top"><span class="badge b-loss">켜지 않음</span><span class="st st-wait">대기</span></div><div class="card-name">해원 <small>@h.aeone</small></div><div class="kv"><span>고료</span><b>20만</b><span>공유</span><b>11</b><span>저장</span><b>32</b><span>합계</span><b>43</b><span>합계당</span><b>4,651원</b></div><div class="card-pa"><span class="dim">집행 안 함</span></div></div><div class="card"><div class="card-top"><span class="badge b-loss">켜지 않음</span><span class="st st-wait">대기</span></div><div class="card-name">랩장서 <small>@rapjangseo</small></div><div class="kv"><span>고료</span><b>무가</b><span>공유</span><b>4</b><span>저장</span><b>17</b><span>합계</span><b>21</b><span>합계당</span><b>무가</b></div><div class="card-pa"><span class="dim">집행 안 함</span></div></div><div class="card"><div class="card-top"><span class="badge b-loss">켜지 않음</span><span class="st st-wait">대기</span></div><div class="card-name">연선 <small>@ximximxeonxeon</small></div><div class="kv"><span>고료</span><b>4만</b><span>공유</span><b>4</b><span>저장</span><b>14</b><span>합계</span><b>18</b><span>합계당</span><b>2,222원</b></div><div class="card-pa"><span class="dim">집행 안 함</span></div></div><div class="card"><div class="card-top"><span class="badge b-hidden">보류</span><span class="st st-off">정지</span></div><div class="card-name">야치 <small>@yachiichii</small></div><div class="kv"><span>고료</span><b>10만</b><span>공유</span><b>214</b><span>저장</span><b><span class="dim">숨김</span></b><span>합계</span><b><span class="dim">합계 불가</span></b><span>합계당</span><b><span class="dim">—</span></b></div><div class="card-pa">55.9만 → 94.0만 <b>168%</b></div></div><div class="card"><div class="card-top"><span class="badge b-hidden">보류</span><span class="st st-on">집행 중</span></div><div class="card-name">희듕 <small>@2heeeeeedung</small></div><div class="kv"><span>고료</span><b>25만</b><span>공유</span><b><span class="dim">숨김</span></b><span>저장</span><b>120</b><span>합계</span><b><span class="dim">합계 불가</span></b><span>합계당</span><b><span class="dim">—</span></b></div><div class="card-pa">25.2만 → 39.4만 <b>157%</b></div></div><div class="card"><div class="card-top"><span class="badge b-hidden">보류</span><span class="st st-off">정지</span></div><div class="card-name">윤선 <small>@ynseonn</small></div><div class="kv"><span>고료</span><b>10만</b><span>공유</span><b><span class="dim">숨김</span></b><span>저장</span><b>22</b><span>합계</span><b><span class="dim">합계 불가</span></b><span>합계당</span><b><span class="dim">—</span></b></div><div class="card-pa">19.6만 → 28.1만 <b>143%</b></div></div><div class="card"><div class="card-top"><span class="badge b-hidden">보류</span><span class="st st-wait">대기</span></div><div class="card-name">자밤 <small>@za.b.am</small></div><div class="kv"><span>고료</span><b>10만</b><span>공유</span><b><span class="dim">숨김</span></b><span>저장</span><b>5</b><span>합계</span><b><span class="dim">합계 불가</span></b><span>합계당</span><b><span class="dim">—</span></b></div><div class="card-pa"><span class="dim">집행 안 함</span></div></div><div class="card"><div class="card-top"><span class="badge b-hidden">보류</span><span class="st st-on">집행 중</span></div><div class="card-name">주다유 <small>@ju.dayuu_</small></div><div class="kv"><span>고료</span><b>무가</b><span>공유</span><b><span class="dim">숨김</span></b><span>저장</span><b>197</b><span>합계</span><b><span class="dim">합계 불가</span></b><span>합계당</span><b><span class="dim">—</span></b></div><div class="card-pa">5.2만 → 3.3만 <b>64%</b></div></div><div class="card"><div class="card-top"><span class="badge b-hidden">보류</span><span class="st st-wait">대기</span></div><div class="card-name">혀니 <small>@_hyuniqlook</small></div><div class="kv"><span>고료</span><b>35만</b><span>공유</span><b><span class="dim">숨김</span></b><span>저장</span><b>20</b><span>합계</span><b><span class="dim">합계 불가</span></b><span>합계당</span><b><span class="dim">—</span></b></div><div class="card-pa"><span class="dim">집행 안 함</span></div></div><div class="card mute"><div class="card-top"><span class="badge b-unbox">언박싱형</span><span class="st st-on">집행 중</span></div><div class="card-name">민꽁 <small>@minkko.ng</small></div><div class="kv"><span>고료</span><b>40만</b><span>공유</span><b>16</b><span>저장</span><b><span class="dim">숨김</span></b><span>합계</span><b><span class="dim">합계 불가</span></b><span>합계당</span><b><span class="dim">—</span></b></div><div class="card-pa">159.8만 → 431.9만 <b>270%</b></div></div></div>
-<p class="meta" style="margin-top:8px">합계당 고료 = 원고료 ÷ (공유+저장). 24시간 값이 없는 건은 즉시 측정·48시간 값을 쓰고 경과시간을 작게 표기. 숨김 = 크리에이터가 수치를 비공개.</p>
-
-<details><summary>출처·메모</summary>
-<ul>
-<li>공유·저장·조회: 맥미니 서치폰 화면 판독. 24h 슬롯 → 즉시 측정 → 48h 순으로 쓰고, 24h가 아니면 경과시간 표기.</li>
-<li>광고비·구매·매출: 메타 API 스냅샷(creator_pa.json, 조회 2026-12-16T18:37), 귀속 1d_click. 광고비만 기준 ROAS, 원고료·제품원가 미포함.</li>
-<li>구간 근거 정본: seeding-hub/research/meta_pa_structure_20261105/pa_results_by_engagement_20261216.md</li>
-<li>민꽁 언박싱형 별도 분류·공유+저장 합계 기준: 2026-12-16 확정.</li>
-</ul></details>
-</body></html>
+<div class="view v1"><p>매출 ÷ 광고비 × 100</p><div class="plot" style="--step:33.33333333%"><div class="line axis"><span>이름</span><span>합계</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span></div><span>매출 비율</span></div><div class="line over"><strong>유정</strong><span>47</span>
+          <div class="track"><i style="width:36.0563407%"></i></div><b>108.2%</b></div><div class="line under"><strong>제르</strong><span>48</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong>소영</strong><span>59</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong>조혜서</strong><span>232</span>
+          <div class="track"><i style="width:78.2227373%"></i></div><b>234.7%</b></div><div class="line under"><strong>로지냥</strong><span>234</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong>휘안</strong><span>234</span>
+          <div class="track"><i style="width:39.2172058%"></i></div><b>117.7%</b></div><div class="line under"><strong>예인</strong><span>423</span>
+          <div class="track"><i style="width:22.0846971%"></i></div><b>66.3%</b></div><div class="line over"><strong>홍서</strong><span>2,836</span>
+          <div class="track"><i style="width:57.1273206%"></i></div><b>171.4%</b></div></div></div> <div class="view v2"><p>매출 ÷ (광고비 + 원고료) × 100</p><div class="plot" style="--step:33.33333333%"><div class="line axis"><span>이름</span><span>합계</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span></div><span>매출 비율</span></div><div class="line under"><strong>유정</strong><span>47</span>
+          <div class="track"><i style="width:19.3712506%"></i></div><b>58.1%</b></div><div class="line under"><strong>제르</strong><span>48</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong>소영</strong><span>59</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong>조혜서</strong><span>232</span>
+          <div class="track"><i style="width:58.6657410%"></i></div><b>176.0%</b></div><div class="line under"><strong>로지냥</strong><span>234</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong>휘안</strong><span>234</span>
+          <div class="track"><i style="width:22.0949287%"></i></div><b>66.3%</b></div><div class="line under"><strong>예인</strong><span>423</span>
+          <div class="track"><i style="width:10.3466023%"></i></div><b>31.0%</b></div><div class="line over"><strong>홍서</strong><span>2,836</span>
+          <div class="track"><i style="width:53.5626649%"></i></div><b>160.7%</b></div></div></div> <div class="view v3"><p>팔로워 수 순으로 본 매출 ÷ 광고비 × 100</p><div class="plot" style="--step:33.33333333%"><div class="line axis"><span>이름</span><span>팔로워</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span></div><span>매출 비율</span></div><div class="line over"><strong>휘안</strong><span>2,540</span>
+          <div class="track"><i style="width:39.2172058%"></i></div><b>117.7%</b></div><div class="line over"><strong>유정</strong><span>3,283</span>
+          <div class="track"><i style="width:36.0563407%"></i></div><b>108.2%</b></div><div class="line over"><strong>홍서</strong><span>5,711</span>
+          <div class="track"><i style="width:57.1273206%"></i></div><b>171.4%</b></div><div class="line under"><strong>소영</strong><span>6,340</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong>조혜서</strong><span>11,000</span>
+          <div class="track"><i style="width:78.2227373%"></i></div><b>234.7%</b></div><div class="line under"><strong>로지냥</strong><span>14,000</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line under"><strong>예인</strong><span>40,000</span>
+          <div class="track"><i style="width:22.0846971%"></i></div><b>66.3%</b></div><div class="line under"><strong>제르</strong><span>83,000</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div></div></div>
+<p class="note"><b>세로선 100%</b>에서 매출과 선택한 비용이 같습니다. 제품 원가와 별도 활용료는 빠져 있어 실제 이익은 알 수 없습니다.</p>
+<p class="note">집행 21건 중 공개 후 24~25시간에 공유와 저장을 모두 확인한 일반 영상 8건만 비교했습니다. 홍서·예인·로지냥·제르의 반응에는 이미 시작한 광고의 영향이 섞였을 수 있습니다. 집행 기간도 서로 다릅니다.</p>
+<details><summary>48시간 반응으로 다시 보기 · 6건</summary>
+<p>공개 후 48~49시간에 확인한 공유·저장 합계와 누적 광고비 대비 매출입니다. 24시간과 비교 대상이 달라집니다.</p>
+<div class="plot" style="--step:25.00000000%"><div class="line axis"><span>이름</span><span>합계</span><div><span>0%</span><span>100%</span><span>200%</span><span>300%</span><span>400%</span></div><span>매출 비율</span></div><div class="line under"><strong>소영</strong><span>62</span>
+          <div class="track"><i style="width:0.0000000%"></i></div><b>0.0%</b></div><div class="line over"><strong>원</strong><span>142</span>
+          <div class="track"><i style="width:82.8805408%"></i></div><b>331.5%</b></div><div class="line over"><strong>연노랑</strong><span>442</span>
+          <div class="track"><i style="width:60.4587540%"></i></div><b>241.8%</b></div><div class="line over"><strong>조혜서</strong><span>736</span>
+          <div class="track"><i style="width:58.6670530%"></i></div><b>234.7%</b></div><div class="line over"><strong>스칸</strong><span>859</span>
+          <div class="track"><i style="width:35.5920199%"></i></div><b>142.4%</b></div><div class="line over"><strong>홍서</strong><span>3,462</span>
+          <div class="track"><i style="width:42.8454905%"></i></div><b>171.4%</b></div></div><p>홍서·소영·연노랑·원의 반응에는 이미 시작한 광고의 영향이 섞였을 수 있습니다.</p></details>
+<details><summary>지표별 상관계수와 표본 수</summary>
+<p>반응이 클수록 매출 비율도 높은지 살펴봅니다. +1에 가까우면 같은 방향, −1에 가까우면 반대 방향입니다. 사례가 적어 예측에 쓰기 어렵습니다.</p>
+<table><thead><tr><th>지표</th><th>건수</th><th>비율<br>순위</th><th>비율<br>선형</th><th>매출<br>순위</th><th>광고비<br>순위</th></tr></thead><tbody><tr><th>24시간 합계</th><td>8</td><td>+0.32</td><td>+0.42</td><td>+0.32</td><td>+0.40</td></tr><tr><th>48시간 합계</th><td>6</td><td>-0.09</td><td>-0.03</td><td>+0.71</td><td>+0.89</td></tr><tr><th>공유</th><td>8</td><td>+0.44</td><td>+0.41</td><td>+0.44</td><td>+0.48</td></tr><tr><th>저장</th><td>8</td><td>+0.39</td><td>+0.43</td><td>+0.39</td><td>+0.52</td></tr><tr><th>반응당 고료</th><td>8</td><td>-0.49</td><td>-0.47</td><td>-0.49</td><td>-0.45</td></tr><tr><th>팔로워</th><td>8</td><td>-0.51</td><td>-0.45</td><td>-0.51</td><td>-0.21</td></tr><tr><th>합계 ÷ 팔로워</th><td>8</td><td>+0.78</td><td>+0.44</td><td>+0.78</td><td>+0.52</td></tr></tbody></table>
+<p>비율은 매출 ÷ 광고비입니다. 순위는 스피어만, 선형은 피어슨 상관계수입니다. 48시간 합계 외에는 24시간 비교 대상을 사용했습니다. 팔로워는 계정별로 확인한 날짜가 다르고 만 단위 표시는 근삿값입니다.</p>
+</details>
+</section>
+<section id="queue"><h2>집행 전 · 9건</h2>
+<p><b>추가 확인</b>　가인 · 아름 · 자밤 · 혀니</p><p>공유와 저장은 24시간 기준입니다. 이름을 누르면 측정 시각과 다음 확인 시점을 볼 수 있습니다.</p>
+<div class="head"><span>이름</span><span>공유</span><span>저장</span><span>24h 합계</span><span>48h 합계</span></div><details class="entry"><summary><strong>가인</strong><span>53</span><span>81</span><span>134</span><span>—</span></summary>
+      <div class="info"><div><b>@gainn_ee</b> · 48시간에 다시 확인
+        <p>24시간 기준 · 24시간 10분<br>공유 53 + 저장 81 · 합계 134</p>
+        <p>48시간 기준 · 미측정<br>미측정</p></div>
+      <div>미집행 · 원고료 <b>600,000원</b> · 반응당 4,478원<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>유연</strong><span>17</span><span>45</span><span>62</span><span>70</span></summary>
+      <div class="info"><div><b>@yu.yeoon</b> · 집행 안 함 · 48시간 및 1주 후 재검토
+        <p>24시간 기준 · 24시간 18분<br>공유 17 + 저장 45 · 합계 62</p>
+        <p>48시간 기준 · 48시간 14분<br>공유 18 + 저장 52 · 합계 70</p></div>
+      <div>미집행 · 원고료 <b>500,000원</b> · 반응당 8,065원<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>유민현</strong><span>21</span><span>25</span><span>46</span><span>51</span></summary>
+      <div class="info"><div><b>@_0ik.kk</b> · 집행 안 함 · 48시간 및 1주 후 재검토
+        <p>24시간 기준 · 24시간 55분<br>공유 21 + 저장 25 · 합계 46</p>
+        <p>48시간 기준 · 48시간 25분<br>공유 22 + 저장 29 · 합계 51</p></div>
+      <div>미집행 · 원고료 <b>50,000원</b> · 반응당 1,087원<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>해원</strong><span>11</span><span>32</span><span>43</span><span>—</span></summary>
+      <div class="info"><div><b>@h.aeone</b> · 집행 안 함 · 48시간 및 1주 후 재검토
+        <p>24시간 기준 · 24시간 09분<br>공유 11 + 저장 32 · 합계 43</p>
+        <p>48시간 기준 · 미측정<br>미측정</p></div>
+      <div>미집행 · 원고료 <b>200,000원</b> · 반응당 4,651원<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>랩장서</strong><span>4</span><span>17</span><span>21</span><span>—</span></summary>
+      <div class="info"><div><b>@rapjangseo</b> · 집행 안 함 · 48시간 및 1주 후 재검토
+        <p>24시간 기준 · 24시간 16분<br>공유 4 + 저장 17 · 합계 21</p>
+        <p>48시간 기준 · 49시간 16분 · 비교 제외<br>공유 6 + 저장 22 · 합계 28</p></div>
+      <div>미집행 · 원고료 <b>무가</b> · 반응당 0원<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>연선</strong><span>4</span><span>14</span><span>18</span><span>—</span></summary>
+      <div class="info"><div><b>@ximximxeonxeon</b> · 집행 안 함 · 48시간 및 1주 후 재검토
+        <p>24시간 기준 · 24시간 29분<br>공유 4 + 저장 14 · 합계 18</p>
+        <p>48시간 기준 · 미측정<br>미측정</p></div>
+      <div>미집행 · 원고료 <b>40,000원</b> · 반응당 2,222원<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>아름</strong><span>40</span><span>—</span><span>—</span><span>—</span></summary>
+      <div class="info"><div><b>@roselee_aromi</b> · 합계 미확인 · 2주차에 인사이트 확인
+        <p>24시간 기준 · 24시간 59분 · 비교 제외<br>공유 40 + 저장 — · 합계 —</p>
+        <p>48시간 기준 · 미측정<br>미측정</p></div>
+      <div>광고 미연결 · 원고료 <b>700,000원</b> · 반응당 —<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>자밤</strong><span>—</span><span>5</span><span>—</span><span>—</span></summary>
+      <div class="info"><div><b>@za.b.am</b> · 합계 미확인 · 2주차에 인사이트 확인
+        <p>24시간 기준 · 24시간 05분 · 비교 제외<br>공유 — + 저장 5 · 합계 —</p>
+        <p>48시간 기준 · 48시간 50분 · 비교 제외<br>공유 — + 저장 5 · 합계 —</p></div>
+      <div>미집행 · 원고료 <b>100,000원</b> · 반응당 —<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details><details class="entry"><summary><strong>혀니</strong><span>—</span><span>20</span><span>—</span><span>—</span></summary>
+      <div class="info"><div><b>@_hyuniqlook</b> · 합계 미확인 · 2주차에 인사이트 확인
+        <p>24시간 기준 · 24시간 14분 · 비교 제외<br>공유 — + 저장 20 · 합계 —</p>
+        <p>48시간 기준 · 59시간 02분 · 비교 제외<br>공유 — + 저장 21 · 합계 —</p></div>
+      <div>미집행 · 원고료 <b>350,000원</b> · 반응당 —<br>
+        광고비 <b>0원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 —</div></div></details></section>
+<section id="results"><h2>집행 기록 · 21건</h2>
+<p>이름을 누르면 측정 시각과 광고비·구매·매출이 보입니다. 지연된 값은 24시간 합계에서 제외했습니다. ‘—’는 미확인 또는 계산 불가입니다.</p>
+<div class="head"><span>이름</span><span>24h 합계</span><span>광고비만</span><span>고료 포함</span><span>상태</span></div><details class="entry"><summary><strong>홍서</strong><span>2,836</span><span>171.4%</span><span>160.7%</span><span>정지</span></summary>
+      <div class="info"><div><b>@dlghdtj</b> · 141건 이상
+        <p>24시간 기준 · 24시간 03분<br>공유 1,308 + 저장 1,528 · 합계 2,836</p>
+        <p>48시간 기준 · 48시간 03분<br>공유 1,712 + 저장 1,750 · 합계 3,462</p></div>
+      <div>정지 · 원고료 <b>120,000원</b> · 반응당 42원<br>
+        광고비 <b>1,803,125원</b> · 구매 48건<br>
+        매출 <b>3,090,231원</b><br>팔로워 5,711명 (12/06)</div></div></details><details class="entry"><summary><strong>예인</strong><span>423</span><span>66.3%</span><span>31.0%</span><span>정지</span></summary>
+      <div class="info"><div><b>@ye_instar_</b> · 141건 이상
+        <p>24시간 기준 · 24시간 05분<br>공유 203 + 저장 220 · 합계 423</p>
+        <p>48시간 기준 · 49시간 10분 · 비교 제외<br>공유 203 + 저장 220 · 합계 423</p></div>
+      <div>정지 · 원고료 <b>200,000원</b> · 반응당 473원<br>
+        광고비 <b>176,291원</b> · 구매 1건<br>
+        매출 <b>116,800원</b><br>팔로워 40,000명 (12/15)</div></div></details><details class="entry"><summary><strong>로지냥</strong><span>234</span><span>0.0%</span><span>0.0%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>@rosienyang_</b> · 141건 이상
+        <p>24시간 기준 · 24시간 12분<br>공유 79 + 저장 155 · 합계 234</p>
+        <p>48시간 기준 · 미측정<br>미측정</p></div>
+      <div>집행 중 · 원고료 <b>250,000원</b> · 반응당 1,068원<br>
+        광고비 <b>33,437원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 14,000명 (12/16)</div></div></details><details class="entry"><summary><strong>휘안</strong><span>234</span><span>117.7%</span><span>66.3%</span><span>정지</span></summary>
+      <div class="info"><div><b>@hwian.log</b> · 141건 이상
+        <p>24시간 기준 · 24시간 20분<br>공유 126 + 저장 108 · 합계 234</p>
+        <p>48시간 기준 · 91시간 40분 · 비교 제외<br>공유 160 + 저장 122 · 합계 282</p></div>
+      <div>정지 · 원고료 <b>100,000원</b> · 반응당 427원<br>
+        광고비 <b>129,042원</b> · 구매 2건<br>
+        매출 <b>151,820원</b><br>팔로워 2,540명 (12/14)</div></div></details><details class="entry"><summary><strong>조혜서</strong><span>232</span><span>234.7%</span><span>176.0%</span><span>정지</span></summary>
+      <div class="info"><div><b>@jo_hyeseo</b> · 141건 이상
+        <p>24시간 기준 · 24시간 03분<br>공유 78 + 저장 154 · 합계 232</p>
+        <p>48시간 기준 · 48시간 08분<br>공유 375 + 저장 361 · 합계 736</p></div>
+      <div>정지 · 원고료 <b>600,000원</b> · 반응당 2,586원<br>
+        광고비 <b>1,799,839원</b> · 구매 64건<br>
+        매출 <b>4,223,650원</b><br>팔로워 11,000명 (11/23)</div></div></details><details class="entry"><summary><strong>소영</strong><span>59</span><span>0.0%</span><span>0.0%</span><span>세트 정지</span></summary>
+      <div class="info"><div><b>@0sso0e</b> · 62건 이하
+        <p>24시간 기준 · 24시간 03분<br>공유 51 + 저장 8 · 합계 59</p>
+        <p>48시간 기준 · 48시간 23분<br>공유 54 + 저장 8 · 합계 62</p></div>
+      <div>세트 정지 · 원고료 <b>300,000원</b> · 반응당 5,085원<br>
+        광고비 <b>53,615원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 6,340명 (12/15)</div></div></details><details class="entry"><summary><strong>제르</strong><span>48</span><span>0.0%</span><span>0.0%</span><span>정지</span></summary>
+      <div class="info"><div><b>@jer._.y150</b> · 62건 이하
+        <p>24시간 기준 · 24시간 03분<br>공유 15 + 저장 33 · 합계 48</p>
+        <p>48시간 기준 · 49시간 08분 · 비교 제외<br>공유 18 + 저장 37 · 합계 55</p></div>
+      <div>정지 · 원고료 <b>350,000원</b> · 반응당 7,292원<br>
+        광고비 <b>82,179원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 83,000명 (12/12)</div></div></details><details class="entry"><summary><strong>유정</strong><span>47</span><span>108.2%</span><span>58.1%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>@yo0junng</b> · 62건 이하
+        <p>24시간 기준 · 24시간 24분<br>공유 21 + 저장 26 · 합계 47</p>
+        <p>48시간 기준 · 65시간 14분 · 비교 제외<br>공유 36 + 저장 29 · 합계 65</p></div>
+      <div>집행 중 · 원고료 <b>120,000원</b> · 반응당 2,553원<br>
+        광고비 <b>139,319원</b> · 구매 3건<br>
+        매출 <b>150,700원</b><br>팔로워 3,283명 (12/14)</div></div></details><details class="entry"><summary><strong>스칸</strong><span>지연</span><span>142.4%</span><span>135.0%</span><span>정지</span></summary>
+      <div class="info"><div><b>@skarndthf</b> · 시각 불일치
+        <p>24시간 기준 · 28시간 00분 · 비교 제외<br>공유 374 + 저장 322 · 합계 696</p>
+        <p>48시간 기준 · 48시간 05분<br>공유 471 + 저장 388 · 합계 859</p></div>
+      <div>정지 · 원고료 <b>150,000원</b> · 반응당 216원<br>
+        광고비 <b>2,767,711원</b> · 구매 54건<br>
+        매출 <b>3,940,337원</b><br>팔로워 1,612명 (11/16)</div></div></details><details class="entry"><summary><strong>연노랑</strong><span>지연</span><span>241.8%</span><span>241.8%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>@the.norang</b> · 시각 불일치
+        <p>24시간 기준 · 25시간 05분 · 비교 제외<br>공유 133 + 저장 245 · 합계 378</p>
+        <p>48시간 기준 · 48시간 46분<br>공유 160 + 저장 282 · 합계 442</p></div>
+      <div>집행 중 · 원고료 <b>무가</b> · 반응당 0원<br>
+        광고비 <b>200,674원</b> · 구매 7건<br>
+        매출 <b>485,300원</b><br>팔로워 3,938명 (12/14)</div></div></details><details class="entry"><summary><strong>주응</strong><span>지연</span><span>106.8%</span><span>74.6%</span><span>정지</span></summary>
+      <div class="info"><div><b>@woongyange</b> · 시각 불일치
+        <p>24시간 기준 · 26시간 42분 · 비교 제외<br>공유 97 + 저장 93 · 합계 190</p>
+        <p>48시간 기준 · 49시간 40분 · 비교 제외<br>공유 141 + 저장 100 · 합계 241</p></div>
+      <div>정지 · 원고료 <b>350,000원</b> · 반응당 1,842원<br>
+        광고비 <b>809,177원</b> · 구매 16건<br>
+        매출 <b>864,357원</b><br>팔로워 15,000명 (11/18)</div></div></details><details class="entry"><summary><strong>원</strong><span>지연</span><span>331.5%</span><span>254.4%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>@wonyj_j</b> · 시각 불일치
+        <p>24시간 기준 · 44시간 44분 · 비교 제외<br>공유 45 + 저장 96 · 합계 141</p>
+        <p>48시간 기준 · 48시간 04분<br>공유 45 + 저장 97 · 합계 142</p></div>
+      <div>집행 중 · 원고료 <b>150,000원</b> · 반응당 1,064원<br>
+        광고비 <b>494,671원</b> · 구매 23건<br>
+        매출 <b>1,639,944원</b><br>팔로워 5,184명 (12/12)</div></div></details><details class="entry"><summary><strong>노이</strong><span>—</span><span>0.0%</span><span>0.0%</span><span>세트 정지</span></summary>
+      <div class="info"><div><b>@noeyuib</b> · 미측정
+        <p>24시간 기준 · 미측정<br>미측정</p>
+        <p>48시간 기준 · 69시간 20분 · 비교 제외<br>공유 23 + 저장 36 · 합계 59</p></div>
+      <div>세트 정지 · 원고료 <b>200,000원</b> · 반응당 —<br>
+        광고비 <b>49,521원</b> · 구매 0건<br>
+        매출 <b>0원</b><br>팔로워 13,000명 (12/14)</div></div></details><details class="entry"><summary><strong>마주</strong><span>—</span><span>131.1%</span><span>104.1%</span><span>정지</span></summary>
+      <div class="info"><div><b>@mazoolook</b> · 미측정
+        <p>24시간 기준 · 미측정<br>미측정</p>
+        <p>48시간 기준 · 64시간 37분 · 비교 제외<br>공유 195 + 저장 319 · 합계 514</p></div>
+      <div>정지 · 원고료 <b>200,000원</b> · 반응당 —<br>
+        광고비 <b>771,861원</b> · 구매 15건<br>
+        매출 <b>1,011,835원</b><br>팔로워 8,468명 (12/06)</div></div></details><details class="entry"><summary><strong>민꽁</strong><span>—</span><span>269.5%</span><span>217.4%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>@minkko.ng</b> · 언박싱 별도
+        <p>24시간 기준 · 24시간 10분 · 비교 제외<br>공유 16 + 저장 — · 합계 —</p>
+        <p>48시간 기준 · 48시간 10분 · 비교 제외<br>공유 22 + 저장 — · 합계 —</p></div>
+      <div>집행 중 · 원고료 <b>400,000원</b> · 반응당 —<br>
+        광고비 <b>1,669,445원</b> · 구매 76건<br>
+        매출 <b>4,499,039원</b><br>팔로워 37,000명 (12/08)</div></div></details><details class="entry"><summary><strong>야치</strong><span>—</span><span>168.2%</span><span>142.7%</span><span>정지</span></summary>
+      <div class="info"><div><b>@yachiichii</b> · 합계 미확인
+        <p>24시간 기준 · 24시간 17분 · 비교 제외<br>공유 214 + 저장 — · 합계 —</p>
+        <p>48시간 기준 · 48시간 17분 · 비교 제외<br>공유 320 + 저장 — · 합계 —</p></div>
+      <div>정지 · 원고료 <b>100,000원</b> · 반응당 —<br>
+        광고비 <b>559,058원</b> · 구매 14건<br>
+        매출 <b>940,417원</b><br>팔로워 2,645명 (12/10)</div></div></details><details class="entry"><summary><strong>유요</strong><span>—</span><span>166.6%</span><span>123.5%</span><span>정지</span></summary>
+      <div class="info"><div><b>@u.yo0x</b> · 미측정
+        <p>24시간 기준 · 미측정<br>미측정</p>
+        <p>48시간 기준 · 64시간 17분 · 비교 제외<br>공유 3,278 + 저장 3,970 · 합계 7,248</p></div>
+      <div>정지 · 원고료 <b>700,000원</b> · 반응당 —<br>
+        광고비 <b>2,004,837원</b> · 구매 47건<br>
+        매출 <b>3,340,820원</b><br>팔로워 27,000명 (11/15)</div></div></details><details class="entry"><summary><strong>윤선</strong><span>—</span><span>142.8%</span><span>94.7%</span><span>정지</span></summary>
+      <div class="info"><div><b>@ynseonn</b> · 합계 미확인
+        <p>24시간 기준 · 25시간 10분 · 비교 제외<br>공유 — + 저장 22 · 합계 —</p>
+        <p>48시간 기준 · 48시간 05분 · 비교 제외<br>공유 — + 저장 22 · 합계 —</p></div>
+      <div>정지 · 원고료 <b>100,000원</b> · 반응당 —<br>
+        광고비 <b>196,435원</b> · 구매 4건<br>
+        매출 <b>280,600원</b><br>팔로워 11,000명 (12/10)</div></div></details><details class="entry"><summary><strong>주다유</strong><span>—</span><span>44.6%</span><span>44.6%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>@ju.dayuu_</b> · 합계 미확인
+        <p>24시간 기준 · 24시간 27분 · 비교 제외<br>공유 — + 저장 197 · 합계 —</p>
+        <p>48시간 기준 · 61시간 15분 · 비교 제외<br>공유 — + 저장 323 · 합계 —</p></div>
+      <div>집행 중 · 원고료 <b>무가</b> · 반응당 —<br>
+        광고비 <b>73,830원</b> · 구매 1건<br>
+        매출 <b>32,900원</b><br>팔로워 3,228명 (12/17)</div></div></details><details class="entry"><summary><strong>쭈꾸미</strong><span>—</span><span>242.5%</span><span>169.9%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>@jjukkumi_look</b> · 미측정
+        <p>24시간 기준 · 미측정<br>미측정</p>
+        <p>48시간 기준 · 64시간 34분 · 비교 제외<br>공유 24 + 저장 55 · 합계 79</p></div>
+      <div>집행 중 · 원고료 <b>150,000원</b> · 반응당 —<br>
+        광고비 <b>351,154원</b> · 구매 13건<br>
+        매출 <b>851,608원</b><br>팔로워 34,000명 (12/15)</div></div></details><details class="entry"><summary><strong>희듕</strong><span>—</span><span>178.4%</span><span>93.4%</span><span>집행 중</span></summary>
+      <div class="info"><div><b>@2heeeeeedung</b> · 미측정
+        <p>24시간 기준 · 미측정<br>미측정</p>
+        <p>48시간 기준 · 116시간 44분 · 비교 제외<br>공유 — + 저장 120 · 합계 —</p></div>
+      <div>집행 중 · 원고료 <b>250,000원</b> · 반응당 —<br>
+        광고비 <b>274,738원</b> · 구매 9건<br>
+        매출 <b>490,100원</b><br>팔로워 7,768명 (12/10)</div></div></details></section>
+<section id="how"><h2>광고 집행 절차</h2>
+<ol>
+<li><b>게시 확인과 등록</b>　릴스 탭에서 게시물을 확인하고 당일 추적을 등록합니다. 광고 코드를 받아도 공개 후 하루를 기다립니다. 파일럿은 전체 공개 시점부터 계산합니다.</li>
+<li><b>반응 확인</b>　24시간 공유와 저장을 더합니다. 63~140건이면 공개 후 48시간에 다시 확인합니다. 숨긴 항목은 2주차에 인사이트 화면을 요청합니다.</li>
+<li><b>집행 결정 후 시작</b>　코드를 적용한 광고 한 건만 게시하고 일 3만 원으로 시작합니다. 코드와 상품 링크, 집행 상태를 확인하고 성과 추적과 자동 정지·증액 설정을 점검합니다.</li>
+<li><b>자동 정지 조건 확인</b>　신규 집행은 합계 141건 이상이면 72시간, 미만이면 48시간 동안 자동 정지를 유예합니다. 이후 마지막 구매 뒤 지출이 상품가를 넘고 오늘 포함 3일간 광고비 대비 매출이 165% 미만이면 5~25분 간격으로 두 번 확인해 정지합니다.</li>
+</ol>
+<details><summary>집계 범위와 계산 방법</summary>
+<p>메타 광고에서 클릭 후 1일 안에 발생한 웹사이트 구매와 매출을 사용합니다. 같은 게시물에 연결된 광고는 편집본을 포함해 누적으로 합산하고 원고료는 한 번만 더합니다. 원고료 포함 비율도 전체 비용을 반영한 수익률은 아닙니다.</p>
+<p>공개 시각부터 예정된 측정 시각까지 각각 24시간, 48시간을 두고 이후 1시간 이내의 기록만 비교합니다. 반응당 고료는 원고료를 24시간 측정란의 공유·저장 합계로 나눈 값입니다. 0원 매출과 광고 미집행을 구분합니다.</p>
+</details>
+</section><footer><a href="#rules">판단 기준으로 돌아가기 ↑</a></footer>
+</main></body></html>
