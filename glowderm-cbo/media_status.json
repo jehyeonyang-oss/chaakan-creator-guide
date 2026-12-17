@@ -1,10 +1,14 @@
 {
-  "checked_at": "2026-12-17T09:30:33+09:00",
+  "checked_at": "2026-12-17T09:35:59+09:00",
   "status": "partial",
-  "available": 63,
+  "available": 64,
   "retained": 0,
   "unavailable_ids": [
+    "120252303798000185",
+    "120252303875580185",
+    "120252303876100185",
+    "120252303876700185",
     "52648655693347"
   ],
-  "warning": "1 current creatives have no validated media connection."
+  "warning": "5 current creatives have no validated media connection."
 }

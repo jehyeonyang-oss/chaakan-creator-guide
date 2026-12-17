@@ -144,28 +144,10 @@
       "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (6)_vim_fb_261127_16",
       "match_basis": "exact_filename"
     },
-    "52643717918747": {
-      "kind": "video",
-      "src": "ccfm_media/6e4603ecf7440d00.mp4",
-      "name": "세로_멜라크림_연말사진_김경빈_M20261117_aict1기_vim_fb_261127_20",
-      "match_basis": "exact_filename"
-    },
-    "52645033072747": {
-      "kind": "video",
-      "src": "ccfm_media/fa902e826639b511.mp4",
-      "name": "세로_레티날크림_꺼진쿠션_김경빈_M20261130_aict1기_vir_fb_261202_01",
-      "match_basis": "exact_filename"
-    },
     "52645056703347": {
       "kind": "video",
       "src": "ccfm_media/d9a223de384411c1.mp4",
       "name": "세로_레티날크림_엘베눈밑_김경빈_M20261130_aict1기_vir_fb_261202_02",
-      "match_basis": "exact_filename"
-    },
-    "52645057074147": {
-      "kind": "image",
-      "src": "ccfm_media/6aadfde3f243c681.webp",
-      "name": "단일_레티날크림_레티날시술비용_정나라_M20261126_aict (1)_vir_fb_261202_03",
       "match_basis": "exact_filename"
     },
     "52645057102147": {
@@ -376,6 +358,30 @@
       "kind": "video",
       "src": "ccfm_media/2bf7bac2bbf0bbf5.mp4",
       "name": "세로_멜라크림_날짜별_김경빈_M20261125_aict1기_vim_fb_261214_02",
+      "match_basis": "exact_filename"
+    },
+    "120252303889320185": {
+      "kind": "image",
+      "src": "ccfm_media/abf867ef036a1b2e.webp",
+      "name": "단일_레티날크림_1주각도_정나라_M20261203_aict (3)_vir_fb_261216_07",
+      "match_basis": "exact_filename"
+    },
+    "120252303881360185": {
+      "kind": "image",
+      "src": "ccfm_media/5a40553d65bad582.webp",
+      "name": "단일_레티날크림_1주각도_정나라_M20261203_aict (1)_vir_fb_261216_05",
+      "match_basis": "exact_filename"
+    },
+    "120252303882730185": {
+      "kind": "image",
+      "src": "ccfm_media/a0417c3e90e9b2a2.webp",
+      "name": "단일_레티날크림_1주각도_정나라_M20261203_aict (2)_vir_fb_261216_06",
+      "match_basis": "exact_filename"
+    },
+    "120252303900750185": {
+      "kind": "image",
+      "src": "ccfm_media/80d91108accec5a8.webp",
+      "name": "단일_레티날크림_1주각도_정나라_M20261203_aict (4)_vir_fb_261216_08",
       "match_basis": "exact_filename"
     }
   }
