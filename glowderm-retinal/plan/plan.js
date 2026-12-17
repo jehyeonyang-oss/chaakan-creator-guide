@@ -11,25 +11,25 @@ let dismiss;
 function selectSection(scroll) {
   clearTimeout(dismiss);
   statusMessage.textContent = '';
-  const neck = location.hash === '#neck';
-  const current = nav.find(link => link.hash === (neck ? '#seeding' : location.hash)) || nav[0];
+  const anchor = ['#neck','#first','#pharmacy'].includes(location.hash) ? location.hash : '';
+  const current = nav.find(link => link.hash === (anchor ? '#seeding' : location.hash)) || nav[0];
   nav.forEach(link => {
     if (link === current) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
   panels.forEach(panel => { panel.hidden = `#${panel.id}` !== current.hash; });
   document.title = `${pick(current.hash + ' h2').textContent} · 글로우덤 레티날 크림`;
-  if (neck) {
-    const focusNeck = () => { if (location.hash === '#neck') pick('#neck').scrollIntoView({block:'start'}); };
-    focusNeck();
-    document.fonts.ready.then(focusNeck);
-    if (document.readyState !== 'complete') window.addEventListener('load',focusNeck,{once:true});
+  if (anchor) {
+    const focusAnchor = () => { if (location.hash === anchor) pick(anchor).scrollIntoView({block:'start'}); };
+    focusAnchor();
+    document.fonts.ready.then(focusAnchor);
+    if (document.readyState !== 'complete') window.addEventListener('load',focusAnchor,{once:true});
   } else if (scroll) window.scrollTo(0, 0);
   if (current.hash === '#ccfm') loadResults();
 }
 
 for (const link of document.querySelectorAll('main a')) {
-  if (link.getAttribute('href') === '#neck') continue;
+  if (link.getAttribute('href').startsWith('#')) continue;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.insertAdjacentHTML('beforeend', icon('open'));
