@@ -533,7 +533,8 @@
       "source": "혜나’s pick",
       "product": "포븐",
       "owner": "혜나",
-      "postUrl": "https://www.instagram.com/reel/Dg9nE0ZtNFn/"
+      "postUrl": "https://www.instagram.com/reel/Dg9nE0ZtNFn/",
+      "price": "25만"
     },
     {
       "handle": "kkomi.yoon",
@@ -566,7 +567,8 @@
       "source": "혜나’s pick",
       "product": "포븐",
       "owner": "혜나",
-      "postUrl": "https://www.instagram.com/reel/Dg1hFS2xo4k/"
+      "postUrl": "https://www.instagram.com/reel/Dg1hFS2xo4k/",
+      "price": "40만"
     },
     {
       "handle": "yu.yeoon",
@@ -590,7 +592,8 @@
       "product": "제품 선택 대기",
       "contact": "2026-11-27",
       "owner": "혜나",
-      "postUrl": "https://www.instagram.com/reel/Dg7Guyhy1pC/"
+      "postUrl": "https://www.instagram.com/reel/Dg7Guyhy1pC/",
+      "price": "70만"
     },
     {
       "handle": "gainn_ee",
@@ -855,7 +858,8 @@
       "source": "기존 컨택·진행",
       "product": "포븐",
       "owner": "혜나",
-      "postUrl": "https://www.instagram.com/reel/Dg7kKyyS5TT/"
+      "postUrl": "https://www.instagram.com/reel/Dg7kKyyS5TT/",
+      "price": "35만"
     },
     {
       "handle": "xo0miin",
@@ -1472,7 +1476,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-18T15:09:21+09:00",
+    "updatedAt": "2026-12-18T15:11:07+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
