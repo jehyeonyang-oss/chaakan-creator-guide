@@ -58,14 +58,15 @@
     {
       "handle": "yo0junng",
       "product": "시트롱",
-      "status": "가이드전달",
+      "status": "게시완료",
       "contact": "2026-11-24",
       "draft": null,
-      "post": null,
-      "kind": "미정",
+      "post": "2026-12-11",
+      "kind": "확정",
       "source": "기존 컨택·진행",
       "price": "12만",
-      "owner": "제현"
+      "owner": "제현",
+      "postUrl": "https://www.instagram.com/reel/DgzUqSHvfBD/"
     },
     {
       "handle": "mxnj.xng",
@@ -162,14 +163,15 @@
     {
       "handle": "_0ik.kk",
       "product": "포븐",
-      "status": "가이드전달",
+      "status": "게시완료",
       "contact": "2026-11-30",
       "draft": "2026-12-13",
-      "post": null,
-      "kind": "예정",
+      "post": "2026-12-14",
+      "kind": "확정",
       "price": "5만 (세전)",
       "source": "기존 컨택·진행",
-      "owner": "제현"
+      "owner": "제현",
+      "postUrl": "https://www.instagram.com/reel/DgwtJBgTOmi/"
     },
     {
       "handle": "dada.allthings",
@@ -184,13 +186,14 @@
     {
       "handle": "x.eun319",
       "product": "풀문",
-      "status": "가이드전달",
+      "status": "게시완료",
       "contact": "2026-11-24",
       "draft": null,
-      "post": null,
-      "kind": "미정",
+      "post": "2026-12-15",
+      "kind": "확정",
       "price": "10만",
-      "owner": "제현"
+      "owner": "제현",
+      "postUrl": "https://www.instagram.com/reel/Dg-HGoqtmAl/"
     },
     {
       "handle": "kxxoung",
@@ -264,13 +267,14 @@
     {
       "handle": "ye_instar_",
       "product": "풀문",
-      "status": "초안받음",
+      "status": "게시완료",
       "contact": "2026-11-04",
       "draft": "2026-12-08",
-      "post": null,
-      "kind": "예정",
+      "post": "2026-12-08",
+      "kind": "확정",
       "price": "20만",
-      "owner": "제현"
+      "owner": "제현",
+      "postUrl": "https://www.instagram.com/reel/Dgr6xxvy4OR/"
     },
     {
       "handle": "yurimyue",
@@ -320,101 +324,110 @@
     {
       "handle": "minddyaa",
       "draft": "2026-12-10",
-      "post": "2026-12-15",
-      "kind": "예정",
-      "status": "초안받음",
+      "post": "2026-12-11",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "포븐",
       "price": "30만",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DgzchoPMRSr/"
     },
     {
       "handle": "noeyuib",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "초안받음",
+      "post": "2026-12-11",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "20만 (세전)",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/Dgzrb6zhjAL/"
     },
     {
       "handle": "m3yang2",
       "draft": "2026-12-10",
-      "post": null,
-      "kind": "예정",
-      "status": "확정",
+      "post": "2026-12-11",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "20만",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DgzYaM7hMXN/"
     },
     {
       "handle": "roselee_aromi",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "확정",
+      "post": "2026-12-15",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "포븐",
       "price": "70만 (VAT 별도)",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/p/Dg9Woc7Ahfy/"
     },
     {
       "handle": "banilooe",
       "draft": "2026-12-10",
-      "post": null,
-      "kind": "예정",
-      "status": "가이드전달",
+      "post": "2026-12-15",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "포븐",
       "price": "70만",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/Dg9wv5Fxsd9/"
     },
     {
       "handle": "h.aeone",
       "draft": "2026-12-09",
-      "post": null,
-      "kind": "예정",
-      "status": "가이드전달",
+      "post": "2026-12-15",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "20만 (PA·2차 활용 1개월 포함)",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/Dg9nOdtSLzp/"
     },
     {
       "handle": "starh_yel",
       "draft": "2026-12-11",
       "post": "2026-12-15",
-      "kind": "예정",
-      "status": "확정",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "30만원",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/Dg93--hvnXk/"
     },
     {
       "handle": "_hyez__",
       "draft": "2026-12-10",
-      "post": null,
-      "kind": "예정",
-      "status": "초안받음",
+      "post": "2026-12-11",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "10만",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DgzTsr6Al8B/"
     },
     {
       "handle": "hyeanll",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "초안받음",
+      "post": "2026-12-15",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "포븐",
       "price": "40만",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/Dg9qEggBsd8/"
     },
     {
       "handle": "owoxuo",
@@ -430,13 +443,14 @@
     {
       "handle": "0sso0e",
       "product": "페탈",
-      "status": "가이드전달",
+      "status": "게시완료",
       "contact": "2026-11-18",
       "draft": "2026-12-09",
-      "post": null,
-      "kind": "예정",
+      "post": "2026-12-13",
+      "kind": "확정",
       "price": "30만 (PA·2차 3개월 포함, 세전)",
-      "owner": "제현"
+      "owner": "제현",
+      "postUrl": "https://www.instagram.com/reel/Dg4cHtKRfoE/"
     },
     {
       "handle": "hwian.log",
@@ -453,25 +467,27 @@
     {
       "handle": "ximximxeonxeon",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "가이드전달",
+      "post": "2026-12-15",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "contact": "2026-12-02",
       "price": "4만 (세전)",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/p/Dg9oIalyORx/"
     },
     {
       "handle": "ju.dayuu_",
       "draft": "2026-12-11",
       "post": "2026-12-14",
-      "kind": "예정",
-      "status": "확정",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "10만원",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/p/Dg7U39oSHvE/"
     },
     {
       "handle": "chaeurlaub_",
@@ -487,34 +503,37 @@
     {
       "handle": "from.0819",
       "draft": "2026-12-14",
-      "post": null,
-      "kind": "예정",
-      "status": "확정",
+      "post": "2026-12-17",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "80만",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DhDDZOxTG6A/"
     },
     {
       "handle": "1.0000.29",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "초안받음",
+      "post": "2026-12-16",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "3만 (세전)",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DhAzwnDMVv2/"
     },
     {
       "handle": "rosienyang_",
       "draft": "2026-12-14",
       "post": "2026-12-15",
-      "kind": "예정",
-      "status": "견적협의",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "포븐",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/Dg9nE0ZtNFn/"
     },
     {
       "handle": "kkomi.yoon",
@@ -541,41 +560,44 @@
     {
       "handle": "manjzangi",
       "draft": "2026-12-11",
-      "post": null,
-      "kind": "예정",
-      "status": "견적협의",
+      "post": "2026-12-12",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "포븐",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/Dg1hFS2xo4k/"
     },
     {
       "handle": "yu.yeoon",
       "draft": "2026-12-09",
-      "post": null,
-      "kind": "예정",
-      "status": "초안받음",
+      "post": "2026-12-14",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "50만원",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/Dg6-E44zZ7P/"
     },
     {
       "handle": "whatcoloristhewavelet",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "견적협의",
+      "post": "2026-12-14",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "제품 선택 대기",
       "contact": "2026-11-27",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/Dg7Guyhy1pC/"
     },
     {
       "handle": "gainn_ee",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "가이드전달",
+      "post": "2026-12-15",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "클로이",
       "price": "60만",
@@ -586,18 +608,20 @@
         "order": "S261204115538",
         "invoice": "537999036164",
         "option": "230,브라운"
-      }
+      },
+      "postUrl": "https://www.instagram.com/reel/Dg9qdv7hw3z/"
     },
     {
       "handle": "yoonbingsu",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "가이드전달",
+      "post": "2026-12-16",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "10만",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DhAT3SqPaup/"
     },
     {
       "handle": "ss___o1",
@@ -825,12 +849,13 @@
     {
       "handle": "_hyuniqlook",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "초안받음",
+      "post": "2026-12-14",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "기존 컨택·진행",
       "product": "포븐",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/Dg7kKyyS5TT/"
     },
     {
       "handle": "xo0miin",
@@ -984,12 +1009,13 @@
     {
       "handle": "sun._.726n",
       "draft": "2026-12-15",
-      "post": null,
-      "kind": "예정",
-      "status": "확정",
+      "post": "2026-12-15",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "owner": "혜나",
-      "product": "포븐"
+      "product": "포븐",
+      "postUrl": "https://www.instagram.com/reel/Dg-ADDmT-CH/"
     }
   ],
   "offline": [
@@ -1446,7 +1472,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-18T00:16:06+09:00",
+    "updatedAt": "2026-12-18T15:09:21+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
