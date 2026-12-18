@@ -5,6 +5,35 @@
 .panel[hidden]{display:none}.share-shell{max-width:1600px}.share-tabs{position:sticky;top:0;z-index:20;background:#f6f7f9}
 [data-ad-scope][hidden]{display:none}#ads-scope{flex-wrap:wrap;width:fit-content;margin-bottom:18px}#ads-scope button{padding:9px 14px}#seoul-pa table{min-width:1500px}#seoul-pa td:first-child{min-width:210px;white-space:normal}#seoul-pa details{padding:16px;background:white;border:1px solid #e5e7eb;border-radius:12px}#seoul-pa details li{padding:10px 0;border-bottom:1px solid #f3f4f6}
 .seg{display:flex;align-items:center;gap:4px;background:#f3f4f6;border-radius:8px;padding:2px}.seg button{padding:4px 12px;font-size:12px;font-weight:600;border-radius:6px;color:#6b7280;white-space:nowrap}.seg button.on{background:#fff;color:#111827;box-shadow:0 1px 2px #0000000f}
+/* 인스타그램 사고 이력 · 콘텐츠 성과 */
+.ig-log-link{display:inline-flex;gap:5px;align-items:center;margin-left:10px;font-size:12px;font-weight:700;color:#6d3bad;text-decoration:underline;text-underline-offset:3px}
+#ig-incidents{margin:0 0 15px;background:white;border:1px solid #e2d8c7;border-radius:12px;color:#212b36;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;scroll-margin-top:84px}
+#ig-incidents summary{cursor:pointer;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:13px 17px;background:#fffbf1;list-style:none;line-height:1.55}
+#ig-incidents summary::before{content:none}
+#ig-incidents summary::-webkit-details-marker{display:none}
+#ig-incidents summary:focus-visible{outline:2px solid #754fbb;outline-offset:-3px}
+#ig-incidents summary strong{font-weight:750;font-size:14px;color:#573908}
+#ig-incidents .ig-brief{font-size:13px;color:#764100}
+#ig-incidents .ig-date{margin-left:auto;color:#6b5b49;font-size:12px}
+#ig-incidents .ig-more{color:#704615;font-size:12px;font-weight:700}
+#ig-incidents .ig-more::after{content:'펼치기 ＋'}
+#ig-incidents[open] .ig-more::after{content:'접기 －'}
+#ig-incidents .ig-event{display:grid;grid-template-columns:112px 115px minmax(0,1fr) 110px;column-gap:14px;row-gap:5px;padding:14px 17px;align-items:baseline;border-top:1px solid #e9ebef;font-size:13px;line-height:1.55}
+#ig-incidents time{font-weight:700;font-variant-numeric:tabular-nums}
+#ig-incidents .ig-flag{width:fit-content;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:700;background:#ffefcf;color:#8b4100}
+#ig-incidents .ig-internal{background:#eeeafa;color:#59379b}
+#ig-incidents .ig-closed{background:#e1f4ec;color:#116044}
+#ig-incidents p{margin:2px 0 0;color:#475569;font-size:13px;line-height:1.6}
+#ig-incidents a,.ig-row-alert{color:#5f36aa;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+#ig-incidents a{justify-self:end}
+.ig-row-alert{display:block;font-size:11px;line-height:1.4;margin-top:3px;color:#994619}
+@media(max-width:800px){
+#ig-incidents summary{display:grid;grid-template-columns:1fr auto;padding:11px 13px;gap:4px}
+#ig-incidents .ig-brief,#ig-incidents .ig-date{grid-column:1/-1;margin:0}
+#ig-incidents .ig-more{grid-row:1;grid-column:2}
+#ig-incidents .ig-event{grid-template-columns:auto 1fr;padding:12px 13px;gap:6px 12px}
+#ig-incidents .ig-event>div,#ig-incidents .ig-event>a{grid-column:1/-1;justify-self:start}
+}
 #tab-ads[data-w=d7] [data-w=season],#tab-ads[data-w=season] [data-w=d7]{display:none}
 #tab-ads{scroll-margin-top:76px}th[draggable=true]{cursor:grab}th.drop{box-shadow:inset 3px 0 0 #7c3aed}#creator-pa table{min-width:1500px}#creator-pa th:first-child,#creator-pa td:first-child{min-width:190px;width:230px;max-width:230px;white-space:normal}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:6px;vertical-align:1px}
@@ -257,7 +286,7 @@ details>summary{list-style:none}details>summary::before{content:'▸ ';color:#9c
 @media(max-width:650px){#team-totals{margin-top:12px}#team-totals .tt-heading{align-items:flex-start;gap:10px}#team-totals .tt-heading h2{font-size:22px}#team-totals .tt-heading p{font-size:13px;max-width:23ch}#team-totals .tt-period{font-size:11px;padding:7px 8px}#team-totals .tt-overall{padding:20px 18px 0}#team-totals .tt-card-heading h2{font-size:17px}#team-totals .tt-overall>.tt-card-heading>span{font-size:11px}#team-totals .tt-overall-numbers{gap:18px 12px;padding:20px 0}#team-totals .tt-overall-numbers>.tt-metric+.tt-metric{padding-left:12px}#team-totals .tt-metric strong{font-size:29px}#team-totals .tt-metric strong>span{font-size:12px;margin-left:3px}#team-totals .tt-metric small{font-size:12px}#team-totals .tt-label{font-size:13px;gap:5px}#team-totals .tt-partial{font-size:10px;padding:2px 4px}#team-totals .tt-overall-numbers>.tt-roas{padding:14px 0 0;grid-template-columns:94px 1fr}#team-totals .tt-roas .tt-unavailable{font-size:20px}#team-totals .tt-caution{margin:0 -18px;padding:12px 18px;font-size:11px}#team-totals .tt-teams{grid-template-columns:1fr;gap:12px}#team-totals .tt-team{padding:18px 18px 0}#team-totals .tt-team .tt-card-heading>div{display:flex;gap:6px}#team-totals .tt-team .tt-card-heading>div>span{font-size:12px}#team-totals .tt-team-numbers{margin:20px 0;gap:12px}#team-totals .tt-team .tt-metric strong{font-size:29px}#team-totals .tt-team .tt-metric strong>span{font-size:12px}#team-totals .tt-reactions{gap:12px}#team-totals .tt-reactions>div{display:block}#team-totals .tt-reactions span,#team-totals .tt-reactions small{display:block}#team-totals .tt-reactions b{display:block;margin:5px 0;font-size:18px}#team-totals .tt-details summary>span{display:block;margin:4px 0 0 14px}#tab-content .content-metrics-details>summary>span{display:block;margin:5px 0 0 12px}}
 
 </style><link rel="stylesheet" href="./market.css?v=20261218d"></head><body><div class="share-shell">
-<header class="share-header"><div><div class="share-eyebrow">CHAAKAN · 26FW SEASON</div><h1>착한구두 시딩 통합 현황</h1><p>양제현 · 서울링크 진행 업무와 일정, 단가, 성과를 한곳에서</p></div><div class="share-meta"><span class="readonly-badge">내부용</span><div>콘텐츠 최근 실측 2026-12-18 11:20 · 광고 2026-12-18 14:41</div></div></header>
+<header class="share-header"><div><div class="share-eyebrow">CHAAKAN · 26FW SEASON</div><h1>착한구두 시딩 통합 현황</h1><p>양제현 · 서울링크 진행 업무와 일정, 단가, 성과를 한곳에서</p></div><div class="share-meta"><span class="readonly-badge">내부용</span><a href="?history=ig#tab-content" class="ig-log-link" id="ig-log-link">인스타 사고 이력</a><div>콘텐츠 최근 실측 2026-12-18 11:20 · 광고 2026-12-18 14:41</div></div></header>
 <nav class="share-tabs" aria-label="시즌 메뉴"><button type="button" data-tab="tab-unified">통합 현황</button><button type="button" data-tab="tab-content">콘텐츠 성과</button><button type="button" data-tab="tab-kh">양제현 키높이</button><button type="button" data-tab="tab-ads">메타광고</button><button type="button" data-tab="tab-market">3자채널 경향</button><button type="button" data-tab="tab-status">양제현 상세</button></nav>
 <main class="share-main">
 <div class="panel" id="tab-unified" hidden>
@@ -271,7 +300,14 @@ details>summary{list-style:none}details>summary::before{content:'▸ ';color:#9c
 <p class="u-note" id="u-data-note"></p></section>
 <p class="u-explain">성과는 게시물이 정확히 일치하는 측정값만 연결합니다. 서울링크 원본의 미등록 단가·성과는 미확인·미수집으로 표시합니다.</p>
 </div>
-<div class="panel" id="tab-content"><section id="team-totals" aria-label="담당별 합계"></section><div class="space-y-5"><div id="mine-content" class="bg-white rounded-2xl border border-gray-200/80">
+<div class="panel" id="tab-content">
+<details id="ig-incidents">
+<summary><strong>인스타그램 사고 이력</strong><span class="ig-brief">12.18 릴스 조회수 정체 제보 · 전체 복구 미확인</span><span class="ig-date">2026.12.18 14:53 확인 · 한국시간</span><span class="ig-more" aria-hidden="true"></span></summary>
+<div class="ig-event"><time datetime="2026-12-18T10:00:00+09:00">12.18 10시경</time><span class="ig-flag">크리에이터 제보</span><div><b>좋아요와 댓글이 늘어도 릴스 조회수가 멈춘 사례</b><p>일부 계정은 집계가 재개됐다고 보고했습니다. 누락분 반영 여부와 전체 복구 시각은 확인되지 않았습니다. 조회수만으로 추천 노출이 줄었다고 판단하기 어렵습니다.</p></div><a href="https://www.reddit.com/r/InstagramMarketing/comments/1ynjjnb/instagram_reels_views_are_frozen_right_now/" target="_blank" rel="noopener noreferrer">제보 보기 ↗</a></div>
+<div class="ig-event"><time datetime="2026-12-16T17:51:00+09:00">12.16 17:51</time><span class="ig-flag ig-internal">내부 수집 오류</span><div><b>@rosienyang_ 릴스의 24시간 조회수 오독</b><p>당시 캡처에는 약 1.3만 회로 표시됐으나 수집값은 122만 회입니다. 이 시점의 조회수와 조회당 비용은 비교에서 제외해 주세요. 공유·저장 수와 48시간 조회수는 별도 기록입니다.</p></div><a href="https://www.instagram.com/reel/Dg9nE0ZtNFn/" target="_blank" rel="noopener noreferrer">게시물 보기 ↗</a></div>
+<div class="ig-event"><time datetime="2026-12-14">12.14</time><span class="ig-flag ig-closed">서비스 복구</span><div><b>인스타그램 등 메타 서비스 장애</b><p>여러 국가에서 피드 로딩과 메시지 전송에 문제가 발생했고 메타가 당일 복구를 알렸습니다. 18일 조회수 제보와의 연관성은 확인되지 않았습니다.</p></div><a href="https://www.euronews.com/2026/12/14/instagram-whatsapp-facebook-down-in-major-global-meta-outage" target="_blank" rel="noopener noreferrer">복구 보도 ↗</a></div>
+</details>
+<section id="team-totals" aria-label="담당별 합계"></section><div class="space-y-5"><div id="mine-content" class="bg-white rounded-2xl border border-gray-200/80">
 <div class="flex items-center justify-between flex-wrap gap-2 px-4 py-2.5 border-b border-gray-100"><h3 class="text-sm font-bold text-gray-900">내 담당 콘텐츠(키높이·26FW) <span id="c-count"></span> <span class="text-[11px] font-normal text-gray-400">9/1 이후 게시 · 최근 실측 2026-12-18 11:20 · 건별 시각은 표에 표시</span></h3>
 <div class="flex items-center gap-2"><div class="seg" id="c-win"><button data-v="24h" title="PA 조기 판단용 초기 신호 · 공유·저장 500원 판정 미적용">24시간 <small class="text-[9px] opacity-70">초기 신호</small></button><button data-v="48h">48시간</button><button data-v="7d">1주</button><button data-v="14d">2주</button><button data-v="latest" class="on">최신</button></div></div></div>
 <div class="px-4 py-3"><div class="grid grid-cols-2 gap-2 mb-2" id="c-kpi"></div><div class="content-sortbar"><div class="seg seg-sort" id="c-sort" aria-label="내 담당 콘텐츠 정렬"><span class="seg-label">정렬</span><button data-v="posted" class="on">게시순</button><button data-v="rev">매출</button><button data-v="roas">ROAS</button><button data-v="views">조회수</button><button data-v="ss">공유·저장</button></div></div>
@@ -549,6 +585,23 @@ details>summary{list-style:none}details>summary::before{content:'▸ ';color:#9c
 const TABS=['tab-unified','tab-content','tab-kh','tab-ads','tab-market','tab-status'];
 function showTab(){let h=location.hash.slice(1);if(h==='tab-season')h='tab-status';const id=TABS.includes(h)?h:'tab-unified';document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('.share-tabs button').forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)})}
 document.querySelectorAll('.share-tabs button').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.tab);showTab();scrollTo(0,0)});addEventListener('hashchange',showTab);showTab();
+const igLog=document.getElementById('ig-incidents');
+if(new URLSearchParams(location.search).get('history')==='ig' && location.hash==='#tab-content')igLog.open=true;
+document.getElementById('ig-log-link').addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ history.replaceState(null,'','#tab-content');
+ showTab();
+ igLog.open=true;
+ igLog.scrollIntoView({block:'start'});
+});
+document.getElementById('tab-content').addEventListener('click',e=>{
+ if(!e.target.closest('.ig-row-alert'))return;
+ e.preventDefault();
+ igLog.open=true;
+ igLog.scrollIntoView({block:'start'});
+ igLog.querySelector('summary').focus({preventScroll:true});
+});
 function showAdsScope(scope,save=false){if(!['mine','seoul','store'].includes(scope))scope='mine';document.querySelectorAll('[data-ad-scope]').forEach(el=>el.hidden=el.dataset.adScope!==scope);document.querySelectorAll('#ads-scope button').forEach(b=>{const on=b.dataset.scope===scope;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});if(save){const u=new URL(location.href);u.searchParams.set('ads',scope);history.replaceState(null,'',u)}}
 document.querySelectorAll('#ads-scope button').forEach(b=>b.onclick=()=>showAdsScope(b.dataset.scope,true));showAdsScope(new URLSearchParams(location.search).get('ads'));addEventListener('popstate',()=>showAdsScope(new URLSearchParams(location.search).get('ads')));
 function seg(id,fn){const el=document.getElementById(id);el.querySelectorAll('button').forEach(b=>b.onclick=()=>{el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
@@ -575,7 +628,7 @@ function liveShareSave(it,v){
  return out;
 }
 function reactionCoverage(rows,k){const eligible=rows.filter(i=>!String(i.url||'').includes('youtube.com')),got=eligible.map(i=>windowOf(i,k)).filter(v=>ssOf(v)!=null),estimated=got.filter(v=>v.estimatedMetrics?.length).length,rounded=got.filter(v=>!v.estimatedMetrics?.length&&ssQualifier(v)).length;return `집계 ${got.length}/${eligible.length}건 · 실측 ${got.length-estimated-rounded}${estimated?' · 추정 '+estimated:''}${rounded?' · 약식 표기 '+rounded:''}${eligible.length<rows.length?' · 유튜브 제외':''}`}
-function mcell(it,k){const v=windowOf(it,k),sel=k===S.win?' sel':'';if(!v)return `<td class="px-2 py-2.5 text-right${sel}">${gap(it,k)}</td>`;const s=ssOf(v);return `<td class="px-2 py-2.5 text-right leading-tight${sel}"><div class="font-semibold tabular-nums">${v.views==null&&k!=='latest'&&v.viewsStatus!=='trial_insights_required'&&v.viewsStatus!=='not_public'?'<span class="miss gap">당시 조회 미수집</span>':viewCell(v)}</div><div class="text-[10px] text-gray-400 tabular-nums whitespace-nowrap">${shareSaveLabel(v)}</div>${v.isLate?`<div class="text-[10px] text-amber-600 whitespace-nowrap" title="${esc(t(v.at))} 실제 수집">${(v.collectionDelaySeconds/3600).toFixed(1)}시간 지연 수집</div>`:''}</td>`}
+function mcell(it,k){const v=windowOf(it,k),sel=k===S.win?' sel':'';if(!v)return `<td class="px-2 py-2.5 text-right${sel}">${gap(it,k)}</td>`;const s=ssOf(v);return `<td class="px-2 py-2.5 text-right leading-tight${sel}"><div class="font-semibold tabular-nums">${v.views==null&&k!=='latest'&&v.viewsStatus!=='trial_insights_required'&&v.viewsStatus!=='not_public'?'<span class="miss gap">당시 조회 미수집</span>':viewCell(v,false,it)}</div><div class="text-[10px] text-gray-400 tabular-nums whitespace-nowrap">${shareSaveLabel(v)}</div>${v.isLate?`<div class="text-[10px] text-amber-600 whitespace-nowrap" title="${esc(t(v.at))} 실제 수집">${(v.collectionDelaySeconds/3600).toFixed(1)}시간 지연 수집</div>`:''}</td>`}
 const directSalesTracked=i=>i.salesTracking?i.salesTracking==='direct':i.src!=='서울링크';
 const totalRevenue=r=>r.revenue+(r.after14??0),totalPurchases=r=>(r.purchases??0)+(r.purchasesAfter14??0);
 function rcell(it){const r=it.rev,td=(x,c='')=>`<td class="px-2 py-2.5 text-right tabular-nums ${c}">${x}</td>`;
@@ -589,7 +642,11 @@ const kpiC=(label,val,sub,cls='text-gray-900')=>`<div class="content-kpi"><div c
 function cumulativeViewSnapshot(it){const candidates=[it.cumulativeViews,...receivedInsights(it),...Object.values(it.w||{}),...Object.values(it.pub&&it.pub.w||{})].filter(v=>v&&Number.isFinite(v.views)&&v.views>=0);return candidates.sort((a,b)=>stamp(a.viewsAt||a.at)-stamp(b.viewsAt||b.at)).at(-1)}
 function cumulativeViewOf(it){return cumulativeViewSnapshot(it)?.views??null}
 function windowOf(it,k){const v=it.w[k];if(k!=='latest')return v;const last=cumulativeViewSnapshot(it);return liveShareSave(it,last?{...(v||{}),views:last.views,viewsAt:last.viewsAt||last.at,at:v?.at||last.at,isLate:false,collectionDelaySeconds:null,viewsFromPrevious:stamp(last.viewsAt||last.at)<stamp(v?.at)}:v)}
-function viewCell(v,compact=false){return !v||v.views==null?missingView(v?.viewsStatus):`${n(v.views)}${v.viewsFromPrevious?`<div class="text-[10px] text-gray-400 font-normal whitespace-nowrap">${compact?'이전 확인값 · 시각은 상세':esc(t(v.viewsAt))+' 마지막 확인'}</div>`:''}${v.viewsStatus==='trial_insights_required'?'<div class="text-[10px] text-gray-400 font-normal whitespace-nowrap" title="전체 공개 전 파일럿 릴스는 프로필에 조회수가 노출되지 않습니다. 마지막 수신 인사이트 기준이며, 최신 조회수는 크리에이터 인사이트가 필요합니다.">파일럿 · 수신 인사이트 기준</div>':''}`}
+function igReadError(item,v){return item?.url?.includes('/Dg9nE0ZtNFn/') && v?.viewsAt===1797411064850 && v.views===1220000}
+function viewCell(v,compact=false,item=null){
+ if(igReadError(item,v))
+  return '<s>1,220,000</s><a href="?history=ig#tab-content" class="ig-row-alert" title="당시 캡처 약 1.3만 회 · 24시간 조회수와 조회당 비용 주의">수집 오류</a>';
+ return !v||v.views==null?missingView(v?.viewsStatus):`${n(v.views)}${v.viewsFromPrevious?`<div class="text-[10px] text-gray-400 font-normal whitespace-nowrap">${compact?'이전 확인값 · 시각은 상세':esc(t(v.viewsAt))+' 마지막 확인'}</div>`:''}${v.viewsStatus==='trial_insights_required'?'<div class="text-[10px] text-gray-400 font-normal whitespace-nowrap" title="전체 공개 전 파일럿 릴스는 프로필에 조회수가 노출되지 않습니다. 마지막 수신 인사이트 기준이며, 최신 조회수는 크리에이터 인사이트가 필요합니다.">파일럿 · 수신 인사이트 기준</div>':''}`}
 function kpi(label,val,sub,cls='text-gray-900'){return `<div class="bg-white rounded-2xl border border-gray-200/80 px-5 py-4"><div class="text-[11px] font-semibold text-gray-400 mb-1.5">${label}</div><div class="text-2xl font-bold tabular-nums ${cls}">${val}</div><div class="text-[11px] text-gray-400 mt-1">${sub}</div></div>`}
 const contentOpen=new Set();
 // Every subtotal is derived from the same original-post rows as the detail tables.
@@ -705,7 +762,7 @@ function renderContent(prefix='c',allRows=D.items){
   return `<tr data-content-account="${esc(i.h)}" class="border-b border-gray-50 align-top text-[12px]${sub?' bg-gray-50/60 text-gray-600':''}">`+(sub?`<td class="py-2 px-2 pl-5 text-[11px] text-gray-500">↳ 같은 콘텐츠 공개 전환</td>`:`<td class="py-2.5 px-2"><div class="font-semibold">${esc(i.name)}${i.sourceLabel==='설라노'?' <span class="tag sullano">설라노</span>':''}</div><a class="text-[11px] text-gray-400" href="${esc(i.src==='YouTube'?i.url:'https://www.instagram.com/'+i.h+'/')}" target="_blank" rel="noopener">@${esc(i.h)}</a><div class="text-[10px] text-gray-400 mt-0.5 max-w-[180px] truncate" title="${esc(i.product)}">${esc(i.product)}</div><div class="${seoul?'seoul-tools':''}"><button type="button" class="content-toggle" data-content-toggle="${esc(prefix+':'+i.h+':'+(i.code||''))}" aria-expanded="${contentOpen.has(prefix+':'+i.h+':'+(i.code||''))}" aria-controls="${id}">기간별 · 실측 시각</button>${seoul?`<details class="text-[10px] text-gray-500" style="max-width:240px;white-space:normal"><summary class="cursor-pointer">단가 · 진행 상세</summary><div class="mt-1"><b>합의 단가</b> ${esc(i.fee)}<br>${esc(i.feeStatus)}<br><b>활용 조건</b> ${esc(i.rights)}<br><b>일정</b> ${esc(i.schedule)}<br><b>다음 확인</b> ${esc(i.next)}<br><b>근거</b> ${esc(i.feeEvidence)} · ${esc(i.managementEvidence)}</div></details>`:''}</div>${seoul?`<div class="seoul-status text-[10px] text-gray-500">${esc(i.status)}</div>`:''}</td>`)
   +`<td class="px-2 py-2.5">${sub?'<span class="text-[10px] text-gray-500">공개 후</span>':`<span class="src src-${i.src}">${i.src}</span>`}</td><td class="px-2 py-2.5 text-gray-500 whitespace-nowrap">${esc(i.date||(seoul?(i.isPosted?'게시일 미확인':'게시 대기'):''))}</td><td class="px-2 py-2.5">${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener" class="text-violet-600 whitespace-nowrap">${esc(i.code)} ↗</a>`:`<span class="miss">${i.isPosted?'원본 링크 미확인':'게시 대기'}</span>`}</td>`
   +`<td class="px-2 py-2.5 text-right tabular-nums font-semibold ${i.cost==null?'text-gray-400':''}">${sub?'':i.feeAmount===0?`무가<span class="block text-[10px] text-gray-500 font-normal">원고료 0원 · ${i.productCost==null?'제품원가 미확인':'제품원가 '+won(i.productCost)}</span>${i.costEstimated?`<span class="block text-[10px] text-amber-700 font-normal" title="${esc(i.costEstimated)}">제품원가 일부 추정</span>`:''}`:i.cost==null&&knownContentCost(i)!=null?`${won(knownContentCost(i))}<span class="block text-[10px] text-amber-700 font-normal">${i.feeAmount==null?'제품 원가만 · 원고료 미반영':'원고료만 · 제품 원가 미반영'}</span>`:won(i.cost)+(i.costEstimated?`<span class="block text-[10px] text-amber-700 font-normal" title="${esc(i.costEstimated)}">제품원가 일부 추정</span>`:'')}${seoul?`<div class="text-[10px] text-gray-500 font-normal mt-1" style="min-width:130px;max-width:220px;white-space:normal">합의 단가 ${esc(i.fee)}</div>`:''}</td>`+(sub?rcell(i).map(()=>'<td class="px-2 py-2.5"></td>'):rcell(i)).join('')
-  +(v?`<td class="px-2 py-2.5 text-right tabular-nums">${viewCell(v,true)}</td><td class="px-2 py-2.5 text-right tabular-nums font-semibold ${cc(cpvOf(i,v))}">${w1(cpvOf(i,v))}</td><td class="px-2 py-2.5 text-right tabular-nums font-semibold">${s==null?shareSaveLabel(v):ssQualifier(v)+n(s)}</td><td class="px-2 py-2.5 text-right tabular-nums font-semibold ${uc(u)}">${u==null?(s===0?'0건':'-'):ssQualifier(v)+n(u)+'원'}</td>`+['likes','comments','saves','shares'].map(f=>`<td class="px-2 py-2.5 text-right tabular-nums">${metricCell(v,f)}</td>`).join('')
+  +(v?`<td class="px-2 py-2.5 text-right tabular-nums">${viewCell(v,true,i)}</td><td class="px-2 py-2.5 text-right tabular-nums font-semibold ${cc(cpvOf(i,v))}">${igReadError(i,v)?'<span class="text-amber-700">확인 필요</span>':w1(cpvOf(i,v))}</td><td class="px-2 py-2.5 text-right tabular-nums font-semibold">${s==null?shareSaveLabel(v):ssQualifier(v)+n(s)}</td><td class="px-2 py-2.5 text-right tabular-nums font-semibold ${uc(u)}">${u==null?(s===0?'0건':'-'):ssQualifier(v)+n(u)+'원'}</td>`+['likes','comments','saves','shares'].map(f=>`<td class="px-2 py-2.5 text-right tabular-nums">${metricCell(v,f)}</td>`).join('')
      :`<td class="px-2 py-2.5 text-right">${gap(i,k)}</td>`+'<td class="px-2 py-2.5"></td>'.repeat(7))+'</tr>'};
  const windows=i=>`<div class="content-windows">${Object.keys(W).map(w=>{const v=windowOf(i,w);return `<div class="content-window${w===k?' selected':''}"><div class="content-window-label">${W[w][1]}${w==='24h'?' · 초기 신호':''}</div>${mcell(i,w).replace(/^<td[^>]*>|<\/td>$/g,'')}<div class="content-meta">${v&&v.viewsAt&&stamp(v.viewsAt)!==stamp(v.at)?`조회 실측 ${esc(t(v.viewsAt))}<br>참여 실측 ${esc(t(v.at))}`:`${v&&v.views==null?'참여 실측':'실측'} ${v?esc(t(v.at)):'-'}`}</div></div>`}).join('')}</div>`;
  el('body').innerHTML=shown.map((i,index)=>{const id=prefix+'-detail-'+index,pub=i.pub?{...i,...i.pub,cost:null,rev:null}:null;
