@@ -207,6 +207,7 @@ function productInit(){
  <div class="mp-cap mp-nav"><h3>네이버 검색지수</h3><select id="mt-pterm" aria-label="제품별 검색어"></select><span id="mt-searchavg"></span></div>
  <div id="mt-psearch"></div>
  <div id="mt-psource"></div></div>
+ <section id="mt-context"></section>
  <details class="mp-channel"><summary>7개 채널별 일평균 매출</summary><div id="mt-pchannels"></div></details>
  </section>
  <section class="mt-all"><div class="mt-lhead"><h3>제품별 비교</h3><span>전체 게시 기간 기준 · 일평균 매출</span></div><div id="mt-productlist"></div></section>`;
@@ -237,6 +238,45 @@ function pin(i){
  }
  productPlot();
 }
+function renderContext(m){
+ const box=$('context'),meta=ds.context?.[m.k],rates=meta?.ranges?.[m.l+'/'+m.r];
+ const [a,b,c]=m.segments;
+ if(!rates){box.textContent='같은 기간 다른 상품의 매출을 확인 중입니다.';return}
+ const [peer,lastYear,all,express]=rates,ref=esc(meta.label),n=esc(m.k);
+ const calc=f=>[b,c].map(s=>s.n?pct(f(a),f(s)):null);
+ const mine=calc(s=>s.mean),fast=calc(s=>s.byChannel[2]),other=calc(s=>s.mean-s.byChannel[2]);
+ const row=(label,values,style='')=>`<tr class="${style}"><th scope="row">${label}</th>${values.map(v=>'<td class="'+cls(v)+'">'+diff(v)+'</td>').join('')}</tr>`;
+ const changes=[row(n,mine,'mb-key'),row('다른 '+ref,peer),row('작년 다른 '+ref,lastYear),row('다른 신발 전체',all),
+   row(n+' · 직진',fast,'mb-sep'),row('다른 '+ref+' · 직진',express),row(n+' · 직진 제외',other)];
+ const notes=[];
+ const phase=c.n?c:b,period=c.n?'게시 후 '+c.n+'일':'게시 기간',j=c.n?1:0;
+ if(a.total>0&&phase.total>0){
+  const share=s=>Math.round(100*s.byChannel[2]/s.mean);
+  notes.push('지그재그 직진배송 매출 비중은 직전 '+share(a)+'%, '+period+' '+share(phase)+'%입니다.');
+ }
+ if(m.first<='2026-12-07'&&phase.end>='2026-12-17'&&meta.week!=null){
+  const four=first=>sum(m.days.filter(d=>d.dt>=first&&d.dt<=date(first,3)).map(d=>d.values[2]));
+  const rel=pct(four('2026-12-07'),four('2026-12-14'));
+  if(rel!=null)notes.push(`12/14–17 직진배송은 전주 같은 요일(12/7–10) 대비 ${n} <b>${diff(rel)}</b>, 다른 ${ref} <b>${diff(meta.week)}</b>였습니다.`);
+ }
+ if(a.zeros>=5)notes.push('직전 14일 중 '+a.zeros+'일은 판매가 없어 증감률이 크게 나올 수 있습니다. 재고와 판매 시작일을 함께 확인하세요.');
+ if(m.k==='페탈')notes.push('페탈은 털안감 옵션을 포함해 일반 부츠와 방한화를 합쳐 비교합니다.');
+ if(!a.total)notes.push('직전 매출이 0원이어서 해당 제품의 증감률을 계산할 수 없습니다.');
+ if(c.n&&c.n<14)notes.push('마지막 게시 후 '+stamp(c.end)+'까지 '+c.n+'일만 반영했습니다. 14일 집계는 '+stamp(c.last)+' 마감 기준입니다.');
+ const events=[
+  ['2026-11-16','2026-12-02','지그재그 겨울 직잭팟','https://www.fnnews.com/news/202611161329110531'],
+  ['2026-11-22','2026-12-02','무신사 무진장','https://www.musinsa.com/content/1569521073297955688'],
+  ['2026-12-07','2026-12-13','직잭 어워즈','https://partnerlounge.kakaostyle.com/press/1618']
+ ].filter(([start,end])=>end>=m.first&&start<=phase.end).map(([start,end,name,url])=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${name} ${stamp(start)}–${stamp(end)} ↗</a>`);
+ let title='같은 기간의 다른 상품';
+ if(a.zeros>=5)title='판매가 드물었던 기준 기간';
+ else if(phase.n>=3&&mine[j]!=null&&peer[j]!=null)title=period+' · '+(mine[j]>0&&peer[j]<0?'제품은 상승, 비교군은 하락':mine[j]<0&&peer[j]>0?'제품은 하락, 비교군은 상승':mine[j]>0&&peer[j]>0?'제품과 비교군 모두 상승':mine[j]<0&&peer[j]<0?'제품과 비교군 모두 하락':'비교군과의 차이');
+ box.innerHTML=`<header><h3>같은 기간 다른 상품은?</h3><span>첫 게시 전 14일 대비 일평균 매출 변화</span></header>
+ <div class="mb-columns"><table aria-label="제품과 비교군의 일평균 매출 증감률"><thead><tr><th>비교 대상</th><th>게시 기간</th><th>${c.n?'이후 '+c.n+'일'+(c.n<14?' · 잠정':''):'이후 미집계'}</th></tr></thead><tbody>${changes.join('')}</tbody></table>
+ <div class="mb-note"><strong>${title}</strong>${notes.map(note=>'<p>'+note+'</p>').join('')}
+ ${events.length?'<div class="mb-links">기간 중 채널 행사'+events.join('')+'</div>':''}</div></div>
+ <footer>비교군은 씨그로 7개 채널에서 판매한 착한구두의 다른 신발입니다. 추적 제품 ${Object.keys(ds.products).length}종을 빼고 상품명과 품번으로 분류했습니다. 작년 증감률은 작년 같은 날짜로 계산했습니다. 직진은 지그재그 직진배송을 뜻합니다. 행사·광고·재고·기온의 영향도 포함돼 있어 게시물의 기여도는 알 수 없습니다. ‘—’는 집계 전이거나 비교할 수 없는 값입니다.</footer>`;
+}
 function productRender(){
  const m=model=windowFor(product,low,high),[a,b,c]=m.segments;
  low=m.l;high=m.r;activeDay=null;
@@ -263,6 +303,7 @@ function productRender(){
  if(!keys.includes(seriesKey))seriesKey='착한구두';
  $('pterm').innerHTML=keys.map(k=>option(k,(k==='방한화'?'시장 수요 · ':k===term?'상품명 · ':'')+k)).join('');
  $('pterm').value=seriesKey;
+ renderContext(m);
  $('pchannels').innerHTML='<div><span>채널</span><span>직전</span><span>게시 기간</span><span>이후 '+c.n+'일</span></div>'+ds.channels.map((ch,i)=>`<div><span>${ch}</span>${m.segments.map(s=>'<b>'+(s.n?won(s.byChannel[i]):'—')+'</b>').join('')}</div>`).join('');
  $$('[data-pname]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pname===product));
  productPlot();
@@ -353,7 +394,7 @@ async function open(){
  if(ready){charts();return}
  busy=true;
  try{
-  const r=await fetch('./market-trend.json?v=2',{cache:'no-cache'});
+  const r=await fetch('./market-trend.json?v=3',{cache:'no-cache'});
   if(!r.ok)throw Error('data');
   init(await r.json());ready=true;
  }catch(e){console.error(e);root.innerHTML='<button id="mt-retry">매출 자료 다시 불러오기</button>';$('retry').onclick=open}
