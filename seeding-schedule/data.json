@@ -773,13 +773,14 @@
     {
       "handle": "somel3ve",
       "draft": null,
-      "post": "2026-12-15",
-      "kind": "예정",
-      "status": "확정",
+      "post": "2026-12-17",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "클로이",
       "price": "40만",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DhC-6Wsypqt/"
     },
     {
       "handle": "alisswlle",
@@ -1477,7 +1478,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-18T15:16:07+09:00",
+    "updatedAt": "2026-12-18T16:16:08+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
