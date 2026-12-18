@@ -1021,7 +1021,8 @@
       "source": "혜나’s pick",
       "owner": "혜나",
       "product": "포븐",
-      "postUrl": "https://www.instagram.com/reel/Dg-ADDmT-CH/"
+      "postUrl": "https://www.instagram.com/reel/Dg-ADDmT-CH/",
+      "price": "40만"
     }
   ],
   "offline": [
@@ -1478,7 +1479,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-18T16:16:08+09:00",
+    "updatedAt": "2026-12-18T18:04:46+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
