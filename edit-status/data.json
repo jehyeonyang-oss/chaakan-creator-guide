@@ -7991,13 +7991,13 @@
       "sentDate": "",
       "postDate": "2026-12-15",
       "deliveredDate": "",
-      "detail": "12/15 게시 확인 · 할인코드 sun726n2610 · 원고료 cp1 스레드 확인 필요",
+      "detail": "12/15 게시 확인 · 할인코드 sun726n2610 · 담당 혜나님 · 40만(세전, PA 1개월 포함) · 12/18 cp1 스레드 확인",
       "schedule": "12/15 게시 완료",
       "scheduleType": "완료",
       "next": "48시간·1주·2주 성과 추적",
       "guideUrl": "",
       "expires": "",
-      "fee": "미확인",
+      "fee": "40만 (세전)",
       "productCost": 14952.0,
       "engagement": [
         {
@@ -9145,13 +9145,13 @@
       "sentDate": "",
       "postDate": "2026-12-17",
       "deliveredDate": "",
-      "detail": "담당 혜나님 · 40만 · 12/17 19:39 게시",
+      "detail": "담당 혜나님 · 45만(원고 40만+2차 활용 5만, 세전) · 12/17 19:39 게시 · 12/18 cp1 스레드 확인",
       "schedule": "12/17 게시 완료",
       "scheduleType": "완료",
       "next": "48시간·1주·2주 성과 추적",
       "guideUrl": "",
       "expires": "",
-      "fee": "40만",
+      "fee": "45만 (세전)",
       "productCost": 6860.0,
       "engagement": [
         {
@@ -10771,5 +10771,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-18T08:46:38.811631+00:00"
+  "syncedAt": "2026-12-18T09:03:42.279395+00:00"
 }
