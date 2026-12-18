@@ -21,7 +21,9 @@ function init(body){
  });
  const complete=posts.filter(p=>p.n===14).length;
  root.innerHTML=`
- <div class="mt-head"><div><h2>3자채널 경향</h2><p>게시 전 14일과 게시일부터 14일간의 상품군 매출을 비교합니다.</p></div><div class="mt-date">씨그로 7채널 · ${ds.asof.replaceAll('-','.')} 마감 · 전체 ${posts.length}건 중 ${complete}건 비교 완료</div></div>
+ <div class="mt-head"><div><h2>3자채널 경향</h2><p>게시일을 기준으로 매출과 검색 추이를 비교합니다.</p></div><div class="mt-date">씨그로 7채널 · ${ds.asof.replaceAll('-','.')} 마감 · 전체 ${posts.length}건 중 ${complete}건 비교 완료</div></div>
+ <div id="mt-modes" hidden><button data-mview="product">제품별</button><button data-mview="posts">게시물별</button></div>
+ <div id="mt-products" hidden></div><div id="mt-postview">
  <div class="mt-filters"><div id="mt-groups" aria-label="상품 구분">${['전체','일반','방한화','혼합'].map(k=>`<button data-group="${k}">${k} <b>${posts.filter(p=>k==='전체'||p.group===k).length}</b></button>`).join('')}</div>
  <div class="mt-tools"><select id="mt-team" aria-label="담당">${option('전체','담당 전체')+option('양제현')+option('서울링크')}</select><input id="mt-q" type="search" placeholder="상품명, 계정, 이름 검색" aria-label="상품명, 계정, 이름 검색"></div></div>
  <section id="mt-focus">
@@ -40,9 +42,9 @@ function init(body){
  <section class="mt-all"><div class="mt-lhead"><h3 id="mt-label"></h3><div><label><input id="mt-done" type="checkbox">14일 완료만</label>
  <select id="mt-sort" aria-label="정렬">${option('recent','게시일 최신순')+option('gain','매출 증가율순')+option('loss','매출 감소율순')+option('size','게시 후 매출순')}</select></div></div>
  <div id="mt-insight"></div><div id="mt-list"></div></section>
- <details class="mt-method"><summary>매출과 검색지수 집계 기준</summary>
+ </div><details class="mt-method"><summary>매출과 검색지수 집계 기준</summary>
  <p>씨그로의 무신사, 지그재그 일반·직진, 에이블리, 29CM, W컨셉, 퀸잇 실결제액에서 취소·반품·회수를 제외했습니다. 12월 초부터 자료가 끊긴 카페24 일본몰과 카페24 퀸잇은 전 기간 제외했습니다.</p>
- <p>직전 14일은 D−14~D−1, 이후는 게시일을 포함한 D+0~D+13입니다. 14일 미만이면 누적액만 표시합니다. 같은 상품의 여러 게시물은 매출이 겹칠 수 있습니다. 기온, 할인, 광고, 다른 게시물의 영향도 함께 반영됩니다.</p>
+ <p>제품별은 첫 게시 직전 14일, 첫 게시부터 마지막 게시까지, 다음 날부터 14일로 나눕니다. 게시물이 없는 날도 포함하고 같은 날 매출은 한 번만 셉니다. 선택한 달의 첫 게시일과 마지막 게시일이 비교 기준입니다. 진행 중인 구간은 마감일까지의 일평균입니다.</p><p>게시물별은 게시 직전 14일과 게시일을 포함한 D+0~D+13을 비교합니다. 14일 미만이면 누적액만 표시합니다. 같은 상품의 여러 게시물은 매출이 겹칠 수 있습니다. 기온, 할인, 광고, 다른 게시물의 영향도 함께 반영됩니다.</p>
  <p>시트롱은 부츠·뮬, 컬리지는 숏·롱, 페탈은 털안감 등 옵션을 포함합니다. 일반화와 방한화가 함께 나온 게시물은 혼합으로 구분했습니다.</p>
  <p><a href="https://developers.naver.com/products/service-api/datalab/datalab.md" target="_blank" rel="noopener">네이버 데이터랩 ↗</a> 통합검색의 일별 지수를 검색어별 기간 최고점 100으로 환산했습니다. 서로 다른 검색어의 절대 규모는 비교할 수 없습니다. 자료가 없는 날은 선을 끊었습니다.</p></details>`;
  $('groups').onclick=e=>{const b=e.target.closest('[data-group]');if(b){group=b.dataset.group;update(true)}};
@@ -56,6 +58,7 @@ function init(body){
  for(const [id,n] of [['prev',-1],['next',1]])$(id).onclick=()=>choose(filtered[(filtered.indexOf(sel)+n+filtered.length)%filtered.length].id);
  $('list').onclick=e=>{const b=e.target.closest('[data-post]');if(b){choose(+b.dataset.post);$('focus').scrollIntoView({block:'start'});$('pick').focus({preventScroll:true})}};
  update(false);
+ if(ds.products){$('modes').hidden=false;productInit()}
 }
 function update(reset){
  filtered=posts.filter(p=>(group==='전체'||p.group===group)&&(scope==='전체'||p.team===scope)&&(!onlyDone||p.n===14)&&[p.user,p.name,p.product].join(' ').toLowerCase().includes(query))
@@ -95,6 +98,7 @@ function choose(id){
  charts();
 }
 function charts(){
+ if(isProduct()&&!$('products').hidden){productPlot();return}
  if(!sel||root.hidden||$('focus').hidden)return;
  $$('[data-term]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.term===keyword));
  const p=sel,s=getSeries(p,keyword),count=s.filter(x=>x!=null).length,pre=avg(s.slice(0,14)),post=avg(s.slice(14));
@@ -146,12 +150,210 @@ function charts(){
  }
  draw('sales',p.values,195,true);draw('search',s,124,false);
 }
+// Product windows use full calendar days. A day with two uploads is one sales observation.
+let product='놀킨', mode='product', low, high, seriesKey='착한구두', model, activeDay;
+const index=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/day);
+const isProduct=()=>mode==='product'&&ds.products;
+const tagged=k=>posts.filter(p=>p.products.includes(k)).sort((a,b)=>a.date.localeCompare(b.date));
+const stamp=d=>Number(d.slice(5,7))+'/'+Number(d.slice(-2));
+function windowFor(k,a,b){
+ const data=ds.products[k],all=tagged(k),dates=Array.from(new Set(all.map(p=>p.date)));
+ const l=dates.includes(a)?a:dates[0],r=dates.includes(b)&&b>=l?b:dates.at(-1);
+ const first=date(l,-14),last=date(r,14),span=index(r,l)+1;
+ const days=Array.from({length:span+28},(_,i)=>{
+  const dt=date(first,i),values=data.daily[index(dt,data.first)]??null;
+  return {dt,values,total:values?sum(values):null,events:all.filter(p=>p.date===dt),zone:i<14?0:i<span+14?1:2};
+ });
+ const segments=[0,1,2].map(zone=>{
+  const group=days.filter(d=>d.zone===zone),closed=group.filter(d=>d.values);
+  const total=sum(closed.map(d=>d.total)),n=closed.length;
+  return {zone,first:group[0].dt,last:group.at(-1).dt,end:closed.at(-1)?.dt,n,total,mean:n?total/n:null,zeros:closed.filter(d=>d.total===0).length,
+   byChannel:ds.channels.map((_,i)=>n?sum(closed.map(d=>d.values[i]))/n:null)};
+ });
+ return {k,first,last,all,dates,l,r,span,days,segments,events:all.filter(p=>p.date>=l&&p.date<=r)};
+}
+function viewURL(){
+ const url=new URL(location.href);
+ if(url.hash!=='#tab-market')return;
+ for(const key of ['product','from','to','marketView'])url.searchParams.delete(key);
+ if(isProduct()){
+  url.searchParams.set('product',product);
+  if(low!==model.dates[0]||high!==model.dates.at(-1)){url.searchParams.set('from',low);url.searchParams.set('to',high)}
+ }else url.searchParams.set('marketView','posts');
+ history.replaceState(null,'',url);
+}
+function switchView(next,save=true){
+ mode=next;
+ root.querySelector('.mt-date').textContent='씨그로 7채널 · '+ds.asof.replaceAll('-','.')+' 마감 · '+(isProduct()?'제품 '+Object.keys(ds.products).length+'개 · 게시물 '+posts.length+'건':'전체 '+posts.length+'건 중 '+posts.filter(p=>p.n===14).length+'건 비교 완료');
+ $('products').hidden=!isProduct();$('postview').hidden=!!isProduct();
+ $$('[data-mview]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mview===mode));
+ if(isProduct())productRender();else charts();
+ if(save)viewURL();
+}
+function productInit(){
+ const qs=new URLSearchParams(location.search);
+ if(Object.hasOwn(ds.products,qs.get('product')))product=qs.get('product');
+ low=qs.get('from');high=qs.get('to');
+ $('modes').onclick=e=>{const b=e.target.closest('button');if(b)switchView(b.dataset.mview)};
+ $('products').innerHTML=`
+ <div class="mp-tools"><div><select aria-label="제품 선택" id="mt-product"></select><div id="mt-presets"></div></div>
+ <div class="mp-range"><label>첫 게시 <select id="mt-from"></select></label><span>—</span><label>마지막 게시 <select id="mt-to"></select></label></div></div>
+ <section class="mp-panel">
+ <div class="mp-caption"><h3 id="mt-ptitle"></h3><span id="mt-pnote"></span></div>
+ <div id="mt-segments"></div>
+ <div class="mp-chartbox"><div class="mp-cap"><h3>일별 매출</h3><span>● 게시일　·　날짜를 누르면 게시물 링크가 표시됩니다</span></div>
+ <div id="mt-pgraph" tabindex="0" aria-label="일별 매출과 네이버 검색지수. 방향키로 날짜 확인"></div>
+ <div id="mt-days"></div>
+ <div class="mp-cap mp-nav"><h3>네이버 검색지수</h3><select id="mt-pterm" aria-label="제품별 검색어"></select><span id="mt-searchavg"></span></div>
+ <div id="mt-psearch"></div>
+ <div id="mt-psource"></div></div>
+ <details class="mp-channel"><summary>7개 채널별 일평균 매출</summary><div id="mt-pchannels"></div></details>
+ </section>
+ <section class="mt-all"><div class="mt-lhead"><h3>제품별 비교</h3><span>전체 게시 기간 기준 · 일평균 매출</span></div><div id="mt-productlist"></div></section>`;
+ const products=Object.keys(ds.products).map(k=>windowFor(k)).sort((a,b)=>b.all.length-a.all.length||a.k.localeCompare(b.k,'ko'));
+ $('product').innerHTML=['일반','방한화'].map(g=>`<optgroup label="${g}">${products.filter(m=>ds.products[m.k].group===g).map(m=>option(m.k,m.k+' · '+m.all.length+'건')).join('')}</optgroup>`).join('');
+ $('productlist').innerHTML='<div class="mp-row mp-th"><span>제품</span><span>게시 기간</span><span>직전 14일</span><span>게시 기간</span><span>직전 대비</span><span>이후 14일</span></div>'+products.map(m=>{
+  const [a,b,c]=m.segments,t=pct(a.mean,b.mean);
+  return `<button class="mp-row" data-pname="${esc(m.k)}"><span>${esc(m.k)} <small>${m.all.length}건</small></span><span>${stamp(m.l)}${m.l!==m.r?' – '+stamp(m.r):''}</span><span>${won(a.mean)}</span><span>${won(b.mean)}</span><span class="${cls(t)}">${diff(t)}</span><span>${c.n?won(c.mean):'—'}${c.n<14?'<small>'+c.n+'/14일</small>':''}</span></button>`;
+ }).join('');
+ function select(k,a,b){product=k;low=a;high=b;productRender();viewURL()}
+ $('product').onchange=e=>select(e.target.value);
+ $('from').onchange=e=>select(product,e.target.value,high<e.target.value?e.target.value:high);
+ $('to').onchange=e=>select(product,low>e.target.value?e.target.value:low,e.target.value);
+ $('presets').onclick=e=>{const b=e.target.closest('button');if(b)select(product,b.dataset.first,b.dataset.last)};
+ $('pterm').onchange=e=>{seriesKey=e.target.value;productPlot()};
+ $('productlist').onclick=e=>{const b=e.target.closest('[data-pname]');if(b){select(b.dataset.pname);$('products').scrollIntoView({block:'start'})}};
+ $('days').onclick=e=>{const b=e.target.closest('[data-idx]');if(b)pin(+b.dataset.idx)};
+ switchView(qs.get('marketView')==='posts'?'posts':'product',false);
+}
+function pin(i){
+ activeDay=activeDay===i?null:i;
+ $$('.mp-event').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.idx)===activeDay));
+ if(activeDay==null)$('eventdetail')?.remove();
+ else{
+  $('eventdetail')?.remove();
+  const d=model.days[i];
+  $('days').insertAdjacentHTML('beforeend',`<div id="mt-eventdetail"><b>${fmt(d.dt)}　${won(d.total)}</b>${d.events.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.name)} · ${esc(p.team)} ↗</a>`).join('')}</div>`);
+ }
+ productPlot();
+}
+function productRender(){
+ const m=model=windowFor(product,low,high),[a,b,c]=m.segments;
+ low=m.l;high=m.r;activeDay=null;
+ $('product').value=product;
+ for(const [id,d] of [['from',low],['to',high]]){
+  $(id).innerHTML=m.dates.map(t=>option(t,fmt(t))).join('');$(id).value=d;$(id).disabled=m.dates.length===1;
+ }
+ const months=Array.from(new Set(m.dates.map(d=>d.slice(0,7))));
+ const shortcuts=[['전체 기간',m.dates],...(months.length>1?months.map(mo=>[Number(mo.slice(-2))+'월',m.dates.filter(d=>d.startsWith(mo))]):[])];
+ $('presets').innerHTML=shortcuts.map(([title,dates])=>`<button data-first="${dates[0]}" data-last="${dates.at(-1)}" aria-pressed="${low===dates[0]&&high===dates.at(-1)}">${title} · ${m.all.filter(p=>dates.includes(p.date)).length}건</button>`).join('');
+ $('ptitle').textContent=product+' · '+m.events.length+'건 / 게시일 '+new Set(m.events.map(p=>p.date)).size+'일';
+ const side=m.days.filter(d=>d.zone!==1&&d.events.length);
+ $('pnote').textContent=[a.zeros?'직전 14일 중 판매 없는 날 '+a.zeros+'일':'',side.length?'비교 기간에 다른 게시일 '+side.length+'일 포함':'',ds.products[product].group==='방한화'?'기온에 따른 수요 변화 유의':'','같은 날 매출은 한 번만 집계'].filter(Boolean).join(' · ');
+ const phase=['첫 게시 전','게시 기간','<span class="mp-long">마지막 </span>게시 후'];
+ $('segments').innerHTML=m.segments.map((s,i)=>{
+  const change=pct(a.mean,s.mean);
+  return `<article class="mp-phase mp-z${i}"><div><b>${phase[i]} · ${s.n}${i===2&&s.n<14?'/14':''}일</b><span>${stamp(s.first)}${s.last!==s.first?' – '+stamp(s.last):''}</span></div>
+  <div><strong>${s.n?won(s.mean):'—'}</strong><small>일평균</small></div>
+  <div><span>${s.n?'총 '+won(s.total):'집계 예정'}</span>${i===2&&s.n<14?`<em>${s.n?stamp(s.end)+'까지':'집계 전'}</em>`:i?'<em class="'+cls(change)+'">직전 대비 '+diff(change)+'</em>':''}</div></article>`;
+ }).join('');
+ $('days').innerHTML=m.days.map((d,i)=>d.events.length?`<button class="mp-event" data-idx="${i}" aria-pressed="false"><b>${d.zone===1?'':'구간 밖 · '}${stamp(d.dt)}</b> ${d.events.map(e=>esc(e.name)).join(' · ')}</button>`:'').join('');
+ const term=product==='카더 앵클'?'카더':product;
+ const keys=['착한구두',term,'착한구두 '+term,...(ds.products[product].group==='방한화'?['방한화']:[])];
+ if(!keys.includes(seriesKey))seriesKey='착한구두';
+ $('pterm').innerHTML=keys.map(k=>option(k,(k==='방한화'?'시장 수요 · ':k===term?'상품명 · ':'')+k)).join('');
+ $('pterm').value=seriesKey;
+ $('pchannels').innerHTML='<div><span>채널</span><span>직전</span><span>게시 기간</span><span>이후 '+c.n+'일</span></div>'+ds.channels.map((ch,i)=>`<div><span>${ch}</span>${m.segments.map(s=>'<b>'+(s.n?won(s.byChannel[i]):'—')+'</b>').join('')}</div>`).join('');
+ $$('[data-pname]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pname===product));
+ productPlot();
+}
+function productPlot(){
+ if(!model||root.hidden||!isProduct())return;
+ const m=model,N=m.days.length,focus=$('pgraph'),W=Math.floor(focus.getBoundingClientRect().width);
+ if(!W)return;
+ const L=W<520?42:60,R=14,dx=(W-L-R)/N,cx=i=>L+dx*(i+.5);
+ const search=m.days.map(d=>d.values?ds.search[seriesKey]?.[index(d.dt,ds.start)]??null:null);
+ const count=search.filter(t=>t!=null).length;
+ const pre=search.slice(0,14),during=search.slice(14,14+m.span),after=search.slice(14+m.span).slice(0,m.segments[2].n);
+ $('searchavg').textContent=count?'평균　'+[pre,during,after].map(a=>avg(a)?.toFixed(1)??'—').join('  →  '):'선택 구간에 제공된 검색지수 없음';
+ $('psource').textContent=(seriesKey==='방한화'?'날씨에 따른 시장 수요 참고용입니다. ':seriesKey.startsWith('착한구두')?'':'동일한 이름의 다른 검색도 포함됩니다. ')+`검색어별 기간 최고 100 · ${count}일 제공 · 누락일이 있는 구간은 평균을 표시하지 않습니다.`;
+ const labels=[],width=W<650?36:48;
+ m.days.forEach((d,i)=>{
+  if(!d.events.length)return;
+  const x=cx(i),pos=Math.max(width/2,Math.min(W-width/2,x));
+  let lane=0;
+  while(labels.some(a=>a.lane===lane&&Math.abs(pos-a.pos)<width+2))lane++;
+  labels.push({x,i,lane,pos,d});
+ });
+ const colors=['#92a9b9','#117863','#4777b3'];
+ for(const id of ['pgraph','psearch']){
+  const isSale=id==='pgraph',el=$(id);
+  const top=isSale?32+Math.max(0,...labels.map(a=>a.lane))*22:12;
+  const height=isSale?(W<550?157:191):94,bottom=top+height,H=bottom+26;
+  const values=isSale?m.days.map(d=>d.total):search;
+  const peak=Math.max(1,...values.filter(n=>n!=null));
+  const step=10**Math.floor(Math.log10(peak))/2;
+  const max=isSale?Math.ceil(peak/step)*step:100,y=v=>bottom-height*v/max;
+  let html=`<svg width="${W}" height="${H}" role="img" aria-label="${esc(product)} ${isSale?'일별 매출과 게시일':esc(seriesKey)+' 검색지수'}">`;
+  const last=m.days.findIndex(d=>!d.values);
+  for(const [start,n,color] of [[0,14,'#f1f5f8'],[14,m.span,'#e8f5ef'],[14+m.span,14,'#eef4fc']]){
+   html+=`<rect x="${L+dx*start}" y="${top}" width="${dx*n}" height="${height}" fill="${color}"/>`;
+  }
+  if(last>=0){
+   html+=`<rect x="${L+dx*last}" y="${top}" width="${(N-last)*dx}" height="${height}" fill="#f5f5f5"/>`;
+   if((N-last)*dx>=38)html+=`<text x="${W-R-(N-last)*dx/2}" y="${y(.35*max)}" text-anchor="middle">예정</text>`;
+  }
+  for(const f of (isSale?[0,.25,.5,.75,1]:[0,.5,1])){
+   html+=`<path d="M${L} ${y(f*max)} H${W-R}" stroke="#d8e2e5" stroke-dasharray="3 3"/><text x="${L-6}" y="${y(f*max)+4}" text-anchor="end">${isSale&&f?man(max*f):max*f}</text>`;
+  }
+  const stride=Math.max(1,Math.ceil(54/dx));
+  for(let i=0;i<N;i+=stride)html+=`<text x="${Math.min(cx(i),W-17)}" y="${bottom+18}" text-anchor="middle">${stamp(m.days[i].dt)}</text>`;
+  let path='';
+  values.forEach((v,i)=>{
+   if(v==null)return;
+   if(isSale)html+=`<rect data-sale="${v}" x="${cx(i)-dx*.36}" y="${y(v)}" width="${dx*.72}" height="${bottom-y(v)}" rx="${Math.min(2,dx*.16)}" fill="${colors[m.days[i].zone]}"/>`;
+   else{
+    path+=(i&&values[i-1]!=null?'L':'M')+cx(i)+' '+y(v);
+    html+=`<circle cx="${cx(i)}" cy="${y(v)}" r="${Math.min(3,dx*.31)}" fill="#5757b4"/>`;
+   }
+  });
+  if(!isSale)html+=`<path d="${path}" stroke="#5757b4" fill="none" stroke-width="2"/>`;
+  if(isSale)for(const {x,pos,lane} of labels)html+=`<path d="M${pos} ${top-8-lane*22}L${x} ${top}" stroke="#bd5b2b" opacity=".75"/>`;
+  for(const {x,pos,lane,d,i} of labels){
+   const on=activeDay===i,col=on?'#973d0d':d.zone===1?'#bd5b2b':'#667885',yy=top-16-lane*22;
+   html+=`<path d="M${x},${top}V${bottom}" stroke="${col}" stroke-dasharray="3 3" stroke-width="${on?2:1}" opacity="${on?1:.54}"/>`;
+   if(isSale)html+=`<g data-marker="${i}" data-inrange="${d.zone===1?'yes':'no'}" style="cursor:pointer"><circle cx="${x}" cy="${top}" r="3" fill="${col}"/><rect x="${pos-width/2}" y="${yy-9}" width="${width}" height="18" fill="${on?col:d.zone===1?'#fbe7d8':'#dee5eb'}" rx="4"/><text x="${pos}" y="${yy+4}" text-anchor="middle" fill="${on?'white':d.zone===1?'#94421b':'#37485b'}" font-weight="bold">${stamp(d.dt)}</text></g>`;
+  }
+  html+=`<rect class="mp-hover" y="${top}" height="${height}" width="${dx}" x="${cx(activeDay||0)-dx/2}" fill="#273942" opacity="${activeDay==null?0:.12}" pointer-events="none"/></svg><div class="mt-tip" hidden></div>`;
+  el.innerHTML=html;
+  const which=e=>Math.max(0,Math.min(N-1,Math.floor((e.clientX-el.getBoundingClientRect().left-L)/dx)));
+  function inspect(i){
+   const d=m.days[i],tip=el.lastElementChild;
+   $$('.mp-hover').forEach(c=>{c.setAttribute('x',cx(i)-dx/2);c.setAttribute('opacity',.12)});
+   tip.textContent=[stamp(d.dt),d.values?won(d.total):'집계 예정',search[i]==null?'':'검색 '+search[i].toFixed(1),...d.events.map(p=>p.name)].filter(Boolean).join(' · ');
+   tip.hidden=false;
+   tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,cx(i)-tip.offsetWidth/2))+'px';
+  }
+  el.onpointerdown=el.onpointermove=e=>{if(!e.target.closest('[data-marker]'))inspect(which(e))};
+  el.onpointerleave=el.onblur=()=>{
+   el.lastElementChild.hidden=true;
+   $$('.mp-hover').forEach(c=>{c.setAttribute('x',cx(activeDay||0)-dx/2);c.setAttribute('opacity',activeDay==null?0:.12)});
+  };
+  let current=14;
+  el.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();current=Math.min(N-1,Math.max(0,current+(e.key==='ArrowRight'?1:-1)));inspect(current)}};
+  el.onclick=e=>{
+   const i=Number(e.target.closest('[data-marker]')?.dataset.marker??which(e));
+   if(m.days[i].events.length)pin(i);
+  };
+ }
+}
+
 async function open(){
  if(root.hidden||busy)return;
  if(ready){charts();return}
  busy=true;
  try{
-  const r=await fetch('./market-trend.json',{cache:'no-cache'});
+  const r=await fetch('./market-trend.json?v=2',{cache:'no-cache'});
   if(!r.ok)throw Error('data');
   init(await r.json());ready=true;
  }catch(e){console.error(e);root.innerHTML='<button id="mt-retry">매출 자료 다시 불러오기</button>';$('retry').onclick=open}
