@@ -432,13 +432,14 @@
     {
       "handle": "owoxuo",
       "draft": "2026-12-10",
-      "post": null,
-      "kind": "예정",
-      "status": "확정",
+      "post": "2026-12-17",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "포븐",
       "price": "20만원",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DhDKR6Bij73/"
     },
     {
       "handle": "0sso0e",
@@ -1476,7 +1477,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-18T15:11:07+09:00",
+    "updatedAt": "2026-12-18T15:16:07+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
