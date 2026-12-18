@@ -221,6 +221,26 @@ button.mt-tr:hover{background:#f1f7f6}
 .mb-note p{margin:7px 0 0}
 .mb-links{display:grid;gap:3px;margin-top:11px;padding-top:9px;border-top:1px solid #dce4ea}
 .mb-links a{justify-self:start}
+.mb-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px;border-top:1px solid var(--line);padding-top:18px;font-variant-numeric:tabular-nums}
+.mb-checks h3{margin:0 0 10px}
+.mb-checks p{font-size:12px;color:#526873;line-height:1.6;margin:9px 0 0;word-break:keep-all}
+#mt-context .mb-checks thead{background:#f3f6fa}
+#mt-context .mb-checks th:first-child{width:26%;word-break:keep-all}
+#mt-context .mb-checks>div+div th:first-child{width:36%}
+#mt-context .mb-checks>div+div th:last-child{width:17%}
+#mt-context .mb-checks :is(th,td){padding:8px 5px;font-size:13px;vertical-align:middle}
+#mt-context .mb-checks td{white-space:nowrap}
+.mb-checks small{display:block;font-size:12px;color:#536b76;font-weight:500;margin-top:2px;line-height:1.4}
+@media(max-width:1130px){.mb-checks{grid-template-columns:1fr}}
+@media(max-width:540px){
+ #mt-context .mb-checks>div{overflow-x:auto}
+ #mt-context .mb-checks table{min-width:335px}
+ #mt-context .mb-checks :is(th,td){padding:7px 2px;font-size:12px}
+ #mt-context .mb-checks th:first-child{width:22%}
+ #mt-context .mb-checks>div+div th:first-child{width:30%}
+ #mt-context .mb-checks>div+div th:last-child{width:18%}
+ .mb-checks small{font-size:11px}
+}
 @media(max-width:830px){
  #mt-context{padding:14px 12px}
  .mb-columns{grid-template-columns:1fr;gap:12px}

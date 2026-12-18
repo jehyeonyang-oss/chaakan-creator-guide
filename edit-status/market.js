@@ -161,8 +161,10 @@ function windowFor(k,a,b){
  const l=dates.includes(a)?a:dates[0],r=dates.includes(b)&&b>=l?b:dates.at(-1);
  const first=date(l,-14),last=date(r,14),span=index(r,l)+1;
  const days=Array.from({length:span+28},(_,i)=>{
-  const dt=date(first,i),values=data.daily[index(dt,data.first)]??null;
-  return {dt,values,total:values?sum(values):null,events:all.filter(p=>p.date===dt),zone:i<14?0:i<span+14?1:2};
+  const dt=date(first,i),dayIndex=index(dt,data.first),raw=data.daily[dayIndex];
+  const values=dt<=ds.asof&&raw?.length===ds.channels.length&&raw.every(Number.isFinite)?raw:null;
+  const qty=values&&Number.isFinite(data.qty?.[dayIndex])?data.qty[dayIndex]:null;
+  return {dt,values,qty,total:values?sum(values):null,events:all.filter(p=>p.date===dt),zone:i<14?0:i<span+14?1:2};
  });
  const segments=[0,1,2].map(zone=>{
   const group=days.filter(d=>d.zone===zone),closed=group.filter(d=>d.values);
@@ -238,10 +240,52 @@ function pin(i){
  }
  productPlot();
 }
+function salesChecks(m){
+ const [a,b,c]=m.segments;
+ const days=m.segments.map(s=>m.days.filter(d=>d.zone===s.zone&&d.dt<=ds.asof));
+ const [pre,,post]=days,closed=days.map(g=>g.length>0&&g.every(d=>d.values));
+ const money=v=>v==null?'—':won(v);
+ const change=(x,y)=>x==null||y==null?null:pct(x,y);
+ const delta=(x,y)=>{
+  const v=change(x,y);
+  return '<span class="'+cls(v)+'">'+diff(v)+'</span>';
+ };
+ const cells=(title,values,format)=>`<tr><th scope="row">${title}</th>${values.map((v,i)=>'<td>'+format(v)+(i&&v!=null?'<small>'+delta(values[0],v)+'</small>':'')+'</td>').join('')}</tr>`;
+ const qty=days.map(g=>avg(g.map(d=>d.qty)));
+ const prices=m.segments.map((s,i)=>qty[i]>0?s.total/(qty[i]*s.n):null);
+ const zig=m.segments.map((s,i)=>closed[i]?s.byChannel[1]+s.byChannel[2]:null);
+ const other=m.segments.map((s,i)=>closed[i]?s.mean-zig[i]:null);
+ const first=avg(pre.slice(0,7).map(d=>d.total)),last=avg(pre.slice(7,14).map(d=>d.total));
+ const weekdays=closed[0]&&closed[2]?avg(post.map(d=>{
+  const j=index(d.dt,m.first)%7;
+  return (pre[j].total+pre[j+7].total)/2;
+ })):null;
+ const peak=closed[2]&&post.length>1?post.reduce((best,d)=>d.total>best.total?d:best):null;
+ const trimmed=peak?(c.total-peak.total)/(c.n-1):null;
+ const checkRow=(label,help,x,y)=>`<tr><th scope="row">${label}<small>${help}</small></th><td>${money(x)}</td><td>${money(y)}</td><td>${delta(x,y)}</td></tr>`;
+ const range=(a,b)=>stamp(a)+'–'+stamp(b);
+ return `<div class="mb-checks"><div>
+  <h3>판매 수량과 결제액</h3>
+  <table aria-label="판매량, 족당 결제액과 채널별 매출"><thead><tr><th>일평균</th><th>직전 14일</th><th>게시 기간</th><th>${c.n?'이후 '+c.n+'일':'이후 미집계'}</th></tr></thead><tbody>
+  ${cells('판매 수량',qty,v=>v==null?'—':v.toFixed(1)+'족')}
+  ${cells('족당 결제액',prices,money)}
+  ${cells('지그재그',zig,money)}
+  ${cells('그 외 5채널',other,money)}
+  </tbody></table>
+  <p>증감률은 직전 14일 대비입니다. 지그재그는 일반과 직진배송을 합쳤습니다. 족당 결제액은 각 구간의 총결제액을 판매 수량으로 나눈 값입니다.</p>
+ </div><div><h3>비교 기준에 따른 매출 변화</h3>
+  <table aria-label="게시 전 추세, 요일을 맞추거나 최고 매출일을 제외한 일평균 매출 비교"><thead><tr><th>일평균 매출</th><th>기준</th><th>비교</th><th>증감률</th></tr></thead><tbody>
+  ${checkRow('게시 전 추세',range(pre[0].dt,pre[6].dt)+' → '+range(pre[7].dt,pre[13].dt),first,last)}
+  ${checkRow('같은 요일 비교',c.n?'직전 같은 요일 → 이후 '+c.n+'일':'이후 집계 전',weekdays,closed[2]?c.mean:null)}
+  ${checkRow('이후 최고일 제외',peak?'직전 14일 → '+stamp(peak.dt)+' 제외 '+(c.n-1)+'일':'이후 2일 이상 필요',closed[0]?a.mean:null,trimmed)}
+  </tbody></table>
+  <p>게시 후 각 날짜에 맞춰 직전 14일에서 같은 요일 두 날의 평균을 구했습니다. 최고일을 뺄 때는 직전 14일을 그대로 사용했습니다.${c.n<14?' 게시 후 수치는 14일이 될 때까지 잠정치입니다.':''}</p>
+ </div></div>`;
+}
 function renderContext(m){
  const box=$('context'),meta=ds.context?.[m.k],rates=meta?.ranges?.[m.l+'/'+m.r];
  const [a,b,c]=m.segments;
- if(!rates){box.textContent='같은 기간 다른 상품의 매출을 확인 중입니다.';return}
+ if(!rates){box.innerHTML='<p>같은 기간 다른 상품의 매출을 확인 중입니다.</p>'+salesChecks(m);return}
  const [peer,lastYear,all,express]=rates,ref=esc(meta.label),n=esc(m.k);
  const calc=f=>[b,c].map(s=>s.n?pct(f(a),f(s)):null);
  const mine=calc(s=>s.mean),fast=calc(s=>s.byChannel[2]),other=calc(s=>s.mean-s.byChannel[2]);
@@ -254,6 +298,18 @@ function renderContext(m){
   const share=s=>Math.round(100*s.byChannel[2]/s.mean);
   notes.push('지그재그 직진배송 매출 비중은 직전 '+share(a)+'%, '+period+' '+share(phase)+'%입니다.');
  }
+ if(c.n>=7&&a.n===14&&a.total>0){
+  const post=m.days.filter(d=>d.zone===2&&d.values);
+  const pre=m.days.slice(0,14);
+  const wins=post.filter(d=>{const j=index(d.dt,m.first)%7;return d.total>(pre[j].total+pre[j+7].total)/2}).length;
+  const zz=s=>s.byChannel[1]+s.byChannel[2],outside=s=>s.mean-zz(s);
+  notes.push('게시 후 '+c.n+'일 중 '+wins+'일은 직전 두 주의 같은 요일 평균을 넘었습니다.');
+  const zShare=c.mean>a.mean?(zz(c)-zz(a))/(c.mean-a.mean):null;
+  if(zShare>=.5&&zShare<=1)notes.push('일평균 매출 증가액의 '+(zShare*100).toFixed(1)+'%가 지그재그 일반·직진배송 합계에서 나왔습니다.');
+  const rest=d=>d.total-d.values[1]-d.values[2],top=post.reduce((p,d)=>rest(d)>rest(p)?d:p);
+  const v=pct(outside(a),outside(c)),trim=pct(outside(a),(outside(c)*c.n-rest(top))/(c.n-1));
+  if(v>0&&trim<0)notes.push('지그재그를 뺀 5채널은 '+diff(v)+'입니다. 이 중 매출이 가장 높았던 '+stamp(top.dt)+' 하루를 제외하면 '+diff(trim)+'입니다.');
+ }
  if(m.first<='2026-12-07'&&phase.end>='2026-12-17'&&meta.week!=null){
   const four=first=>sum(m.days.filter(d=>d.dt>=first&&d.dt<=date(first,3)).map(d=>d.values[2]));
   const rel=pct(four('2026-12-07'),four('2026-12-14'));
@@ -261,6 +317,8 @@ function renderContext(m){
  }
  if(a.zeros>=5)notes.push('직전 14일 중 '+a.zeros+'일은 판매가 없어 증감률이 크게 나올 수 있습니다. 재고와 판매 시작일을 함께 확인하세요.');
  if(m.k==='페탈')notes.push('페탈은 털안감 옵션을 포함해 일반 부츠와 방한화를 합쳐 비교합니다.');
+ if(m.days.some(d=>d.events.some(p=>p.user==='@acofmag')))notes.push('어코프 게시물은 할인코드에 연결된 6종을 기준으로 분류했습니다.');
+ if(['디케인','페탈'].includes(m.k)&&m.days.some(d=>d.dt==='2026-11-16'&&d.events.some(p=>p.user==='@z00_daa')))notes.push('11/16 주다 게시물에서 페탈과 디케인 두 제품이 모두 노출됐는지는 확인되지 않았습니다.');
  if(!a.total)notes.push('직전 매출이 0원이어서 해당 제품의 증감률을 계산할 수 없습니다.');
  if(c.n&&c.n<14)notes.push('마지막 게시 후 '+stamp(c.end)+'까지 '+c.n+'일만 반영했습니다. 14일 집계는 '+stamp(c.last)+' 마감 기준입니다.');
  const events=[
@@ -275,7 +333,8 @@ function renderContext(m){
  <div class="mb-columns"><table aria-label="제품과 비교군의 일평균 매출 증감률"><thead><tr><th>비교 대상</th><th>게시 기간</th><th>${c.n?'이후 '+c.n+'일'+(c.n<14?' · 잠정':''):'이후 미집계'}</th></tr></thead><tbody>${changes.join('')}</tbody></table>
  <div class="mb-note"><strong>${title}</strong>${notes.map(note=>'<p>'+note+'</p>').join('')}
  ${events.length?'<div class="mb-links">기간 중 채널 행사'+events.join('')+'</div>':''}</div></div>
- <footer>비교군은 씨그로 7개 채널에서 판매한 착한구두의 다른 신발입니다. 추적 제품 ${Object.keys(ds.products).length}종을 빼고 상품명과 품번으로 분류했습니다. 작년 증감률은 작년 같은 날짜로 계산했습니다. 직진은 지그재그 직진배송을 뜻합니다. 행사·광고·재고·기온의 영향도 포함돼 있어 게시물의 기여도는 알 수 없습니다. ‘—’는 집계 전이거나 비교할 수 없는 값입니다.</footer>`;
+ ${salesChecks(m)}
+ <footer>비교군은 씨그로 7개 채널에서 판매한 착한구두 신발 중 추적 제품 ${Object.keys(ds.products).length}종과 기존 비교에서 제외한 샌더슨을 뺀 상품입니다. 작년 증감률은 작년 같은 날짜로 계산했습니다. 직진은 지그재그 직진배송을 뜻합니다. 행사·광고·재고·기온의 영향도 포함돼 있어 게시물의 기여도는 알 수 없습니다. ‘—’는 집계 전이거나 비교할 수 없는 값입니다.</footer>`;
 }
 function productRender(){
  const m=model=windowFor(product,low,high),[a,b,c]=m.segments;
@@ -394,7 +453,7 @@ async function open(){
  if(ready){charts();return}
  busy=true;
  try{
-  const r=await fetch('./market-trend.json?v=3',{cache:'no-cache'});
+  const r=await fetch('./market-trend.json?v=4',{cache:'no-cache'});
   if(!r.ok)throw Error('data');
   init(await r.json());ready=true;
  }catch(e){console.error(e);root.innerHTML='<button id="mt-retry">매출 자료 다시 불러오기</button>';$('retry').onclick=open}
