@@ -2525,8 +2525,8 @@
         "actualCollectedAt": null
       },
       "latestViews": {
-        "views": 29160.0,
-        "actualCollectedAt": 1797494706896
+        "views": 29259.0,
+        "actualCollectedAt": 1797581107317
       },
       "postUrl": "https://www.youtube.com/watch?v=VDMkpUBpl50",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=pkANQHPaAUggOeAD3Bp7",
@@ -8874,7 +8874,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 6207.0,
+        "actualCollectedAt": 1797581156534
+      },
       "postUrl": "https://www.instagram.com/reel/DhDDZOxTG6A/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=from0819_20261217_hyenapick",
       "scheduleLog": []
@@ -9004,7 +9007,10 @@
         "saves": null,
         "actualCollectedAt": null
       },
-      "latestViews": null,
+      "latestViews": {
+        "views": 13000.0,
+        "actualCollectedAt": 1797581130295
+      },
       "postUrl": "https://www.instagram.com/reel/Dg9wv5Fxsd9/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=banilooe_20261215_hyenapick",
       "scheduleLog": []
@@ -10749,5 +10755,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-18T07:21:24.965407+00:00"
+  "syncedAt": "2026-12-18T08:06:38.916782+00:00"
 }
