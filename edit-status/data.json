@@ -9859,8 +9859,8 @@
           "comments": 24,
           "shares": null,
           "saves": null,
-          "at": 1797780029986,
-          "viewsAt": 1797780089018,
+          "at": 1797855629887,
+          "viewsAt": 1797855686162,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -9877,7 +9877,7 @@
       "managementEvidence": "서울링크 12/2 20:27 게시 확인 · https://slack.com/archives/C0CAJMG6A0J/p1796210840562849 · 원본 링크: 12/4 광고 원본 매칭 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1797780029986,
+        "lastSuccessAt": 1797855629887,
         "lastAttemptAt": 1797855602770,
         "dateUnverified": true,
         "errorType": null
@@ -11028,10 +11028,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797855601982,
-    "finishedAt": 1797852115576,
-    "lastRun": "running",
+    "finishedAt": 1797855697855,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-21T12:21:38.585701+00:00"
+  "syncedAt": "2026-12-21T12:26:38.761041+00:00"
 }
