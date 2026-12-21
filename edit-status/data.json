@@ -7197,18 +7197,21 @@
           "slot": "1week",
           "label": "7일",
           "dueAt": "2026-12-21T20:17:55+09:00",
-          "actualCollectedAt": null,
+          "actualCollectedAt": 1797852020061,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "partial",
           "isLate": false,
-          "collectionDelaySeconds": null,
-          "viewsStatus": null,
-          "missingMetrics": [],
+          "collectionDelaySeconds": 145,
+          "viewsStatus": "target_not_verified_in_bounded_grid",
+          "missingMetrics": [
+            "views",
+            "shares"
+          ],
           "views": null,
-          "likes": null,
-          "comments": null,
+          "likes": 183,
+          "comments": 287,
           "shares": null,
-          "saves": null
+          "saves": 356
         },
         {
           "slot": "2week",
@@ -7231,22 +7234,22 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797467566138,
-          "viewsCollectedAt": 1797467590059,
+          "actualCollectedAt": 1797852020061,
+          "viewsCollectedAt": null,
           "metricStatus": {},
           "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": null,
-          "viewsStatus": null,
+          "viewsStatus": "target_not_verified_in_bounded_grid",
           "missingMetrics": [
-            "likes",
+            "views",
             "shares"
           ],
-          "views": 28000,
-          "likes": null,
-          "comments": 246,
+          "views": null,
+          "likes": 183,
+          "comments": 287,
           "shares": null,
-          "saves": 323
+          "saves": 356
         }
       ],
       "sales": {
@@ -10126,7 +10129,7 @@
           "comments": 25,
           "shares": 2368,
           "saves": 1404,
-          "at": 1797776429446,
+          "at": 1797852030133,
           "viewsAt": 1796876512518,
           "metricStatus": {},
           "viewsStatus": null
@@ -10144,7 +10147,7 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1797776429446,
+        "lastSuccessAt": 1797852030133,
         "lastAttemptAt": 1797852002704,
         "dateUnverified": false,
         "errorType": null
@@ -11025,10 +11028,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797852001953,
-    "finishedAt": 1797848606153,
-    "lastRun": "running",
+    "finishedAt": 1797852115576,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-21T11:21:38.356686+00:00"
+  "syncedAt": "2026-12-21T11:21:56.439149+00:00"
 }
