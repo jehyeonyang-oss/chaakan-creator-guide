@@ -114,15 +114,15 @@ function funnel(r,b){
  ${r.vplay==null?blank('선택 소재에 영상 재생 데이터가 없습니다.'):`<div class="flow video">${lines([['영상 노출','videoImp'],['재생','vplay'],['3초','v3'],['25%','v25'],['50%','v50'],['75%','v75'],['95%','v95'],['완주','v100']],true)}</div>
  <p class="hint">3초 시청 / 영상 노출 ${pct(r.hook)} · 재생 대비 3초 미도달 ${r.vplay>0&&r.v3!=null&&r.v3<=r.vplay?pct(1-r.v3/r.vplay):'—'} · 영상 재생 지표가 확인된 행만 합산합니다. 3초와 25% 지점의 순서는 영상 길이에 따라 달라집니다.</p>`}`;
 }
+const manwon=v=>v==null?'—':v===0?'0':v<1000?'<0.1':(v/10000).toFixed(1);
 function trend(ads){
  const days=Array.from({length:14},(_,i)=>offset(data.today,i-14));
  const samples=days.map(d=>totals(ads,[d,d]));
- const high=Math.max(1,...samples.map(r=>r.spend));
- const highBuy=Math.max(1,...samples.map(r=>r.purchases));
+ const high=Math.max(1,...samples.flatMap(r=>[r.spend,r.revenue]));
  $('trend').innerHTML=`<div class="plot">${samples.map((r,i)=>{
-  const desc=`${md(days[i])} · 지출 ${won(r.spend)} · 클릭 후 1일 구매 ${orders(r.purchases)} · 1일 ROAS ${pct(r.roas)} · 기본 ${pct(r.attrib.meta.roas)} · 7일 ${pct(r.attrib['7d_click'].roas)}`;
-  return `<button class="${inside(days[i],period)?'lit':''}" title="${desc}" aria-label="${desc}" data-day="${days[i]}"><span>${num(r.purchases)}</span><div><i style="height:${100*r.spend/high}%"></i><em style="height:${100*r.purchases/highBuy}%"></em></div><small>${md(days[i])}</small></button>`;
- }).join('')}</div><p id="plot-note" class="hint">날짜를 누르면 그날의 지출과 구매 성과가 표시됩니다.</p>`+
+  const desc=`${md(days[i])} · 광고비 ${won(r.spend)} · 매출 ${won(r.revenue)} · 구매 ${orders(r.purchases)} · 1일 ROAS ${pct(r.roas)} · 기본 ${pct(r.attrib.meta.roas)} · 7일 ${pct(r.attrib['7d_click'].roas)}`;
+  return `<button class="${inside(days[i],period)?'lit':''}" title="${desc}" aria-label="${desc}" data-day="${days[i]}"><span>${esc(manwon(r.revenue))}</span><div><i style="height:${100*r.spend/high}%"></i><em style="height:${100*r.revenue/high}%"></em></div><small>${md(days[i])}</small></button>`;
+ }).join('')}</div><p id="plot-note" class="hint" aria-live="polite">날짜를 누르면 광고비와 매출, 구매 건수를 볼 수 있습니다.</p>`+
  disclosure('day-list','14일간 일별 수치',table(['날짜','지출','1일 구매','1일 매출','1일 ROAS','기본 ROAS','7일 ROAS','CPM','링크 CTR','CPC','LPV','담기','결제 시작','CPA'],samples.map((r,i)=>[md(days[i]),won(r.spend),num(r.purchases),won(r.revenue),pct(r.roas),pct(r.attrib.meta.roas),pct(r.attrib['7d_click'].roas),won(r.cpm),pct(r.ctr,2),won(r.cpc),num(r.lpv),num(r.cart),num(r.checkout),won(r.cpa)]).reverse(),'일별 성과'));
 }
 const detailCols=['지출','1일 ROAS','기본 ROAS','7일 ROAS','1일 구매','구매금액','CPA','링크 CTR','CPC','CPM','노출','링크 클릭','LPV','담기','담기 / LPV','결제 시작','구매 / 클릭','객단가','영상 3초율','완주 / 재생'];
@@ -350,7 +350,10 @@ document.addEventListener('click',e=>{
  if(key){$('product').value=key;render()}
  if(ops&&data){slackMode=ops;journal()}
  if(period){$('period').value=period;render()}
- if(day)$('plot-note').textContent=btn.title;
+ if(day){
+  $('plot-note').textContent=btn.title;
+  for(const el of document.querySelectorAll('#trend [data-day]'))el.setAttribute('aria-pressed',String(el===btn));
+ }
  if(pick){$('search').value=pick;render();$('performance').scrollIntoView()}
 });
 refresh();setInterval(refresh,60000);

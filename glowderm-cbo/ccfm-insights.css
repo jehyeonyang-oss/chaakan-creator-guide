@@ -25,9 +25,9 @@
 .plot{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
 .plot button{border:0;padding:6px 0 2px;font-size:12px;background:#f5f7f7;color:#4d6165;min-width:0}
 .plot button.lit{background:#edf6f3;color:#154e42}.plot button:hover,.plot button:focus{background:#dbeae5}
-.plot button div{height:73px;display:flex;justify-content:center;align-items:end;gap:3px;border-bottom:1px solid #cddcd7}
+.plot button div{height:110px;display:flex;justify-content:center;align-items:end;gap:3px;border-bottom:1px solid #cddcd7}
 .plot i,.plot em,.key i{display:inline-block;background:#398775;width:22%;max-width:17px;border-radius:3px 3px 0 0}
-.plot em,.key i+i{background:var(--gold)}.key i{width:9px;height:9px;border-radius:2px}.plot span{font-weight:bold}.plot button small{font-size:11px}
+.plot em,.key i+i{background:var(--gold)}.key i{width:9px;height:9px;border-radius:2px}.plot button[aria-pressed=true]{background:#dbeae5}.plot span{color:#885409;font-weight:bold;white-space:nowrap}.plot button small{font-size:11px}
 .fold{border-top:1px solid var(--line);margin-top:12px;padding:12px 0 0}.fold summary{color:var(--accent);font-size:13px;cursor:pointer;font-weight:650}
 .fold[open]>summary{margin-bottom:12px}.archive{margin:8px 0 26px}.fold p{font-size:13px}
 .switch{gap:5px}.switch button{padding:6px 14px;height:35px}
@@ -56,7 +56,7 @@
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}.controls>*{width:100%!important;padding:5px;font-size:12px!important}.controls input{grid-row:3;grid-column:2}.controls button{grid-column:1/-1;height:30px}
 .metrics,.flow,.video{grid-template-columns:repeat(2,minmax(0,1fr))}.step,.metrics>div{padding:10px}
 #quick,.ccfm-page #cards,#focus{grid-template-columns:1fr;gap:5px;margin:12px 0}
-#quick button{padding:9px 10px;gap:1px}#quick button span{font-size:12px}.plot{grid-template-columns:repeat(7,minmax(0,1fr));row-gap:8px}.plot button div{height:52px}.plot button small{font-size:10px}
+#quick button{padding:9px 10px;gap:1px}#quick button span{font-size:12px}.plot{grid-template-columns:repeat(7,minmax(0,1fr));row-gap:8px}.plot button div{height:72px}.plot button small{font-size:10px}
 .event,.cases article{grid-template-columns:1fr;gap:5px}.switch button{padding:4px 9px;font-size:12px}.sheet th,.sheet td{padding:10px 8px;font-size:12px}
 .sheet .name-cell{min-width:140px;max-width:145px;font-size:11px}.sheet .name-cell button{font-size:11px}.sheet td:first-child{white-space:normal;max-width:145px}
 .scrollbox{max-height:60vh}}
