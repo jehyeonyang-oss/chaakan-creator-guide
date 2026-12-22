@@ -656,7 +656,13 @@ function bind() {
   };
   $('#product-select').addEventListener('change',e=>changeProduct(e.target.value));
   $('#product-shortcuts').addEventListener('click',e=>{const b=e.target.closest('[data-product]');if(b)changeProduct(b.dataset.product)});
-  const set = (k, v) => { state[k] = v; limit = 60; writeHash(); renderList(); };
+  const set = (k, v) => {
+    const list=$('#list'), bar=$('.toolbar');
+    const pinned=bar.getBoundingClientRect().top<=0 && list.getBoundingClientRect().top<bar.offsetHeight;
+    state[k] = v; limit = 60; writeHash(); renderList();
+    // Keep the first match visible when replacing a list scrolled deep into the results.
+    if(pinned)window.scrollBy({top:list.getBoundingClientRect().top-bar.offsetHeight-8, behavior:'instant'});
+  };
   let t; $('#q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => set('q', e.target.value), 120); });
   for (const [id, k] of [['#f-acc', 'acc'], ['#f-cat', 'cat'], ['#f-stock', 'stock'], ['#f-on', 'on'], ['#sort', 'sort']]) $(id).addEventListener('change', e => set(k, e.target.value));
   $('#f-pa').addEventListener('click', e => { const on = !state.pa; e.currentTarget.setAttribute('aria-pressed', on); set('pa', on ? '1' : ''); });
