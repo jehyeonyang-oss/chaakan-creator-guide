@@ -39,11 +39,11 @@
     {
       "handle": "neoyse0o",
       "product": "클로이",
-      "status": "확정",
+      "status": "게시완료",
       "contact": "2026-11-24",
       "draft": null,
-      "post": null,
-      "kind": "미정",
+      "post": "2026-12-20",
+      "kind": "확정",
       "source": "제현 진행",
       "price": "55만 (릴스 45만 + PA 2개월 10만 포함)",
       "owner": "제현",
@@ -53,7 +53,8 @@
         "order": "S261203114341",
         "invoice": "537996617336",
         "option": "245,브라운"
-      }
+      },
+      "postUrl": "https://www.instagram.com/reel/DhImANTIXFO/"
     },
     {
       "handle": "yo0junng",
@@ -877,13 +878,14 @@
     {
       "handle": "jjuvvilook",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "확정",
+      "post": "2026-12-21",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "혜나’s pick",
       "product": "클로이",
       "price": "20만 (세전)",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DhNLIdThDx5/"
     },
     {
       "handle": "today.eeesuu",
@@ -1479,7 +1481,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-22T00:16:09+09:00",
+    "updatedAt": "2026-12-22T10:16:07+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
