@@ -9727,13 +9727,13 @@
           "collectionDelaySeconds": 2121.752
         },
         "latest": {
-          "views": 5632,
+          "views": 5653,
           "likes": 16,
           "comments": 17,
           "shares": 8,
           "saves": 19,
-          "at": 1797801631196,
-          "viewsAt": 1797801673851,
+          "at": 1797898001025,
+          "viewsAt": 1797898043079,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -9750,7 +9750,7 @@
       "managementEvidence": "서울링크 12/3 18:36 게시 확인 · https://slack.com/archives/C0CAJMG6A0J/p1796290567736159 · 광고코드 12/3 18:23 수신",
       "tracking": {
         "state": "captured",
-        "lastSuccessAt": 1797801631196,
+        "lastSuccessAt": 1797898001025,
         "lastAttemptAt": 1797897969124,
         "dateUnverified": false,
         "errorType": null
@@ -9805,13 +9805,13 @@
           "collectionDelaySeconds": 381.783
         },
         "latest": {
-          "views": 5005,
+          "views": 5071,
           "likes": 60,
-          "comments": 30,
+          "comments": 32,
           "shares": 28,
           "saves": 27,
-          "at": 1797805228784,
-          "viewsAt": 1797805269234,
+          "at": 1797898082728,
+          "viewsAt": 1797898122228,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -9828,8 +9828,8 @@
       "managementEvidence": "서울링크 10/26 확정·놀킨 입고 대기 기록",
       "tracking": {
         "state": "captured",
-        "lastSuccessAt": 1797805228784,
-        "lastAttemptAt": 1797805202461,
+        "lastSuccessAt": 1797898082728,
+        "lastAttemptAt": 1797898055904,
         "dateUnverified": false,
         "errorType": null
       },
@@ -11032,10 +11032,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797897965460,
-    "finishedAt": 1797870002059,
-    "lastRun": "running",
+    "finishedAt": 1797898133517,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-22T00:06:13.404438+00:00"
+  "syncedAt": "2026-12-22T00:08:57.317807+00:00"
 }
