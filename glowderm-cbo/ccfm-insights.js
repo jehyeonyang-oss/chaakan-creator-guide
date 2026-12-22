@@ -50,7 +50,7 @@ const totals=(ads,period)=>{
  return {...r,attrib,videoImp:sum(videos,'impressions'),ctr:div(r.clicks,r.impressions),cpm:div(r.spend==null?null:r.spend*1000,r.impressions),cpc:div(r.spend,r.clicks),aov:div(r.revenue,r.purchases),cvr:div(r.purchases,r.clicks),atc:div(r.cart,r.lpv),hook:div(r.v3,sum(videos,'impressions')),arrival:div(r.lpv,r.clicks),pay:div(r.purchases,r.checkout)};
 };
 const acct=a=>({'984589474000645':'CCFM 1계정','1752054442892598':'CCFM 2계정'}[a.id]||a.label);
-const productName={'34':'레티날 크림','17':'기미크림','28':'팩클렌저'};
+const productName={'34':'레티날','17':'멜라크림','28':'팩클렌저'};
 const product=a=>/레티날/.test(a.name)?'34':/기미크림|멜라크림/.test(a.name)?'17':/클렌저/.test(a.name)?'28':productName[a.current_product_no]?String(a.current_product_no):'unknown';
 const theme=a=>a.name.split('_')[2]||a.name;
 const format=a=>a.media_kind==='image'?'이미지':a.media_kind==='video'||a.daily.some(x=>x.vplay>0||x.v3>0)?'영상':'형식 미확인';
@@ -169,7 +169,8 @@ function journal(){
  const events=Array.isArray(ops?.events)?ops.events:[];
  const end=ops?.today||data.today;
  const spans={today:[end,end],yesterday:[offset(end,-1),offset(end,-1)],week:[offset(end,-6),end],two:[offset(end,-13),end]};
- const chosen=events.filter(e=>inside(e.date,spans[slackMode]));
+ const key=$('product').value, label={'34':'레티날','17':'멜라','28':'클렌저'}[key];
+ const chosen=events.filter(e=>inside(e.date,spans[slackMode])&&(key==='all'||e.product===label||['공통','복수'].includes(e.product)));
  const pending=chosen.filter(e=>e.pending);
  const directives=chosen.filter(e=>e.side==='우리'&&['지시','보류'].includes(e.kind));
  const counts=new Map();
@@ -184,7 +185,7 @@ function journal(){
  for(const tab of document.querySelectorAll('[data-ops]'))tab.setAttribute('aria-pressed',tab.dataset.ops===slackMode);
  const row=(e)=>`<div class="event"><time>${esc(md(e.date))} ${esc(e.time)}</time><div>${tags(e.side+' · '+e.kind,e.side==='우리'?'on':'')} <b>${esc(e.product)} · ${esc(e.topic)}</b><p>${esc(e.summary)}</p></div><div>${link(e.url,'원문')} ${e.reply_url?link(e.reply_url,md(e.reply_date)+' 답글'):e.pending?tags('회신 확인 필요','alert'):''}</div></div>`;
  $('threads').innerHTML=!ops?blank('협업 기록을 불러오지 못했습니다. 아래 검토 기록의 날짜를 확인하세요.'):
- `<div class="opstats"><b>${span(spans[slackMode])}</b>　우리 요청·보류 <strong>${directives.length}</strong>　회신 미확인 <strong>${pending.length}</strong>　조치 보고 <strong>${chosen.filter(e=>e.kind==='조치보고'&&e.side==='CCFM').length}</strong>　소재 전달 <strong>${chosen.filter(e=>e.kind==='소재전달').length}</strong></div>
+ `<div class="opstats"><b>${span(spans[slackMode])}</b>　${esc($('product').selectedOptions[0].text)} · 공통 및 복수 제품 포함　우리 요청·보류 <strong>${directives.length}</strong>　회신 미확인 <strong>${pending.length}</strong>　조치 보고 <strong>${chosen.filter(e=>e.kind==='조치보고'&&e.side==='CCFM').length}</strong>　소재 전달 <strong>${chosen.filter(e=>e.kind==='소재전달').length}</strong></div>
  ${topics?`<p class="hint">주요 논의　${topics}</p>`:''}
  ${chosen.slice(0,3).map(row).join('')||blank('이 기간에 분류된 협업 기록이 없습니다.')}
  ${chosen.length>3?disclosure('all-events',`협업 기록 ${chosen.length-3}건 더 보기`,chosen.slice(3).map(row).join('')):''}
@@ -192,14 +193,20 @@ function journal(){
  ${blank('채널과 답글의 키워드로 자동 분류한 요약입니다. 회신은 같은 스레드의 후속 답글입니다. 답변 내용과 실제 이행 여부는 각각 원문과 광고 집행 기록에서 확인하세요.')}`;
 }
 function review(){
- const ads=all.filter(a=>product(a)==='34'),end=offset(data.today,-1);
- const window14=[offset(end,-13),end],latest=ads.filter(a=>a.active);
+ const key=$('product').value, isAll=key==='all';
+ $('review-label').textContent=$('product').selectedOptions[0].text+' 주간 점검';
+ const scoped=all.filter(a=>isAll||product(a)===key),end=offset(data.today,-1);
+ const window14=[offset(end,-13),end];
  const recent=[offset(end,-6),end];
- const currently=ranked(ads,theme,recent);
+ const currently=ranked(scoped,theme,recent);
  const leads=currently.filter(x=>x.purchases>0).sort((a,b)=>b.purchases-a.purchases||b.revenue-a.revenue);
  const risks=currently.filter(x=>x.purchases===0);
  const lead=leads[0],risk=risks[0];
- $('week-focus').innerHTML=`<b>레티날 주간 점검 · 클릭 후 1일 · ${span(recent)}</b>${lead?`<p>구매가 가장 많았던 <strong>${esc(lead.key)}</strong>　${won(lead.spend)} · 구매 ${num(lead.purchases)}건 · CPA ${won(lead.cpa)} · ROAS ${pct(lead.roas)}</p>`:currently.some(x=>x.purchases==null)?'<p>클릭 후 1일 구매 집계가 불완전합니다.</p>':'<p>주간 구매 기록이 없습니다.</p>'}${risk?`<p>구매 없이 지출이 가장 컸던 <strong>${esc(risk.key)}</strong>　${won(risk.spend)} · 클릭 ${num(risk.clicks)} · 담기 ${num(risk.cart)} · 현재 활성 ${risk.items.filter(a=>a.active).length}개</p>`:''}`;
+ $('week-focus').innerHTML=`<b>전 계정 · 클릭 후 1일 · ${span(recent)}</b>${lead?`<p>구매가 가장 많았던 <strong>${esc(lead.key)}</strong>　${won(lead.spend)} · 구매 ${num(lead.purchases)}건 · CPA ${won(lead.cpa)} · ROAS ${pct(lead.roas)}</p>`:currently.some(x=>x.purchases==null)?'<p>클릭 후 1일 구매 집계가 불완전합니다.</p>':'<p>주간 구매 기록이 없습니다.</p>'}${risk?`<p>구매 없이 지출이 가장 컸던 <strong>${esc(risk.key)}</strong>　${won(risk.spend)} · 클릭 ${num(risk.clicks)} · 담기 ${num(risk.cart)} · 현재 활성 ${risk.items.filter(a=>a.active).length}개</p>`:''}`;
+ if(!['34','all'].includes(key)){
+  $('cases').replaceChildren();$('discrepancy').replaceChildren();return;
+ }
+ const ads=scoped.filter(a=>product(a)==='34'),latest=ads.filter(a=>a.active);
  const suggest=(txt,status,body,refs)=>`<article><h3>${txt}</h3><div>${status}</div><div>${body}<p class="refs">${refs}</p></div></article>`;
  const short=(items,dates=window14)=>{const r=totals(items,dates);return r.spend!=null?`${won(r.spend)} · LPV ${num(r.lpv)} · 담기 ${num(r.cart)} · 구매 ${num(r.purchases)} · ROAS ${pct(r.roas)}`:'해당 기간 집행 수치 미확인'};
  const live=items=>items.filter(a=>a.active).length;
@@ -233,6 +240,9 @@ function brief(r,b){
 }
 
 function storeBlock(){
+ if(['retinal','ccfm_retinal'].includes(crm?.scope)&&!['34','all'].includes($('product').value)){
+  $('store').innerHTML=blank('자사몰 집계는 레티날 자료만 제공됩니다.');return;
+ }
  if(!crm?.daily?.length){
   $('store').innerHTML=blank(crm?.reason||'집계 자료를 불러오지 못했습니다. 자사몰 실결제·환불·순매출·신규·재구매·LTV는 미확인입니다.');return;
  }
@@ -255,6 +265,24 @@ function health(){
  $('health').className=stale||failed?'delayed':'';
  $('health').textContent=`${failed?'최근 조회 실패 · 마지막 정상값':stale?'갱신 지연':'Meta 수집'}　${when(data.collected_at)} KST`;
 }
+// Compare peers under the same non-product filters. Only verified active destinations get links.
+function productCards(pool){
+ const selected=$('product').value;
+ const groups=[...$('product').options].filter(o=>['34','17','all',selected].includes(o.value)||all.some(a=>product(a)===o.value));
+ const cards=groups.map(o=>{
+  const key=o.value, rows=pool.filter(a=>key==='all'||product(a)===key);
+  const active=rows.filter(a=>a.active), matched=active.filter(a=>String(a.current_product_no)===key);
+  const r=totals(rows,period);
+  const dest=matched.length&&['17','34'].includes(key)
+   ? `<a href="https://glowderm.co.kr/product/detail.html?product_no=${key}" target="_blank" rel="noopener noreferrer">${esc(o.text)} 랜딩 ↗</a><small>활성 ${matched.length}/${active.length}개 연결</small>`
+   : `<small>현재 활성 ${active.length}개</small>`;
+  return `<div><button data-product="${key}" aria-pressed="${key===selected}"><b>${esc(o.text)}</b><strong>${pct(r.roas)}</strong><span>지출 ${won(r.spend)}</span><span>구매 ${orders(r.purchases)} · 매출 ${won(r.revenue)}</span></button><div>${dest}</div></div>`;
+ });
+ $('product-period').textContent=`${span(period)}${$('period').value==='today'?' 부분 집계':''} · 클릭 후 1일 ROAS · 아래 필터 적용`;
+ const focus=document.activeElement?.dataset.product;
+ $('products').innerHTML=cards.join('');
+ if(focus)$('products').querySelector('[data-product="'+focus+'"]')?.focus({preventScroll:true});
+}
 function render(){
  if(!data)return;
  const open=[...document.querySelectorAll('details[open]')].map(x=>x.id);
@@ -264,9 +292,15 @@ function render(){
  period=({today:[data.today,data.today],yesterday:[end,end],week,twoweeks:[offset(end,-13),end]})[mode];
  const prior=mode==='week'?[offset(end,-13),offset(end,-7)]:mode==='yesterday'?[offset(end,-1),offset(end,-1)]:null;
  const fmt=$('format').value;
- const ads=all.filter(a=>(fmt==='all'||format(a)===fmt||lengthGroup(a)===fmt)&&($('account').value==='all'||a.account===$('account').value)&&($('product').value==='all'||product(a)===$('product').value)&&($('status').value==='all'||a.active===($('status').value==='active'))&&($('landing').value==='all'||(productName[a.current_product_no]?String(a.current_product_no):'unknown')===$('landing').value)&&a.name.toLowerCase().includes($('search').value.trim().toLowerCase()));
+ const pool=all.filter(a=>(fmt==='all'||format(a)===fmt||lengthGroup(a)===fmt)&&($('account').value==='all'||a.account===$('account').value)&&($('status').value==='all'||a.active===($('status').value==='active'))&&($('landing').value==='all'||(productName[a.current_product_no]?String(a.current_product_no):'unknown')===$('landing').value)&&a.name.toLowerCase().includes($('search').value.trim().toLowerCase()));
+ productCards(pool);
+ const ads=pool.filter(a=>$('product').value==='all'||product(a)===$('product').value);
  const r=totals(ads,period),prev=prior&&totals(ads,prior);
  const productLabel=$('product').selectedOptions[0].text;
+ const url=new URL(location.href);
+ if(url.searchParams.get('product')!==$('product').value){
+  url.searchParams.set('product',$('product').value);history.replaceState(null,'',url);
+ }
  $('scope').textContent=`${productLabel} · ${span(period)}${mode==='today'?' 부분 집계':''}`;
  $('comparison').textContent=prior?`직전 ${span(prior)} 대비`:mode==='today'?'수집 시점까지 · 종일 수치와 비교 제외':'마감 14일 합산';
  if(r.spend!=null)$('comparison').textContent='지출 '+won(r.spend)+' · '+$('comparison').textContent;
@@ -275,9 +309,10 @@ function render(){
  $('note').textContent=!ads.length?'조건에 맞는 소재가 없습니다.':r.spend==null?'선택 기간에 보고된 지출 행이 없습니다.':`기간 내 집행 ${ads.filter(a=>totals([a],period).spend>0).length}개 · — 는 자료가 없거나 분모가 0인 항목입니다.`;
  const y=totals(ads,[end,end]),t=totals(ads,[data.today,data.today]);
  $('quick').innerHTML=[[`어제 마감 ${md(end)}`,y,'yesterday'],[`오늘 ${md(data.today)} ${data.collected_at.slice(11,16)}까지`,t,'today'],['최근 7일 마감',totals(ads,week),'week']].map(([k,x,m])=>`<button data-period="${m}" aria-pressed="${m===mode}"><b>${esc(k)}</b><span>${won(x.spend)} · 1일 구매 ${orders(x.purchases)} · ROAS ${pct(x.roas)}</span></button>`).join('');
- $('cards').innerHTML=data.accounts.map(a=>{
+ $('cards').innerHTML=data.accounts.filter(a=>$('account').value==='all'||a.id===$('account').value).map(account=>{
+  const a={...account,ads:ads.filter(x=>x.account===account.id)};
   const active=a.ads.filter(x=>x.active),total=totals(a.ads,period);
-  return `<div><b>${esc(acct(a))}</b>　현재 활성 ${active.length}개<p>${a.ads.length?`지출 ${won(total.spend)} · 구매 ${num(total.purchases)} · 매출 ${won(total.revenue)} · 1일 ROAS ${pct(total.roas)} · 기본 ${pct(total.attrib.meta.roas)} · 7일 ${pct(total.attrib['7d_click'].roas)}`:'수집 범위 내 집행 자료 없음'}</p><small>현재 활성 소재 지출 ${won(totals(active,period).spend)} · 비활성 ${won(totals(a.ads.filter(x=>!x.active),period).spend)}</small></div>`;
+  return `<div><b>${esc(acct(a))}</b>　현재 활성 ${active.length}개<p>${a.ads.length?`지출 ${won(total.spend)} · 구매 ${num(total.purchases)} · 매출 ${won(total.revenue)} · 1일 ROAS ${pct(total.roas)} · 기본 ${pct(total.attrib.meta.roas)} · 7일 ${pct(total.attrib['7d_click'].roas)}`:'선택 조건에 해당하는 소재 없음'}</p><small>현재 활성 소재 지출 ${won(totals(active,period).spend)} · 비활성 ${won(totals(a.ads.filter(x=>!x.active),period).spend)}</small></div>`;
  }).join('');
  health();brief(r,prev);trend(ads);funnel(r,prev);creatives(ads,r);deliveries(ads);storeBlock();journal();review();
  for(const id of open)if(id&&$(id))$(id).open=true;
@@ -304,12 +339,15 @@ async function refresh(){
   console.error('CCFM',err);
  }finally{$('refresh').disabled=false}
 }
+const requested=new URLSearchParams(location.search).get('product');
+if([...$('product').options].some(o=>o.value===requested))$('product').value=requested;
 for(const id of ['period','product','account','landing','status','format','search'])$(id).addEventListener('input',render);
 $('refresh').onclick=refresh;
 $('reset').onclick=()=>{for(const id of ['account','landing','status','format'])$(id).value='all';$('product').value='34';$('period').value='week';$('search').value='';render()};
 document.addEventListener('click',e=>{
  const btn=e.target.closest('button');if(!btn)return;
- const {ops,period,pick,day}=btn.dataset;
+ const {ops,period,pick,day,product:key}=btn.dataset;
+ if(key){$('product').value=key;render()}
  if(ops&&data){slackMode=ops;journal()}
  if(period){$('period').value=period;render()}
  if(day)$('plot-note').textContent=btn.title;
