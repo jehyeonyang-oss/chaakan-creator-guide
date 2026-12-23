@@ -2,10 +2,10 @@
 const $=id=>document.getElementById(id), all=looks, byID=new Map(all.map(r=>[r.id,r]));
 const root=location.href.split('#')[0], modal=$('modal'), grid=$('grid'), q=$('q');
 const group=r=>r.name.split(' ')[0];
-const priority='아이브 트와이스 키키 리센느 베스티 엔믹스 하츠투하츠 아이들 QWER 블랙핑크 르세라핌 있지 레드벨벳 이즈나'.split(' ');
+const priority='아이브 트와이스 하츠투하츠 리센느 베스티 엔믹스 아이들 QWER 블랙핑크 키키 르세라핌 있지 레드벨벳 이즈나'.split(' ');
 const groups=[...new Set([...priority,...all.map(group)])].filter(g=>all.some(r=>group(r)===g));
-const en={아이브:'ive',트와이스:'twice',키키:'kiiikiii',리센느:'rescene',베스티:'bestie',엔믹스:'nmixx',하츠투하츠:'hearts2hearts h2h',아이들:'idle',QWER:'큐더블유이알',블랙핑크:'blackpink',르세라핌:'lesserafim',있지:'itzy',레드벨벳:'redvelvet',이즈나:'izna',키스오브라이프:'kissoflife',미야오:'meovv',올데이프로젝트:'alldayproject'};
-const lead='117-5 71-12 75-6 49-9 113-3 114-24 106-7 107-7 95-12 29-6 79-12 52-15 97-10 114-20 112-10'.split(' ');
+const en={아이브:'ive',트와이스:'twice',키키:'kiiikiii',리센느:'rescene',베스티:'bestie',엔믹스:'nmixx',하츠투하츠:'hearts2hearts h2h 하투하',아이들:'idle',QWER:'큐더블유이알',블랙핑크:'blackpink',르세라핌:'lesserafim',있지:'itzy',레드벨벳:'redvelvet',이즈나:'izna',키스오브라이프:'kissoflife',미야오:'meovv',올데이프로젝트:'alldayproject'};
+const lead='117-5 71-12 114-20 49-9 113-3 114-24 106-7 107-7 95-12 29-6 79-12 87-6 97-10 112-10'.split(' ');
 const ordered=[...lead.map(k=>byID.get(k)).filter(Boolean),...all.filter(x=>!lead.includes(x.id))];
 const icon=$('saved').querySelector('svg').outerHTML;
 const file=k=>'photos/'+k+'.webp', clean=s=>s.toLowerCase().replace(/\s/g,''), fmt=s=>s.replaceAll('-','.');
