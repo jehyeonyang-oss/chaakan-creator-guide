@@ -1143,9 +1143,46 @@ function dlResponse(){
 
 
 
+// A fixed seven-day reach is comparable across uploads. Later snapshots are a separate reference.
+function reachComparison(rows){
+ const eligible=rows.filter(a=>a.single);
+ const weekly=eligible.filter(a=>finite(a.validViews)&&a.validViews>=100000)
+  .sort((a,b)=>b.validViews-a.validViews);
+ const latest=a=>a.list[0].rx.latest;
+ const added=eligible.filter(a=>(!finite(a.validViews)||a.validViews<100000)&&finite(latest(a))&&latest(a)>=100000)
+  .sort((a,b)=>latest(b)-latest(a));
+ if(!weekly.length&&!added.length)return '';
+ const buckets=previous?groupsFor(rows,'views'):[];
+ const high=buckets.at(-1),below=buckets.slice(0,-1);
+ const n=sum(below.map(b=>b.n)),up=sum(below.map(b=>b.rise));
+ const pct=(x,t)=>Math.round(100*x/t)+'%';
+ const countLabel=(x,t)=>x+' / '+t+'건';
+ const sameScope=high?.n&&n?`<div class="rc-summary">
+  <strong>게시 다음 날부터 3일간 매출이 오른 비율</strong>
+  <div class="rc-rates">${[[high.rise,high.n,'7일 조회 10만 이상'],[up,n,'10만 미만']].map(([x,t,label])=>`<div><span>${label}</span><b>${pct(x,t)}</b><span>${countLabel(x,t)}</span></div>`).join('')}</div>
+  <p>단일 제품 게시물만 두 시즌 공통 5개 채널에서 비교했어요. 10만 이상은 ${high.n}건뿐이라 참고용이에요.</p></div>`:'';
+ const views=v=>finite(v)?num(v):'—';
+ const row=a=>{
+  const p=a.list[0],before=rowsOf(a,-14,14),missing=before.filter(d=>d.amt===0).length;
+  const sale=s=>!s.ok?'—':a.sparse?drmoney(s.amt):drPct(s.amtPct);
+  const basis=a.sparse?`<span class="rc-warning">${missing>=5?'게시 전 14일 중 '+missing+'일 미판매':'게시 전 기준 부족'} · 직전 일평균 ${drmoney(mean(before,'amt'))}</span>`:'';
+  const title=shortName(p);
+  return `<button type="button" data-observe="${esc(a.key)}" data-old="${+a.old}">
+   <span class="rc-id"><b>${esc(a.k)}</b>　${esc(title)} <span>· ${stamp(a.dt)}</span></span>
+   <span class="rc-reach"><span>7일 조회 </span>${views(a.validViews)}</span>
+   <span class="rc-total"><span>누적 조회 </span>${views(latest(a))}</span>
+   ${[a.next,a.three,a.week].map((s,i)=>`<span class="rc-sale"><span>${['다음 날','1~3일','1~7일'][i]}</span>${sale(s)}</span>`).join('')}
+   ${basis}</button>`;
+ };
+ const table=(list,kind)=>`<div class="rc-table" data-reach="${kind}"><div aria-hidden="true"><span>제품 · 크리에이터</span><span>7일 조회</span><span>누적 조회</span><span>다음 날</span><span>1~3일</span><span>1~7일</span></div>${list.map(row).join('')}</div>`;
+ return `<section class="rc-panel"><h3>조회수 10만 이상, 매출도 올랐을까요?</h3>
+ ${sameScope}
+ ${weekly.length?`<h4>7일 조회 10만 이상 · ${weekly.length}건</h4><p>제품별 일평균 매출은 직전 두 주 같은 요일 대비예요. 이번 시즌은 7개, 지난 시즌은 5개 채널입니다.</p>${table(weekly,'week')}`:''}
+ ${added.length?`<h4>누적 조회 10만 이상 · 추가 ${added.length}건</h4><p>7일 조회가 10만 미만이거나 미확인인 사례예요. 누적 조회수는 게시물마다 집계 기간이 달라요.</p>${table(added,'latest')}`:''}
+ <p>‘—’는 수치 미확인입니다. 제품을 누르면 일별 매출과 행사 기록이 열려요.</p></section>`;
+}
 function drStories(){
  const now=dailyRows(),prior=previous?dailyRows(true):[];
- const people=[...now,...prior].filter(a=>a.list.some(p=>['@u.yo0x','@dlghdtj'].includes(p.user))).sort((a,b)=>(b.validViews||0)-(a.validViews||0));
  const y=now.find(a=>a.k==='무비'&&a.dt==='2026-11-01');
  const signals=now.filter(a=>a.signal),kept=signals.filter(a=>a.kept);
  const musinsa=y&&chanContrib(y).find(ch=>ch.ch==='무신사');
@@ -1157,10 +1194,7 @@ function drStories(){
  <div>${man(y.now.amt)}원 → ${man(y.next.amt)}원 <strong>${asPct(y.vsToday)}</strong> <small>${y.now.qty}족 → ${y.next.qty}족</small></div>
  <p>${musinsa&&y.next.amt>y.now.amt?'게시 당일 대비 다음 날 매출 증가액의 '+(100*musinsa.delta/(y.next.amt-y.now.amt)).toFixed(1)+'%가 무신사에서 나왔어요.':''} 10/30 행사가 시작된 W컨셉에서는 11/2 매출이 없었습니다. 같은 날 무신사 패션위크와 홍서 광고가 시작됐고, 10/31 매릴리 게시도 겹쳤어요. <b>게시 직후 상승은 뚜렷해요. 광고와 행사도 함께 작용했을 수 있어요.</b></p>
  ${linkedDay(y,'일별 매출과 행사 시작일 비교')}　${periodButton(y.k,y.dt,'무비 게시 구간 전후 2주 비교')}</div>`:''}
- <h4>홍서 · 서유영의 다른 게시물과 비교하면?</h4>
- <div class="dr-people"><div><span>제품과 계정</span><span>7일 조회</span><span>다음 날</span><span>1~3일</span><span>1~7일</span></div>
- ${people.map(a=>`<button data-observe="${esc(a.key)}" data-old="${+a.old}"><span>${esc(a.k)} <small>${a.list[0].user==='@u.yo0x'?'서유영':'홍서'} · ${stamp(a.dt)}</small></span><span>${finite(a.validViews)?num(a.validViews):'—'}</span><span>${drPct(a.next.amtPct)}</span><span>${drPct(a.three.amtPct)}</span><span>${drPct(a.week.amtPct)}</span></button>`).join('')}</div>
- <p class="dr-fine">직전 두 주의 같은 요일 대비입니다. 4~7월은 5채널, 10~12월은 7채널이에요. 샤일러는 메가세일, 데릴은 광고와 배너가 겹쳤어요.</p>
+ ${reachComparison([...now,...prior])}
  <div id="mt-dr-bands">${drBuckets()}</div></section>`;
 }
 function drLinks(ps,only){
@@ -1590,7 +1624,10 @@ function productInit(){
   switchView('posts',false);
  }else if(selected||qs.get('marketView')==='product')switchView('product');
  else if(qs.has('impact')||qs.has('marketList')||qs.has('marketMonth')||qs.get('marketView')==='summary')switchView('summary',false);
- else switchView('quick',false);
+ else {
+  switchView('quick',false);
+  if(qs.get('marketView')==='reach')requestAnimationFrame(()=>root.querySelector('.rc-panel')?.scrollIntoView({block:'start'}));
+ }
 }
 function pin(i){
  activeDay=activeDay===i?null:i;
