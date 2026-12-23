@@ -113,9 +113,9 @@ function productTrend(m){
 }
 function postTrend(p){
  const same=sameWindow(p),multi=p.products.length>1,k=p.products[0];
- const days=p.daily.map((v,i)=>{
+ const days=p.daily.map((_,i)=>{
   const dt=date(p.date,i-14),prd=ds.products?.[k],j=prd?index(dt,prd.first):-1;
-  return {dt,values:v,total:p.values[i],peer:multi?null:peerOn(k,dt),qty:multi?null:prd?.qty?.[j]??null};
+  return {dt,total:p.values[i],peer:multi?null:peerOn(k,dt),qty:multi?null:prd?.qty?.[j]??null};
  });
  const a=readTrend(days.slice(0,14),days.slice(14,14+p.n),14);
  const kind=multi?'multi':same.length?'overlap':a.kind;
@@ -221,7 +221,8 @@ function renderPostBrief(p){
  $('postbrief').innerHTML=`<div class="ms-box">
  <div class="ms-line"><h3>${badge(a.kind)}　${esc(a.reason)}</h3><div>${p.products.map(k=>action('product',k,k+' 추이')).join(' ')}</div></div>
  <div class="ms-stats">${stat('3자채널 일매출',asPct(a.change),'게시일 포함 '+a.n+'/14일'+(a.n<14?' · 잠정':''))+stat('동종과 차이',deltaPP(a.gap),a.multi?'복수 제품':'수량 '+asPct(a.qty))+stat('7일 저장 / 공유',[r.saves,r.shares].map(v=>finite(v)?num(v):'—').join(' / '),r.late?'지연 수집':'게시물 전체 반응')+stat('자사몰 구매',finite(s?.purchases)?num(s.purchases)+'건':'—',s?won(s.revenue)+' · '+(s.final?'2주 확정':'집계 중'):'추적값 없음')}</div>
- <p>${cause} 자사몰은 링크·할인코드 추적분으로 3자채널 매출과 별도입니다. 반응·구매는 콘텐츠 탭의 수집 시점 기준입니다.</p></div>`;
+ <p>${cause} 자사몰은 링크·할인코드 추적분으로 3자채널 매출과 별도입니다. 반응·구매는 콘텐츠 탭의 수집 시점 기준입니다.</p>
+ ${p.recorded?`<p><b>매출 갱신 ${p.recorded.revisions}일</b> · 제품별 최신 일매출로 맞췄습니다. 게시물 마감 당시 합계는 직전 ${won(p.recorded.pre)}, 게시 후 ${won(p.recorded.post)}입니다.</p>`:''}</div>`;
 }
 
 
@@ -362,9 +363,26 @@ function renderSummary(){
 }
 
 
+// Recorded post windows can close before an overlapping product-day is refreshed.
+ // Preserve the source snapshot for reconciliation and use the product calendar for comparisons.
+function alignedWindow(p){
+ if(p.products.length!==1)return p;
+ const item=ds.products[p.products[0]];
+ const start=index(p.date,item.first)-14;
+ let revisions=0;
+ const daily=p.daily.map((row,i)=>{
+  if(!row)return row;
+  const current=item.daily[start+i];
+  if(current?.length!==ds.channels.length||!current.every(finite))return row;
+  if(row.some((v,j)=>v!==current[j]))revisions++;
+  return current;
+ });
+ if(!revisions)return p;
+ return {...p,daily,recorded:{revisions,pre:sum(p.daily.slice(0,14).flat()),post:sum(p.daily.slice(14).filter(Boolean).flat())}};
+}
 function init(body){
  ds=body;
- posts=ds.posts.map((p,id)=>{
+ posts=ds.posts.map(alignedWindow).map((p,id)=>{
   const values=p.daily.map(v=>v?.length===ds.channels.length&&v.every(finite)?sum(v):null);
   const n=values.slice(14).filter(finite).length;
   if(!values.slice(0,14+n).every(finite))throw Error('Missing day inside sales window');
@@ -398,6 +416,7 @@ function init(body){
  </div><details class="mt-method"><summary>매출과 검색지수 집계 기준</summary>
  <p>씨그로의 무신사, 지그재그 일반·직진, 에이블리, 29CM, W컨셉, 퀸잇 실결제액에서 취소·반품·회수를 제외했습니다. 12월 초부터 자료가 끊긴 카페24 일본몰과 카페24 퀸잇은 전 기간 제외했습니다.</p>
  <p>제품별은 첫 게시 직전 14일, 첫 게시부터 마지막 게시까지, 다음 날부터 14일로 나눕니다. 게시물이 없는 날도 포함하고 같은 날 매출은 한 번만 셉니다. 월을 선택하면 그 달의 첫 게시일과 마지막 게시일이 비교 기준입니다. 진행 중인 구간은 마감일까지의 일평균입니다.</p><p>게시물별은 게시 직전 14일과 게시일을 포함한 D+0~D+13을 비교합니다. 14일 미만은 관찰된 날의 일평균 증감률을 잠정 표시하고 누적액의 증감률은 비교하지 않습니다. 같은 상품의 여러 게시물은 매출이 겹칠 수 있습니다. 기온, 할인, 광고, 다른 게시물의 영향도 함께 반영됩니다.</p>
+ <p>단일 제품 게시물은 같은 날짜의 제품별 최신 매출과 수량을 사용합니다. 마감 당시와 다른 경우 게시물 상세에 기존 합계도 표시합니다. 복수 제품은 기존 합산 기준을 유지합니다.</p>
  <p>시트롱은 부츠·뮬, 컬리지는 숏·롱, 페탈은 털안감 등 옵션을 포함합니다. 일반화와 방한화가 함께 나온 게시물은 혼합으로 구분했습니다.</p>
  <p><a href="https://developers.naver.com/products/service-api/datalab/datalab.md" target="_blank" rel="noopener">네이버 데이터랩 ↗</a> 통합검색의 일별 지수를 검색어별 기간 최고점 100으로 환산했습니다. 서로 다른 검색어의 절대 규모는 비교할 수 없습니다. 자료가 없는 날은 선을 끊었습니다.</p></details>`;
  $('groups').onclick=e=>{const b=e.target.closest('[data-group]');if(b){group=b.dataset.group;update(true)}};
