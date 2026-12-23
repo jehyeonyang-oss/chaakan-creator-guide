@@ -633,7 +633,9 @@ button.ms-row:hover{background:#f4faf8}
 .dr-highlight small{font-weight:500;font-size:14px;margin-left:6px}
 #tab-market :is(.dr-intro,.dr-in) h4{font-weight:750;margin:16px 0 7px;font-size:16px}
 #mt-quick .dr-bands{border:0;border-top:1px solid var(--edge);border-radius:0;padding:18px 0 0;margin:20px 0 0}
-.dr-fine,.dr-bandlist,.dr-stock p{font-size:13px;color:var(--sub)}
+.dr-fine,.dr-bandlist,.dr-stock p{font-size:inherit;color:var(--ink)}
+#tab-market .dr-pending{border-top:1px solid #b5d7cb;margin-top:13px;padding-top:12px}
+#tab-market .dr-pending>summary{font-size:inherit;color:#125447;font-weight:650;cursor:pointer}
 .dr-switch{background:#edf2f0;padding:3px;gap:2px;border-radius:9px}
 .dr-switch button,.dr-filter button{padding:6px 12px;font-size:13px;border-radius:7px;font-weight:650}
 .dr-switch button[aria-pressed=true],.dr-filter [data-dr-csv]{background:#135346;color:white}
@@ -669,7 +671,7 @@ button.ms-row:hover{background:#f4faf8}
 .dr-read{background:#eef7f3;padding:12px 16px;border-radius:9px}
 .dr-line{grid-template-columns:1fr 1.3fr .65fr .85fr 1fr 2.2fr}
 .dr-line>span:last-child{text-align:left;padding-left:10px;color:#4b605e;overflow-wrap:anywhere}
-.dr-stock,.dr-postlinks{font-size:13px;padding:12px 16px;margin:10px 0}
+.dr-stock,.dr-postlinks{font-size:inherit;padding:12px 16px;margin:10px 0}
 .dr-stock summary span{font-weight:500;color:#435d65}
 .dr-stocktab>div{grid-template-columns:1.35fr .9fr .9fr .9fr 1.75fr}
 .dr-daystock>div{grid-template-columns:1fr repeat(3,1fr)}
@@ -704,8 +706,8 @@ button.ms-row:hover{background:#f4faf8}
  .dr-line small{display:block;font-size:10px}
  .dr-line>span:last-child{grid-column:1/-1;padding-left:0;color:#1d574a;font-weight:650;font-size:12px}
  .dr-line>span:last-child:empty,.dr-line:first-child>span:last-child{display:none}
- .dr-stock,.dr-postlinks{font-size:12px;padding:10px}
- .dr-fine,.dr-stock p{font-size:12px}
+ .dr-stock,.dr-postlinks{font-size:inherit;padding:10px}
+ .dr-fine,.dr-stock p{font-size:inherit}
  .dr-stock summary span{display:block}
  .dr-tests>div{grid-template-columns:1fr 1.12fr 1fr 1fr 1fr}
 }
