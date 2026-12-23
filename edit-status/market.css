@@ -1112,3 +1112,7 @@ button.ms-row:hover{background:#f4faf8}
  #mt-trail{padding:0 10px;gap:0 10px;font-size:var(--mt-label)}
  #mt-trail :is(button,span){white-space:nowrap}
 }
+/* 게시 구간 비교의 "14일 중 N일"은 한 덩어리로, 게시 다음 날 각주는 표와 띄운다 */
+#tab-market .mp-row small{white-space:nowrap}
+@media(max-width:620px){#tab-market .mp-row span:nth-child(6) small{display:block;padding-left:0}}
+#tab-market #mt-daily-list>.dr-fine:first-child{margin-bottom:12px}

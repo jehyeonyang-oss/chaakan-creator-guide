@@ -5,7 +5,7 @@ if(!root)return;
 const $=id=>root.querySelector('#mt-'+id), $$=s=>[...root.querySelectorAll(s)];
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>Math.round(n).toLocaleString('ko-KR'), won=n=>num(n)+'원', man=n=>Math.abs(n)<10000?won(n):(n/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'만';
-const sum=a=>a.reduce((v,n)=>v+n,0), pct=(a,b)=>a>0?(b/a-1)*100:null, diff=x=>x==null?'—':(x>0?'+':'')+x.toFixed(1)+'%', cls=x=>x>0?'pos':x<0?'neg':'';
+const sum=a=>a.reduce((v,n)=>v+n,0), pct=(a,b)=>a>0?(b/a-1)*100:null, diff=x=>x==null?'—':Math.abs(x)<.05?'0.0%':(x>0?'+':'')+x.toFixed(1)+'%', cls=x=>x>=.05?'pos':x<=-.05?'neg':'';
 const countOf=(n,k,unit='건')=>n?num(n)+unit+' 중 '+num(k)+unit:'비교 자료 없음';
 const riseOf=(n,k)=>n?countOf(n,k)+' 상승':'비교 자료 없음';
 const daysOf=(n,total=14)=>countOf(total,n,'일');
@@ -154,7 +154,7 @@ const rho=r=>finite(r)?Math.abs(r)<.005?'0.00':(r>0?'+':'')+r.toFixed(2):'—';
 const action=(name,data,text)=>`<button type="button" class="ms-action" data-ms-${name}="${esc(data)}">${esc(text)} →</button>`;
 function corrBlock(a){
  const c=a.corr;
- const r=(title,values)=>`<div><b>${title}</b>${values.map(v=>'<span class="'+cls(v)+'">'+rho(v)+'</span>').join('')}</div>`;
+ const r=(title,values)=>`<div><b>${title}</b>${values.map(v=>'<span class="'+cls(Math.round(v*100))+'">'+rho(v)+'</span>').join('')}</div>`;
  const note=!c.enough?'같은 기준으로 비교할 날짜가 적어 계수를 표시하지 않습니다.':c.count<7?'게시일이 '+c.count+'일뿐이라 계수는 참고용입니다.':'한 게시일의 매출이 결과를 크게 바꿀 수 있습니다.';
  const table=`<div class="ms-ct"><div><b>함께 움직인 정도(-1~+1)</b><span>당일</span><span>1일 뒤</span><span>2일 뒤</span><span>3일 뒤</span></div>${r('매출',c.raw)}${r('비슷한 제품 대비 매출',c.rel)}</div>`;
  return `<section class="ms-corr"><div class="ms-line"><h3>게시 건수와 매출의 상관관계</h3><span>비교 ${c.n}일 · 게시일 ${c.count}일</span></div>
@@ -958,10 +958,10 @@ function drBuckets(){
  ${views?high.n?`<p><b>10만 회 이상은 ${high.n}건뿐이에요.</b> ${high.rise&&two===high.rise?'매출이 오른 '+high.rise+'건은 모두 홍서·서유영의 게시물이에요. ':''}광고와 행사도 겹쳐 조회수만으로 매출을 예측하기는 어려워요.</p>`:'':early?'<p>24시간 조회수 집계와 다음 날 매출 집계는 시간이 일부 겹쳐요.</p>':'<p>게시 후 7일간 저장과 공유를 모두 확인한 게시물만 포함했어요.</p>'}
  <h4>같은 게시물을 ${cut} 기준으로 다시 나누면</h4>
  <div class="bc-split">${pair(scope,hi,lo)}${views?pair('이번 시즌',currentHi,lo.filter(active))+pair('지난 시즌',hi.filter(former),lo.filter(former)):''}</div>
+ ${hi.length?`<p>${scope} ${cut} 이상 <b>${countOf(hi.length,flags)}</b>은 같은 제품의 다른 게시물과 기간이 겹쳐요.</p>`:''}
  <details><summary>${early?'게시 후 2~3일':'게시 후 7일'} 매출과 광고·다른 게시물 겹침 확인</summary>
  <div class="bc-split">${early?pair('2~3일 평균',hi,lo,a=>a.measure(2,2).commonPct):pair('1~7일 평균',hi,lo,a=>a.week.commonPct)}</div>
  <p>${early?'첫 24시간이 지난 뒤의 매출만 비교했어요.':'게시 다음 날부터 7일간 매출을 모두 확인한 경우만 비교했어요.'}</p>
- ${hi.length?`<p>${scope} ${cut} 이상 ${countOf(hi.length,flags)}은 같은 제품의 다른 게시물과 기간이 겹쳐요.</p>`:''}
  ${currentHi.length?`<p>이번 시즌 ${cut} 이상 ${countOf(currentHi.length,ads)}에서 게시 당일부터 3일 뒤 사이에 광고비가 처음 발생했어요.</p>`:''}
  ${views?`<h4>홍서·서유영을 제외한 3일 평균 매출</h4><div class="bc-split">${pair(scope,hi.filter(outside),lo.filter(outside))}</div><p>지난 시즌 광고는 당시 시트에 기록된 내용만 확인할 수 있어요.</p>`:''}
  ${early?'':`<h4>조회수와 저장·공유가 모두 있는 이번 시즌 게시물 ${both.length}건</h4>
@@ -1348,7 +1348,7 @@ function renderSummary(){
   const id=byPost?cell(esc(p.user),stamp(p.date)+' · '+p.product):cell(esc(k),dayRange(m.l,m.r)+' · '+m.events.length+'건');
   const tag=cell(observedBadge(a),summaryTag(a)+(overlaps(a)?' · 다른 게시 포함':''),'ms-outcome');
   const gap=cell(deltaPP(a.gap),finite(a.peer)?'비슷한 제품 '+diff(a.peer):'',cls(a.gap));
-  const content=corr?cell(daysOf(a.corr.count,a.corr.n)+' 게시',a.corr.enough?'매출 · 비슷한 제품 대비':'표본 부족')+a.corr.raw.map((v,i)=>cell(rho(v),rho(a.corr.rel[i]),cls(v))).join(''):
+  const content=corr?cell(daysOf(a.corr.count,a.corr.n)+' 게시',a.corr.enough?'매출 · 비슷한 제품 대비':'표본 부족')+a.corr.raw.map((v,i)=>cell(rho(v),rho(a.corr.rel[i]),cls(Math.round(v*100)))).join(''):
     byPost?tag+cell(metricLabel(measure(p,'views')),reactionPair(p.rx)+(p.rx.late?' · 확인 필요':''))+percent(a.change)+gap+cell(daysOf(a.n)):
     tag+percent(a.start)+percent(a.change,daysOf(a.n))+gap+percent(a.qty);
   return `<button class="ms-row" ${byPost?'':'data-first="'+m.l+'" data-last="'+m.r+'"'} data-ms-${byPost?'post':'product'}="${byPost?p.id:esc(k)}">${id+content}</button>`;
