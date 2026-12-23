@@ -499,6 +499,9 @@ function mxDetail(a,c){
  const leader=top&&next?top.ch+' '+deltaCash(top.delta)+(percent>0&&percent<=100?' · '+(next>0?'증가':'감소')+'액의 '+percent.toFixed(1)+'%':''):'';
  const biggest=c.channels.slice().sort((u,v)=>(u.now-u.pre-v.now+v.pre)*(a.change>0?-1:1))[0];
  const long=biggest&&finite(a.change)&&a.change!==0?biggest.ch+' 일평균 '+deltaCash(Math.round(biggest.now-biggest.pre)):'';
+ const rest=biggest?Math.round(c.observed-c.baseline-(biggest.now-biggest.pre)):null;
+ const divergent=long&&rest*a.change<0;
+ const balance=divergent?'그 외 '+(c.channels.length-1)+'개 채널 합계 일평균 '+deltaCash(rest):'';
  const hasNext=!!days&&finite(days.vsToday);
  const span=days&&a.n>0&&reliable?[1,8].map(i=>{
   const v=i===1?days.week:days.second;
@@ -519,10 +522,12 @@ function mxDetail(a,c){
  <span>${days.now.qty}족 → ${days.next.qty}족${days.comparable?' · 같은 요일 대비 매출 '+asPct(days.next.amtPct):''}</span></div>`:'';
  const period=`<div class="mx-point"><span class="mx-key">${title} 일평균${a.n<14?' · 잠정':''}</span>
  <strong class="${reliable?cls(a.change):''}">${!a.n?'집계 전':!reliable?won(a.observed):asPct(a.change)}</strong>
- <span>${numbers}</span>${long?'<b>'+esc(long)+'</b>':''}
+ <span>${numbers}</span>${long?'<b>'+esc(long)+'</b>':''}${balance?'<span>'+esc(balance)+'</span>':''}
  <span>${compare||esc(a.multi?'복수 제품 합산':!reliable?'게시 전 판매 드묾':'')}</span></div>`;
  const sustained=days?.kept&&a.kind==='up'&&a.change>0&&a.gap>0;
- const rowTrend=sustained?'게시 직후 매출이 올랐고, '+title+' 평균도 동종보다 더 올랐어요.':
+ const rowTrend=sustained&&divergent&&top&&top.ch!==biggest.ch?
+  '게시 직후 매출이 올랐어요. 다음 날은 '+top.ch+', '+title+'은 '+biggest.ch+' 매출이 상승을 이끌었어요.':
+  sustained?'게시 직후 매출이 올랐고, '+title+' 평균도 동종보다 더 올랐어요.':
   days&&a.n>=7&&reliable&&next>0&&a.change>0&&long&&leader&&top.ch!==biggest.ch?
   '다음 날은 '+top.ch+', '+title+' 전체는 '+biggest.ch+'에서 가장 많이 늘었어요.':
   days&&a.n>=7&&reliable&&next>0&&a.change<=0?'다음 날 매출이 늘었고 '+title+' 평균은 게시 전'+(a.change===0?'과 같았어요.':'보다 낮았어요.'):
