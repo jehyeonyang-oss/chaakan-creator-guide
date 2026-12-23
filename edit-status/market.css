@@ -1150,3 +1150,11 @@ button.ms-row:hover{background:#f4faf8}
  #tab-market .bc-mini:not(.ev-bars,.bc-stack) .bc-track{grid-row:3;grid-column:1}
  #tab-market .bc-mini:not(.ev-bars,.bc-stack) .bc-tally{justify-content:space-between}
 }
+/* 표·그래프 위의 읽는 문장: 본문 크기 */
+#tab-market .mt-read{font-size:var(--mt-copy,16px);line-height:1.6;color:#172d34;font-weight:400;margin:6px 0 10px;word-break:keep-all}
+#tab-market :is(.mp-panel,.mt-all,.mp-channel,.mt-plot)>.mt-read{padding-inline:clamp(12px,1.8vw,23px)}
+#tab-market .mt-plot>.mt-read{padding-inline:0}
+#mt-sbody>.mt-read{padding-inline:clamp(14px,1.8vw,22px)}
+/* 탭 공통 '읽는 법' 띠 */
+#tab-market .mt-key{display:flex;flex-wrap:wrap;gap:4px 24px;margin:8px 0 12px;padding:10px 14px;border:1px solid #dbe5e2;border-radius:10px;background:#fff;font-size:var(--mt-copy,16px);line-height:1.6;color:#172d34;word-break:keep-all}
+#tab-market #mt-modes[hidden]+.mt-key{display:none}
