@@ -143,7 +143,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903038616,
+          "actualCollectedAt": 1797989459136,
           "viewsCollectedAt": 1796730058414,
           "metricStatus": {},
           "state": "captured",
@@ -700,7 +700,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903117652,
+          "actualCollectedAt": 1797989557834,
           "viewsCollectedAt": 1794964730545,
           "metricStatus": {
             "likes": "hidden"
@@ -851,7 +851,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903159072,
+          "actualCollectedAt": 1797989605289,
           "viewsCollectedAt": 1795585433000,
           "metricStatus": {},
           "state": "captured",
@@ -998,7 +998,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903200331,
+          "actualCollectedAt": 1797989650093,
           "viewsCollectedAt": 1796394066389,
           "metricStatus": {
             "likes": "hidden"
@@ -2024,7 +2024,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903440315,
+          "actualCollectedAt": 1797989904612,
           "viewsCollectedAt": null,
           "metricStatus": {
             "likes": "hidden",
@@ -2370,7 +2370,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903517831,
+          "actualCollectedAt": 1797989985133,
           "viewsCollectedAt": 1796734843246,
           "metricStatus": {},
           "state": "captured",
@@ -2627,7 +2627,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903556293,
+          "actualCollectedAt": 1797990031879,
           "viewsCollectedAt": 1797689165614,
           "metricStatus": {},
           "state": "captured",
@@ -2636,9 +2636,9 @@
           "viewsStatus": null,
           "missingMetrics": [],
           "views": 10000,
-          "likes": 170,
+          "likes": 171,
           "comments": 25,
-          "shares": 31,
+          "shares": 32,
           "saves": 51
         }
       ],
@@ -2945,7 +2945,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903594375,
+          "actualCollectedAt": 1797990071981,
           "viewsCollectedAt": null,
           "metricStatus": {},
           "state": "partial",
@@ -3169,7 +3169,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903633748,
+          "actualCollectedAt": 1797990112695,
           "viewsCollectedAt": 1796878862707,
           "metricStatus": {},
           "state": "captured",
@@ -3178,10 +3178,10 @@
           "viewsStatus": null,
           "missingMetrics": [],
           "views": 75000,
-          "likes": 559,
-          "comments": 119,
-          "shares": 987,
-          "saves": 796
+          "likes": 565,
+          "comments": 120,
+          "shares": 991,
+          "saves": 803
         }
       ],
       "sales": {
@@ -3326,7 +3326,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903672843,
+          "actualCollectedAt": 1797990152295,
           "viewsCollectedAt": 1795426218896,
           "metricStatus": {
             "likes": "hidden",
@@ -3532,7 +3532,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903713059,
+          "actualCollectedAt": 1797990192898,
           "viewsCollectedAt": 1796035578251,
           "metricStatus": {
             "likes": "hidden"
@@ -3693,7 +3693,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903752661,
+          "actualCollectedAt": 1797990233569,
           "viewsCollectedAt": null,
           "metricStatus": {
             "likes": "hidden"
@@ -3995,7 +3995,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903792741,
+          "actualCollectedAt": 1797990273656,
           "viewsCollectedAt": 1797240643847,
           "metricStatus": {},
           "state": "captured",
@@ -4308,7 +4308,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797903993730,
+          "actualCollectedAt": 1797990473659,
           "viewsCollectedAt": 1797338754167,
           "metricStatus": {
             "likes": "hidden"
@@ -4324,7 +4324,7 @@
           "likes": null,
           "comments": 124,
           "shares": 82,
-          "saves": 78
+          "saves": 79
         }
       ],
       "sales": {
@@ -4469,7 +4469,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797904032789,
+          "actualCollectedAt": 1797990512534,
           "viewsCollectedAt": 1797504643963,
           "metricStatus": {
             "likes": "hidden",
@@ -4487,7 +4487,7 @@
           "likes": null,
           "comments": 28,
           "shares": null,
-          "saves": 29
+          "saves": 30
         }
       ],
       "sales": {
@@ -4620,7 +4620,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797904073288,
+          "actualCollectedAt": 1797990553124,
           "viewsCollectedAt": 1797763559342,
           "metricStatus": {},
           "state": "captured",
@@ -4629,7 +4629,7 @@
           "viewsStatus": null,
           "missingMetrics": [],
           "views": 8500,
-          "likes": 157,
+          "likes": 158,
           "comments": 116,
           "shares": 50,
           "saves": 74
@@ -4769,7 +4769,7 @@
           "slot": "latest",
           "label": "최신 실측",
           "dueAt": "",
-          "actualCollectedAt": 1797904113286,
+          "actualCollectedAt": 1797990592180,
           "viewsCollectedAt": 1797677445882,
           "metricStatus": {},
           "state": "captured",
@@ -4781,7 +4781,7 @@
           "likes": 107,
           "comments": 93,
           "shares": 119,
-          "saves": 112
+          "saves": 114
         }
       ],
       "sales": {
@@ -11340,5 +11340,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-23T01:20:07.357023+00:00"
+  "syncedAt": "2026-12-23T01:50:23.123916+00:00"
 }
