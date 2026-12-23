@@ -1116,3 +1116,37 @@ button.ms-row:hover{background:#f4faf8}
 #tab-market .mp-row small{white-space:nowrap}
 @media(max-width:620px){#tab-market .mp-row span:nth-child(6) small{display:block;padding-left:0}}
 #tab-market #mt-daily-list>.dr-fine:first-child{margin-bottom:12px}
+/* 문장 대신 쓰는 막대(구간표의 bc-chart 재사용)와 "계산 기준" 접기 */
+#tab-market .bc-mini{display:block;margin:10px 0;background:#fff;color:#172d34}
+#tab-market .bc-mini .bc-row{grid-template-columns:minmax(0,17em) minmax(0,1fr) 15em;gap:5px 14px;padding:9px 14px}
+#tab-market .bc-mini .bc-row>b{font-weight:600}
+#tab-market .bc-mini .bc-tally{justify-content:flex-end;gap:12px}
+#tab-market .bc-mini .bc-down .bc-track i{background:#b14838}
+#tab-market .bc-mini strong.pos{color:#076851}
+#tab-market .bc-mini strong.neg{color:#b14838}
+#tab-market :is(.bc-stack,.ev-bars) .bc-row{grid-template-columns:minmax(0,1fr) auto;padding:7px 10px}
+#tab-market :is(.bc-stack,.ev-bars) .bc-track{grid-row:2;grid-column:1/-1;height:8px}
+#tab-market .ev-bars{margin:0;font-size:14px}
+#tab-market .ev-story>summary{grid-template-columns:minmax(150px,1fr) minmax(0,2fr) minmax(0,2.4fr) 13px}
+#tab-market .ev-take{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#tab-market .ev-follow>span>span{display:block}
+#tab-market details.calc{margin:8px 0 0}
+#tab-market details.calc>summary{cursor:pointer;font-weight:700;color:#076851;text-align:left}
+#tab-market details.calc p{margin:6px 0}
+#tab-market .ev-calc{padding:0 3.2% 12px}
+#tab-market #mt-quick .ev-cases>p{font-size:var(--mt-copy);margin:8px 0 0}
+#tab-market .dr-highlight>.bc-mini{font-size:var(--mt-copy);font-weight:400;line-height:1.5}
+@media(max-width:900px){
+ #tab-market .ev-story>summary{grid-template-columns:minmax(0,1fr) 11px}
+ #tab-market .ev-story .ev-chevron{grid-row:1;grid-column:2}
+ #tab-market .ev-story :is(.ev-bars,.ev-take){grid-column:1/-1}
+}
+@media(max-width:760px){
+ #tab-market .bc-mini .bc-row{grid-template-columns:minmax(0,1fr) auto;padding:8px 10px}
+ #tab-market .ev-calc{padding-inline:16px}
+}
+@media(max-width:425px){
+ #tab-market .bc-mini:not(.ev-bars,.bc-stack) .bc-row{grid-template-columns:1fr}
+ #tab-market .bc-mini:not(.ev-bars,.bc-stack) .bc-track{grid-row:3;grid-column:1}
+ #tab-market .bc-mini:not(.ev-bars,.bc-stack) .bc-tally{justify-content:space-between}
+}
