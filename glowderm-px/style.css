@@ -34,3 +34,22 @@ main{max-width:1160px;padding-top:26px}.section{padding:30px 30px 48px}.section-
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important}}
 @media(max-width:700px){.instagram{grid-template-columns:1fr}.instagram .social-preview{min-height:0;height:240px;background:#f0f2f5}.instagram .social-preview img{object-fit:contain}.instagram .social-copy{padding:20px}.instagram .social-copy h4{font-size:20px}.instagram .social-stats{display:flex;gap:15px;margin:15px 0}.instagram .social-copy>p:not(.creator){font-size:13px}.instagram .social-foot{flex-wrap:nowrap}.instagram .social-stats b{font-size:21px}}
 @media print{.social-card{break-inside:avoid}.social-grid{grid-template-columns:1fr 1fr}.social-copy{padding:14px}.social-copy h4{font-size:15px}.social-preview{max-height:220px}.instagram .social-preview{min-height:0}.social-copy>p:not(.creator){font-size:11px}.social-stats b{font-size:17px}.social-foot{font-size:9px}}
+
+/* No fine-print content: key conditions are short, readable sentences. */
+.key-note{font-size:17px;line-height:1.7;font-weight:600;color:#353b46;margin:20px 0;padding:0 0 0 14px;border-left:3px solid #c6ccd6;max-width:76ch}
+.section-title>p:last-child,.social-heading p{font-size:16px;color:#586170;line-height:1.7}
+.section p,.section li,.detail-content,.social-copy>p:not(.creator),.instagram .social-copy>p:not(.creator){font-size:16px;line-height:1.75}
+.social-copy>p.commercial-label{font-size:15px;color:#59616e;margin:16px 0 0}
+.social-foot{font-size:15px;justify-content:flex-end}.social-stats{font-size:15px}.social-copy .creator{font-size:14px;color:#606a79}.social-kind{font-size:14px}
+.context-label{font-size:15px;line-height:1.6;color:#586170}.status-band .context-label{display:block;margin-top:4px}.reason>.context-label{display:block;margin-bottom:10px}
+th .context-label,td .context-label,.calc-fields .context-label,.field .context-label{display:block;font-weight:400}
+.calc-result .context-label{color:#586170}.section .next-check{font-size:16px;font-weight:600;color:#353b46;margin-top:14px}
+.wide-details summary,.source-list a,.source,.source-list li p{font-size:16px;line-height:1.7}.source-list li{padding:22px}.source-list li b{font-size:17px}
+.social-heading{align-items:start}.social-heading p{max-width:54ch}.social-stats>span{line-height:1.65}.social-foot{margin-top:20px}.social-copy{padding:24px}.instagram .social-copy{padding:22px}.instagram{grid-template-columns:32% 1fr}
+footer{font-size:14px}footer p{font-size:14px}
+.section p.key-note{font-size:17px!important;line-height:1.75;color:#353b46}
+.route>p:not(.fine):not(.route-date){font-size:16px}.route ol li,.route details p,.route summary,.calc-controls summary{font-size:16px}
+label{font-size:15px}label>.context-label,.result-label>.context-label{display:block;font-weight:400;margin-top:4px}
+.waterfall .context-label{margin-left:5px}.waterfall,.monthly>div,.monthly b{font-size:15px}.monthly-profit b{font-size:30px}
+.hero-note>p,.note-number p{font-size:15px}.status-band b{font-size:16px}.case-list .source{font-size:15px}.market-rows .source{font-size:15px}
+@media(max-width:700px){.section-title>p:last-child,.social-heading p{font-size:16px}.key-note{font-size:17px}.instagram{grid-template-columns:1fr}.instagram .social-copy,.social-copy{padding:20px}.social-stats{font-size:15px}.social-foot{font-size:15px}.context-label{font-size:14px}}
