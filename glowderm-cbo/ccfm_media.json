@@ -348,17 +348,17 @@
       "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (1)_vir_fb_261221_01",
       "match_basis": "exact_filename"
     },
-    "120252378239320185": {
-      "kind": "video",
-      "src": "ccfm_media/b90361314d9a0053.mp4",
-      "match_basis": "meta_ad_source",
-      "name": "세로_레티날크림_불편한진실_김경빈_M20261211_aict1기_vir_fb_261222_02"
-    },
     "120252378237680185": {
       "kind": "video",
       "src": "ccfm_media/8d0090c8be749062.mp4",
       "match_basis": "meta_ad_source",
       "name": "세로_레티날크림_그만써야_김경빈_M20261211_aict1기_vir_fb_261222_01"
+    },
+    "120252378239320185": {
+      "kind": "video",
+      "src": "ccfm_media/b90361314d9a0053.mp4",
+      "match_basis": "meta_ad_source",
+      "name": "세로_레티날크림_불편한진실_김경빈_M20261211_aict1기_vir_fb_261222_02"
     },
     "120252378239590185": {
       "kind": "video",
