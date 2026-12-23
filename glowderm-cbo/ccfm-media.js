@@ -22,7 +22,9 @@
   function open(item, button) {
     opener = button;
     title.textContent = item.name;
-    status.textContent = '대행사 전달 원본 · 광고명과 보관 파일명이 일치하는 소재입니다.';
+    status.textContent = item.match_basis === 'meta_ad_source' ? 'Meta 광고에 등록된 소재 · 광고 ID와 연결 확인'
+      : item.match_basis === 'verified_meta_video' ? '대행사 전달본 · Meta 광고 영상과 대조 완료'
+      : '대행사 전달본 · 광고명과 보관 파일명이 일치하는 소재입니다.';
     const media = document.createElement(item.kind === 'video' ? 'video' : 'img');
     if (item.kind === 'video') {
       media.controls = true; media.playsInline = true; media.preload = 'metadata';
@@ -49,7 +51,13 @@
   function decorate() {
     for (const row of document.querySelectorAll('#ads tr[data-ad-id]')) {
       const cell = row.cells[0], item = items[row.dataset.adId];
-      if (!cell || cell.dataset.mediaDecorated) continue;
+      if (!cell) continue;
+      const mediaKey = item ? [item.src,item.name,item.match_basis].join('|') : '';
+      if (cell.dataset.mediaDecorated === mediaKey) continue;
+      if (cell.dataset.mediaDecorated) {
+        cell.textContent = cell.dataset.originalLabel;
+        delete cell.dataset.mediaDecorated;
+      }
       if (!item) {
         if (loaded && !cell.querySelector('.ccfm-media-missing')) {
           const missing = document.createElement('small');
@@ -60,14 +68,16 @@
       }
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'ccfm-media-trigger';
-      button.textContent = cell.textContent;
+      cell.querySelector('.ccfm-media-missing')?.remove();
+      cell.dataset.originalLabel = cell.textContent;
+      button.textContent = cell.dataset.originalLabel;
       button.setAttribute('aria-haspopup', 'dialog');
       const hint = document.createElement('small');
       hint.textContent = item.kind === 'video' ? '▶ 영상 보기' : '이미지 보기 ↗';
       button.append(hint);
       button.addEventListener('click', () => open(item, button));
       cell.replaceChildren(button);
-      cell.dataset.mediaDecorated = 'true';
+      cell.dataset.mediaDecorated = mediaKey;
     }
   }
   function refreshMedia() {
