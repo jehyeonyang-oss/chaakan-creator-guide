@@ -9785,6 +9785,111 @@
       "postUrl": "https://www.instagram.com/reel/DhImANTIXFO/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=neoyse0o_20261220_jehyeon",
       "scheduleLog": []
+    },
+    {
+      "name": "꼬미윤 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "kkomi.yoon",
+      "product": "포븐 퍼안감 밴딩 어그 슬리퍼",
+      "content": "포븐 어그 착화",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "2026-12-02",
+      "postDate": "2026-12-22",
+      "deliveredDate": "",
+      "detail": "12/22 게시 확인 · 할인코드 kkomiyoon2610",
+      "schedule": "12/22 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "20만",
+      "productCost": 7476.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-23T19:57:31+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-24T19:57:31+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-29T19:57:31+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2027-01-05T19:57:31+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/DhP4xgISn9r/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=kkomi.yoon_20261222_hyenapick",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -10321,13 +10426,13 @@
         "7d": null,
         "14d": null,
         "latest": {
-          "views": 186000,
+          "views": 187000,
           "likes": 2083,
           "comments": 137,
           "shares": 3379,
           "saves": 2884,
-          "at": 1797924029804,
-          "viewsAt": 1797924089375,
+          "at": 1797999717515,
+          "viewsAt": 1797999776050,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -10344,7 +10449,7 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "captured",
-        "lastSuccessAt": 1797924029804,
+        "lastSuccessAt": 1797999717515,
         "lastAttemptAt": 1797999688705,
         "dateUnverified": false,
         "errorType": null
@@ -11335,10 +11440,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1797999601321,
-    "finishedAt": 1797996179515,
-    "lastRun": "running",
+    "finishedAt": 1797999788327,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-23T04:21:39.561199+00:00"
+  "syncedAt": "2026-12-23T04:23:10.284872+00:00"
 }
