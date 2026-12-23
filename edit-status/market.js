@@ -145,19 +145,22 @@ function postTrend(p){
  const a=readTrend(days.slice(0,14),days.slice(14,14+p.n),14);
  return {...a,p,k,kind:multi?'multi':a.kind,same,multi,reason:multi?p.products.length+'개 제품 합산':a.reason};
 }
-function stat(label,value,sub=''){
- return `<div><small>${esc(label)}</small><strong>${esc(value)}</strong>${sub?'<span>'+esc(sub)+'</span>':''}</div>`;
+function stat(label,value,sub='',tone=''){
+ return `<div><small>${esc(label)}</small><strong${tone?' class="'+tone+'"':''}>${esc(value)}</strong>${sub?'<span>'+esc(sub)+'</span>':''}</div>`;
 }
+const tint=(v,text)=>`<span class="${cls(v)}">${text}</span>`;
+const plain=t=>String(t).replace('비교군 부족','비슷한 제품 자료 부족').replaceAll('동종','비슷한 제품');
 const rho=r=>finite(r)?Math.abs(r)<.005?'0.00':(r>0?'+':'')+r.toFixed(2):'—';
 const action=(name,data,text)=>`<button type="button" class="ms-action" data-ms-${name}="${esc(data)}">${esc(text)} →</button>`;
 function corrBlock(a){
  const c=a.corr;
  const r=(title,values)=>`<div><b>${title}</b>${values.map(v=>'<span class="'+cls(v)+'">'+rho(v)+'</span>').join('')}</div>`;
  const note=!c.enough?'같은 기준으로 비교할 날짜가 적어 계수를 표시하지 않습니다.':c.count<7?'게시일이 '+c.count+'일뿐이라 계수는 참고용입니다.':'한 게시일의 매출이 결과를 크게 바꿀 수 있습니다.';
+ const table=`<div class="ms-ct"><div><b>함께 움직인 정도(-1~+1)</b><span>당일</span><span>1일 뒤</span><span>2일 뒤</span><span>3일 뒤</span></div>${r('매출',c.raw)}${r('비슷한 제품 대비 매출',c.rel)}</div>`;
  return `<section class="ms-corr"><div class="ms-line"><h3>게시 건수와 매출의 상관관계</h3><span>비교 ${c.n}일 · 게시일 ${c.count}일</span></div>
- <div class="ms-ct"><div><b>스피어만 상관계수</b><span>당일</span><span>1일 뒤</span><span>2일 뒤</span><span>3일 뒤</span></div>${r('매출',c.raw)}${r('동종 대비 매출',c.rel)}</div>
+ ${c.enough?table:'<details><summary>자료가 부족한 표 보기</summary>'+table+'</details>'}
  <p>${note} +1에 가까울수록 많이 올린 날과 높은 매출이 함께 나타나고, 0 근처는 일정한 관계가 약합니다. 음수는 반대 방향입니다.</p>
- <details><summary>어떻게 비교했나요?</summary>같은 날짜에 올린 여러 건은 한 날짜의 게시 건수로 셉니다. 첫 게시 14일 전부터 마지막 게시 14일 뒤까지, 당일과 이후 3일 매출이 모두 확인된 날짜만 네 열에 똑같이 사용합니다. 선택 밖 게시일은 시작일에서 뺍니다. 이후 3일에는 다른 게시물의 영향도 섞입니다. 동종 대비 매출은 제품 일매출을 다른 ${esc(ds.context?.[a.k]?.label||'동종 제품')}의 같은 날 매출지수로 나눈 값입니다. 동점은 평균 순위를 사용합니다. 비교일 14일, 게시일 3일, 미게시일 5일 미만이거나 값이 일정하면 표시하지 않습니다. 시차별 비교는 탐색용이며 인과관계나 통계적 유의성을 뜻하지 않습니다.</details></section>`;
+ <details><summary>어떻게 비교했나요?</summary>같은 날짜에 올린 여러 건은 한 날짜의 게시 건수로 셉니다. 첫 게시 14일 전부터 마지막 게시 14일 뒤까지, 당일과 이후 3일 매출이 모두 확인된 날짜만 네 열에 똑같이 사용합니다. 선택 밖 게시일은 시작일에서 뺍니다. 이후 3일에는 다른 게시물의 영향도 섞입니다. 비슷한 제품 대비 매출은 제품 일매출을 다른 ${esc(ds.context?.[a.k]?.label||'비슷한 제품')}의 같은 날 매출지수로 나눈 값입니다. 동점은 평균 순위를 사용합니다. 비교일 14일, 게시일 3일, 미게시일 5일 미만이거나 값이 일정하면 표시하지 않습니다. 시차별 비교는 탐색용이며 인과관계나 통계적 유의성을 뜻하지 않습니다.</details></section>`;
 }
 
 
@@ -222,7 +225,7 @@ const midValue=values=>{
  return n?(a[(n-1)>>1]+a[n>>1])/2:null;
 };
 const firstDate=(season,k)=>season.posts.filter(p=>p.products.includes(k)).map(p=>p.date).sort()[0];
-const ip={focus:'first',days:7,metric:'views',group:'전체',season:'current',show:false};
+const ip={focus:'first',days:7,metric:'views',group:'전체',season:'current',show:true};
 const focusNames={first:'첫 게시 전후',top:'반응 상위',seasons:'시즌 비교',archive:'이전 게시물'};
 function loadImpactState(qs){
  if(Object.hasOwn(focusNames,qs.get('impact')))ip.focus=qs.get('impact');
@@ -307,15 +310,20 @@ function rankedPosts(old,metric){
 }
 const miButtons=(prop,options)=>`<div class="mi-buttons">${Object.entries(options).map(([v,l])=>`<button type="button" data-mi="${prop}" value="${v}" aria-pressed="${String(prop==='correlation'?rxMode:ip[prop])===v}">${esc(l)}</button>`).join('')}</div>`;
 const miPeriod=()=>miButtons('days',{'3':'3일','7':'7일','14':'14일'});
+// Smallest 1, 2, 2.5 or 5 step that covers the peak in at most five steps.
+function axisTicks(peak){
+ const unit=10**Math.floor(Math.log10(peak/5)),step=[1,2,2.5,5,10].map(n=>n*unit).find(n=>n*5>=peak);
+ return Array.from({length:Math.ceil(peak/step)+1},(_,i)=>i*step);
+}
 function impactCell(a){
  if(!finite(a.change))return '—';
  const width=Math.min(Math.abs(a.change),100)*.46;
- return `<b class="${cls(a.change)}">${diff(a.change)}</b><span class="mi-track"><i style="width:${width}%;left:${a.change>=0?50:50-width}%"></i></span>`;
+ return `<b class="${cls(a.change)}">${diff(a.change)}</b><span class="mi-track${Math.abs(a.change)>100?' mi-over':''}"><i style="width:${width}%;left:${a.change>=0?50:50-width}%"></i></span>`;
 }
 function impactTable(items,mode){
  const first=mode==='first',old=items[0]?.old,common=items[0]?.common;
- const header=first?['제품 · 첫 게시일','게시 전 일매출','게시 후 일매출','일매출 증감',common?'같은 날 게시':'동종과 차이',common?'비교 상태':'수량 증감']:
-  ['게시물 · 제품','7일 조회',old?'게시 전 일매출':ip.metric==='latest'?'누적 조회':'7일 저장·공유','일매출 증감',old?'게시 후 일매출':'동종과 차이','수량 증감'];
+ const header=first?['제품 · 첫 게시일','게시 전 일매출','게시 후 일매출','일매출 증감',common?'같은 날 게시':'비슷한 제품과 차이',common?'비교 상태':'수량 증감']:
+  ['게시물 · 제품','7일 조회',old?'게시 전 일매출':ip.metric==='latest'?'누적 조회':'7일 저장·공유','일매출 증감',old?'게시 후 일매출':'비슷한 제품과 차이','수량 증감'];
  if(!items.length)return '<p class="mi-note">조건을 충족한 게시물이 없습니다.</p>';
  function line(a){
   const p=a.post,names=first?a.k:p.products.join(' · ');
@@ -327,8 +335,8 @@ function impactTable(items,mode){
   const cells=[id+'<small>'+esc(meta)+'</small>',
     first?value(a.base):metricLabel(currentView),
     first?value(a.observed):old?value(a.base):ip.metric==='latest'?metricLabel(p.rx.latest):react,impactCell(a),
-    common?a.byDay.length+'건':old?value(a.observed):deltaPP(a.gap),common?caption:asPct(a.qty)];
-  const metrics=a.more.map((m,i)=>stat('게시 후 '+[3,7,14][i]+'일',asPct(m.change),finite(m.gap)?'동종과 차이 '+deltaPP(m.gap):m.reason||'일평균 기준')).join('');
+    common?a.byDay.length+'건':old?value(a.observed):tint(a.gap,deltaPP(a.gap)),common?caption:tint(a.qty,asPct(a.qty))];
+  const metrics=a.more.map((m,i)=>stat('게시 후 '+[3,7,14][i]+'일',asPct(m.change),finite(m.gap)?'비슷한 제품과 차이 '+deltaPP(m.gap):m.reason||'일평균 기준',cls(m.change))).join('');
   const check=campaignWindow(a,ip.days);
   const buttons=first?(old?'':periodButton(a.k,a.dt,a.k+' 첫 게시 구간')):old?'':action('post',p.id,'게시물 상세');
   const links=(first?a.byDay:[p]).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.user)} 원문 ↗</a>`).join(' ');
@@ -354,11 +362,11 @@ function impactStory(){
   const then=firstImpact(true,true),now=firstImpact(false,true);
   const seasonCard=(label,rows)=>{
    const a=impactAggregate(rows);
-   return `<div class="mi-season"><h3>${label}</h3><div class="ms-stats">${stat('첫 게시 후 일매출',asPct(a.change),'증감률 중앙값')+stat('매출이 오른 제품',countOf(a.n,a.rise,'개'),rows.length+'개 중 '+(rows.length-a.n)+'개 제외')}</div></div>`;
+   return `<div class="mi-season"><h3>${label}</h3><div class="ms-stats">${stat('첫 게시 후 일매출',asPct(a.change),'증감률 중앙값',cls(a.change))+stat('매출이 오른 제품',countOf(a.n,a.rise,'개'),rows.length+'개 중 '+(rows.length-a.n)+'개 제외')}</div></div>`;
   };
   return `<div class="mi-title"><h3>첫 게시일부터 ${n}일, 두 시즌의 매출 변화</h3>${miPeriod()}</div>
    <div class="mi-compare">${seasonCard('이전 시즌 · 4–8월',then)}${seasonCard('이번 시즌 · 10–12월',now)}</div>
-   <p class="mi-note">두 기간 모두 자료가 있는 ${previous.channels.join(' · ')} 기준입니다. 이전 시즌 29CM·W컨셉은 일부 날짜가 비었습니다. 게시 직전 14일 중 판매 없는 날이 5일 이상이거나 이후 기간이 짧은 제품은 제외했습니다. 제품 구성이 달라 각 시즌의 증감률 분포만 비교합니다. 전년 동기 비교나 동종 보정은 적용하지 않았습니다.</p>
+   <p class="mi-note">두 기간 모두 자료가 있는 ${previous.channels.join(' · ')} 기준입니다. 이전 시즌 29CM·W컨셉은 일부 날짜가 비었습니다. 게시 직전 14일 중 판매 없는 날이 5일 이상이거나 이후 기간이 짧은 제품은 제외했습니다. 제품 구성이 달라 각 시즌의 증감률 분포만 비교합니다. 전년 동기 비교나 비슷한 제품 보정은 적용하지 않았습니다.</p>
    ${[['이전 시즌',then],['이번 시즌',now]].map(([t,rows])=>`<details class="mi-break" ${t==='이전 시즌'?'open':''}><summary>${t} 제품 ${rows.length}개</summary>${impactTable(rows,'first')}</details>`).join('')}`;
  }
  const set=isTop?rankedPosts(old,metric):null;
@@ -368,7 +376,7 @@ function impactStory(){
  const heading=isTop?(metric==='viral'?'7일 조회수 10만 이상 게시물의 매출 변화':'반응 상위 25% 게시물의 매출 변화'):isArchive?'이전 시즌 게시물 · 4–9월':'첫 게시 이후 3자채널에서 더 팔렸을까?';
  const unit=isTop||isArchive?'제품별 게시일':'제품';
  const verdict=!a.n?'비교 가능한 자료가 아직 없습니다.':old?`${unit} ${a.n}개 중 ${a.rise}개에서 매출이 올랐습니다.`:
-  `${unit} ${a.n}개 중 ${a.rise}개에서 매출이 올랐고, ${a.peerN?`${a.win}개는 같은 기간 동종 제품보다 더 올랐습니다.`: '동종 비교는 집계 중입니다.'}`;
+  `${unit} ${a.n}개 중 ${a.rise}개에서 매출이 올랐고, ${a.peerN?`${a.win}개는 같은 기간 비슷한 제품보다 더 올랐습니다.`: '비슷한 제품 비교는 집계 중입니다.'}`;
  const description=!isTop?'':metric==='both'?`7일 조회 ${metricLabel(set.cut)} 이상과 저장·공유 합계 ${metricLabel(set.second)} 이상을 모두 충족한 ${set.top.length}건입니다. 두 지표가 있는 게시물로 비교했습니다.`:metric==='viral'?`7일 조회수 확인 ${set.total}건 가운데 10만 회 이상 ${set.top.length}건입니다.`:`${metricName[metric]} 확인 ${set.total}건 중 상위 ${set.top.length}건${set.cut!=null?' ('+metricLabel(set.cut)+' 이상)':''}. ${metric==='latest'?'누적은 게시 후 경과일이 달라 인기도 참고용입니다. ':''}${old?'당시 성과추적 시트의 1주 조회입니다.':'지표가 확인된 게시물만 비교합니다.'}`;
  const note=isTop?description:isArchive?
  '4~8월 27건을 5개 공통 채널로 다시 집계했습니다. 9월 웨딩 1건은 자사몰만 확인돼 제외했습니다. 7일 조회는 당시 시트 기준입니다.':
@@ -376,17 +384,17 @@ function impactStory(){
  return `<div class="mi-title"><h3>${heading}</h3>${miPeriod()}</div>
  <div class="mi-options">${controls}</div>
  <p class="mi-verdict">${verdict}</p>
- <div class="ms-stats">${stat('일평균 매출 증감',asPct(a.change),unit+' 기준 중앙값')+
-  (old?stat('매출 상승',countOf(a.n,a.rise,'개'),'비교 가능한 '+unit):stat('동종과의 차이',deltaPP(a.gap),'증감률 차이의 중앙값'))+
-  stat('일평균 판매 수량',asPct(a.qty),'증감률 중앙값')+
-  (other?stat('나머지 매출 증감',asPct(other.change),other.n+'개 비교 · 중앙값'):stat('다른 게시물과 겹침',countOf(a.n,a.over,'개'),'직전 14일과 게시 후 '+n+'일'))}</div>
+ <div class="ms-stats">${stat('일평균 매출 증감',asPct(a.change),unit+' 기준 중앙값',cls(a.change))+
+  (old?stat('매출 상승',countOf(a.n,a.rise,'개'),'비교 가능한 '+unit):stat('비슷한 제품과의 차이',deltaPP(a.gap),'증감률 차이의 중앙값',cls(a.gap)))+
+  stat('일평균 판매 수량',asPct(a.qty),'증감률 중앙값',cls(a.qty))+
+  (other?stat('나머지 매출 증감',asPct(other.change),other.n+'개 비교 · 중앙값',cls(other.change)):stat('다른 게시물과 겹침',countOf(a.n,a.over,'개'),'직전 14일과 게시 후 '+n+'일'))}</div>
  <p class="mi-note">${isTop||isArchive?'직전 14일 대비 게시일 포함 '+n+'일의 일평균입니다. ':''}${note}${isTop?' 반응으로 먼저 순위를 정한 뒤 매출 비교 조건을 적용했습니다. 비교 가능한 제품별 게시일 '+a.n+'개 중 '+a.over+'개는 같은 제품의 다른 게시물과 기간이 겹칩니다.':''} 광고·할인·날씨의 영향도 포함됩니다.</p>
  <details class="mi-method"><summary>비교 기준과 제외 사유</summary>
  집계가 끝난 ${n}일과 직전 14일이 모두 있어야 합니다. 직전 기간에 판매 없는 날이 5일 이상이면 제외합니다. ${isTop||isArchive?'복수 제품 게시물은 참고만 하고, 같은 제품·날짜는 한 번만 셉니다.':'제품마다 첫 게시일 한 번만 셉니다. 같은 게시물이 여러 제품에 걸쳐 있어 서로 독립적인 표본은 아닙니다.'}
  ${isTop&&metric!=='viral'?'지표별로 값이 확인된 건수의 25%를 올림해 경계의 동점까지 포함합니다. 나머지 집단에서는 상위와 같은 제품·날짜를 제외합니다.':''}
- ${old?'이전 시즌에는 공통 5채널을 사용합니다. 샤일러는 품번이 비슷한 라스카를 제외해 다시 계산했습니다. 동종 비교군, 저장·공유는 없습니다.':'동종과의 차이는 해당 제품 매출 증감률에서 같은 날짜의 다른 동종 제품 증감률을 뺀 값입니다. 7일 지표는 7일째 확인한 수치 중 지연·누락된 건을 제외하며, 이후 누적보다 큰 조회수는 검토 대상으로 둡니다.'}
+ ${old?'이전 시즌에는 공통 5채널을 사용합니다. 샤일러는 품번이 비슷한 라스카를 제외해 다시 계산했습니다. 비슷한 제품 자료와 저장·공유는 없습니다.':'비슷한 제품과의 차이는 해당 제품 매출 증감률에서 같은 날짜의 비슷한 제품 증감률을 뺀 값입니다. 7일 지표는 7일째 확인한 수치 중 지연·누락된 건을 제외하며, 이후 누적보다 큰 조회수는 검토 대상으로 둡니다.'}
  </details>
- <div class="mi-title mi-listhead"><b>${isTop||isArchive?'게시물별':'제품별'} 결과 · ${all.length}${isTop||isArchive?'건':'개'}</b><span>행을 누르면 전후 매출과 겹친 할인전을 확인할 수 있어요</span></div>
+ <div class="mi-title mi-listhead"><b>${isTop||isArchive?'게시물별':'제품별'} 결과 · ${all.length}${isTop||isArchive?'건':'개'}</b><span>행을 누르면 전후 매출과 겹친 할인전을 확인할 수 있어요${all.some(a=>Math.abs(a.change)>100)?'<br>막대는 100%까지만 그리고, 넘으면 끝을 화살표로 표시했어요':''}</span></div>
  ${impactTable(ip.focus==='first'&&!ip.show?all.slice(0,4):all,isTop||isArchive?'post':'first')}
  ${ip.focus==='first'&&all.length>4?`<button type="button" class="mi-more" data-mi="show" value="${ip.show?'0':'1'}">${ip.show?'목록 접기':'제품 '+all.length+'개 모두 보기'}</button>`:''}`;
 }
@@ -430,9 +438,9 @@ function rxCorrelation(rows){
  const clean=rows.filter(d=>!d.other);
  return `<div class="ms-rx"><h3>${metricName[rxMode]}와 게시 후 매출은 함께 움직였을까?</h3>
  <div class="mi-options">${miButtons('correlation',{views:'7일 조회수',reactions:'7일 저장·공유'})}</div>
- <div class="ms-stats">${stat('제품별 게시일',rows.length+'개',new Set(rows.map(d=>d.k)).size+'개 제품')+stat('매출 증감과 상관',rho(value('change')),'게시일 포함 7일')+stat('동종 대비 증감률과 상관',rho(value('gap')),'제품 증감률 − 동종 증감률')+stat('다른 게시일과 겹침',rows.length-clean.length+'개','겹치지 않은 표본 '+clean.length+'개')}</div>
+ <div class="ms-stats">${stat('제품별 게시일',rows.length+'개',new Set(rows.map(d=>d.k)).size+'개 제품')+stat('매출 증감과 상관',rho(value('change')),'게시일 포함 7일')+stat('비슷한 제품 대비 증감률과 상관',rho(value('gap')),'제품 증감률 − 비슷한 제품 증감률')+stat('다른 게시일과 겹침',rows.length-clean.length+'개','겹치지 않은 표본 '+clean.length+'개')}</div>
  ${pairPlot(rows)}
- <p>${rows.length<8?'비교 가능한 게시일이 8개 미만이라 상관을 보류합니다.':'스피어만 상관계수입니다. 양수면 반응이 많을수록 증감률이 높은 편이고, 음수면 그 반대입니다.'} 다른 게시일이 섞이지 않은 관측은 ${clean.length}개입니다. ${clean.length<8?'이것만으로는 상관관계를 판단할 수 없습니다.':''} 제품과 계절, 행사 차이도 섞여 있어 참고용입니다.</p>
+ <p>${rows.length<8?'비교 가능한 게시일이 8개 미만이라 상관을 보류합니다.':'함께 움직인 정도를 -1~+1로 나타낸 값(스피어만 상관계수)입니다. 양수면 반응이 많을수록 증감률이 높은 편이고, 음수면 그 반대입니다.'} 다른 게시일이 섞이지 않은 관측은 ${clean.length}개입니다. ${clean.length<8?'이것만으로는 상관관계를 판단할 수 없습니다.':''} 제품과 계절, 행사 차이도 섞여 있어 참고용입니다.</p>
  <details><summary>비교에 포함한 게시물</summary>같은 제품·같은 날짜의 게시물은 ${metricName[rxMode]}를 모두 더해 한 번만 비교합니다. 7일 반응 누락·지연, 복수 제품, 직전 14일 중 판매 없는 날이 5일 이상이거나 매출 자료가 부족한 경우를 제외합니다. 게시일 포함 7일의 일평균 매출을 직전 14일과 비교합니다. 다른 게시일이 이 21일에 있으면 겹침으로 셉니다. 같은 기간의 다른 제품과 겹치는 행사나 광고를 제거한 결과는 아닙니다. 이 산점도는 상품군 필터만 반영합니다. 검색은 아래 제품 목록에 적용됩니다.</details></div>`;
 }
 function volumeNote(){
@@ -462,8 +470,8 @@ function summaryTag(a){
  if(!finite(a.change)||a.zeros>=5)return a.zeros>=5?'직전 미판매 '+a.zeros+'일':'직전 매출 부족';
  if(a.multi)return '제품 '+a.p.products.length+'종 합계';
  if(a.n<7)return a.n+'일 관측';
- if(a.kind==='up'||a.kind==='down')return '수량·동종 대비도 '+movement(a.change);
- return a.kind==='wait'?a.n+'일 관측':a.reason;
+ if(a.kind==='up'||a.kind==='down')return '수량·비슷한 제품 대비도 '+movement(a.change);
+ return a.kind==='wait'?a.n+'일 관측':plain(a.reason);
 }
 function mxDay(k,dt,old=false){
  const selected=(old?previous?.posts:posts)?.filter(p=>!p.excluded&&p.date===dt&&p.products.includes(k));
@@ -488,11 +496,11 @@ function mxDetail(a,c){
  const base=dayRange(c.start,c.beforeEnd);
  const title=block?(a.n?'게시 후 '+a.n+'일':'게시 후'):'게시일 포함 '+a.n+'일';
  const reliable=a.zeros<5&&a.base>0;
- const compare=finite(a.gap)&&reliable?'동종 '+asPct(a.peer)+' · 차이 '+deltaPP(a.gap):'';
+ const compare=finite(a.gap)&&reliable?'비슷한 제품 '+asPct(a.peer)+' · 차이 '+deltaPP(a.gap):'';
  const overall=!a.n?'아직 게시 후 매출을 집계 중이에요.':!reliable?'직전 14일 중 '+a.zeros+'일은 판매가 없어 금액으로 보세요.':
-  a.change>0&&a.gap>0?'매출이 늘고 동종 제품의 상승률도 넘었어요.':
-  a.change>0&&finite(a.gap)?'매출은 늘었고 동종 제품도 비슷하거나 더 많이 올랐어요.':
-  a.change<0&&a.gap>0?'매출은 줄었지만 동종보다 감소 폭이 작았어요.':
+  a.change>0&&a.gap>0?'매출이 늘고 비슷한 제품의 상승률도 넘었어요.':
+  a.change>0&&finite(a.gap)?'매출은 늘었고 비슷한 제품도 그만큼 또는 더 많이 올랐어요.':
+  a.change<0&&a.gap>0?'매출은 줄었지만 비슷한 제품보다 감소 폭이 작았어요.':
   a.change<0?'매출이 줄었어요.':a.change===0?'매출이 같았어요.':'매출이 늘었어요.';
  const numbers=a.n&&finite(a.observed)?won(a.base)+' → '+won(a.observed):'';
  const days=row&&row.next.ok?row:null;
@@ -531,7 +539,7 @@ function mxDetail(a,c){
  const sustained=days?.kept&&a.kind==='up'&&a.change>0&&a.gap>0;
  const rowTrend=sustained&&divergent&&top&&top.ch!==biggest.ch?
   '게시 직후 매출이 올랐어요. 다음 날은 '+top.ch+', '+title+'은 '+biggest.ch+' 매출이 상승을 이끌었어요.':
-  sustained?'게시 직후 매출이 올랐고, '+title+' 평균도 동종보다 더 올랐어요.':
+  sustained?'게시 직후 매출이 올랐고, '+title+' 평균도 비슷한 제품보다 더 올랐어요.':
   days&&a.n>=7&&reliable&&next>0&&a.change>0&&long&&leader&&top.ch!==biggest.ch?
   '다음 날은 '+top.ch+', '+title+' 전체는 '+biggest.ch+'에서 가장 많이 늘었어요.':
   days&&a.n>=7&&reliable&&next>0&&a.change<=0?'다음 날 매출이 늘었고 '+title+' 평균은 게시 전'+(a.change===0?'과 같았어요.':'보다 낮았어요.'):
@@ -550,14 +558,14 @@ function renderBrief(a){
  if(a.untracked.length)notes.push(a.untracked.join(', ')+' 추가 게시가 있어요. 집계 목록에 빠진 게시물이라 영향이 섞일 수 있습니다.');
  if(a.side)notes.push('전후 비교에 포함된 다른 게시일은 '+m.days.filter(d=>d.zone!==1&&d.events.length).map(d=>stamp(d.dt)).join(' · ')+'입니다.');
  const check=campaignWindow({k,dt:m.l},14,m.span);
- const peer=ds.context?.[k]?.label||'동종 제품';
+ const firstWeek=impactStats({k,dt:m.l}).more[1].change;
  $('brief').innerHTML=`<div class="ms-box">
  <div class="ms-line"><h3>${esc(k)} · ${dayRange(m.l,m.r)}　${observedBadge(a)}</h3>${action('posts',k,k+' 게시물 전체 보기')}</div>
  ${mxDetail(a,check)}
   ${promoDetails(check)}
  ${stockReport(k,m.l,m.r)}
  <details class="dr-postlinks"><summary>구간 내 게시물 ${m.events.length}건의 다음 날 비교</summary>${drLinks(m.events,k)}</details>
- <details class="mx-details"><summary>게시 전부터 오르고 있었나요?　${finite(a.drift)?'직전 7일 '+asPct(a.drift):'비교 기준 부족'}</summary><div class="ms-stats">${stat('게시 기간 일매출',asPct(a.start),'다른 '+peer+' '+asPct(a.peerStart))+stat('게시 후 '+a.n+'일 일매출',asPct(a.change),'다른 '+peer+' '+asPct(a.peer))+stat('이후 동종과 차이',deltaPP(a.gap),'이후 판매 수량 '+asPct(a.qty))+stat('선택 구간 첫날부터 7일',asPct(impactStats({k,dt:m.l}).more[1].change),'직전 14일 대비 일매출')}</div>
+ <details class="mx-details"><summary>게시 전부터 오르고 있었나요?　${finite(a.drift)?'직전 7일 '+asPct(a.drift):'비교 기준 부족'}</summary><div class="ms-stats">${stat('게시 기간 일매출',asPct(a.start),'비슷한 제품 '+asPct(a.peerStart),cls(a.start))+stat('게시 후 '+a.n+'일 일매출',asPct(a.change),'비슷한 제품 '+asPct(a.peer),cls(a.change))+stat('이후 비슷한 제품과 차이',deltaPP(a.gap),'이후 판매 수량 '+asPct(a.qty),cls(a.gap))+stat('선택 구간 첫날부터 7일',asPct(firstWeek),'직전 14일 대비 일매출',cls(firstWeek))}</div>
  <p>구간 직전 14일 기준입니다. ${esc(notes.join(' '))}</p></details>
  <div class="ms-stats mi-rxstats">${rxTotals(m.events)}</div>
  ${r.best?`<div class="ms-best">7일 반응 최다　${action('post',r.best.id,r.best.user+' · 저장 '+num(r.best.rx.saves)+' · 공유 '+num(r.best.rx.shares))} <small>7일 수치 확인 건만 포함</small></div>`:''}
@@ -573,7 +581,7 @@ function renderPostBrief(p){
  ${drLinks([p])}
  ${p.products.map(k=>stockReport(k,p.date,p.date,13)).join('')}
  ${promoDetails(check)}
- <div class="ms-stats">${stat('3자채널 일매출',asPct(a.change),'게시일 포함 '+daysOf(a.n)+(a.n<14?' · 잠정':''))+stat('동종과 차이',deltaPP(a.gap),a.multi?'복수 제품':'수량 '+asPct(a.qty))+stat(r.late?'7일 반응 · 시점 확인 필요':'7일 반응','저장 '+metricLabel(r.saves),'공유 '+metricLabel(r.shares))+stat('자사몰 구매',finite(s?.purchases)?num(s.purchases)+'건':'—',s?won(s.revenue)+' · '+(s.final?'2주 확정':'집계 중'):'추적값 없음')}</div>
+ <div class="ms-stats">${stat('3자채널 일매출',asPct(a.change),'게시일 포함 '+daysOf(a.n)+(a.n<14?' · 잠정':''),cls(a.change))+stat('비슷한 제품과 차이',deltaPP(a.gap),a.multi?'복수 제품':'수량 '+asPct(a.qty),cls(a.gap))+stat(r.late?'7일 반응 · 시점 확인 필요':'7일 반응','저장 '+metricLabel(r.saves),'공유 '+metricLabel(r.shares))+stat('자사몰 구매',finite(s?.purchases)?num(s.purchases)+'건':'—',s?won(s.revenue)+' · '+(s.final?'2주 확정':'집계 중'):'추적값 없음')}</div>
  <p class="mi-inline"><b>7일 조회 ${metricLabel(measure(p,'views'))}</b>　누적 조회 ${metricLabel(r.latest)}　${rxStatus(p)}</p>
  <p>자사몰 구매는 링크·할인코드로 확인한 금액이며 입점몰 매출에 포함되지 않습니다.</p>
  ${p.recorded?`<p><b>매출 갱신 ${p.recorded.revisions}일</b> · 제품별 최신 일매출로 맞췄습니다. 게시물 마감 당시 합계는 직전 ${won(p.recorded.pre)}, 게시 후 ${won(p.recorded.post)}입니다.</p>`:''}</div>`;
@@ -593,13 +601,13 @@ function pairPlot(rows){
  if(rows.length<2)return '';
  const sorted=rows.slice().sort((a,b)=>a.x-b.x);
  const xs=ranks(sorted.map(d=>d.x)),ys=ranks(sorted.map(d=>d.gap));
- const title=d=>d.k+' '+stamp(d.dt)+' · '+metricName[rxMode]+' '+num(d.x)+'회 · 동종과 차이 '+deltaPP(d.gap);
+ const title=d=>d.k+' '+stamp(d.dt)+' · '+metricName[rxMode]+' '+num(d.x)+'회 · 비슷한 제품과 차이 '+deltaPP(d.gap);
  const pctRank=r=>rows.length>1?100*r/(rows.length-1):50;
  const points=sorted.map((d,i)=>`<button class="ms-dot" data-ms-point="${i}" style="left:${pctRank(xs[i])}%;bottom:${pctRank(ys[i])}%" title="${esc(title(d))}" aria-label="${esc(title(d))}" aria-pressed="${i===sorted.length-1}"></button>`).join('');
  return `<div class="ms-figure">
- <div class="ms-plot"><span>동종과의 차이 큼 ↑</span><div>${points}</div><span>차이 작음 ↓</span><b>${metricName[rxMode]} 적음　→　많음</b></div>
+ <div class="ms-plot"><span>비슷한 제품과의 차이 큼 ↑</span><div>${points}</div><span>차이 작음 ↓</span><b>${metricName[rxMode]} 적음　→　많음</b></div>
  <div class="ms-legend"><label>제품별 게시일 <select id="mt-point" aria-label="산점도 게시일 선택">${sorted.map((d,i)=>option(i,d.k+' '+stamp(d.dt))).join('')}</select></label>
- ${sorted.map((d,i)=>`<div data-point-index="${i}" ${i===sorted.length-1?'':'hidden'}><strong>${metricName[rxMode]} ${num(d.x)}회</strong><div>게시일 포함 7일 매출 ${asPct(d.change)}<br>동종과 차이 ${deltaPP(d.gap)}</div>${d.other?'다른 게시일과 겹침':'다른 게시일 없음'} · ${action('day',d.k+'|'+d.dt,'제품 보기')}</div>`).join('')}
+ ${sorted.map((d,i)=>`<div data-point-index="${i}" ${i===sorted.length-1?'':'hidden'}><strong>${metricName[rxMode]} ${num(d.x)}회</strong><div>게시일 포함 7일 매출 ${asPct(d.change)}<br>비슷한 제품과 차이 ${deltaPP(d.gap)}</div>${d.other?'다른 게시일과 겹침':'다른 게시일 없음'} · ${action('day',d.k+'|'+d.dt,'제품 보기')}</div>`).join('')}
  <p>점 하나가 한 제품의 게시일입니다. 두 축은 순위입니다. 점을 눌러 실제 수치를 확인하세요. 제품 상세는 게시 다음 날부터 14일을 비교합니다.</p></div></div>`;
 }
 function focusPoint(i){
@@ -610,7 +618,7 @@ function focusPoint(i){
 function associationNote(){
  const rows=engagementPairs();
  const rr=rows.length>=8?spearman(rows.map(d=>d.x),rows.map(d=>d.gap)):null;
- const interpretation=!finite(rr)?'비교 가능한 표본이 부족합니다.':Math.abs(rr)<.2?'저장·공유가 많을수록 동종보다 매출이 더 오르는 경향은 뚜렷하지 않습니다.':rr>0?'저장·공유와 동종 대비 매출 증감률 차이가 같은 방향으로 움직였습니다.':'저장·공유와 동종 대비 매출 증감률 차이가 반대 방향으로 움직였습니다.';
+ const interpretation=!finite(rr)?'비교 가능한 표본이 부족합니다.':Math.abs(rr)<.2?'저장·공유가 많을수록 비슷한 제품보다 매출이 더 오르는 경향은 뚜렷하지 않습니다.':rr>0?'저장·공유와 비슷한 제품 대비 매출 증감률 차이가 같은 방향으로 움직였습니다.':'저장·공유와 비슷한 제품 대비 매출 증감률 차이가 반대 방향으로 움직였습니다.';
  return `<div class="ms-best">${interpretation} <small>제품별 게시일 ${rows.length}개 · 상관 ${rho(rr)}</small>${action('explain','','상관관계 보기')}</div>`;
 }
 
@@ -713,7 +721,7 @@ function promoDetails(c,expand=false){
 function salesVerdict(a,c){
  if(a.post?.excluded)return '자사몰 매출만 확인돼 입점몰 비교에서 제외했어요.';
  if(!finite(a.change))return a.reason||'일평균을 계산할 자료가 부족해요.';
- const main=dayRange(c.after,c.end)+' 일평균 매출 '+asPct(a.change)+(finite(a.peer)?' · 동종 '+asPct(a.peer):'');
+ const main=dayRange(c.after,c.end)+' 일평균 매출 '+asPct(a.change)+(finite(a.peer)?' · 비슷한 제품 '+asPct(a.peer):'');
  const early=a.post?.products.length>1||a.common&&!a.old?null:mxDay(a.k,a.dt,a.old);
  const next=early?.next.ok?'　게시 당일 → 다음 날 '+(finite(early.vsToday)?asPct(early.vsToday):won(early.now.amt)+' → '+won(early.next.amt)):'';
  return main+next+(a.reason?'　'+a.reason:'');
@@ -724,8 +732,9 @@ function readingCard(a){
  const row=p.products.length===1?mxDay(a.k,a.dt):null;
  const strong=row?.next.ok&&row.next.amt>row.now.amt;
  const title=a.reason?'집계 조건 확인':'7일 평균 '+movement(a.change);
- const kind=a.reason?'hold':a.change>0?'good':a.change<0?'watch':'hold';
- const first=row?.next.ok?'다음 날은 게시 당일 대비 <b>'+(finite(row.vsToday)?asPct(row.vsToday):won(row.now.amt)+' → '+won(row.next.amt))+'</b>입니다. ':'';
+ const kind=a.reason?'hold':a.change>0?'good':a.change<0?'down':'hold';
+ const usual=row?.next.ok&&!row.sparse&&finite(row.next.amtPct)?', 평소 같은 요일보다 <b>'+asPct(row.next.amtPct)+'</b>':'';
+ const first=row?.next.ok?'다음 날 매출은 '+(finite(row.vsToday)?'게시 당일보다 <b>'+asPct(row.vsToday):'게시 당일부터 <b>'+won(row.now.amt)+' → '+won(row.next.amt))+'</b>'+usual+'입니다. ':'';
  const lead=c.channels.slice().sort((x,y)=>(x.now-x.pre-y.now+y.pre)*(a.change>0?-1:1))[0];
  const top=strong?chanContrib(row)[0]:null;
  const body=first+esc(a.reason||(top&&lead&&a.change>0&&lead.ch!==top.ch?'다음 날은 '+top.ch+', 7일 평균은 '+lead.ch+'에서 가장 많이 늘었어요.':lead&&a.change!==0?'7일 평균은 '+lead.ch+'에서 가장 많이 '+(a.change>0?'늘었어요.':'줄었어요.'):''));
@@ -748,7 +757,7 @@ function renderQuick(){
  const a=impactAggregate(all),panel=$('quick');
  const compared=a.rows.filter(r=>finite(r.gap));
  const growing=compared.filter(x=>x.change>0&&x.gap>0),middle=compared.filter(x=>x.change>0&&x.gap<=0),rest=compared.filter(x=>x.change<=0);
- const groups=[['더 크게 상승',growing,'good'],['비슷하거나 덜 상승',middle,'watch'],['보합·하락',rest,'hold']];
+ const groups=[['더 크게 상승',growing,'good'],['비슷하거나 덜 상승',middle,'mild'],['보합·하락',rest,'down']];
  const checked=growing.map(x=>({k:x.k,c:campaignWindow(x,7)}));
  const still=checked.filter(({c})=>finite(c.removed)&&c.removed>0);
  const tooFew=checked.filter(({c})=>c.blocked.size&&!finite(c.removed));
@@ -773,18 +782,18 @@ function renderQuick(){
  panel.innerHTML=`<section class="ev-lead">
  <div class="ev-top">
  <div><div class="ev-label">이번 시즌 첫 게시부터 7일 · 무신사, 지그재그 등 입점몰 매출</div>
- <h2>${compared.length?`첫 게시 후 ${compared.length}개 중 <strong>${growing.length}개</strong>가<br> 비슷한 제품보다 매출이 더 올랐어요`:'동종 제품의 비교 자료를 기다리고 있어요'}</h2>
- <p>${compared.length?`첫 주 매출은 ${growing.length+middle.length}개 제품에서 늘었어요. 아래에서 같은 제품의 두 번째 이후 게시도 확인할 수 있어요.`:'비교할 수 있는 제품과 기간을 확인하세요.'}</p></div>
+ <h2>${compared.length?`첫 게시 후 ${compared.length}개 중 <strong>${growing.length}개</strong>가<br> 비슷한 제품보다 매출이 더 올랐어요`:'비슷한 제품의 비교 자료를 기다리고 있어요'}</h2>
+ <p>${compared.length?`첫 주 매출은 ${growing.length+middle.length}개 제품에서 늘었어요. 아래에서 제품 이름과 두 번째 이후 게시도 확인할 수 있어요.`:'비교할 수 있는 제품과 기간을 확인하세요.'}</p></div>
  <div class="ev-strip">
  <div class="ev-scale" aria-hidden="true">${groups.map(([,rows,kind])=>`<i class="ev-${kind}" style="flex:${rows.length}"></i>`).join('')}</div>
  ${groups.map(([label,rows,kind])=>`<div class="ev-key"><i class="ev-${kind}"></i><span>${label}</span><b>${rows.length}개</b></div>`).join('')}
  </div></div>
- ${info.length?`<div class="ev-follow"><b>동종보다 더 오른 제품에서 행사 채널을 빼면?</b><span>${info.join(' ')}</span></div>`:''}
- <p class="ev-def">게시 전 14일과 게시일부터 7일의 하루 평균 매출을 비교했어요. 방한화는 다른 방한화와 비교합니다. 행사·광고·날씨도 매출에 영향을 줘요.</p>
- <details class="ev-more"><summary>제품별 결과와 제외 이유 보기 · 전체 ${all.length}개 중 ${all.length-compared.length}개 제외</summary>
+ ${info.length?`<div class="ev-follow"><b>비슷한 제품보다 더 오른 제품에서 행사 채널을 빼면?</b><span>${info.join(' ')}</span></div>`:''}
+ <p class="ev-def">게시 전 14일과 게시일부터 7일의 하루 평균 매출을 비교했어요. 비슷한 제품은 같은 입점몰에서 판매한 같은 종류의 다른 착한구두 신발이에요. 방한화는 다른 방한화와 비교합니다. 행사·광고·날씨도 매출에 영향을 줘요.</p>
+ <details class="ev-more" open><summary>제품별 결과와 제외 이유 보기 · 전체 ${all.length}개 중 ${all.length-compared.length}개 제외</summary>
  ${groups.map(([label,rows])=>`<div><b>${label}</b><span>${names(rows)}</span></div>`).join('')}
- <div><b>비교 자료 부족</b><span>${all.filter(x=>!compared.includes(x)).map(x=>periodButton(x.k,x.dt,x.k+' · '+(x.reason||'동종 매출 부족'))).join(' ')}</span></div>
- <p>게시 전 14일 중 판매가 없는 날이 5일 이상이거나 이후 7일 자료가 부족하면 제외합니다. 비슷한 제품은 같은 입점몰에서 판매한 착한구두의 다른 동종 신발입니다. 행사 채널을 제외할 때는 게시 전 매출이 20% 이상 남아야 비교합니다. 여러 제품이 한 글에 소개된 경우도 있어 ${compared.length}개 제품의 첫 게시물은 중복을 빼면 ${uniquePosts}건입니다.</p>
+ <div><b>비교 자료 부족</b><span>${all.filter(x=>!compared.includes(x)).map(x=>periodButton(x.k,x.dt,x.k+' · '+(x.reason||'비슷한 제품 매출 부족'))).join(' ')}</span></div>
+ <p>게시 전 14일 중 판매가 없는 날이 5일 이상이거나 이후 7일 자료가 부족하면 제외합니다. 행사 채널을 제외할 때는 게시 전 매출이 20% 이상 남아야 비교합니다. 여러 제품이 한 글에 소개된 경우도 있어 ${compared.length}개 제품의 첫 게시물은 중복을 빼면 ${uniquePosts}건입니다.</p>
  </details>
  </section>
  <details class="ev-calendar ev-runs"><summary>여러 번 올린 제품은?　${all.length}개 제품 · ${overview.length}개 게시 구간</summary>
@@ -793,11 +802,13 @@ function renderQuick(){
  ${example.length>1?`<p><b>놀킨</b>　${example.map(a=>periodButton(a.k,a.m.l,dayRange(a.m.l,a.m.r)+' · '+a.m.events.length+'건')).join('　')}</p>`:''}
  <p><button class="ms-action" data-quick="blocks">전체 구간별 결과 비교 →</button></p></details>
  ${drStories()}
+ ${reachComparison([...dailyRows(),...(previous?dailyRows(true):[])])}
  <section class="ev-cases">
  <div class="ev-heading"><h3>이번 시즌 10만 조회 게시물의 첫 7일은?</h3><button type="button" class="ms-action" data-quick="top">조회수 상위 25%도 보기 →</button></div>
  <p>7일 조회수를 확인한 ${watched.length}건 중 ${best.length}건이 10만 회 이상입니다. ${high.n?'비교 가능한 '+high.n+'건 중 '+high.win+'건은 비슷한 제품보다 매출이 더 올랐어요.':''}<br><b>각 게시물을 올린 날부터 7일간의 일평균 매출을 직전 14일과 비교</b>했어요. 제품을 누르면 채널별 근거가 열립니다.</p>
  <div class="ev-cards">${best.map(readingCard).join('')||'집계 가능한 게시물이 없습니다.'}</div>
  </section>
+ <div id="mt-dr-bands">${drBuckets()}</div>
  <div class="ev-next"><button data-quick="first">제품별 첫 게시 후 3일·7일·14일 비교 →</button><button data-quick="seasons">지난 시즌과 비교하기 →</button></div>
  <details class="ev-calendar"><summary>어떤 할인전을 확인했나요?　두 시즌 주요 일정 ${promoWindows.length}건</summary>
  <p>온라인 판매와 관련된 주요 행사와 착한구두 라이브를 모았습니다. 전체 쿠폰과 개별 할인 적용 이력은 제공되지 않습니다. 날짜가 겹쳐도 해당 주문이 할인됐다는 뜻은 아닙니다.</p>
@@ -806,12 +817,13 @@ function renderQuick(){
  panel.onclick=e=>{
   const key=e.target.closest('[data-quick]')?.dataset.quick;
   if(!key)return;
+  leaveMark('summary');
   if(key==='blocks'){
    overviewType='products';overviewFilter='all';overviewGroup=$('sgroup').value='전체';
    overviewNeedle=$('sq').value=$('month').value='';
    switchView('summary');root.querySelector('.ms-board').scrollIntoView({block:'start'});return;
   }
-  Object.assign(ip,{focus:key,days:7,metric:'views',group:'전체',season:'current',show:key==='first'});
+  Object.assign(ip,{focus:key,days:7,metric:'views',group:'전체',season:'current',show:true});
   overviewType='products';renderImpact();switchView('summary');$('modes').scrollIntoView({block:'start'});
  };
 }
@@ -1038,7 +1050,7 @@ function shiftNote(a){
  const first=`게시 당일 ${drmoney(a.now.amt)} → 다음 날 ${drmoney(a.next.amt)}${finite(a.vsToday)?' ('+asPct(a.vsToday)+')':''} · ${a.now.qty}족 → ${a.next.qty}족.`;
  let channel='';
  if(top&&delta){
-  channel=` ${top.ch} ${drmoney(top.from)} → ${drmoney(top.amount)}${share>0&&share<=100?' · 전체 '+(delta>0?'증가':'감소')+'액의 '+share.toFixed(1)+'%':''}.${finite(top.peer)?' 이 채널 동종 매출은 전날 대비 '+asPct(top.peer)+'예요.':''}`;
+  channel=` ${top.ch} ${drmoney(top.from)} → ${drmoney(top.amount)}${share>0&&share<=100?' · 전체 '+(delta>0?'증가':'감소')+'액의 '+share.toFixed(1)+'%':''}.${finite(top.peer)?' 이 채널 비슷한 제품 매출은 전날 대비 '+asPct(top.peer)+'예요.':''}`;
  }
  const validity=!a.comparable?' 평소와 비교할 기준이 부족해요.':a.kept?' 다음 날과 이후 3일 평균 모두 평소보다 높았어요.':a.next.amt>a.now.amt&&a.next.amt<=a.next.amtRef?' 평소 같은 요일보다는 높지 않았어요.':a.changed&&a.next.amt<=a.now.amt?' 평소 같은 요일보다 높았어요.':'';
  return first+validity+channel;
@@ -1058,11 +1070,13 @@ function nearEvents(a,d){
 function dailyDetail(a){
  const days=Array.from({length:18},(_,j)=>a.day(j-3));
  const max=Math.max(...days.map(r=>r.amt||0),1);
- const view=days.map(r=>{
+ const lines=days.map(r=>{
   const note=nearEvents(a,r.d),peer=a.old?null:rate(a.day(r.i-1).peer,r.peer);
   return `<div class="dr-line ${r.i===0?'dr-on':r.i===1?'dr-next':''}"><span>${stamp(r.d)} <small>${dtLabel(r.i)}</small></span>
   <span class="dr-v"><i style="width:${(r.amt||0)/max*100}%"></i><b>${drmoney(r.amt)}</b></span><span>${r.qty??'—'}</span><span>${drPct(rate(a.day(r.i-1).amt,r.amt))}</span><span>${drPct(peer)}</span><span>${esc(note)}</span></div>`;
- }).join('');
+ });
+ const cut=a.old?-1:days.findIndex(r=>r.d>ds.asof);
+ const view=cut<0?lines.join(''):lines.slice(0,cut).join('')+`<details class="dr-wait"><summary>${stamp(days[cut].d)}부터 집계 전</summary>${lines.slice(cut).join('')}</details>`;
  const events=promotions([a.k],date(a.dt,-3),date(a.dt,3),a.old);
  const startChecks=a.old?'':events.map(e=>{
   const i=index(e[0],a.dt),j=ds.channels.findIndex(name=>groupFor(name)===e[2]),indices=e[2]==='지그재그'?[1,2]:[j];
@@ -1075,22 +1089,24 @@ function dailyDetail(a){
  ${a.list.map(p=>`<p><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(shortName(p))} 원문 ↗</a>　${timeFor(p).time?timeFor(p).time+'경':''}${old?'':'　24시간 조회 '+metricLabel(p.rx.early)}　7일 조회 ${metricLabel(measure(p,'views'))}${old?'':' · 저장 '+metricLabel(p.rx.late?null:p.rx.saves)+' · 공유 '+metricLabel(p.rx.late?null:p.rx.shares)}${p.products.length>1?' · 함께 소개한 제품 '+esc(p.products.join(' · ')):''}${old?'<br><b>이전 시트 메모</b>　'+esc(priorRemark(p)):''}</p>`).join('')}
  <p class="dr-read">${esc(shiftNote(a))}</p>
  ${a.overlap?'<p><b>다른 게시가 겹칩니다.</b> '+a.others.filter(p=>index(p.date,a.dt)<=3).map(p=>stamp(p.date)+' '+esc(shortName(p))).join(' · ')+(a.list.length>1?' 같은 날 '+a.list.length+'건':'')+'　한 게시물의 기여액은 따로 계산할 수 없어요.</p>':''}
- <div class="dr-tests"><div><span>비교 기간</span><span>일평균 매출</span><span>평소 대비</span><span>수량 증감률</span><span>동종 매출 증감률</span></div>
+ <div class="dr-tests"><div><span>비교 기간</span><span>일평균 매출</span><span>평소 대비</span><span>수량 증감률</span><span>비슷한 제품 매출 증감률</span></div>
  ${[['직전 3일',a.measure(-3,3)],['게시 당일',a.now],['다음 날',a.next],['이후 1~3일',a.three],['이후 1~7일',a.week],['이후 8~14일',a.second]].map(([t,v])=>`<div><span>${t}</span><span>${drmoney(v.amt)}</span><span>${describe(v)}</span><span>${drPct(v.qtyPct)}</span><span>${drPct(v.peerPct)}</span></div>`).join('')}</div>
- <p class="dr-fine">게시일부터의 변화는 게시 전 2주의 같은 요일 평균에 비교합니다. 직전 3일은 바로 앞 2주의 같은 요일과 비교합니다. ${old?'지난 시즌은 5개 채널 합계로, 동종 비교와 채널 분리는 제공되지 않습니다.':'동종은 같은 날짜의 다른 '+esc(ds.context[a.k].label)+' 매출입니다.'} 자료가 덜 모인 기간은 비워 뒀습니다.</p>
+ <p class="dr-fine">게시일부터의 변화는 게시 전 2주의 같은 요일 평균에 비교합니다. 직전 3일은 바로 앞 2주의 같은 요일과 비교합니다. ${old?'지난 시즌은 5개 채널 합계로, 비슷한 제품 비교와 채널 분리는 제공되지 않습니다.':'비슷한 제품은 같은 날짜의 다른 '+esc(ds.context[a.k].label)+' 매출입니다.'} 자료가 덜 모인 기간은 비워 뒀습니다.</p>
  <h4>언제부터 움직였을까요?</h4>
- <div class="dr-days"><div class="dr-line"><span>날짜</span><span>일매출</span><span>판매량</span><span>전일 대비</span><span>동종 전일비</span><span>게시 · 행사 · 입고</span></div>${view}</div>
- ${!old?`<h4>게시 다음 날, 어디서 변했을까요?</h4><div class="dr-tests"><div><span>채널</span><span>당일</span><span>다음 날</span><span>증감률</span><span>동종 증감률</span></div>${chanContrib(a).map(r=>`<div><span>${r.ch}</span><span>${won(r.from)}</span><span>${won(r.amount)}</span><span>${drPct(r.change)}</span><span>${drPct(r.peer)}</span></div>`).join('')}</div>
+ <div class="dr-days"><div class="dr-line"><span>날짜</span><span>일매출</span><span>판매량</span><span>전일 대비</span><span>비슷한 제품 전일비</span><span>게시 · 행사 · 입고</span></div>${view}</div>
+ ${!old?`<h4>게시 다음 날, 어디서 변했을까요?</h4><div class="dr-tests"><div><span>채널</span><span>당일</span><span>다음 날</span><span>증감률</span><span>비슷한 제품 증감률</span></div>${chanContrib(a).map(r=>`<div><span>${r.ch}</span><span>${won(r.from)}</span><span>${won(r.amount)}</span><span>${drPct(r.change)}</span><span>${drPct(r.peer)}</span></div>`).join('')}</div>
  ${startChecks}<p class="dr-fine">행사 날짜는 채널 기준이고 개별 상품의 할인 적용은 별도입니다. 시각은 한국 시간으로 등록 기록 또는 미디어 ID에서 추정해 실제 공개와 차이가 날 수 있습니다. 광고 첫 지출은 해당 게시물과 직접 연결된 실적을 확인한 경우만 표시합니다. 표시가 없어도 광고가 없었다고 단정할 수 없어요.</p>${stockReport(a.k,a.dt)}`:''}
  <div class="mi-links">${old?'':periodButton(a.k,a.dt,'구간별 추이')+a.list.map(p=>action('post',p.id,shortName(p)+' 상세')).join(' ')}</div></div>`;
 }
+const flowText=a=>!a.peak?a.status:a.next.amt===a.now.amt?'당일과 같음 · 평소 초과':'당일보다 하락 · 평소 초과';
+const flowTone=a=>!a.next.ok||!a.comparable?'':a.up?'dr-yes':a.next.amt<a.now.amt&&!a.changed?'dr-no':'dr-mid';
 function dailyMini(a){
  const who=[...new Set(a.list.map(p=>shortName(p)))].join(' · ');
  return `<details class="dr-entry" data-id="${esc(a.key)}"><summary>
  <span><b>${esc(a.k)}</b> <small>${stamp(a.dt)} · ${esc(who)}</small></span>
  <span data-lab="7일 조회">${a.list.length>1?a.list.length+'건 겹침':finite(a.validViews)?num(a.validViews):'—'}</span>
- <span data-lab="당일→다음 날">${drPct(a.vsToday)}</span><span data-lab="평소 대비 다음 날">${drPct(a.next.amtPct)}</span><span data-lab="1~3일">${drPct(a.three.amtPct)}</span><span data-lab="1~7일">${drPct(a.week.amtPct)}</span>
- <span><em class="${a.kept?'dr-yes':''}">${a.status}</em> ▾</span></summary><div class="dr-detail"></div></details>`;
+ <span data-lab="당일→다음 날">${drPct(a.vsToday)}</span><span data-lab="평소 대비 다음 날">${drPct(a.next.amtPct)}</span><span data-lab="평소 대비 1~3일">${drPct(a.three.amtPct)}</span><span data-lab="평소 대비 1~7일">${drPct(a.week.amtPct)}</span>
+ <span><em class="${flowTone(a)}">${flowText(a)}</em></span></summary><div class="dr-detail"></div></details>`;
 }
 function pendingPosts(){
  const pending=supplemental(true);
@@ -1105,12 +1121,13 @@ function pendingPosts(){
 let loadedRows=[];
 function loadDailyList(){
  const m=dr.q.trim().toLowerCase(),old=dr.old,rows=dailyRows(old);
+ renderTrail();
  loadedRows=rows.filter(a=>(!dr.k||dr.k===a.k)&&[a.k,...a.list.flatMap(p=>[p.name,p.user])].join(' ').toLowerCase().includes(m)&&
  (dr.filter==='all'||dr.filter==='rise'&&a.dayRise||dr.filter==='both'&&a.up||dr.filter==='signal'&&a.signal||dr.filter==='peak'&&a.peak||dr.filter==='kept'&&a.kept||dr.filter==='solo'&&!a.overlap&&a.single||dr.filter==='top'&&a.list.some(p=>measure(p,'views')>=100000)));
  const excluded=old&&previous?previous.posts.filter(p=>p.excluded):[];
  const box=$('daily-list');
  box.innerHTML=`<p class="dr-fine">${loadedRows.length}개 제품별 게시일 · 같은 제품을 같은 날 소개하면 매출은 한 번만 세고, 여러 제품을 함께 소개하면 제품별로 분리합니다.</p>
- <div class="dr-label"><span>제품 · 게시일 · 계정</span><span>7일 조회</span><span>당일→다음 날</span><span>다음 날¹</span><span>1~3일¹</span><span>1~7일¹</span><span>흐름</span></div>
+ <div class="dr-label"><span>제품 · 게시일 · 계정</span><span>7일 조회</span><span>당일→다음 날</span><span>평소 대비<br>다음 날¹</span><span>평소 대비<br>1~3일¹</span><span>평소 대비<br>1~7일¹</span><span>흐름</span></div>
  ${loadedRows.map(dailyMini).join('')||'<p>조건에 맞는 게시물이 없습니다.</p>'}
  ${excluded.map(p=>'<p class="dr-fine">'+stamp(p.date)+' '+esc(p.user)+' · '+esc(p.products.join(' · '))+' · 자사몰만 확인돼 입점몰 비교에서 제외했어요.</p>').join('')}`;
  for(const el of box.querySelectorAll('details.dr-entry')){
@@ -1124,6 +1141,7 @@ function loadDailyList(){
    if(mode==='daily')viewURL();
   };
  }
+ foldDaily();
 }
 function mountDaily(){
  const old=dr.old,rows=dailyRows(old),series=old?previous:ds;
@@ -1132,12 +1150,12 @@ function mountDaily(){
  if(!names.includes(dr.k))dr.k='';
  $('daily').innerHTML=`<section class="dr-over"><div class="dr-heading"><h3>게시 다음 날부터 매출이 달라졌을까?</h3><div class="dr-switch"><button data-era="0" aria-pressed="${!old}">이번 시즌 ${posts.length}건</button>${previous?'<button data-era="1" aria-pressed="'+old+'">이전 시즌 '+previous.posts.length+'건</button>':''}</div></div>
  <p>${old?'이전':'이번'} 시즌 제품별 게시일 ${rows.filter(a=>a.next.ok).length}개 중 <b>${rows.filter(a=>a.dayRise).length}개는 다음 날 매출이 올랐고, 그중 ${rows.filter(a=>a.up).length}개는 평소 같은 요일 매출도 넘었어요.</b></p>
- <div class="ms-stats">${stat('추가 비교 가능',rows.filter(a=>a.comparable).length+'개','매출·수량'+(old?'':'·동종')+' 기준 충족')+stat(old?'수량도 증가':'수량·동종 기준도 통과',signal.length+'개','당일·평소 매출 초과 중')+stat('3일 평균도 상승',kept.length+'개','위 사례 중 3일 집계 완료 '+signal.filter(a=>a.three.ok).length+'개')+stat('당일 이하 · 평소 초과',rows.filter(a=>a.peak).length+'개','수량'+(old?'':'·동종')+' 기준 통과')}</div>
- <details class="mx-details"><summary>추가 비교 기준과 다른 게시물</summary>
- <p>평소는 게시 전 2주의 같은 요일 평균입니다. 직전 14일 중 미판매가 5일 이상이거나 비교값이 없으면 추가 비교에서 제외합니다.</p>
- <p>다음 날은 매출이 게시 당일과 평소를 넘고 수량도 평소보다 많은 경우, 3일은 일평균 매출이 평소보다 높은 경우입니다. ${old?'지난 시즌은 동종 자료가 없어요.':'두 기간 모두 동종 제품보다 매출 증가율이 높아야 합니다.'} 3일 평균까지 오른 ${kept.length}개 중 ${kept.filter(a=>a.overlap).length}개는 전 14일~후 3일 같은 제품의 다른 게시가 겹쳐요.</p></details>${old?'':pendingPosts()}</section>
+ <div class="ms-stats">${stat('평소와 비교할 수 있는 게시일',rows.filter(a=>a.comparable).length+'개','매출·수량'+(old?'':'·비슷한 제품')+' 기준 충족')+stat(old?'수량도 증가':'수량·비슷한 제품 기준도 통과',signal.length+'개','당일·평소 매출 초과 중')+stat('3일 평균도 상승',kept.length+'개','위 사례 중 3일 집계 완료 '+signal.filter(a=>a.three.ok).length+'개')+stat('당일보다는 낮지만 평소보다 높음',rows.filter(a=>a.peak).length+'개','수량'+(old?'':'·비슷한 제품')+' 기준 통과')}</div>
+ <details class="mx-details"><summary>평소와 비교한 기준과 다른 게시물</summary>
+ <p>평소는 게시 전 2주의 같은 요일 평균입니다. 직전 14일 중 미판매가 5일 이상이거나 비교값이 없으면 평소와의 비교에서 제외합니다.</p>
+ <p>다음 날은 매출이 게시 당일과 평소를 넘고 수량도 평소보다 많은 경우, 3일은 일평균 매출이 평소보다 높은 경우입니다. ${old?'지난 시즌은 비슷한 제품 자료가 없어요.':'두 기간 모두 비슷한 제품보다 매출 증가율이 높아야 합니다.'} 3일 평균까지 오른 ${kept.length}개 중 ${kept.filter(a=>a.overlap).length}개는 전 14일~후 3일 같은 제품의 다른 게시가 겹쳐요.</p></details>${old?'':pendingPosts()}</section>
  <div class="dr-filter"><select id="mt-dr-k" aria-label="제품별 게시일 제품 선택">${option('','제품 전체')+names.map(k=>option(k)).join('')}</select>
- <select id="mt-dr-filter" aria-label="매출 흐름 필터">${option('all','흐름 전체')+option('rise','당일 대비 상승')+option('both','당일·평소 모두 초과')+option('signal',old?'판매량도 상승':'판매량·동종 기준도 충족')+option('kept','다음 날·3일 모두 상승')+option('peak','당일 이하 · 평소 초과 · 수량 증가')+option('top','조회 10만 이상')+option('solo','단일 제품 · 다른 게시 없음')}</select>
+ <select id="mt-dr-filter" aria-label="매출 흐름 필터">${option('all','흐름 전체')+option('rise','당일 대비 상승')+option('both','당일·평소 모두 초과')+option('signal',old?'판매량도 상승':'판매량·비슷한 제품 기준도 충족')+option('kept','다음 날·3일 모두 상승')+option('peak','당일보다는 낮지만 평소보다 높음 · 수량 증가')+option('top','조회 10만 이상')+option('solo','단일 제품 · 다른 게시 없음')}</select>
  <input type="search" id="mt-dr-q" aria-label="제품 또는 계정 검색" placeholder="제품·크리에이터·계정 검색"><button data-dr-clear>초기화</button><button data-dr-csv>결과 CSV ↓</button></div>
  <p class="dr-fine">¹ 직전 두 주 같은 요일 대비입니다. 다른 게시물은 14일 전부터 3일 후까지 확인했어요.</p>
  <div id="mt-daily-list"></div>`;
@@ -1185,31 +1203,29 @@ function reachComparison(rows){
    <span class="rc-id"><b>${esc(a.k)}</b>　${esc(title)} <span>· ${stamp(a.dt)}</span></span>
    <span class="rc-reach"><span>7일 조회 </span>${views(a.validViews)}</span>
    <span class="rc-total"><span>누적 조회 </span>${views(latest(a))}</span>
-   ${[a.next,a.three,a.week].map((s,i)=>`<span class="rc-sale"><span>${['다음 날','1~3일','1~7일'][i]}</span>${sale(s)}</span>`).join('')}
+   ${[a.next,a.three,a.week].map((s,i)=>`<span class="rc-sale"><span>${a.sparse?'일평균 매출':'평소 대비'}<br>${['다음 날','1~3일','1~7일'][i]}</span>${sale(s)}</span>`).join('')}
    ${basis}</button>`;
  };
- const table=(list,kind)=>`<div class="rc-table" data-reach="${kind}"><div aria-hidden="true"><span>제품 · 크리에이터</span><span>7일 조회</span><span>누적 조회</span><span>다음 날</span><span>1~3일</span><span>1~7일</span></div>${list.map(row).join('')}</div>`;
+ const table=(list,kind)=>`<div class="rc-table" data-reach="${kind}"><div aria-hidden="true"><span>제품 · 크리에이터</span><span>7일 조회</span><span>누적 조회</span><span>평소 대비<br>다음 날</span><span>평소 대비<br>1~3일</span><span>평소 대비<br>1~7일</span></div>${list.map(row).join('')}</div>`;
  return `<section class="rc-panel"><h3>조회수 10만 이상, 매출도 올랐을까요?</h3>
  ${sameScope}
- ${weekly.length?`<h4>7일 조회 10만 이상 · ${weekly.length}건</h4><p>제품별 일평균 매출은 직전 두 주 같은 요일 대비예요. 이번 시즌은 7개, 지난 시즌은 5개 채널입니다.</p>${table(weekly,'week')}`:''}
- ${added.length?`<h4>누적 조회 10만 이상 · 추가 ${added.length}건</h4><p>7일 조회가 10만 미만이거나 미확인인 사례예요. 누적 조회수는 게시물마다 집계 기간이 달라요.</p>${table(added,'latest')}`:''}
+ ${weekly.length?`<h4>7일 조회 10만 이상 · ${weekly.length}건</h4><p>증감률은 제품별 일평균 매출을 평소와 비교한 값이에요. 평소는 직전 두 주의 같은 요일입니다. 이번 시즌은 7개, 지난 시즌은 5개 채널입니다. ${weekly.some(a=>a.sparse)?'평소 자료가 부족한 제품은 증감률 대신 일평균 매출 금액을 적었어요.':''}</p>${table(weekly,'week')}`:''}
+ ${added.length?`<h4>누적 조회 10만 이상 · 추가 ${added.length}건</h4><p>7일 조회가 10만 미만이거나 미확인인 사례예요. 누적 조회수는 게시물마다 집계 기간이 달라요. ${added.some(a=>a.sparse)?'평소 자료가 부족한 제품은 증감률 대신 일평균 매출 금액을 적었어요.':''}</p>${table(added,'latest')}`:''}
  <p>‘—’는 수치 미확인입니다. 제품을 누르면 일별 매출과 행사 기록이 열려요.</p></section>`;
 }
 function drStories(){
- const now=dailyRows(),prior=previous?dailyRows(true):[];
+ const now=dailyRows();
  const y=now.find(a=>a.k==='무비'&&a.dt==='2026-11-01');
  const signals=now.filter(a=>a.signal),kept=signals.filter(a=>a.kept);
  const musinsa=y&&chanContrib(y).find(ch=>ch.ch==='무신사');
  return `<section class="dr-intro">
  <div class="dr-heading"><h3>게시 다음 날, 어떤 제품이 더 팔렸을까요?</h3><button class="ms-action" data-daily-home>모든 게시물 일별 비교 →</button></div>
  <p>제품별 게시일 <b>${countOf(now.filter(a=>a.next.ok).length,now.filter(a=>a.dayRise).length,'개')}</b>에서 다음 날 매출이 게시 당일보다 올랐어요. 그중 ${now.filter(a=>a.up).length}개는 평소 같은 요일 매출도 넘었어요.</p>
- <p>판매량도 늘고 매출 상승률이 동종 제품보다 높았던 경우는 <b>${signals.length}개</b>예요. 3일간 집계가 끝난 ${signals.filter(a=>a.three.ok).length}개 중 ${kept.length}개는 3일 평균으로도 평소 매출과 동종 상승률을 넘었어요.</p>
+ <p>판매량도 늘고 매출 상승률이 비슷한 제품보다 높았던 경우는 <b>${signals.length}개</b>예요. 3일간 집계가 끝난 ${signals.filter(a=>a.three.ok).length}개 중 ${kept.length}개는 3일 평균으로도 평소 매출과 비슷한 제품 상승률을 넘었어요.</p>
  ${y?`<div class="dr-highlight"><b>홍서 · 무비　${stamp(y.dt)} 게시 ${timeFor(y.list[0]).time?timeFor(y.list[0]).time+'경':''}</b>
- <div>${man(y.now.amt)}원 → ${man(y.next.amt)}원 <strong>${asPct(y.vsToday)}</strong> <small>${y.now.qty}족 → ${y.next.qty}족</small></div>
+ <div>${man(y.now.amt)}원 → ${man(y.next.amt)}원 <strong>${asPct(y.vsToday)}</strong> <small>게시 당일 대비 · ${y.now.qty}족 → ${y.next.qty}족</small></div>
  <p>${musinsa&&y.next.amt>y.now.amt?'게시 당일 대비 다음 날 매출 증가액의 '+(100*musinsa.delta/(y.next.amt-y.now.amt)).toFixed(1)+'%가 무신사에서 나왔어요.':''} 10/30 행사가 시작된 W컨셉에서는 11/2 매출이 없었습니다. 같은 날 무신사 패션위크와 홍서 광고가 시작됐고, 10/31 매릴리 게시도 겹쳤어요. <b>게시 직후 상승은 뚜렷해요. 광고와 행사도 함께 작용했을 수 있어요.</b></p>
- ${linkedDay(y,'일별 매출과 행사 시작일 비교')}　${periodButton(y.k,y.dt,'무비 게시 구간 전후 2주 비교')}</div>`:''}
- ${reachComparison([...now,...prior])}
- <div id="mt-dr-bands">${drBuckets()}</div></section>`;
+ ${linkedDay(y,'일별 매출과 행사 시작일 비교')}　${periodButton(y.k,y.dt,'무비 게시 구간 전후 2주 비교')}</div>`:''}</section>`;
 }
 function drLinks(ps,only){
  return '<div class="dr-links">'+ps.flatMap(p=>p.products.filter(k=>!only||only===k).map(k=>linkedDay({key:p.date+'|'+k,old:false},stamp(p.date)+' '+k+' · '+shortName(p)+' 다음 날 비교'))).join(' ')+'</div>';
@@ -1217,9 +1233,10 @@ function drLinks(ps,only){
 function drNav(){
  root.addEventListener('click',e=>{
   const t=e.target.closest('button')?.dataset;if(!t)return;
-  if(t.band){dr.metric=t.band;$('dr-bands').innerHTML=drBuckets();return}
+  if(t.band){const seen=[...$('dr-bands').querySelectorAll('details')].map(d=>d.open);dr.metric=t.band;$('dr-bands').innerHTML=drBuckets();$('dr-bands').querySelectorAll('details').forEach((d,i)=>d.open=!!seen[i]);return}
   if(t.drCsv!=null){dlResponse();return}
   if(t.observe||t.dailyHome!=null||t.era!=null||t.drClear!=null){
+   if(t.observe||t.dailyHome!=null)leaveMark('daily');
    const old=t.drClear!=null?dr.old:!!previous&&(t.old==='1'||t.era==='1');
    Object.assign(dr,{old,k:'',q:'',filter:'all',open:t.observe||''});
    if(dr.open)dr.k=dr.open.split('|')[1];
@@ -1241,14 +1258,14 @@ function initSummary(){
  $('summary').innerHTML=`<section class="mi-panel" id="mt-impact"></section>
  <div class="mi-title mi-other"><h3>이번 시즌 · 제품별 게시 구간</h3><span>같은 제품의 게시가 7일 이상 끊기면 다음 구간으로 나눕니다</span></div>
  <details class="ms-box ms-overall"><summary>마지막 게시 이후의 경향과 판정 기준</summary>
- <div class="ms-line"><h3>매출·수량·동종 대비 모두 상승한 구간 ${up.length}개</h3><span>전체 ${countOf(overview.length,done.length,'구간')}에서 게시 후 14일 집계 완료</span></div>
+ <div class="ms-line"><h3>매출·수량·비슷한 제품 대비 모두 상승한 구간 ${up.length}개</h3><span>전체 ${countOf(overview.length,done.length,'구간')}에서 게시 후 14일 집계 완료</span></div>
  <p>여러 기준에서 상승　<b>${names(up)}</b></p><p>여러 기준에서 하락　<b>${names(down)}</b></p>
- <div class="ms-stats">${stat('기준별 차이',count('mixed')+'구간','매출·수량·동종 등')+stat('집계 중 또는 기준 부족',pending+'구간','7일 미만 '+count('wait')+'구간 · 기준 부족 '+count('weak')+'구간')+stat('다른 게시 포함',overview.filter(overlaps).length+'구간','위 집계와 중복')+stat('단독 비교 가능 게시물',clean.length+'건','단일 제품 게시물')}</div>
+ <div class="ms-stats">${stat('기준별 차이',count('mixed')+'구간','매출·수량·비슷한 제품 등')+stat('집계 중 또는 기준 부족',pending+'구간','7일 미만 '+count('wait')+'구간 · 기준 부족 '+count('weak')+'구간')+stat('다른 게시 포함',overview.filter(overlaps).length+'구간','위 집계와 중복')+stat('단독 비교 가능 게시물',clean.length+'건','단일 제품 게시물')}</div>
  <p>같은 제품의 다른 게시가 있어도 매출 변화는 표시합니다. 여러 게시물의 매출은 중복될 수 있어 합산하지 않습니다.</p>
  ${associationNote()}
  <details><summary>상승·하락을 판단한 기준</summary>
  <p>첫 게시 전 14일과 마지막 게시 다음 날부터 최대 14일의 일평균을 비교합니다. 7일 미만은 관찰 중, 7~13일은 잠정입니다. 게시물별은 게시일을 포함해 14일이 끝나야 판정합니다. 기준 기간에 판매 없는 날이 5일 이상이거나 비교값이 부족하면 보류합니다.</p>
- <p>매출·수량·동종 대비·요일 비교·최고일 제외 결과까지 방향이 같고 비교일의 절반 넘게 같은 방향일 때 ‘여러 기준에서 상승·하락’으로 분류합니다. 조건이 엇갈리면 ‘기준별 차이’로 분류합니다. 동종은 추적 제품과 샌더슨을 제외한 착한구두의 같은 분류 신발입니다.</p>
+ <p>매출·수량·비슷한 제품 대비·요일 비교·최고일 제외 결과까지 방향이 같고 비교일의 절반 넘게 같은 방향일 때 ‘여러 기준에서 상승·하락’으로 분류합니다. 조건이 엇갈리면 ‘기준별 차이’로 분류합니다. 비슷한 제품은 추적 제품과 샌더슨을 제외한 착한구두의 같은 분류 신발입니다.</p>
  <p>단독 비교는 단일 제품·전후 구간 내 다른 동일 제품 게시 없음·14일 완료·비교 기준 충족입니다. 광고·행사·재고·기온은 별도로 확인하세요.</p></details>
  </details>
  <div class="ms-board"><div class="ms-line ms-controls">
@@ -1285,6 +1302,8 @@ function initSummary(){
    root.querySelector('[data-ms-type="corr"]').click();
    root.querySelector('.ms-board').scrollIntoView({block:'start'});return;
   }
+  if(t.msDay!=null||t.msProduct!=null)leaveMark('product');
+  else if(t.msPosts!=null||t.msPost!=null)leaveMark('posts');
   if(t.msDay!=null){
    [product,low]=t.msDay.split('|');high=low;switchView('product');
   }else if(t.msProduct!=null){
@@ -1317,10 +1336,10 @@ function renderSummary(){
   return groupMatch(byPost?a.p.group:a.group)&&(overviewFilter==='all'||a.kind===overviewFilter||
    (overviewFilter==='clean'&&standalone(a))||(overviewFilter==='overlap'&&overlaps(a)))&&items.some(p=>[byPost?p.product:a.k,p.user,p.name].join(' ').toLowerCase().includes(overviewNeedle));
  });
- const cols=corr?['제품','비교일 중 게시일','당일','+1일','+2일','+3일']:byPost?['계정 · 제품','매출 흐름','7일 조회·저장·공유','일매출 증감률','동종과 차이','집계']:['제품 · 게시 구간','매출 흐름','게시 중 매출 증감률','게시 후 매출 증감률','동종과 차이','수량 증감률'];
+ const cols=corr?['제품','비교일 중 게시일','당일','+1일','+2일','+3일']:byPost?['계정 · 제품','매출 흐름','7일 조회·저장·공유','일매출 증감률','비슷한 제품과 차이','집계']:['제품 · 게시 구간','매출 흐름','게시 중 매출 증감률','게시 후 매출 증감률','비슷한 제품과 차이','수량 증감률'];
  const cell=(v,sub='',cl='')=>`<span class="${cl}">${v}${sub?'<small>'+esc(sub)+'</small>':''}</span>`;
  const percent=(v,sub='')=>cell(asPct(v),sub,cls(v));
- const note=corr?'위는 게시 건수와 매출, 아래는 게시 건수와 동종 대비 매출의 상관계수입니다. 게시일 3일 미만 등 표본 부족은 —로 표시합니다.':byPost?'게시일 포함 최대 14일의 일평균을 직전 14일과 비교합니다. 14일 미만은 잠정치입니다. 저장·공유는 게시 7일 시점의 콘텐츠 기록입니다.':'각 구간 직전 14일과 일평균을 비교합니다. 게시 후는 마지막 게시 다음 날부터 최대 14일입니다. 다른 게시가 있어도 매출 변화는 표시합니다.';
+ const note=corr?'위는 게시 건수와 매출, 아래는 게시 건수와 비슷한 제품 대비 매출의 상관계수입니다. 게시일 3일 미만 등 표본 부족은 —로 표시합니다.':byPost?'게시일 포함 최대 14일의 일평균을 직전 14일과 비교합니다. 14일 미만은 잠정치입니다. 저장·공유는 게시 7일 시점의 콘텐츠 기록입니다.':'각 구간 직전 14일과 일평균을 비교합니다. 게시 후는 마지막 게시 다음 날부터 최대 14일입니다. 다른 게시가 있어도 매출 변화는 표시합니다.';
  const counts=byPost||corr?'':`<div class="ms-counts">${['up','down','mixed','wait','weak'].map(k=>badge(k,trendLabels[k]+' '+rows.filter(a=>a.kind===k).length+'구간')).join('')}</div>`;
  $('sbody').innerHTML=counts+(corr?rxCorrelation(engagementPairs(rxMode).filter(d=>groupMatch(d.group)))+'<h3 class="ms-sub">게시 건수와 일매출의 관계</h3>':'')+
  `<p class="ms-intro">${rows.length}${byPost?'건':'구간'}　·　${note}</p>
@@ -1328,8 +1347,8 @@ function renderSummary(){
   const {p,m,k}=a;
   const id=byPost?cell(esc(p.user),stamp(p.date)+' · '+p.product):cell(esc(k),dayRange(m.l,m.r)+' · '+m.events.length+'건');
   const tag=cell(observedBadge(a),summaryTag(a)+(overlaps(a)?' · 다른 게시 포함':''),'ms-outcome');
-  const gap=cell(deltaPP(a.gap),finite(a.peer)?'동종 '+diff(a.peer):'',cls(a.gap));
-  const content=corr?cell(daysOf(a.corr.count,a.corr.n)+' 게시',a.corr.enough?'매출 · 동종 대비':'표본 부족')+a.corr.raw.map((v,i)=>cell(rho(v),rho(a.corr.rel[i]),cls(v))).join(''):
+  const gap=cell(deltaPP(a.gap),finite(a.peer)?'비슷한 제품 '+diff(a.peer):'',cls(a.gap));
+  const content=corr?cell(daysOf(a.corr.count,a.corr.n)+' 게시',a.corr.enough?'매출 · 비슷한 제품 대비':'표본 부족')+a.corr.raw.map((v,i)=>cell(rho(v),rho(a.corr.rel[i]),cls(v))).join(''):
     byPost?tag+cell(metricLabel(measure(p,'views')),reactionPair(p.rx)+(p.rx.late?' · 확인 필요':''))+percent(a.change)+gap+cell(daysOf(a.n)):
     tag+percent(a.start)+percent(a.change,daysOf(a.n))+gap+percent(a.qty);
   return `<button class="ms-row" ${byPost?'':'data-first="'+m.l+'" data-last="'+m.r+'"'} data-ms-${byPost?'post':'product'}="${byPost?p.id:esc(k)}">${id+content}</button>`;
@@ -1375,8 +1394,9 @@ function init(body){
  extra=supplemental();bindResponses();
  const complete=posts.filter(p=>p.n===14).length;
  root.innerHTML=`
- <div class="mt-head"><div><h2>3자채널 경향</h2><p>무신사·지그재그 등 입점몰에서 게시 후 매출이 달라졌는지 확인합니다.</p></div><div class="mt-date">씨그로 7채널 · ${ds.asof.replaceAll('-','.')} 마감 · 전체 ${posts.length}건 중 ${complete}건 비교 완료</div></div>
+ <div class="mt-head"><div><h2>3자채널 경향</h2><p>무신사·지그재그 등 입점몰에서 게시 후 매출이 달라졌는지 확인합니다.</p></div><div class="mt-date">입점몰 7개 채널(씨그로 집계) · ${ds.asof.replaceAll('-','.')} 마감 · 전체 ${posts.length}건 중 ${complete}건 비교 완료</div></div>
  <div id="mt-modes" hidden><button data-mview="quick">한눈에 보기</button><button data-mview="daily">게시 다음 날</button><button data-mview="summary">조건별 비교</button><button data-mview="product">제품별</button><button data-mview="posts">게시물별</button></div>
+ <div id="mt-trail" hidden></div>
  <section id="mt-daily" hidden></section><section id="mt-quick" hidden></section><section id="mt-summary" hidden></section><div id="mt-products" hidden></div><div id="mt-postview">
  <div class="mt-filters"><div id="mt-groups" aria-label="상품 구분">${['전체','일반','방한화','혼합'].map(k=>`<button data-group="${k}">${k} <b>${posts.filter(p=>k==='전체'||p.group===k).length}</b></button>`).join('')}</div>
  <div class="mt-tools"><select id="mt-postproduct" aria-label="게시물 제품 필터">${option('','제품 전체')+Object.keys(ds.products).map(k=>option(k)).join('')}</select><select id="mt-team" aria-label="담당">${option('전체','담당 전체')+option('양제현')+option('서울링크')}</select><input id="mt-q" type="search" placeholder="상품명, 계정, 이름 검색" aria-label="상품명, 계정, 이름 검색"></div></div>
@@ -1397,7 +1417,7 @@ function init(body){
  <select id="mt-sort" aria-label="정렬">${option('recent','게시일 최신순')+option('gain','매출 증가율순')+option('loss','매출 감소율순')+option('size','게시 후 매출순')}</select></div></div>
  <div id="mt-insight"></div><div id="mt-list"></div></section>
  </div><details class="mt-method"><summary>매출과 검색지수 집계 기준</summary>
- <p>씨그로의 무신사, 지그재그 일반·직진, 에이블리, 29CM, W컨셉, 퀸잇 실결제액에서 취소·반품·회수를 제외했습니다. 12월 초부터 자료가 끊긴 카페24 일본몰과 카페24 퀸잇은 전 기간 제외했습니다.</p>
+ <p>씨그로에서 집계한 무신사, 지그재그 일반·직진, 에이블리, 29CM, W컨셉, 퀸잇 실결제액에서 취소·반품·회수를 제외했습니다. 12월 초부터 자료가 끊긴 카페24 일본몰과 카페24 퀸잇은 전 기간 제외했습니다.</p>
  <p>제품별은 첫 게시 직전 14일, 첫 게시부터 마지막 게시까지, 다음 날부터 14일로 나눕니다. 게시물이 없는 날도 포함하고 같은 날 매출은 한 번만 셉니다. 월을 선택하면 그 달의 첫 게시일과 마지막 게시일이 비교 기준입니다. 진행 중인 구간은 마감일까지의 일평균입니다.</p><p>게시물별은 게시 직전 14일과 게시일을 포함한 D+0~D+13을 비교합니다. 14일 미만은 관찰된 날의 일평균 증감률을 잠정 표시하고 누적액의 증감률은 비교하지 않습니다. 같은 상품의 여러 게시물은 매출이 겹칠 수 있습니다. 기온, 할인, 광고, 다른 게시물의 영향도 함께 반영됩니다.</p>
  <p>이번 시즌 단일 제품 게시물은 같은 날짜의 제품별 최신 매출과 수량을 사용합니다. 마감 당시와 다른 경우 게시물 상세에 기존 합계도 표시합니다. 복수 제품은 기존 합산 기준을 유지합니다.</p>
  <p>시트롱은 부츠·뮬, 컬리지는 숏·롱, 페탈은 털안감 등 옵션을 포함합니다. 일반화와 방한화가 함께 나온 게시물은 혼합으로 구분했습니다.</p>
@@ -1417,6 +1437,7 @@ function init(body){
  if(ds.products){$('modes').hidden=false;productInit()}
 }
 function update(reset){
+ renderTrail();
  filtered=posts.filter(p=>(!postProduct||p.products.includes(postProduct))&&(group==='전체'||p.group===group)&&(scope==='전체'||p.team===scope)&&(!onlyDone||p.n===14)&&[p.user,p.name,p.product].join(' ').toLowerCase().includes(query))
  .sort((a,b)=>(sort==='size'?b.post-a.post:sort==='recent'?0:(a.change==null)-(b.change==null)||(a.change-b.change)*(sort==='gain'?-1:1))||b.date.localeCompare(a.date)||a.id-b.id);
  $$('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group));
@@ -1426,13 +1447,14 @@ function update(reset){
  const unique=[...new Map(single.map(p=>[p.date+'|'+p.product,p])).values()];
  const up=unique.filter(p=>p.post>p.pre).length,down=unique.filter(p=>p.post<p.pre).length;
  $('insight').textContent=filtered.length?`14일 완료 ${done.length}건 · 집계 중 ${filtered.length-done.length}건　|　복수 제품 제외, 같은 제품·날짜 한 번씩 ${unique.length}개 중 상승 ${up} · 하락 ${down} · 동일 ${unique.length-up-down}`:'검색 조건에 맞는 게시물이 없습니다.';
- if(!filtered.length){$('list').innerHTML='';if(ready&&mode==='posts')viewURL();return}
+ if(!filtered.length){$('list').innerHTML='';foldPosts();if(ready&&mode==='posts')viewURL();return}
  $('pick').innerHTML=filtered.map(p=>option(p.id,fmt(p.date)+'   '+p.name+'  ·  '+p.product)).join('');
  const choice=sort==='recent'&&!query?done[0]:filtered[0];
  sel=reset?choice||filtered[0]:sel&&filtered.includes(sel)?sel:choice||filtered[0];
- $('list').innerHTML='<div class="mt-tr mt-th"><span>게시일</span><span>크리에이터</span><span>상품군</span><span>전 14일</span><span>게시 후 누적</span><span>일평균 증감</span><span>매출 흐름</span></div>'+filtered.map(p=>{
-  return `<button class="mt-tr" data-post="${p.id}"><span>${fmt(p.date)}<small>${p.team}</small></span><span>${esc(p.name)}<small>${esc(p.user)}</small></span><span>${esc(p.product)}<small>${p.group}</small></span><span>${won(p.pre)}</span><span>${won(p.post)}</span><span class="${cls(p.change)}">${p.n===14?diff(p.change):asPct(p.check.change)+'<small>'+daysOf(p.n)+' 일평균</small>'}</span><span>${observedBadge(p.check)}${overlaps(p.check)?'<small>다른 게시 포함</small>':''}</span></button>`
+ $('list').innerHTML='<div class="mt-tr mt-th"><span>게시일</span><span>크리에이터</span><span>상품군</span><span>직전 14일 합계</span><span>게시 후 합계</span><span>일평균 증감</span><span>매출 흐름</span></div>'+filtered.map(p=>{
+  return `<button class="mt-tr" data-post="${p.id}"><span>${fmt(p.date)}<small>${p.team}</small></span><span>${esc(p.name)}<small>${esc(p.user)}</small></span><span>${esc(p.product)}<small>${p.group}</small></span><span>${won(p.pre)}</span><span>${won(p.post)}<small>${p.n?p.n+'일 합계':'집계 전'}</small></span><span class="${cls(p.n===14?p.change:p.check.change)}">${p.n===14?diff(p.change):asPct(p.check.change)+'<small>'+daysOf(p.n)+' 일평균</small>'}</span><span>${observedBadge(p.check)}${overlaps(p.check)?'<small>다른 게시 포함</small>':''}</span></button>`
  }).join('');
+ foldPosts();
  choose(sel.id);
 }
 function choose(id){
@@ -1465,7 +1487,7 @@ function charts(){
  $('source').textContent=(keyword==='방한화'?'시장 전체 수요 참고용 · 착한구두와 무관한 검색 포함. ':keyword.startsWith('착한구두')?'':'상품명 단독 검색 · 다른 브랜드나 같은 이름의 검색이 포함될 수 있습니다. ')+`네이버 데이터랩 · ${fmt(ds.start)}–${fmt(ds.searchEnd)} 검색어별 최고 100 · 실제 검색 횟수와 다릅니다.`+(count<14+p.n?' 빈 날짜는 자료 없음.':'');
  const W=Math.max(260,Math.floor($('sales').getBoundingClientRect().width)),x0=W<450?37:51,r=8,dx=(W-x0-r)/28,mid=x0+14*dx,cx=i=>x0+(i+.5)*dx;
  function draw(id,v,H,isSales){
-  const top=21,bottom=H-23,peak=Math.max(1,...v.filter(x=>x!=null)),step=Math.pow(10,Math.floor(Math.log10(peak)))/2,max=isSales?Math.ceil(peak/step)*step:100;
+  const top=21,bottom=H-23,peak=Math.max(1,...v.filter(x=>x!=null)),ticks=isSales?axisTicks(peak):[0,50,100],max=ticks.at(-1);
   const y=n=>bottom-(bottom-top)*n/max;
   let html=`<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${isSales?'상품군 일별 매출':esc(keyword)+' 일별 검색지수'}">
   <rect x="${mid}" y="${top}" width="${dx*p.n}" height="${bottom-top}" fill="#eff8f5"/>
@@ -1475,7 +1497,7 @@ function charts(){
    html+=`<rect x="${edge}" y="${top}" width="${dx*(14-p.n)}" height="${bottom-top}" fill="#f4f6f8"/>`;
    if(dx*(14-p.n)>52)html+=`<text x="${(edge+W-r)/2}" y="${y(max*.31)}" text-anchor="middle">예정</text>`;
   }
-  for(let f of [0,.5,1])html+=`<path d="M${x0} ${y(max*f)}H${W-r}" stroke="#dfe7ea" stroke-dasharray="${f?'3 3':'0'}"/><text text-anchor="end" x="${x0-5}" y="${y(max*f)+4}">${f&&isSales?man(max*f):max*f}</text>`;
+  for(let t of ticks)html+=`<path d="M${x0} ${y(t)}H${W-r}" stroke="#dfe7ea" stroke-dasharray="${t?'3 3':'0'}"/><text text-anchor="end" x="${x0-5}" y="${y(t)+4}">${t&&isSales?man(t):t}</text>`;
   for(let i of (W<480?[1,8,15,21,26]:[1,5,9,13,17,21,26]))html+=`<text x="${cx(i)}" y="${H-5}" text-anchor="middle">${ymd(p,i)}</text>`;
   html+=`<path d="M${mid} 4V${bottom}" stroke="#16816c" stroke-dasharray="3 2"/>`;
   let line='';
@@ -1575,19 +1597,66 @@ function viewURL(){
  if(mode==='summary'){writeImpactURL(url);if(!url.searchParams.has('impact')&&!url.searchParams.has('marketList')&&!url.searchParams.has('marketMonth'))url.searchParams.set('impact','first')}
  history.replaceState(null,'',url);
 }
+// Link jumps remember where they started. The menu starts over.
+let trail=[];
+const backTo={quick:'한눈에 보기로',daily:'게시 다음 날로',summary:'조건별 비교로',product:'제품별 화면으로',posts:'게시물별 화면으로'};
+function leaveMark(next){
+ if(next!==mode)trail.push({mode,y:scrollY,dr:{...dr},product,low,high,post:sel?.id,list:{group,scope,onlyDone,sort,postProduct,text:$('q').value}});
+}
+function goBack(){
+ const s=trail.pop();if(!s)return;
+ Object.assign(dr,s.dr);({product,low,high}=s);
+ ({group,scope,onlyDone,sort,postProduct}=s.list);query=s.list.text.trim().toLowerCase();
+ $('team').value=scope;$('done').checked=onlyDone;$('sort').value=sort;$('postproduct').value=postProduct;$('q').value=s.list.text;
+ $$('#mt-groups button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group));
+ update(false);if(filtered.some(p=>p.id===s.post))choose(s.post);
+ switchView(s.mode);scrollTo({top:s.y,behavior:'instant'});
+}
+function showAll(){
+ if(mode==='daily'){dr.k=dr.open=$('dr-k').value='';loadDailyList()}
+ else{postProduct=$('postproduct').value='';update(false)}
+ viewURL();$('modes').scrollIntoView({block:'start'});
+}
+const narrow=matchMedia('(max-width:760px)'),fullList={};
+const listRows=id=>[...$(id).querySelectorAll(id==='list'?'[data-post]':'.dr-entry')];
+function showRest(id,focus){
+ const first=listRows(id).find(row=>row.hidden);
+ listRows(id).forEach(row=>row.hidden=false);$(id+'-rest')?.remove();
+ if(focus)(first?.querySelector('summary')||first)?.focus({preventScroll:true});
+}
+function foldList(id,whole){
+ showRest(id);
+ const rest=listRows(id).slice(20);
+ if(!narrow.matches||whole||fullList[id]||!rest.length)return;
+ rest.forEach(row=>row.hidden=true);
+ $(id).insertAdjacentHTML('afterend','<button type="button" id="mt-'+id+'-rest" class="mt-rest">나머지 '+rest.length+'건 모두 보기</button>');
+ $(id+'-rest').onclick=()=>{fullList[id]=true;showRest(id,true)};
+}
+const foldDaily=()=>foldList('daily-list',dr.k||dr.q||dr.filter!=='all'||dr.open);
+const foldPosts=()=>foldList('list',query||group!=='전체'||scope!=='전체'||onlyDone||sort!=='recent'||postProduct||trail.length);
+narrow.onchange=()=>{if($('daily-list'))foldDaily();if(filtered)foldPosts()};
+function renderTrail(){
+ if(mode==='posts'&&trail.length)showRest('list');
+ const from=trail.at(-1),only=mode==='daily'?dr.k:mode==='posts'?postProduct:'';
+ $('trail').hidden=!from&&!only;
+ $('trail').innerHTML=(from?'<button type="button" data-trail="back">← '+backTo[from.mode]+' 돌아가기</button>':'')+
+  (only?'<span><b>'+esc(only)+'</b>만 보는 중</span><button type="button" data-trail="all">전체 보기</button>':'');
+}
 function switchView(next,save=true){
  mode=next;
- root.querySelector('.mt-date').textContent='씨그로 7채널 · '+ds.asof.replaceAll('-','.')+' 매출 마감 · '+(isProduct()||mode==='quick'||mode==='daily'?'제품 '+Object.keys(ds.products).length+'개 · 게시물 '+posts.length+'건':'전체 '+posts.length+'건 중 '+posts.filter(p=>p.n===14).length+'건 14일 집계 완료');
+ root.querySelector('.mt-date').textContent='입점몰 7개 채널(씨그로 집계) · '+ds.asof.replaceAll('-','.')+' 매출 마감 · '+(isProduct()||mode==='quick'||mode==='daily'?'제품 '+Object.keys(ds.products).length+'개 · 게시물 '+posts.length+'건':'전체 '+posts.length+'건 중 '+posts.filter(p=>p.n===14).length+'건 14일 집계 완료');
  $('daily').hidden=mode!=='daily';$('quick').hidden=mode!=='quick';$('products').hidden=!isProduct();$('postview').hidden=mode!=='posts';$('summary').hidden=mode!=='summary';
  $$('[data-mview]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mview===mode));
  if(mode==='daily')mountDaily();else if(mode==='quick')renderQuick();else if(isProduct())productRender();else if(mode==='summary')renderSummary();else charts();
+ renderTrail();
  if(save)viewURL();
 }
 function productInit(){
  const qs=new URLSearchParams(location.search);loadImpactState(qs);
  if(Object.hasOwn(ds.products,qs.get('product')))product=qs.get('product');
  low=qs.get('from');high=qs.get('to');
- $('modes').onclick=e=>{const b=e.target.closest('button');if(b)switchView(b.dataset.mview)};
+ $('modes').onclick=e=>{const b=e.target.closest('button');if(b){trail=[];switchView(b.dataset.mview)}};
+ $('trail').onclick=e=>{const to=e.target.closest('[data-trail]')?.dataset.trail;if(to==='back')goBack();else if(to==='all')showAll()};
  $('products').innerHTML=`
  <div class="mp-tools"><div><select aria-label="제품 선택" id="mt-product"></select></div>
  <div class="mp-range"><label>구간 시작 <select id="mt-from"></select></label><span>—</span><label>구간 끝 <select id="mt-to"></select></label></div></div>
@@ -1634,6 +1703,7 @@ function productInit(){
  }else if(qs.get('marketView')==='posts'){
   if(selected){postProduct=$('postproduct').value=product;update(true)}
   const pick=filtered.find(p=>(mediaId(p.url)||p.url)===qs.get('marketPost'));
+  if(pick)showRest('list');
   if(pick)choose(pick.id);
   switchView('posts',false);
  }else if(selected||qs.get('marketView')==='product')switchView('product');
@@ -1705,8 +1775,8 @@ function renderContext(m){
  const calc=f=>[b,c].map(s=>s.n?pct(f(a),f(s)):null);
  const mine=calc(s=>s.mean),fast=calc(s=>s.byChannel[2]),other=calc(s=>s.mean-s.byChannel[2]);
  const row=(label,values,style='')=>`<tr class="${style}"><th scope="row">${label}</th>${values.map(v=>'<td class="'+cls(v)+'">'+diff(v)+'</td>').join('')}</tr>`;
- const changes=[row(n,mine,'mb-key'),row('다른 '+ref,peer),row('작년 다른 '+ref,lastYear),row('다른 신발 전체',all),
-   row(n+' · 직진',fast,'mb-sep'),row('다른 '+ref+' · 직진',express),row(n+' · 지그재그 직진만 제외',other)];
+ const changes=[row(n,mine,'mb-key'),row('비슷한 제품(다른 '+ref+')',peer),row('작년 비슷한 제품',lastYear),row('다른 신발 전체',all),
+   row(n+' · 직진',fast,'mb-sep'),row('비슷한 제품 · 직진',express),row(n+' · 지그재그 직진만 제외',other)];
  const notes=[];
  const phase=c.n?c:b,period=c.n?'게시 후 '+c.n+'일':'게시 기간',j=c.n?1:0;
  if(a.total>0&&phase.total>0){
@@ -1728,7 +1798,7 @@ function renderContext(m){
  if(m.first<='2026-12-07'&&phase.end>='2026-12-17'&&meta.week!=null){
   const four=first=>sum(m.days.filter(d=>d.dt>=first&&d.dt<=date(first,3)).map(d=>d.values[2]));
   const rel=pct(four('2026-12-07'),four('2026-12-14'));
-  if(rel!=null)notes.push(`12/14–17 직진배송은 전주 같은 요일(12/7–10) 대비 ${n} <b>${diff(rel)}</b>, 다른 ${ref} <b>${diff(meta.week)}</b>였습니다.`);
+  if(rel!=null)notes.push(`12/14–17 직진배송은 전주 같은 요일(12/7–10) 대비 ${n} <b>${diff(rel)}</b>, 비슷한 제품 <b>${diff(meta.week)}</b>였습니다.`);
  }
  if(a.zeros>=5)notes.push('직전 14일 중 '+a.zeros+'일은 판매가 없어 증감률이 크게 나올 수 있습니다. 재고와 판매 시작일을 함께 확인하세요.');
  if(m.k==='페탈')notes.push('페탈은 털안감 옵션을 포함해 일반 부츠와 방한화를 합쳐 비교합니다.');
@@ -1739,13 +1809,13 @@ function renderContext(m){
  const events=promotions([m.k],m.first,phase.end).map(e=>`<span>${e[2]} · ${eventSource(e)} ${dayRange(e[0],e[1])}</span>`);
  let title='같은 기간의 다른 상품';
  if(a.zeros>=5)title='판매가 드물었던 기준 기간';
- else if(phase.n>=3&&mine[j]!=null&&peer[j]!=null)title=period+' · '+(mine[j]>0&&peer[j]<0?'제품은 상승, 비교군은 하락':mine[j]<0&&peer[j]>0?'제품은 하락, 비교군은 상승':mine[j]>0&&peer[j]>0?'제품과 비교군 모두 상승':mine[j]<0&&peer[j]<0?'제품과 비교군 모두 하락':'비교군과의 차이');
+ else if(phase.n>=3&&mine[j]!=null&&peer[j]!=null)title=period+' · '+(mine[j]>0&&peer[j]<0?'이 제품은 상승, 비슷한 제품은 하락':mine[j]<0&&peer[j]>0?'이 제품은 하락, 비슷한 제품은 상승':mine[j]>0&&peer[j]>0?'이 제품과 비슷한 제품 모두 상승':mine[j]<0&&peer[j]<0?'이 제품과 비슷한 제품 모두 하락':'비슷한 제품과의 차이');
  box.innerHTML=`<header><h3>같은 기간 다른 상품은?</h3><span>첫 게시 전 14일 대비 일평균 매출 변화</span></header>
- <div class="mb-columns"><table aria-label="제품과 비교군의 일평균 매출 증감률"><thead><tr><th>비교 대상</th><th>게시 기간</th><th>${c.n?'이후 '+c.n+'일'+(c.n<14?' · 잠정':''):'이후 미집계'}</th></tr></thead><tbody>${changes.join('')}</tbody></table>
+ <div class="mb-columns"><table aria-label="제품과 비슷한 제품의 일평균 매출 증감률"><thead><tr><th>비교 대상</th><th>게시 기간</th><th>${c.n?'이후 '+c.n+'일'+(c.n<14?' · 잠정':''):'이후 미집계'}</th></tr></thead><tbody>${changes.join('')}</tbody></table>
  <div class="mb-note"><strong>${title}</strong>${notes.map(note=>'<p>'+note+'</p>').join('')}
  ${events.length?'<div class="mb-links">기간 중 채널 행사'+events.join('')+'</div>':''}</div></div>
  ${salesChecks(m)}
- <footer>비교군은 씨그로 7개 채널에서 판매한 착한구두 신발 중 추적 제품 ${Object.keys(ds.products).length}종과 기존 비교에서 제외한 샌더슨을 뺀 상품입니다. 작년 증감률은 작년 같은 날짜로 계산했습니다. 직진은 지그재그 직진배송을 뜻합니다. ‘—’는 집계 전이거나 비교할 수 없는 값입니다.</footer>`;
+ <footer>비슷한 제품은 입점몰 7개 채널(씨그로 집계)에서 판매한 착한구두 신발 중 추적 제품 ${Object.keys(ds.products).length}종과 기존 비교에서 제외한 샌더슨을 뺀 상품입니다. 작년 증감률은 작년 같은 날짜로 계산했습니다. 직진은 지그재그 직진배송을 뜻합니다. ‘—’는 집계 전이거나 비교할 수 없는 값입니다.</footer>`;
 }
 function productRender(){
  const m=model=windowFor(product,low,high),[a,b,c]=m.segments;
@@ -1775,7 +1845,7 @@ function productRender(){
   const change=pct(a.mean,s.mean);
   return `<article class="mp-phase mp-z${i}"><div><b>${phase[i]} · ${i===2&&s.n<14?daysOf(s.n):s.n+'일'}</b><span>${s.n?dayRange(s.first,s.end):stamp(s.first)+'부터'}</span></div>
   <div><strong>${s.n?won(s.mean):'—'}</strong><small>일평균</small></div>
-  <div><span>${s.n?'총 '+won(s.total):'집계 예정'}</span>${i===2&&s.n<14?`<em>${s.n?'잠정 '+asPct(change):'집계 전'}</em>`:i?'<em class="'+cls(change)+'">직전 대비 '+diff(change)+'</em>':''}</div></article>`;
+  <div><span>${s.n?'총 '+won(s.total):'집계 예정'}</span>${i===2&&s.n<14?`<em class="${s.n?cls(change):''}">${s.n?'잠정 '+asPct(change):'집계 전'}</em>`:i?'<em class="'+cls(change)+'">직전 대비 '+diff(change)+'</em>':''}</div></article>`;
  }).join('');
  $('days').innerHTML=m.days.map((d,i)=>d.events.length?`<button class="mp-event" data-idx="${i}" aria-pressed="false"><b>${d.zone===1?'':'구간 밖 · '}${stamp(d.dt)}</b> ${d.events.map(e=>esc(e.name)).join(' · ')}</button>`:'').join('');
  const term=product==='카더 앵클'?'카더':product;
@@ -1813,8 +1883,7 @@ function productPlot(){
   const height=isSale?(W<550?157:191):94,bottom=top+height,H=bottom+26;
   const values=isSale?m.days.map(d=>d.total):search;
   const peak=Math.max(1,...values.filter(n=>n!=null));
-  const step=10**Math.floor(Math.log10(peak))/2;
-  const max=isSale?Math.ceil(peak/step)*step:100,y=v=>bottom-height*v/max;
+  const ticks=isSale?axisTicks(peak):[0,50,100],max=ticks.at(-1),y=v=>bottom-height*v/max;
   let html=`<svg width="${W}" height="${H}" role="img" aria-label="${esc(product)} ${isSale?'일별 매출과 게시일':esc(seriesKey)+' 검색지수'}">`;
   const last=m.days.findIndex(d=>!d.values);
   for(const [start,n,color] of [[0,14,'#f1f5f8'],[14,m.span,'#e8f5ef'],[14+m.span,14,'#eef4fc']]){
@@ -1824,8 +1893,8 @@ function productPlot(){
    html+=`<rect x="${L+dx*last}" y="${top}" width="${(N-last)*dx}" height="${height}" fill="#f5f5f5"/>`;
    if((N-last)*dx>=38)html+=`<text x="${W-R-(N-last)*dx/2}" y="${y(.35*max)}" text-anchor="middle">예정</text>`;
   }
-  for(const f of (isSale?[0,.25,.5,.75,1]:[0,.5,1])){
-   html+=`<path d="M${L} ${y(f*max)} H${W-R}" stroke="#d8e2e5" stroke-dasharray="3 3"/><text x="${L-6}" y="${y(f*max)+4}" text-anchor="end">${isSale&&f?man(max*f):max*f}</text>`;
+  for(const t of ticks){
+   html+=`<path d="M${L} ${y(t)} H${W-R}" stroke="#d8e2e5" stroke-dasharray="3 3"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${isSale&&t?man(t):t}</text>`;
   }
   const stride=Math.max(1,Math.ceil(54/dx));
   for(let i=0;i<N;i+=stride)html+=`<text x="${Math.min(cx(i),W-17)}" y="${bottom+18}" text-anchor="middle">${stamp(m.days[i].dt)}</text>`;

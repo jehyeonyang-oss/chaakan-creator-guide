@@ -1003,3 +1003,112 @@ button.ms-row:hover{background:#f4faf8}
  #tab-market .rc-rates>div+div{border:0;border-top:1px solid #afcec5;margin-top:7px;padding:7px 0 0}
  #tab-market .rc-rates>div>b{grid-column:2;grid-row:1/3}
 }
+
+/* UI 정리 20261223 */
+#tab-market{--nav:52px;--jump:calc(var(--nav) + 10px)}
+#tab-market:has(#mt-trail:not([hidden])){--jump:calc(var(--nav) + 66px)}
+#tab-market #mt-modes{scroll-margin-top:calc(var(--nav) + 10px)}
+#tab-market :is(#mt-products,#mt-focus,.mt-all,#mt-daily,.ms-board,.dr-entry,.dr-label,.rc-panel){scroll-margin-top:var(--jump)}
+
+/* 돌아가기와 걸린 필터: 스크롤해도 메뉴 아래에 남는다 */
+#mt-trail{position:sticky;top:var(--nav);z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 14px;padding:6px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:var(--mt-caption)}
+#mt-trail button{min-height:36px;color:var(--green);font-weight:700}
+#mt-trail button:hover{text-decoration:underline}
+#mt-trail span{margin-left:auto}
+
+/* 읽히는 회색 */
+#tab-market :is(.mp-phase,.dr-highlight) small{color:var(--muted)}
+
+/* 여백과 줄 맞춤 */
+#tab-market .ms-box :is(.ev-box,.dr-stock,.dr-postlinks)>summary{margin:0}
+#tab-market .mx-point{align-content:start}
+#tab-market #mt-context footer{letter-spacing:inherit}
+#tab-market #mt-postbrief{padding-top:14px}
+
+/* 화면 대표 제목 아래의 표·차트 제목 */
+#tab-market :is(.mb-checks,.mp-cap,.ms-corr,#mt-context header,.mt-break,.mt-shead,.mi-season) h3{font-size:19px}
+
+/* 전환 버튼은 흰 알약. 짙은 초록은 화면 메뉴와 구간 버튼만 */
+#tab-market :is(.mi-buttons,.mi-bar .mi-buttons,.dr-switch,#mt-groups,.ms-tabs) button[aria-pressed=true]{background:#fff;color:#115541;box-shadow:0 1px 4px #122a2824}
+#tab-market :is(.mi-buttons,.dr-switch,#mt-groups,.ms-tabs){background:#e4ebea}
+#tab-market .dr-filter [data-dr-csv]{background:#fff;color:#115541;border:1px solid #a9c4bb}
+
+/* 펼치는 줄과 이동하는 줄에 같은 표시 */
+#tab-market summary{list-style:none}
+#tab-market summary::-webkit-details-marker{display:none}
+#tab-market :is(summary:not(.mi-row,.ev-story>summary,.dr-entry>summary),.mi-detail>summary>span:first-child,.dr-entry>summary>span:first-child,button:is(.ms-row,.mt-tr,.mp-row)>span:first-child,.rc-table .rc-id)::before{content:"";display:inline-block;width:7px;height:7px;border:solid #45796e;border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);margin:0 9px 0 2px;vertical-align:2px}
+#tab-market :is(details[open]>summary:not(.mi-row,.ev-story>summary,.dr-entry>summary),.mi-detail[open]>summary>span:first-child,.dr-entry[open]>summary>span:first-child)::before{transform:rotate(45deg)}
+#tab-market .ev-chevron{transform:rotate(-45deg)}
+#tab-market .ev-story[open] .ev-chevron{transform:rotate(45deg)}
+
+/* 상승 초록, 하락 빨강, 회색은 자료 부족 */
+.ev-good{--key:#126050}
+.ev-mild{--key:#4f9e87}
+.ev-down{--key:#d46e51;--bg:#fbe9e3;--tone:#9f412a}
+#tab-market .ms-weak{background:#edf0f2;color:#4c5968}
+#tab-market .dr-entry em.dr-no{background:#fbe9e3;color:#9f412a}
+#tab-market .dr-entry em.dr-mid{background:#edeaf9;color:#594099}
+
+/* 한눈에 보기: 주제마다 카드 하나 */
+#tab-market #mt-quick :is(.dr-intro,.rc-panel,.ev-cases,.dr-bands){border:1px solid var(--edge);border-radius:14px;background:#fff;padding:20px 24px;margin:16px 0}
+#tab-market #mt-quick .ev-cases .ev-heading{margin-top:0}
+#tab-market #mt-quick .rc-panel h3{font-size:var(--mt-title)}
+#tab-market .dr-bands p{margin:6px 0}
+#tab-market .dr-bands .dr-key{margin-top:10px}
+
+/* 아직 집계되지 않은 날짜 */
+#tab-market .dr-days>.dr-wait{display:block;padding:0;text-align:left}
+#tab-market .dr-wait>summary{padding:11px 14px;color:var(--green);font-weight:650;cursor:pointer}
+#tab-market .dr-wait>.dr-line{display:grid;grid-template-columns:1fr 1.3fr .65fr .85fr 1fr 2.2fr;gap:4px 10px;align-items:center;text-align:right;padding:9px 14px;border-top:1px solid #e5edeb}
+#tab-market .dr-wait>.dr-line>:first-child{text-align:left}
+
+#tab-market .rc-table>div>span:nth-child(n+4){line-height:1.35}
+#tab-market .dr-label>span{line-height:1.35}
+
+/* 결론 카드: 콘텐츠 성과 탭의 '전체 합계'와 같은 흰 카드와 위쪽 초록 선 */
+#tab-market :is(.ev-lead,.dr-over,.mi-panel,.ms-box:not(.ms-overall)){background:#fff;border:1px solid #d8e2e5;border-top:4px solid #126050;border-radius:14px}
+#tab-market .ms-overall{background:#fff;border-color:#d8e2e5}
+#tab-market .ev-top{background:none;color:#172d34}
+#tab-market .ev-top h2{color:#172d34}
+#tab-market :is(.ev-top strong,.ev-label){color:#126050}
+#tab-market .ev-top p{color:#52666d}
+#tab-market .ev-strip{border-left-color:#d8e2e5}
+#tab-market .ev-key :is(span,b){color:#172d34}
+#tab-market .ev-follow{background:#eef6f3;border-block:1px solid #d8e2e5;color:#172d34}
+#tab-market #mt-eventdetail{background:#f7faf9}
+
+/* 100%를 넘어 잘린 막대는 끝이 화살표 */
+#tab-market .mi-over i{border-radius:3px 0 0 3px}
+#tab-market .mi-over i::after{content:"";position:absolute;left:100%;top:-3px;border:solid transparent;border-width:5.5px 0 5.5px 5px;border-left-color:#168a70}
+
+/* 휴대폰의 긴 목록 */
+#tab-market .mt-rest{display:block;width:100%;min-height:48px;margin-top:10px;background:#fff;color:#126050;border:1px solid #a9c4bb;border-radius:10px;font-size:var(--mt-caption);font-weight:700}
+#tab-market #mt-list-rest{width:calc(100% - 24px);margin:12px}
+
+@media(max-width:950px){#tab-market .rc-sale>span{white-space:normal;line-height:1.4}}
+@media(max-width:820px){
+ #tab-market{--nav:78px}
+ #tab-market .mt-th{display:none}
+ #tab-market .mt-tr span:nth-child(4):before{content:'직전 14일 합계'}
+ #tab-market .mt-tr span:nth-child(5):before{content:'게시 후 합계'}
+ #tab-market .mt-tr span:nth-child(6):before{content:'일평균 증감'}
+}
+@media(max-width:760px){
+ #tab-market :is(button,select,input[type=search]):not(.ms-dot){min-height:44px}
+ #tab-market .ms-action{display:inline-flex;align-items:center;text-align:left}
+ #tab-market summary:not(.mi-row,.ev-story>summary,.dr-entry>summary){min-height:44px;padding-block:10px}
+ #tab-market .ms-box :is(.ev-box,.dr-stock,.dr-postlinks)>summary{padding-block:10px}
+ #tab-market :is(.ev-box,.ev-calendar,.dr-stock,.dr-postlinks){padding-block:4px}
+ #tab-market :is(.mi-links a,.mb-links a,.ev-dates a,.ms-volume a,#mt-link,#mt-eventdetail a){display:inline-flex;align-items:center;min-height:44px}
+ #tab-market .mt-lhead label{min-height:44px}
+ #tab-market .mt-pick button{width:44px;height:44px}
+ #tab-market .ms-dot::after{content:"";position:absolute;inset:-12px}
+}
+@media(max-width:620px){
+ #tab-market:has([data-trail=back]):has([data-trail=all]){--jump:calc(var(--nav) + 112px)}
+ #tab-market :is(.mb-checks,.mp-cap,.ms-corr,#mt-context header,.mt-break,.mt-shead,.mi-season) h3{font-size:17px}
+ #tab-market #mt-quick :is(.dr-intro,.rc-panel,.ev-cases,.dr-bands){padding:14px 12px}
+ #tab-market .dr-wait>.dr-line{grid-template-columns:.9fr 1.45fr .58fr 1fr 1fr;padding:9px 4px;gap:4px}
+ #mt-trail{padding:0 10px;gap:0 10px;font-size:var(--mt-label)}
+ #mt-trail :is(button,span){white-space:nowrap}
+}
