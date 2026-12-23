@@ -1,7 +1,7 @@
 {
-  "collected_at": "2026-12-22T09:35:38+09:00",
-  "today": "2026-12-22",
-  "start": "2026-12-08",
+  "collected_at": "2026-12-23T09:35:39+09:00",
+  "today": "2026-12-23",
+  "start": "2026-12-09",
   "action_attribution_windows": [
     "1d_click",
     "7d_click",
@@ -30,6 +30,214 @@
         "1d_view"
       ],
       "ads": [
+        {
+          "id": "120252378237680185",
+          "name": "세로_레티날크림_그만써야_김경빈_M20261211_aict1기_vir_fb_261222_01",
+          "active": true,
+          "campaign": "CCFM_레티날_CBO/ASC_261216",
+          "daily": [
+            {
+              "date": "2026-12-22",
+              "spend": 15828.0,
+              "impressions": 247,
+              "clicks": 8,
+              "purchases": 1.0,
+              "revenue": 36900.0,
+              "revenue_computed": false,
+              "lpv": 8.0,
+              "cart": 1.0,
+              "checkout": 1.0,
+              "v3": 114.0,
+              "vplay": 236.0,
+              "v25": 38.0,
+              "v50": 11.0,
+              "v75": 2.0,
+              "v95": 1.0,
+              "v100": 1.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 1.0,
+                  "cart": 1.0,
+                  "checkout": 1.0,
+                  "revenue": 36900.0
+                },
+                "7d_click": {
+                  "purchases": 1.0,
+                  "cart": 1.0,
+                  "checkout": 1.0,
+                  "revenue": 36900.0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 11953.0,
+              "impressions": 96,
+              "clicks": 4,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 4.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 42.0,
+              "vplay": 87.0,
+              "v25": 16.0,
+              "v50": 2.0,
+              "v75": 1.0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "current_product_no": "34",
+          "current_product_label": "레티날 크림",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
+          "product_basis": "current_creative_destination",
+          "media_kind": "video",
+          "media_basis": "play"
+        },
+        {
+          "id": "120252378239590185",
+          "name": "세로_레티날크림_절대나가지마_김경빈_M20261211_aict1기_vir_fb_261222_03",
+          "active": true,
+          "campaign": "CCFM_레티날_CBO/ASC_261216",
+          "daily": [
+            {
+              "date": "2026-12-22",
+              "spend": 336.0,
+              "impressions": 14,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 3.0,
+              "vplay": 14.0,
+              "v25": 2.0,
+              "v50": 1.0,
+              "v75": 1.0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 1932.0,
+              "impressions": 19,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 2.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 13.0,
+              "vplay": 18.0,
+              "v25": 13.0,
+              "v50": 8.0,
+              "v75": 3.0,
+              "v95": 2.0,
+              "v100": 2.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "current_product_no": "34",
+          "current_product_label": "레티날 크림",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
+          "product_basis": "current_creative_destination",
+          "media_kind": "video",
+          "media_basis": "play"
+        },
         {
           "id": "120252368823620185",
           "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (1)_vir_fb_261221_01",
@@ -83,15 +291,15 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 2662.0,
-              "impressions": 27,
-              "clicks": 1,
+              "spend": 6739.0,
+              "impressions": 82,
+              "clicks": 3,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false,
-              "lpv": 1.0,
-              "cart": 1.0,
-              "checkout": 1.0,
+              "lpv": 3.0,
+              "cart": 2.0,
+              "checkout": 2.0,
               "v3": null,
               "vplay": null,
               "v25": null,
@@ -102,14 +310,59 @@
               "by_window": {
                 "1d_click": {
                   "purchases": 0,
-                  "cart": 1.0,
-                  "checkout": 1.0,
+                  "cart": 2.0,
+                  "checkout": 2.0,
                   "revenue": 0
                 },
                 "7d_click": {
                   "purchases": 0,
-                  "cart": 1.0,
-                  "checkout": 1.0,
+                  "cart": 2.0,
+                  "checkout": 2.0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 2220.0,
+              "impressions": 26,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 2.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
                   "revenue": 0
                 },
                 "1d_view": {
@@ -129,7 +382,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -322,22 +575,22 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 9383.0,
-              "impressions": 48,
-              "clicks": 5,
+              "spend": 32205.0,
+              "impressions": 364,
+              "clicks": 29,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false,
-              "lpv": 4.0,
+              "lpv": 18.0,
               "cart": 2.0,
               "checkout": 2.0,
-              "v3": 34.0,
-              "vplay": 45.0,
-              "v25": 27.0,
-              "v50": 20.0,
-              "v75": 12.0,
-              "v95": 11.0,
-              "v100": 11.0,
+              "v3": 324.0,
+              "vplay": 361.0,
+              "v25": 266.0,
+              "v50": 241.0,
+              "v75": 101.0,
+              "v95": 85.0,
+              "v100": 83.0,
               "by_window": {
                 "1d_click": {
                   "purchases": 0,
@@ -364,11 +617,56 @@
                   "revenue": 0
                 }
               }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 3168.0,
+              "impressions": 46,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 1.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 43.0,
+              "vplay": 45.0,
+              "v25": 38.0,
+              "v50": 38.0,
+              "v75": 14.0,
+              "v95": 9.0,
+              "v100": 9.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
             }
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -561,20 +859,65 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 2621.0,
-              "impressions": 16,
-              "clicks": 2,
+              "spend": 3823.0,
+              "impressions": 57,
+              "clicks": 3,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false,
-              "lpv": 2.0,
+              "lpv": 3.0,
               "cart": 0,
               "checkout": 0,
-              "v3": 5.0,
-              "vplay": 10.0,
-              "v25": 4.0,
-              "v50": 1.0,
-              "v75": 1.0,
+              "v3": 27.0,
+              "vplay": 47.0,
+              "v25": 13.0,
+              "v50": 9.0,
+              "v75": 7.0,
+              "v95": 6.0,
+              "v100": 6.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 407.0,
+              "impressions": 7,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 0,
+              "vplay": 7.0,
+              "v25": 0,
+              "v50": 0,
+              "v75": 0,
               "v95": 0,
               "v100": 0,
               "by_window": {
@@ -607,7 +950,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -845,8 +1188,8 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 773.0,
-              "impressions": 1,
+              "spend": 777.0,
+              "impressions": 2,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -891,7 +1234,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -1174,8 +1517,8 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 354.0,
-              "impressions": 4,
+              "spend": 557.0,
+              "impressions": 13,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -1220,7 +1563,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -1503,8 +1846,53 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 209.0,
-              "impressions": 4,
+              "spend": 876.0,
+              "impressions": 22,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 129.0,
+              "impressions": 1,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -1549,7 +1937,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -1787,8 +2175,8 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 198.0,
-              "impressions": 14,
+              "spend": 472.0,
+              "impressions": 19,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -1833,7 +2221,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -2116,7 +2504,52 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 1.0,
+              "spend": 154.0,
+              "impressions": 9,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 7.0,
+              "vplay": 9.0,
+              "v25": 5.0,
+              "v50": 1.0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 11.0,
               "impressions": 1,
               "clicks": 0,
               "purchases": 0,
@@ -2125,7 +2558,7 @@
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 1.0,
+              "v3": 0,
               "vplay": 1.0,
               "v25": 0,
               "v50": 0,
@@ -2162,7 +2595,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "delivery",
@@ -2401,20 +2834,20 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 114.0,
-              "impressions": 1,
-              "clicks": 0,
+              "spend": 138.0,
+              "impressions": 3,
+              "clicks": 2,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false,
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 1.0,
-              "vplay": 1.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
+              "v3": 3.0,
+              "vplay": 3.0,
+              "v25": 2.0,
+              "v50": 2.0,
+              "v75": 2.0,
               "v95": 0,
               "v100": 0,
               "by_window": {
@@ -2447,7 +2880,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "delivery",
@@ -2731,8 +3164,8 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 150.0,
-              "impressions": 3,
+              "spend": 282.0,
+              "impressions": 7,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -2740,10 +3173,55 @@
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 2.0,
-              "vplay": 3.0,
-              "v25": 2.0,
-              "v50": 1.0,
+              "v3": 3.0,
+              "vplay": 7.0,
+              "v25": 3.0,
+              "v50": 2.0,
+              "v75": 1.0,
+              "v95": 1.0,
+              "v100": 1.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 17.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 0,
+              "vplay": 1.0,
+              "v25": 0,
+              "v50": 0,
               "v75": 0,
               "v95": 0,
               "v100": 0,
@@ -2777,7 +3255,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "delivery",
@@ -3263,6 +3741,61 @@
           ],
           "media_kind": "video",
           "media_basis": "play"
+        },
+        {
+          "id": "120252378239320185",
+          "name": "세로_레티날크림_불편한진실_김경빈_M20261211_aict1기_vir_fb_261222_02",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-12-22",
+              "spend": 3629.0,
+              "impressions": 17,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 1.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 7.0,
+              "vplay": 16.0,
+              "v25": 4.0,
+              "v50": 4.0,
+              "v75": 3.0,
+              "v95": 3.0,
+              "v100": 3.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "media_kind": "video",
+          "media_basis": "play"
         }
       ]
     },
@@ -3288,6 +3821,481 @@
         "1d_ev"
       ],
       "ads": [
+        {
+          "id": "52651375736347",
+          "name": "세로_레티날크림_절대나가지마_김경빈_M20261211_aict1기_vir_fb_261222_03",
+          "active": true,
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "daily": [
+            {
+              "date": "2026-12-22",
+              "spend": 1549.0,
+              "impressions": 19,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 1.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 9.0,
+              "vplay": 17.0,
+              "v25": 2.0,
+              "v50": 1.0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 11925.0,
+              "impressions": 71,
+              "clicks": 7,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 6.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 27.0,
+              "vplay": 63.0,
+              "v25": 12.0,
+              "v50": 3.0,
+              "v75": 3.0,
+              "v95": 3.0,
+              "v100": 3.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "current_product_no": "34",
+          "current_product_label": "레티날 크림",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
+          "product_basis": "current_creative_destination",
+          "media_kind": "video",
+          "media_basis": "play"
+        },
+        {
+          "id": "52651375663347",
+          "name": "세로_레티날크림_불편한진실_김경빈_M20261211_aict1기_vir_fb_261222_02",
+          "active": true,
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "daily": [
+            {
+              "date": "2026-12-22",
+              "spend": 3957.0,
+              "impressions": 25,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 2.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 7.0,
+              "vplay": 23.0,
+              "v25": 3.0,
+              "v50": 3.0,
+              "v75": 2.0,
+              "v95": 1.0,
+              "v100": 1.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 4427.0,
+              "impressions": 31,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 8.0,
+              "vplay": 29.0,
+              "v25": 2.0,
+              "v50": 2.0,
+              "v75": 1.0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "current_product_no": "34",
+          "current_product_label": "레티날 크림",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
+          "product_basis": "current_creative_destination",
+          "media_kind": "video",
+          "media_basis": "play"
+        },
+        {
+          "id": "52651154697947",
+          "name": "단일_멜라크림_성분스펙_정나라_M20261001_aict_1_vim_fb_261221_01",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [
+            {
+              "date": "2026-12-22",
+              "spend": 8822.0,
+              "impressions": 175,
+              "clicks": 4,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 3.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 3316.0,
+              "impressions": 58,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
+          "product_basis": "current_creative_destination",
+          "media_kind": "image",
+          "media_basis": "file"
+        },
+        {
+          "id": "52651154848747",
+          "name": "단일_멜라크림_성분스펙_정나라_M20261001_aict_3_vim_fb_261221_03",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [
+            {
+              "date": "2026-12-22",
+              "spend": 9026.0,
+              "impressions": 197,
+              "clicks": 3,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 2.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 10113.0,
+              "impressions": 124,
+              "clicks": 4,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 4.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
+          "product_basis": "current_creative_destination",
+          "media_kind": "image",
+          "media_basis": "file"
+        },
+        {
+          "id": "52651154932947",
+          "name": "단일_멜라크림_성분스펙_정나라_M20261001_aict_4_vim_fb_261221_04",
+          "active": true,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "daily": [
+            {
+              "date": "2026-12-22",
+              "spend": 2340.0,
+              "impressions": 20,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "current_product_no": "17",
+          "current_product_label": "기미크림",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
+          "product_basis": "current_creative_destination",
+          "media_kind": "image",
+          "media_basis": "file"
+        },
         {
           "id": "52651153111147",
           "name": "세로_레티날크림_살까실크림_김경빈_M20261208_aict1기_vir_fb_261221_01",
@@ -3341,7 +4349,52 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 107.0,
+              "spend": 945.0,
+              "impressions": 5,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 1.0,
+              "vplay": 5.0,
+              "v25": 1.0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 126.0,
               "impressions": 1,
               "clicks": 0,
               "purchases": 0,
@@ -3387,294 +4440,10 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
-        },
-        {
-          "id": "52649719906547",
-          "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (1)_vir_fb_261217_08",
-          "active": true,
-          "campaign": "CCFM_레티날크림_CBO_261202",
-          "daily": [
-            {
-              "date": "2026-12-17",
-              "spend": 3049.0,
-              "impressions": 38,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 1.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-18",
-              "spend": 5653.0,
-              "impressions": 56,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 2.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-19",
-              "spend": 21270.0,
-              "impressions": 253,
-              "clicks": 9,
-              "purchases": 2.0,
-              "revenue": 106800.0,
-              "revenue_computed": false,
-              "lpv": 10.0,
-              "cart": 6.0,
-              "checkout": 7.0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 2.0,
-                  "cart": 6.0,
-                  "checkout": 7.0,
-                  "revenue": 106800.0
-                },
-                "7d_click": {
-                  "purchases": 2.0,
-                  "cart": 6.0,
-                  "checkout": 7.0,
-                  "revenue": 106800.0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-20",
-              "spend": 80284.0,
-              "impressions": 745,
-              "clicks": 33,
-              "purchases": 2.0,
-              "revenue": 73800.0,
-              "revenue_computed": false,
-              "lpv": 30.0,
-              "cart": 4.0,
-              "checkout": 4.0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 2.0,
-                  "cart": 4.0,
-                  "checkout": 4.0,
-                  "revenue": 73800.0
-                },
-                "7d_click": {
-                  "purchases": 2.0,
-                  "cart": 4.0,
-                  "checkout": 4.0,
-                  "revenue": 73800.0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-21",
-              "spend": 57843.0,
-              "impressions": 745,
-              "clicks": 25,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 24.0,
-              "cart": 1.0,
-              "checkout": 1.0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 1.0,
-                  "checkout": 1.0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 1.0,
-                  "checkout": 1.0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-22",
-              "spend": 5785.0,
-              "impressions": 55,
-              "clicks": 3,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 3.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            }
-          ],
-          "current_product_no": "34",
-          "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
-          "product_basis": "current_creative_destination",
-          "media_kind": "image",
-          "media_basis": "file"
         },
         {
           "id": "52649718990347",
@@ -3955,7 +4724,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -4190,11 +4959,56 @@
                   "revenue": 0
                 }
               }
+            },
+            {
+              "date": "2026-12-22",
+              "spend": 24.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
             }
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -4478,7 +5292,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -4806,8 +5620,8 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 576.0,
-              "impressions": 19,
+              "spend": 1947.0,
+              "impressions": 47,
               "clicks": 1,
               "purchases": 0,
               "revenue": 0,
@@ -4815,13 +5629,58 @@
               "lpv": 1.0,
               "cart": 0,
               "checkout": 0,
-              "v3": 5.0,
-              "vplay": 18.0,
-              "v25": 3.0,
-              "v50": 3.0,
-              "v75": 3.0,
+              "v3": 13.0,
+              "vplay": 45.0,
+              "v25": 6.0,
+              "v50": 4.0,
+              "v75": 4.0,
               "v95": 3.0,
               "v100": 3.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 272.0,
+              "impressions": 5,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 2.0,
+              "vplay": 5.0,
+              "v25": 1.0,
+              "v50": 1.0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
               "by_window": {
                 "1d_click": {
                   "purchases": 0,
@@ -4852,7 +5711,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -5181,8 +6040,53 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 131.0,
-              "impressions": 3,
+              "spend": 270.0,
+              "impressions": 9,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 6.0,
+              "vplay": 9.0,
+              "v25": 1.0,
+              "v50": 1.0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 91.0,
+              "impressions": 2,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -5190,10 +6094,10 @@
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 2.0,
-              "vplay": 3.0,
-              "v25": 0,
-              "v50": 0,
+              "v3": 1.0,
+              "vplay": 2.0,
+              "v25": 1.0,
+              "v50": 1.0,
               "v75": 0,
               "v95": 0,
               "v100": 0,
@@ -5227,7 +6131,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -5511,8 +6415,8 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 420.0,
-              "impressions": 4,
+              "spend": 652.0,
+              "impressions": 10,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -5520,13 +6424,13 @@
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 0,
-              "vplay": 3.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
+              "v3": 2.0,
+              "vplay": 9.0,
+              "v25": 1.0,
+              "v50": 1.0,
+              "v75": 1.0,
+              "v95": 1.0,
+              "v100": 1.0,
               "by_window": {
                 "1d_click": {
                   "purchases": 0,
@@ -5557,7 +6461,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -6156,22 +7060,22 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 337.0,
-              "impressions": 2,
-              "clicks": 0,
+              "spend": 662.0,
+              "impressions": 8,
+              "clicks": 1,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false,
-              "lpv": 0,
+              "lpv": 1.0,
               "cart": 0,
               "checkout": 0,
-              "v3": 1.0,
-              "vplay": 1.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
+              "v3": 3.0,
+              "vplay": 7.0,
+              "v25": 2.0,
+              "v50": 1.0,
+              "v75": 1.0,
+              "v95": 1.0,
+              "v100": 1.0,
               "by_window": {
                 "1d_click": {
                   "purchases": 0,
@@ -6198,25 +7102,10 @@
                   "revenue": 0
                 }
               }
-            }
-          ],
-          "current_product_no": "17",
-          "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
-          "product_basis": "current_creative_destination",
-          "media_kind": "video",
-          "media_basis": "file",
-          "duration_seconds": 21.033333
-        },
-        {
-          "id": "52646498692747",
-          "name": "세로_멜라크림_극접사설명_김경빈_M20261202_aict1기_vim_fb_261207_02",
-          "active": true,
-          "campaign": "CCFM_기미크림_CBO_261001",
-          "daily": [
+            },
             {
-              "date": "2026-12-08",
-              "spend": 236.0,
+              "date": "2026-12-23",
+              "spend": 224.0,
               "impressions": 4,
               "clicks": 0,
               "purchases": 0,
@@ -6225,143 +7114,8 @@
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 1.0,
+              "v3": 2.0,
               "vplay": 4.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-09",
-              "spend": 185.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 1.0,
-              "vplay": 2.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-11",
-              "spend": 1550.0,
-              "impressions": 26,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 2.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 12.0,
-              "vplay": 24.0,
-              "v25": 5.0,
-              "v50": 3.0,
-              "v75": 1.0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-12",
-              "spend": 2203.0,
-              "impressions": 26,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 3.0,
-              "vplay": 26.0,
               "v25": 1.0,
               "v50": 0,
               "v75": 0,
@@ -6393,465 +7147,15 @@
                   "revenue": 0
                 }
               }
-            },
-            {
-              "date": "2026-12-13",
-              "spend": 4564.0,
-              "impressions": 61,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 1.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 13.0,
-              "vplay": 57.0,
-              "v25": 4.0,
-              "v50": 3.0,
-              "v75": 1.0,
-              "v95": 1.0,
-              "v100": 1.0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-14",
-              "spend": 4779.0,
-              "impressions": 44,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 2.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 16.0,
-              "vplay": 45.0,
-              "v25": 9.0,
-              "v50": 3.0,
-              "v75": 1.0,
-              "v95": 1.0,
-              "v100": 1.0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-15",
-              "spend": 1831.0,
-              "impressions": 13,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 6.0,
-              "vplay": 12.0,
-              "v25": 2.0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-16",
-              "spend": 720.0,
-              "impressions": 12,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 2.0,
-              "vplay": 10.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-17",
-              "spend": 27.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 0,
-              "vplay": 2.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-18",
-              "spend": 30.0,
-              "impressions": 1,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 0,
-              "vplay": 1.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-19",
-              "spend": 113.0,
-              "impressions": 3,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 1.0,
-              "vplay": 3.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-20",
-              "spend": 1025.0,
-              "impressions": 19,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 4.0,
-              "vplay": 18.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-21",
-              "spend": 8034.0,
-              "impressions": 113,
-              "clicks": 6,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 6.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 41.0,
-              "vplay": 106.0,
-              "v25": 15.0,
-              "v50": 9.0,
-              "v75": 2.0,
-              "v95": 1.0,
-              "v100": 1.0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-22",
-              "spend": 7432.0,
-              "impressions": 47,
-              "clicks": 4,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 4.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 17.0,
-              "vplay": 44.0,
-              "v25": 7.0,
-              "v50": 3.0,
-              "v75": 1.0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
             }
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
-          "duration_seconds": 36.533333
+          "duration_seconds": 21.033333
         },
         {
           "id": "52645970743747",
@@ -7312,7 +7616,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -7777,7 +8081,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -7789,51 +8093,6 @@
           "active": true,
           "campaign": "CCFM_레티날크림_CBO_261202",
           "daily": [
-            {
-              "date": "2026-12-08",
-              "spend": 91.0,
-              "impressions": 1,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
             {
               "date": "2026-12-09",
               "spend": 308.0,
@@ -8328,25 +8587,11 @@
                   "revenue": 0
                 }
               }
-            }
-          ],
-          "current_product_no": "34",
-          "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
-          "product_basis": "current_creative_destination",
-          "media_kind": "image",
-          "media_basis": "file"
-        },
-        {
-          "id": "52646400945147",
-          "name": "단일_레티날크림_레티날시술통증_정나라_M20261126_aict (2)_vir_fb_261207_02",
-          "active": true,
-          "campaign": "CCFM_레티날크림_CBO_261202",
-          "daily": [
+            },
             {
-              "date": "2026-12-08",
-              "spend": 8.0,
-              "impressions": 1,
+              "date": "2026-12-22",
+              "spend": 24.0,
+              "impressions": 2,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -8388,6 +8633,65 @@
                 }
               }
             },
+            {
+              "date": "2026-12-23",
+              "spend": 4.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "current_product_no": "34",
+          "current_product_label": "레티날 크림",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
+          "product_basis": "current_creative_destination",
+          "media_kind": "image",
+          "media_basis": "file"
+        },
+        {
+          "id": "52646400945147",
+          "name": "단일_레티날크림_레티날시술통증_정나라_M20261126_aict (2)_vir_fb_261207_02",
+          "active": true,
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "daily": [
             {
               "date": "2026-12-10",
               "spend": 93.0,
@@ -8927,25 +9231,11 @@
                   "revenue": 0
                 }
               }
-            }
-          ],
-          "current_product_no": "34",
-          "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
-          "product_basis": "current_creative_destination",
-          "media_kind": "image",
-          "media_basis": "file"
-        },
-        {
-          "id": "52646400979747",
-          "name": "단일_레티날크림_레티날시술통증_정나라_M20261126_aict (4)_vir_fb_261207_04",
-          "active": true,
-          "campaign": "CCFM_레티날크림_CBO_261202",
-          "daily": [
+            },
             {
-              "date": "2026-12-08",
-              "spend": 739.0,
-              "impressions": 11,
+              "date": "2026-12-22",
+              "spend": 54.0,
+              "impressions": 2,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -8986,7 +9276,21 @@
                   "revenue": 0
                 }
               }
-            },
+            }
+          ],
+          "current_product_no": "34",
+          "current_product_label": "레티날 크림",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
+          "product_basis": "current_creative_destination",
+          "media_kind": "image",
+          "media_basis": "file"
+        },
+        {
+          "id": "52646400979747",
+          "name": "단일_레티날크림_레티날시술통증_정나라_M20261126_aict (4)_vir_fb_261207_04",
+          "active": true,
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "daily": [
             {
               "date": "2026-12-09",
               "spend": 650.0,
@@ -9575,7 +9879,7 @@
           ],
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -9855,11 +10159,101 @@
                   "revenue": 0
                 }
               }
+            },
+            {
+              "date": "2026-12-22",
+              "spend": 124.0,
+              "impressions": 5,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-23",
+              "spend": 27.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
             }
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -10008,7 +10402,7 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -10156,8 +10550,8 @@
             },
             {
               "date": "2026-12-22",
-              "spend": 146.0,
-              "impressions": 1,
+              "spend": 197.0,
+              "impressions": 2,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -10202,65 +10596,20 @@
           ],
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-22T09:35:38+09:00",
+          "product_checked_at": "2026-12-23T09:35:39+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
         },
         {
-          "id": "52643715627947",
-          "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (3)_vim_fb_261127_13",
+          "id": "52643715657347",
+          "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (4)_vim_fb_261127_14",
           "active": false,
           "campaign": "",
           "daily": [
             {
-              "date": "2026-12-08",
-              "spend": 29.0,
-              "impressions": 1,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 2.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-11",
-              "spend": 184.0,
+              "date": "2026-12-09",
+              "spend": 232.0,
               "impressions": 2,
               "clicks": 0,
               "purchases": 0,
@@ -10304,14 +10653,104 @@
               }
             },
             {
-              "date": "2026-12-12",
-              "spend": 2781.0,
-              "impressions": 24,
-              "clicks": 3,
+              "date": "2026-12-10",
+              "spend": 81.0,
+              "impressions": 1,
+              "clicks": 1,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false,
-              "lpv": 3.0,
+              "lpv": 1.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-11",
+              "spend": 293.0,
+              "impressions": 4,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-12",
+              "spend": 21053.0,
+              "impressions": 307,
+              "clicks": 20,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 17.0,
               "cart": 0,
               "checkout": 0,
               "v3": null,
@@ -10350,59 +10789,14 @@
             },
             {
               "date": "2026-12-13",
-              "spend": 18650.0,
-              "impressions": 138,
-              "clicks": 8,
+              "spend": 29448.0,
+              "impressions": 224,
+              "clicks": 23,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false,
-              "lpv": 7.0,
-              "cart": 1.0,
-              "checkout": 1.0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 1.0,
-                  "checkout": 1.0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 1.0,
-                  "checkout": 1.0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-14",
-              "spend": 18977.0,
-              "impressions": 118,
-              "clicks": 10,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 11.0,
-              "cart": 1.0,
+              "lpv": 23.0,
+              "cart": 0,
               "checkout": 0,
               "v3": null,
               "vplay": null,
@@ -10426,7 +10820,97 @@
                 },
                 "1d_view": {
                   "purchases": 0,
-                  "cart": 1.0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "spend": 0.0,
+              "impressions": 0,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-16",
+              "spend": 0.0,
+              "impressions": 0,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
                   "checkout": 0,
                   "revenue": 0
                 },
@@ -10448,51 +10932,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-12-08",
-              "spend": 931.0,
-              "impressions": 12,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 1.0,
-              "vplay": 11.0,
-              "v25": 1.0,
-              "v50": 1.0,
-              "v75": 1.0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
             {
               "date": "2026-12-09",
               "spend": 4973.0,
@@ -10639,51 +11078,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-12-08",
-              "spend": 65.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 0,
-              "vplay": 2.0,
-              "v25": 0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
             {
               "date": "2026-12-09",
               "spend": 80.0,
@@ -10966,51 +11360,6 @@
           "campaign": "",
           "daily": [
             {
-              "date": "2026-12-08",
-              "spend": 36180.0,
-              "impressions": 789,
-              "clicks": 35,
-              "purchases": 1.0,
-              "revenue": 32900.0,
-              "revenue_computed": false,
-              "lpv": 29.0,
-              "cart": 1.0,
-              "checkout": 1.0,
-              "v3": 292.0,
-              "vplay": 764.0,
-              "v25": 152.0,
-              "v50": 48.0,
-              "v75": 24.0,
-              "v95": 14.0,
-              "v100": 11.0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 1.0,
-                  "cart": 1.0,
-                  "checkout": 1.0,
-                  "revenue": 32900.0
-                },
-                "7d_click": {
-                  "purchases": 1.0,
-                  "cart": 1.0,
-                  "checkout": 1.0,
-                  "revenue": 32900.0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
               "date": "2026-12-09",
               "spend": 18569.0,
               "impressions": 324,
@@ -11156,51 +11505,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-12-08",
-              "spend": 295.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
             {
               "date": "2026-12-09",
               "spend": 419.0,
@@ -11572,51 +11876,6 @@
           "campaign": "",
           "daily": [
             {
-              "date": "2026-12-08",
-              "spend": 4191.0,
-              "impressions": 31,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 2.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
               "date": "2026-12-09",
               "spend": 4724.0,
               "impressions": 77,
@@ -11806,51 +12065,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-12-08",
-              "spend": 392.0,
-              "impressions": 9,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
             {
               "date": "2026-12-09",
               "spend": 443.0,
@@ -12222,51 +12436,6 @@
           "campaign": "",
           "daily": [
             {
-              "date": "2026-12-08",
-              "spend": 3016.0,
-              "impressions": 26,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 2.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
               "date": "2026-12-09",
               "spend": 11994.0,
               "impressions": 117,
@@ -12456,51 +12625,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-12-08",
-              "spend": 574.0,
-              "impressions": 9,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 1.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
             {
               "date": "2026-12-09",
               "spend": 4064.0,
@@ -12821,15 +12945,15 @@
           "media_basis": "file"
         },
         {
-          "id": "52646498704547",
-          "name": "세로_멜라크림_기미실험_김경빈_M20261203_aict1기_vim_fb_261207_03",
+          "id": "52646498692747",
+          "name": "세로_멜라크림_극접사설명_김경빈_M20261202_aict1기_vim_fb_261207_02",
           "active": false,
           "campaign": "",
           "daily": [
             {
-              "date": "2026-12-08",
-              "spend": 682.0,
-              "impressions": 18,
+              "date": "2026-12-09",
+              "spend": 185.0,
+              "impressions": 2,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -12837,13 +12961,13 @@
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 8.0,
-              "vplay": 18.0,
-              "v25": 7.0,
-              "v50": 3.0,
-              "v75": 2.0,
-              "v95": 3.0,
-              "v100": 2.0,
+              "v3": 1.0,
+              "vplay": 2.0,
+              "v25": 0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
               "by_window": {
                 "1d_click": {
                   "purchases": 0,
@@ -12871,6 +12995,557 @@
                 }
               }
             },
+            {
+              "date": "2026-12-11",
+              "spend": 1550.0,
+              "impressions": 26,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 2.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 12.0,
+              "vplay": 24.0,
+              "v25": 5.0,
+              "v50": 3.0,
+              "v75": 1.0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-12",
+              "spend": 2203.0,
+              "impressions": 26,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 3.0,
+              "vplay": 26.0,
+              "v25": 1.0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-13",
+              "spend": 4564.0,
+              "impressions": 61,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 1.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 13.0,
+              "vplay": 57.0,
+              "v25": 4.0,
+              "v50": 3.0,
+              "v75": 1.0,
+              "v95": 1.0,
+              "v100": 1.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "spend": 4779.0,
+              "impressions": 44,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 2.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 16.0,
+              "vplay": 45.0,
+              "v25": 9.0,
+              "v50": 3.0,
+              "v75": 1.0,
+              "v95": 1.0,
+              "v100": 1.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-15",
+              "spend": 1831.0,
+              "impressions": 13,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 6.0,
+              "vplay": 12.0,
+              "v25": 2.0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-16",
+              "spend": 720.0,
+              "impressions": 12,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 2.0,
+              "vplay": 10.0,
+              "v25": 0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-17",
+              "spend": 27.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 0,
+              "vplay": 2.0,
+              "v25": 0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-18",
+              "spend": 30.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 0,
+              "vplay": 1.0,
+              "v25": 0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-19",
+              "spend": 113.0,
+              "impressions": 3,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 1.0,
+              "vplay": 3.0,
+              "v25": 0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-20",
+              "spend": 1025.0,
+              "impressions": 19,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 4.0,
+              "vplay": 18.0,
+              "v25": 0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-21",
+              "spend": 8034.0,
+              "impressions": 113,
+              "clicks": 6,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 6.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 41.0,
+              "vplay": 106.0,
+              "v25": 15.0,
+              "v50": 9.0,
+              "v75": 2.0,
+              "v95": 1.0,
+              "v100": 1.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-22",
+              "spend": 9337.0,
+              "impressions": 80,
+              "clicks": 4,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 4.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 27.0,
+              "vplay": 77.0,
+              "v25": 12.0,
+              "v50": 3.0,
+              "v75": 1.0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "media_kind": "video",
+          "media_basis": "file",
+          "duration_seconds": 36.533333
+        },
+        {
+          "id": "52646498704547",
+          "name": "세로_멜라크림_기미실험_김경빈_M20261203_aict1기_vim_fb_261207_03",
+          "active": false,
+          "campaign": "",
+          "daily": [
             {
               "date": "2026-12-09",
               "spend": 5947.0,
@@ -12972,51 +13647,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-12-08",
-              "spend": 439.0,
-              "impressions": 8,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 1.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 2.0,
-              "vplay": 7.0,
-              "v25": 1.0,
-              "v50": 0,
-              "v75": 0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
             {
               "date": "2026-12-09",
               "spend": 1904.0,
@@ -13163,51 +13793,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-12-08",
-              "spend": 840.0,
-              "impressions": 29,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 14.0,
-              "vplay": 28.0,
-              "v25": 8.0,
-              "v50": 3.0,
-              "v75": 1.0,
-              "v95": 0,
-              "v100": 0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
             {
               "date": "2026-12-09",
               "spend": 1922.0,
@@ -13399,51 +13984,6 @@
           "active": false,
           "campaign": "",
           "daily": [
-            {
-              "date": "2026-12-08",
-              "spend": 5924.0,
-              "impressions": 31,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 1.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 14.0,
-              "vplay": 31.0,
-              "v25": 4.0,
-              "v50": 2.0,
-              "v75": 2.0,
-              "v95": 2.0,
-              "v100": 1.0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
             {
               "date": "2026-12-09",
               "spend": 6464.0,
@@ -13771,51 +14311,6 @@
           "campaign": "",
           "daily": [
             {
-              "date": "2026-12-08",
-              "spend": 87625.0,
-              "impressions": 1047,
-              "clicks": 27,
-              "purchases": 1.0,
-              "revenue": 69900.0,
-              "revenue_computed": false,
-              "lpv": 26.0,
-              "cart": 2.0,
-              "checkout": 1.0,
-              "v3": 340.0,
-              "vplay": 998.0,
-              "v25": 296.0,
-              "v50": 139.0,
-              "v75": 91.0,
-              "v95": 65.0,
-              "v100": 61.0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 1.0,
-                  "cart": 2.0,
-                  "checkout": 1.0,
-                  "revenue": 69900.0
-                },
-                "7d_click": {
-                  "purchases": 1.0,
-                  "cart": 2.0,
-                  "checkout": 1.0,
-                  "revenue": 69900.0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
               "date": "2026-12-09",
               "spend": 33344.0,
               "impressions": 207,
@@ -13864,331 +14359,6 @@
           "media_kind": "video",
           "media_basis": "file",
           "duration_seconds": 14.4
-        },
-        {
-          "id": "52643715657347",
-          "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (4)_vim_fb_261127_14",
-          "active": false,
-          "campaign": "",
-          "daily": [
-            {
-              "date": "2026-12-09",
-              "spend": 232.0,
-              "impressions": 2,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-10",
-              "spend": 81.0,
-              "impressions": 1,
-              "clicks": 1,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 1.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-11",
-              "spend": 293.0,
-              "impressions": 4,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-12",
-              "spend": 21053.0,
-              "impressions": 307,
-              "clicks": 20,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 17.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-13",
-              "spend": 29448.0,
-              "impressions": 224,
-              "clicks": 23,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 23.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-14",
-              "spend": 0.0,
-              "impressions": 0,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-16",
-              "spend": 0.0,
-              "impressions": 0,
-              "clicks": 0,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": null,
-              "vplay": null,
-              "v25": null,
-              "v50": null,
-              "v75": null,
-              "v95": null,
-              "v100": null,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            }
-          ],
-          "media_kind": "image",
-          "media_basis": "file"
         },
         {
           "id": "52647328592347",
@@ -15526,6 +15696,196 @@
           "media_kind": "video",
           "media_basis": "file",
           "duration_seconds": 31.066667
+        },
+        {
+          "id": "52643715627947",
+          "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (3)_vim_fb_261127_13",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-12-11",
+              "spend": 184.0,
+              "impressions": 2,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-12",
+              "spend": 2781.0,
+              "impressions": 24,
+              "clicks": 3,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 3.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-13",
+              "spend": 18650.0,
+              "impressions": 138,
+              "clicks": 8,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 7.0,
+              "cart": 1.0,
+              "checkout": 1.0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 1.0,
+                  "checkout": 1.0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 1.0,
+                  "checkout": 1.0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-14",
+              "spend": 18977.0,
+              "impressions": 118,
+              "clicks": 10,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 11.0,
+              "cart": 1.0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 1.0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "media_kind": "image",
+          "media_basis": "file"
         },
         {
           "id": "52648655138547",
@@ -17040,8 +17400,8 @@
             },
             {
               "date": "2026-12-20",
-              "spend": 21703.0,
-              "impressions": 354,
+              "spend": 21709.0,
+              "impressions": 355,
               "clicks": 9,
               "purchases": 1.0,
               "revenue": 32900.0,
@@ -17049,8 +17409,8 @@
               "lpv": 7.0,
               "cart": 2.0,
               "checkout": 4.0,
-              "v3": 90.0,
-              "vplay": 339.0,
+              "v3": 91.0,
+              "vplay": 340.0,
               "v25": 42.0,
               "v50": 18.0,
               "v75": 9.0,
@@ -17933,6 +18293,396 @@
           ],
           "media_kind": "image",
           "media_basis": "file"
+        },
+        {
+          "id": "52649719906547",
+          "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (1)_vir_fb_261217_08",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-12-17",
+              "spend": 3049.0,
+              "impressions": 38,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 1.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-18",
+              "spend": 5653.0,
+              "impressions": 56,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 2.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-19",
+              "spend": 21270.0,
+              "impressions": 253,
+              "clicks": 9,
+              "purchases": 2.0,
+              "revenue": 106800.0,
+              "revenue_computed": false,
+              "lpv": 10.0,
+              "cart": 6.0,
+              "checkout": 7.0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 2.0,
+                  "cart": 6.0,
+                  "checkout": 7.0,
+                  "revenue": 106800.0
+                },
+                "7d_click": {
+                  "purchases": 2.0,
+                  "cart": 6.0,
+                  "checkout": 7.0,
+                  "revenue": 106800.0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-20",
+              "spend": 80284.0,
+              "impressions": 745,
+              "clicks": 33,
+              "purchases": 2.0,
+              "revenue": 73800.0,
+              "revenue_computed": false,
+              "lpv": 30.0,
+              "cart": 4.0,
+              "checkout": 4.0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 2.0,
+                  "cart": 4.0,
+                  "checkout": 4.0,
+                  "revenue": 73800.0
+                },
+                "7d_click": {
+                  "purchases": 2.0,
+                  "cart": 4.0,
+                  "checkout": 4.0,
+                  "revenue": 73800.0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-21",
+              "spend": 57843.0,
+              "impressions": 745,
+              "clicks": 25,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 24.0,
+              "cart": 1.0,
+              "checkout": 1.0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 1.0,
+                  "checkout": 1.0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 1.0,
+                  "checkout": 1.0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-22",
+              "spend": 14089.0,
+              "impressions": 178,
+              "clicks": 5,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 5.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "media_kind": "image",
+          "media_basis": "file"
+        },
+        {
+          "id": "52651154766347",
+          "name": "단일_멜라크림_성분스펙_정나라_M20261001_aict_2_vim_fb_261221_02",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-12-22",
+              "spend": 6705.0,
+              "impressions": 138,
+              "clicks": 1,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 1.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": null,
+              "vplay": null,
+              "v25": null,
+              "v50": null,
+              "v75": null,
+              "v95": null,
+              "v100": null,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "media_kind": "image",
+          "media_basis": "file"
+        },
+        {
+          "id": "52651375573347",
+          "name": "세로_레티날크림_그만써야_김경빈_M20261211_aict1기_vir_fb_261222_01",
+          "active": false,
+          "campaign": "",
+          "daily": [
+            {
+              "date": "2026-12-22",
+              "spend": 9142.0,
+              "impressions": 92,
+              "clicks": 5,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 4.0,
+              "cart": 1.0,
+              "checkout": 1.0,
+              "v3": 36.0,
+              "vplay": 87.0,
+              "v25": 8.0,
+              "v50": 3.0,
+              "v75": 3.0,
+              "v95": 2.0,
+              "v100": 2.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 1.0,
+                  "checkout": 1.0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 1.0,
+                  "checkout": 1.0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "media_kind": "video",
+          "media_basis": "play"
         }
       ]
     }
