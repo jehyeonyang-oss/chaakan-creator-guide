@@ -944,3 +944,62 @@ button.ms-row:hover{background:#f4faf8}
  #tab-market .rc-sale{font-size:14px}
 }
 #tab-market .rc-panel{scroll-margin-top:100px}
+
+/* Show the group size, number of increases and share together. */
+#mt-dr-bands{scroll-margin-top:98px}
+#tab-market .dr-bands{word-break:keep-all;font-variant-numeric:tabular-nums}
+#tab-market .dr-bands h4{font-size:calc(var(--mt-copy) + 2px);margin:21px 0 9px}
+#tab-market .dr-bands details{margin-top:13px}
+#tab-market .dr-bands summary{font-size:var(--mt-copy);padding:4px 0}
+#tab-market .dr-bandlist>b{flex-basis:100%}
+.bc-chart,.bc-split{border:1px solid #d3e3dd;border-radius:10px;margin:12px 0 14px;overflow:hidden}
+.bc-total,.bc-row,.bc-pair{padding:12px 18px;align-items:center}
+.bc-total{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;background:#eff6f3}
+.bc-row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 14em;gap:22px}
+.bc-row+.bc-row,.bc-pair+.bc-pair{border-top:1px solid #dce7e3}
+.bc-track{background:#e9f1ef;height:12px;border-radius:4px;overflow:hidden}
+.bc-track i{display:block;background:#21866e;height:100%;border-radius:4px}
+.bc-tally{display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap}
+.bc-tally strong{font-size:1.18em;color:#00634c}
+.bc-pair{display:grid;grid-template-columns:minmax(7em,1fr) repeat(2,minmax(0,2.35fr));gap:24px}
+.bc-pair>div{display:flex;gap:6px 16px;justify-content:space-between;align-items:center;border-left:1px solid #d3e3dd;padding-left:22px}
+.bc-pair>div>span:first-child{color:#365651;font-weight:650;white-space:nowrap}
+.bc-pair .bc-tally{gap:16px}
+.bc-pair .bc-tally strong{min-width:3em;text-align:right}
+#tab-market .rc-rates>div>span:last-child{word-break:keep-all}
+#tab-market .dr-stocktab>div>span{word-break:keep-all}
+@media(max-width:1110px){
+ .bc-pair{gap:12px}
+ .bc-pair>div{display:grid;gap:0;padding-left:16px}
+}
+@media(max-width:760px){
+ .bc-total,.bc-row,.bc-pair{padding:11px 12px}
+ .bc-row{grid-template-columns:1fr auto;gap:6px 12px}
+ .bc-row .bc-track{grid-row:2;grid-column:1/-1;height:8px}
+ .bc-row .bc-tally{gap:12px}
+ .bc-pair{display:block;padding:0 0 5px}
+ .bc-pair>b{display:block;background:#eff6f3;padding:7px 12px}
+ .bc-pair>div{display:flex;border:0;padding:5px 12px 0;gap:6px}
+ .bc-pair .bc-tally{gap:6px}
+ .bc-pair .bc-tally strong{min-width:2.6em}
+ #tab-market .dr-bands .dr-switch{display:flex;width:100%;flex-wrap:nowrap;padding:2px}
+ #tab-market .dr-bands .dr-switch button{flex:1 1 auto;font-size:14px;padding:8px 3px;word-break:keep-all}
+}
+@media(max-width:425px){
+ .bc-total{display:grid}
+ .bc-total,.bc-row,.bc-pair>b,.bc-pair>div{padding-inline:8px}
+ .bc-row{gap:6px 4px}
+ .bc-row .bc-tally{gap:7px}
+ .bc-tally strong{font-size:1.07em}
+ #tab-market .rc-rates>div>span:last-child{font-size:var(--mt-copy)}
+}
+@media(max-width:370px){
+ .bc-row,.bc-pair>div{display:grid;grid-template-columns:1fr;gap:3px}
+ .bc-row .bc-track{grid-row:3}
+ .bc-pair>div{padding-block:6px}
+ .bc-pair>div+div{border-top:1px solid #e0eae6}
+ #tab-market .rc-rates{grid-template-columns:1fr}
+ #tab-market .rc-rates>div{grid-template-columns:1fr auto;align-items:center}
+ #tab-market .rc-rates>div+div{border:0;border-top:1px solid #afcec5;margin-top:7px;padding:7px 0 0}
+ #tab-market .rc-rates>div>b{grid-column:2;grid-row:1/3}
+}
