@@ -1426,3 +1426,115 @@ button.ms-row:hover{background:#f4faf8}
 @media(max-width:360px){
  #mt-lines .ld-line .ld-flags{max-width:calc(100% - 72px)}
 }
+
+/* 2026-12-24 UI: 색 한 벌, 흰 카드와 옅은 그림자, 색 타일 아이콘, 알약 칩 */
+#tab-market{
+ --brand:#12634f;--blue:#325eff;--orange:#f08a3c;--teal:#2dba9e;--navy:#34426f;
+ --up:#076851;--down:#a93a33;--mix:#5a6879;
+ --blue-soft:#e8edff;--orange-soft:#fdeee0;--teal-soft:#e0f5f0;--navy-soft:#e9ecf5;--gray-soft:#eef1f4;
+ --blue-ink:#2447c9;--orange-ink:#96480c;--teal-ink:#0c6655;--navy-ink:#34426f;--gray-ink:#475563;
+ --card-shadow:0 1px 2px #1b2a4a0a,0 6px 22px #1b2a4a12;--green:var(--brand)
+}
+#tab-market :is(#mt-quick,#mt-daily,.dr-stock,.dr-postlinks){--accent:var(--brand)}
+#mt-ledger{--ld-main:var(--brand)}
+#tab-market :is(.pos,#mt-lines .pos,.mx-point .pos,.mx-span b.pos,.bc-mini strong.pos){color:var(--up)}
+#tab-market :is(.neg,#mt-lines .neg,.mx-point .neg,.mx-span b.neg,.bc-mini strong.neg){color:var(--down)}
+#tab-market .mi-row .neg+.mi-track i,#tab-market .bc-mini .bc-down .bc-track i{background:var(--down)}
+#tab-market .bc-mini .bc-peer .bc-track i{background:#8d99a8}
+#tab-market .mt-peer{color:var(--mix);font-weight:600}
+#tab-market .ev-good{--key:var(--up)}
+#tab-market .ev-mild{--key:#8d99a8}
+#tab-market .ev-down{--key:var(--down);--tone:var(--down)}
+
+#tab-market .mt-ic{width:1.05em;height:1.05em;flex:none;fill:none}
+#tab-market .mt-tile{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;color:#fff;font-size:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--t) 86%,#fff),var(--t))}
+#tab-market .mt-tile.is-blue{--t:var(--blue)}
+#tab-market .mt-tile.is-orange{--t:var(--orange)}
+#tab-market .mt-tile.is-teal{--t:var(--teal)}
+#tab-market .mt-tile.is-navy{--t:var(--navy)}
+#tab-market .mt-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-style:normal;font-weight:650;font-size:14px;line-height:1.4;background:var(--gray-soft);color:var(--gray-ink)}
+#tab-market .mt-chip.is-blue{background:var(--blue-soft);color:var(--blue-ink)}
+#tab-market .mt-chip.is-orange{background:var(--orange-soft);color:var(--orange-ink)}
+#tab-market .mt-chip.is-teal{background:var(--teal-soft);color:var(--teal-ink)}
+#tab-market .mt-chip.is-navy{background:var(--navy-soft);color:var(--navy-ink)}
+#tab-market .mt-chip.is-warn{background:var(--orange-soft);color:var(--orange-ink);font-size:16px;white-space:nowrap;vertical-align:middle}
+
+/* 카드 */
+#tab-market :is(.ev-lead,.dr-over,.mi-panel,.ms-box:not(.ms-overall),.ms-overall,#mt-lines,#mt-trail,.mt-all,.mt-plot,.mt-break,.mp-panel,.mp-channel){border:0;border-radius:16px;box-shadow:var(--card-shadow)}
+#tab-market #mt-quick :is(.ag-fold,.ag-note){background:#fff;border:0;border-radius:16px;box-shadow:var(--card-shadow)}
+#tab-market #mt-quick .ag-fold .ev-lead{box-shadow:none}
+
+/* 종합 분석 상단 */
+#tab-market #mt-quick .ag-lead{background:none;border:0;border-radius:0;padding:6px 0 0}
+#mt-quick .ag-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 16px;margin:20px 0 12px}
+#mt-quick .ag-head b{font-size:16px;color:var(--accent)}
+#mt-quick .ag-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#mt-quick .ag-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;align-content:start;background:#fff;border-radius:16px;box-shadow:var(--card-shadow);padding:18px}
+#mt-quick .ag-num>span{display:block;font-size:15px;line-height:1.4;color:var(--sub)}
+#mt-quick .ag-num b{color:var(--ink)}
+#tab-market #mt-quick .ag-num>strong{display:block;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+#mt-quick .ag-card>:is(.ag-track,.mt-chip){grid-column:1/-1}
+#mt-quick .ag-card>.mt-chip{justify-self:start;font-size:15px}
+#mt-quick .ag-track{height:6px}
+#mt-quick .ag-track i{background:var(--brand)}
+#mt-quick .ag-note{margin:14px 0;padding:18px}
+#mt-quick .ag-note aside{display:flex;gap:14px;align-items:flex-start}
+#mt-quick .ag-note aside p{color:var(--ink)}
+#mt-quick .ag-note .ag-limit{margin-top:14px}
+
+/* 접는 카드: 왼쪽은 아이콘, 화살표는 오른쪽 하나 */
+#tab-market #mt-quick :is(.ag-fold,.ag-method,.ev-cases)>summary::before{content:none}
+#tab-market #mt-quick .ag-fold{margin-top:12px}
+#tab-market #mt-quick .ag-fold>summary{display:grid;grid-template-columns:auto 15em minmax(0,1fr);align-items:center;gap:4px 14px;padding:14px 48px 14px 18px}
+#tab-market #mt-quick .ag-fold>summary>.mt-tile{width:40px;height:40px;font-size:20px}
+#tab-market #mt-quick .ag-fold>summary>span:first-of-type{font-size:17px;color:var(--ink);min-width:0;font-weight:700}
+#tab-market #mt-quick .ag-fold>summary>span:last-child{font-size:16px;font-weight:500;color:var(--sub)}
+#tab-market #mt-quick .ag-fold>.ev-calendar{padding-top:4px}
+#tab-market #mt-quick .ev-next button{background:#fff;color:var(--brand);box-shadow:var(--card-shadow);border-radius:14px;min-height:48px}
+#tab-market #mt-quick .ev-next button:hover{background:var(--teal-soft)}
+
+/* 게시물 표 */
+#tab-market #mt-cover{margin:-2px 0 12px;font-size:16px;line-height:1.5;color:#26433e}
+#tab-market #mt-lines .ld-flags em.mt-chip{border-radius:99px;padding:3px 8px;display:inline-flex}
+#tab-market #mt-lines .ld-flags em.mt-chip.is-blue{background:var(--blue-soft);color:var(--blue-ink)}
+#tab-market #mt-lines .ld-flags em.mt-chip.is-orange{background:var(--orange-soft);color:var(--orange-ink)}
+#tab-market #mt-lines .ld-flags em.mt-chip.is-teal{background:var(--teal-soft);color:var(--teal-ink)}
+#tab-market #mt-lines .ld-flags em.mt-chip.is-navy{background:var(--navy-soft);color:var(--navy-ink)}
+#tab-market #mt-lines .ld-flags em.mt-chip.is-gray{background:var(--gray-soft);color:var(--gray-ink)}
+#tab-market #mt-lines .ld-top{border-radius:16px 16px 0 0}
+#tab-market #mt-lines .ld-entry:last-of-type>.ld-line{border-radius:0 0 16px 16px}
+#tab-market #mt-lines .ld-line:hover{background:#eaf4f0}
+#tab-market #mt-lines .ld-line:is(:hover,[aria-expanded=true]) .ld-k b{color:var(--brand)}
+#tab-market #mt-lines :is(.ld-change,.ld-normal,.ld-peer,.ld-qty)>span{white-space:nowrap}
+
+@media(max-width:1200px){#mt-quick .ag-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1040px){
+ #tab-market #mt-quick .ag-fold>summary{grid-template-columns:auto minmax(0,1fr)}
+ #tab-market #mt-quick .ag-fold>summary>.mt-tile{grid-row:1/3}
+ #tab-market #mt-quick .ag-fold>summary>span{grid-column:2}
+}
+@media(max-width:650px){
+ #mt-quick .ag-cards{gap:10px}
+ #mt-quick .ag-card{grid-template-columns:minmax(0,1fr);padding:14px 12px;gap:10px;align-content:space-between}
+ #tab-market #mt-quick .ag-num>strong{font-size:30px}
+ #tab-market #mt-quick .ag-card>.mt-chip{border-radius:10px}
+ #mt-quick .ag-note{padding:14px}
+ #mt-quick .ag-note aside{gap:12px}
+ #tab-market #mt-quick .ag-fold>summary{padding:14px 38px 14px 14px;gap:3px 12px}
+}
+#tab-market .mt-tile .mt-ic{width:24px;height:24px}
+#tab-market .mt-chip .mt-ic{width:15px;height:15px}
+#tab-market #mt-quick .ag-card>.ag-track{grid-row:auto}
+#tab-market .bc-tally:has(.mt-chip){flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+@media(min-width:1131px){#mt-lines.ld-feed{--ld-cols:.62fr 1.45fr .8fr .72fr .72fr 1.05fr 1.05fr .98fr 1fr 1.25fr 1.9fr 16px}}
+#tab-market #mt-lead i{color:var(--mix)}
+/* 고정된 표 머리 위로 줄이 비치지 않게 모서리는 바깥 카드에서만 둥글린다 */
+#tab-market #mt-lines{overflow:clip}
+#tab-market #mt-lines :is(.ld-top,.ld-entry:last-of-type>.ld-line){border-radius:0}
+#tab-market #mt-retry{min-height:44px;padding:10px 18px;border-radius:12px;background:var(--brand);color:#fff;font-size:16px;font-weight:700}
+@media(max-width:760px){
+ #tab-market .bc-row:has(.mt-chip){grid-template-columns:auto minmax(0,1fr)}
+ #tab-market .bc-row:has(.mt-chip)>b{white-space:nowrap}
+}
+#tab-market #mt-quick .cp-muvi :is(b,li b,.cp-rates span){font-size:16px}
+#tab-market #mt-quick .cp-muvi .cp-rates strong{font-size:18px}
