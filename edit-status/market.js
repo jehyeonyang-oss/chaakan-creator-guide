@@ -1655,7 +1655,7 @@ function ledgerDraw(){
  ledgerList();
 }
 function ledgerList(){
- const d=desks[mode],ranges=mode==='ranges',columns=ledgerFields(),{pick,order}=d;
+ const d=desks[mode],ranges=mode==='ranges',columns=ledgerFields().filter(([k])=>!['view','save','share'].includes(k)),{pick,order}=d;
  const words=d.q.toLowerCase().split(/\s+/).filter(Boolean);
  const shown=ledgerRows.filter(r=>words.every(word=>r.terms.includes(word))&&(!d.team||r.p?.team===d.team)&&(
   !pick||pick==='full'&&r.day===14||pick==='part'&&r.day<14||pick==='viral'&&r.view>=100000||pick==='seen'&&finite(r.view)||
@@ -1685,7 +1685,6 @@ function ledgerList(){
    if(k==='dt')content=(ranges?dayRange(r.dt,r.end):stamp(r.dt));
    else if(k==='k')content=`<b>${esc(r.k)}</b><small>${ranges?r.m.events.length+'건 · '+esc(categoryFor(r.k)):esc(ledgerName(r.p))}</small>`;
    else if(k==='flags')content=r.facts.flags.length?r.facts.flags.slice(0,2).map(flagChip).join('')+(r.facts.flags.length>2?'<span>+'+(r.facts.flags.length-2)+'</span>':''):'';
-   else if(['view','save','share'].includes(k))content=ledgerCount(v);
    else if(k==='two'){
     const w=r.weeks,m=n=>man(n).replace(/원$/,'');
     content=r.p.excluded?'—':w.n<14?'집계 중 ('+w.n+'/14일)':finite(v)?tint(v,signed(v))+`<span><span>전 ${m(w.pre)}</span> <span>→ 후 ${m(w.post)} 원</span></span>`:'—';
@@ -1739,7 +1738,9 @@ function ledgerDetail(r){
  if(f.ev.length)badges.push('기간이 겹친 행사　'+[...new Set(f.ev.map(e=>esc(e[2]+' '+e[3])+' '+dayRange(e[0],e[1])))].join(' · '));
  if(old)badges.push('지난 시즌 기록　'+esc(priorRemark(p)));
  if(ref)badges.unshift(`<b>시트 마감 후 ${ref.revisions}일 매출 갱신</b>　직전 14일 합계 ${won(ref.pre)} → ${won(p.pre)} · 게시일부터 ${p.n}일 합계 ${won(ref.post)} → ${won(p.post)}`);
+ const reach=ranges?[]:ledgerFields().filter(([k])=>['view','save','share'].includes(k));
  return `<div class="ld-detail">
+ ${reach.length?'<p class="ld-reach">'+reach.map(([k,t])=>t+' <b>'+ledgerCount(r[k])+'</b>').join(' · ')+(reach.every(([k])=>finite(r[k]))?'':'　게시 7일째에 잰 수치가 없어요.')+'</p>':''}
  <div class="ld-caption"><strong>${p?.excluded?'자사몰 자료만 있어 입점몰 매출 비교에서 제외했어요.':msg}</strong><span>${posted}</span></div>
  ${p?.excluded?'':`<div class="ld-visual">${ledgerPlot(r)}
  <div class="ld-context">${ranges?

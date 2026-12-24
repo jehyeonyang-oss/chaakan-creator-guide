@@ -1401,7 +1401,7 @@ button.ms-row:hover{background:#f4faf8}
  #mt-lines .ld-changes>div{font-size:13px}
 }
 
-.ld-old{--ld-cols:.8fr 1.8fr 1fr 1.25fr 1.25fr 1.15fr 1.15fr 1.7fr 1.4fr 16px}
+.ld-old{--ld-cols:.8fr 1.9fr 1.25fr 1.25fr 1.1fr 1.25fr 1.7fr 1.4fr 16px}
 #mt-ledger .ld-search svg{fill:none}
 #mt-lines .ld-peer small{overflow-wrap:anywhere}
 #mt-lines .ld-peer{line-height:1.35}
@@ -1507,6 +1507,7 @@ button.ms-row:hover{background:#f4faf8}
 #tab-market #mt-lines .ld-line:is(:hover,[aria-expanded=true]) .ld-k b{color:var(--brand)}
 #tab-market #mt-lines :is(.ld-change,.ld-normal,.ld-peer,.ld-qty)>span{white-space:nowrap}
 #tab-market #mt-lines [data-lsort$=normal],#tab-market #mt-lines .ld-normal::before{text-wrap:balance}
+#tab-market #mt-lines .ld-detail .ld-reach{font-size:16px;color:#1e3335}
 #tab-market #mt-lines .ld-two>span{display:block}
 #tab-market #mt-lines .ld-two>span>span{display:inline-block;white-space:nowrap}
 @media(max-width:1130px){#tab-market #mt-lines .ld-line .ld-two{grid-column:span 2}}
@@ -1530,7 +1531,7 @@ button.ms-row:hover{background:#f4faf8}
 #tab-market .mt-chip .mt-ic{width:15px;height:15px}
 #tab-market #mt-quick .ag-card>.ag-track{grid-row:auto}
 #tab-market .bc-tally:has(.mt-chip){flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
-@media(min-width:1131px){#mt-lines.ld-feed{--ld-cols:.58fr 1.4fr .76fr .66fr .66fr 1.08fr 1.08fr .88fr .92fr 1.6fr 1.15fr 1.3fr 16px}}
+@media(min-width:1131px){#mt-lines.ld-feed{--ld-cols:.62fr 1.6fr 1.15fr 1.15fr .95fr 1.05fr 1.7fr 1.2fr 1.35fr 16px}}
 #tab-market #mt-lead i{color:var(--mix)}
 /* 고정된 표 머리 위로 줄이 비치지 않게 모서리는 바깥 카드에서만 둥글린다 */
 #tab-market #mt-lines{overflow:clip}
