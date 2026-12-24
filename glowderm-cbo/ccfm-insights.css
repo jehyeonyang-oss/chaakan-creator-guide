@@ -70,7 +70,7 @@
 .attribution-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-variant-numeric:tabular-nums}
 .attribution-grid>div{display:grid;gap:4px;background:#f3f7f6;color:#334e4d;padding:17px 20px;border-radius:10px}
 .attribution-grid b{font-size:14px}.attribution-grid strong{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.04em;margin:3px 0 6px}
-.attribution-grid>div:first-child{color:#fff;background:#164f45}.attribution-grid span{font-size:13px}
+.sheet .goal-met{color:#11624f;background:#e2f5e9;border-radius:4px;padding:4px}.sheet .name-cell small{display:block;overflow-wrap:anywhere;color:#536c73}.attribution-grid>div:first-child{color:#fff;background:#164f45}.attribution-grid span{font-size:13px}
 .attribution-meta{font-size:13px;line-height:1.8;color:#415e59;padding-top:13px}.attribution-meta b,.mainformat{color:#155645;font-weight:700}
 #attribution .hint{margin:3px 0 12px}#formats,.metric-heading{margin-top:24px}#formats{scroll-margin-top:18px}
 #formats .sheet :is(td,th){padding:10px 12px}#formats .sheet td:first-child{min-width:136px}

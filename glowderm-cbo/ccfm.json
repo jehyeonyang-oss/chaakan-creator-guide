@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-24T09:35:40+09:00",
+  "collected_at": "2026-12-24T12:09:11+09:00",
   "today": "2026-12-24",
   "start": "2026-12-10",
   "action_attribution_windows": [
@@ -36,9 +36,11 @@
           "active": true,
           "campaign": "CCFM_레티날_CBO/ASC_261216",
           "daily": [],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "unknown",
           "media_basis": "unverified"
@@ -96,8 +98,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 2679.0,
-              "impressions": 22,
+              "spend": 3893.0,
+              "impressions": 30,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -106,7 +108,7 @@
               "cart": 0,
               "checkout": 0,
               "v3": 7.0,
-              "vplay": 19.0,
+              "vplay": 25.0,
               "v25": 2.0,
               "v50": 0,
               "v75": 0,
@@ -140,9 +142,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -244,9 +248,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -303,9 +309,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -363,8 +371,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 3769.0,
-              "impressions": 14,
+              "spend": 3907.0,
+              "impressions": 17,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -373,7 +381,7 @@
               "cart": 0,
               "checkout": 0,
               "v3": 3.0,
-              "vplay": 13.0,
+              "vplay": 16.0,
               "v25": 1.0,
               "v50": 0,
               "v75": 0,
@@ -407,9 +415,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -467,8 +477,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 139.0,
-              "impressions": 4,
+              "spend": 150.0,
+              "impressions": 5,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -476,8 +486,8 @@
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 1.0,
-              "vplay": 1.0,
+              "v3": 2.0,
+              "vplay": 2.0,
               "v25": 0,
               "v50": 0,
               "v75": 0,
@@ -511,9 +521,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -615,9 +627,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -719,9 +733,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -779,8 +795,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 968.0,
-              "impressions": 4,
+              "spend": 1212.0,
+              "impressions": 8,
               "clicks": 1,
               "purchases": 0,
               "revenue": 0,
@@ -788,9 +804,9 @@
               "lpv": 1.0,
               "cart": 0,
               "checkout": 0,
-              "v3": 3.0,
-              "vplay": 4.0,
-              "v25": 1.0,
+              "v3": 5.0,
+              "vplay": 7.0,
+              "v25": 3.0,
               "v50": 0,
               "v75": 0,
               "v95": 0,
@@ -823,9 +839,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -883,8 +901,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 1661.0,
-              "impressions": 8,
+              "spend": 1871.0,
+              "impressions": 11,
               "clicks": 1,
               "purchases": 0,
               "revenue": 0,
@@ -893,7 +911,7 @@
               "cart": 0,
               "checkout": 0,
               "v3": 3.0,
-              "vplay": 6.0,
+              "vplay": 10.0,
               "v25": 1.0,
               "v50": 0,
               "v75": 0,
@@ -927,9 +945,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -987,22 +1007,22 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 47624.0,
-              "impressions": 389,
-              "clicks": 32,
+              "spend": 59390.0,
+              "impressions": 471,
+              "clicks": 40,
               "purchases": 2.0,
               "revenue": 88800.0,
               "revenue_computed": false,
-              "lpv": 24.0,
+              "lpv": 31.0,
               "cart": 2.0,
               "checkout": 2.0,
-              "v3": 190.0,
-              "vplay": 352.0,
-              "v25": 109.0,
-              "v50": 66.0,
-              "v75": 47.0,
-              "v95": 36.0,
-              "v100": 33.0,
+              "v3": 233.0,
+              "vplay": 442.0,
+              "v25": 134.0,
+              "v50": 82.0,
+              "v75": 58.0,
+              "v95": 42.0,
+              "v100": 38.0,
               "by_window": {
                 "1d_click": {
                   "purchases": 2.0,
@@ -1031,9 +1051,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -1090,9 +1112,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -1149,9 +1173,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -1206,11 +1232,58 @@
                   "revenue": 0
                 }
               }
+            },
+            {
+              "date": "2026-12-24",
+              "spend": 45.0,
+              "impressions": 1,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 0,
+              "vplay": 1.0,
+              "v25": 0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -1313,8 +1386,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 1719.0,
-              "impressions": 22,
+              "spend": 2186.0,
+              "impressions": 25,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -1322,8 +1395,8 @@
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 7.0,
-              "vplay": 19.0,
+              "v3": 8.0,
+              "vplay": 23.0,
               "v25": 4.0,
               "v50": 1.0,
               "v75": 0,
@@ -1357,9 +1430,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -1642,8 +1717,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 17.0,
-              "impressions": 4,
+              "spend": 367.0,
+              "impressions": 14,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -1651,13 +1726,13 @@
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 3.0,
-              "vplay": 3.0,
-              "v25": 3.0,
-              "v50": 3.0,
-              "v75": 2.0,
-              "v95": 2.0,
-              "v100": 2.0,
+              "v3": 13.0,
+              "vplay": 13.0,
+              "v25": 10.0,
+              "v50": 9.0,
+              "v75": 8.0,
+              "v95": 8.0,
+              "v100": 8.0,
               "by_window": {
                 "1d_click": {
                   "purchases": 0,
@@ -1686,9 +1761,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -2015,9 +2092,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -2344,9 +2423,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -2763,9 +2844,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -3137,9 +3220,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -3466,9 +3551,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -3840,9 +3927,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "delivery",
@@ -4125,9 +4214,11 @@
               }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "delivery",
@@ -4498,11 +4589,58 @@
                   "revenue": 0
                 }
               }
+            },
+            {
+              "date": "2026-12-24",
+              "spend": 0.0,
+              "impressions": 0,
+              "clicks": 0,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 0,
+              "vplay": 0,
+              "v25": 0,
+              "v50": 0,
+              "v75": 0,
+              "v95": 0,
+              "v100": 0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
             }
           ],
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
+          "campaign_budget": 100000,
           "current_product_no": "34",
           "current_product_label": "레티날 크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "delivery",
@@ -4512,7 +4650,8 @@
           "id": "120252303876100185",
           "name": "세로_레티날크림_아내눈밑_김경빈_M20261208_aict1기_vir_fb_261216_03",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날_CBO/ASC_261216",
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-16",
@@ -4703,7 +4842,8 @@
           "id": "120252337731350185",
           "name": "세로_레티날크림_노란실_김경빈_M20261208_aict1기_vir_fb_261218_01",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날_CBO/ASC_261216",
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-18",
@@ -4848,7 +4988,8 @@
           "id": "120252337737580185",
           "name": "세로_레티날크림_팔자돋보기_김경빈_M20261208_aict1기_vir_fb_261218_04",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날_CBO/ASC_261216",
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-18",
@@ -4993,7 +5134,8 @@
           "id": "120252368823620185",
           "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (1)_vir_fb_261221_01",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날_CBO/ASC_261216",
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-21",
@@ -5138,7 +5280,8 @@
           "id": "120252378237680185",
           "name": "세로_레티날크림_그만써야_김경빈_M20261211_aict1기_vir_fb_261222_01",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날_CBO/ASC_261216",
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-22",
@@ -5187,8 +5330,8 @@
             },
             {
               "date": "2026-12-23",
-              "spend": 21350.0,
-              "impressions": 211,
+              "spend": 21386.0,
+              "impressions": 212,
               "clicks": 5,
               "purchases": 0,
               "revenue": 0,
@@ -5196,8 +5339,8 @@
               "lpv": 4.0,
               "cart": 0,
               "checkout": 0,
-              "v3": 85.0,
-              "vplay": 198.0,
+              "v3": 86.0,
+              "vplay": 199.0,
               "v25": 28.0,
               "v50": 10.0,
               "v75": 3.0,
@@ -5238,7 +5381,8 @@
           "id": "120252378239320185",
           "name": "세로_레티날크림_불편한진실_김경빈_M20261211_aict1기_vir_fb_261222_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날_CBO/ASC_261216",
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-22",
@@ -5293,7 +5437,8 @@
           "id": "120252395616790185",
           "name": "세로_레티날크림_노란크림_김경빈_M20261211_aict1기_vir_fb_261223_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날_CBO/ASC_261216",
+          "adset_name": "1216_CBO/ASC_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-23",
@@ -5465,117 +5610,14 @@
               }
             }
           ],
+          "adset_name": "1223_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
-        },
-        {
-          "id": "52651912234547",
-          "name": "세로_멜라크림_흑자실험_김경빈_M20261202_aict1기_vim_fb_261223_08",
-          "active": true,
-          "campaign": "CCFM_기미크림_CBO_261001",
-          "daily": [
-            {
-              "date": "2026-12-23",
-              "spend": 2312.0,
-              "impressions": 69,
-              "clicks": 2,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 2.0,
-              "cart": 1.0,
-              "checkout": 0,
-              "v3": 28.0,
-              "vplay": 68.0,
-              "v25": 12.0,
-              "v50": 2.0,
-              "v75": 2.0,
-              "v95": 1.0,
-              "v100": 1.0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 1.0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 1.0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            },
-            {
-              "date": "2026-12-24",
-              "spend": 9928.0,
-              "impressions": 157,
-              "clicks": 5,
-              "purchases": 0,
-              "revenue": 0,
-              "revenue_computed": false,
-              "lpv": 5.0,
-              "cart": 0,
-              "checkout": 0,
-              "v3": 53.0,
-              "vplay": 132.0,
-              "v25": 19.0,
-              "v50": 3.0,
-              "v75": 3.0,
-              "v95": 2.0,
-              "v100": 2.0,
-              "by_window": {
-                "1d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "7d_click": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_view": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                },
-                "1d_ev": {
-                  "purchases": 0,
-                  "cart": 0,
-                  "checkout": 0,
-                  "revenue": 0
-                }
-              }
-            }
-          ],
-          "current_product_no": "17",
-          "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
-          "product_basis": "current_creative_destination",
-          "media_kind": "video",
-          "media_basis": "file",
-          "duration_seconds": 30.3
         },
         {
           "id": "52651912024347",
@@ -5630,8 +5672,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 430.0,
-              "impressions": 12,
+              "spend": 433.0,
+              "impressions": 13,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -5640,7 +5682,7 @@
               "cart": 0,
               "checkout": 0,
               "v3": 2.0,
-              "vplay": 10.0,
+              "vplay": 12.0,
               "v25": 2.0,
               "v50": 2.0,
               "v75": 1.0,
@@ -5674,9 +5716,11 @@
               }
             }
           ],
+          "adset_name": "1223_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -5735,8 +5779,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 1382.0,
-              "impressions": 18,
+              "spend": 1827.0,
+              "impressions": 26,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -5744,13 +5788,13 @@
               "lpv": 0,
               "cart": 0,
               "checkout": 0,
-              "v3": 8.0,
-              "vplay": 16.0,
-              "v25": 5.0,
-              "v50": 3.0,
-              "v75": 2.0,
-              "v95": 2.0,
-              "v100": 2.0,
+              "v3": 11.0,
+              "vplay": 25.0,
+              "v25": 6.0,
+              "v50": 4.0,
+              "v75": 3.0,
+              "v95": 3.0,
+              "v100": 3.0,
               "by_window": {
                 "1d_click": {
                   "purchases": 0,
@@ -5779,9 +5823,11 @@
               }
             }
           ],
+          "adset_name": "1223_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -5839,18 +5885,18 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 7845.0,
-              "impressions": 136,
-              "clicks": 3,
+              "spend": 8487.0,
+              "impressions": 148,
+              "clicks": 4,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false,
-              "lpv": 3.0,
+              "lpv": 4.0,
               "cart": 0,
               "checkout": 0,
-              "v3": 66.0,
-              "vplay": 129.0,
-              "v25": 13.0,
+              "v3": 76.0,
+              "vplay": 142.0,
+              "v25": 15.0,
               "v50": 4.0,
               "v75": 3.0,
               "v95": 1.0,
@@ -5883,9 +5929,11 @@
               }
             }
           ],
+          "adset_name": "1223_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -5909,7 +5957,7 @@
               "cart": 0,
               "checkout": 0,
               "v3": 4.0,
-              "vplay": 15.0,
+              "vplay": 16.0,
               "v25": 1.0,
               "v50": 0,
               "v75": 0,
@@ -5988,9 +6036,11 @@
               }
             }
           ],
+          "adset_name": "1223_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -6049,17 +6099,17 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 554.0,
-              "impressions": 9,
-              "clicks": 0,
+              "spend": 1179.0,
+              "impressions": 12,
+              "clicks": 1,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false,
-              "lpv": 0,
+              "lpv": 1.0,
               "cart": 0,
               "checkout": 0,
               "v3": 1.0,
-              "vplay": 8.0,
+              "vplay": 11.0,
               "v25": 0,
               "v50": 0,
               "v75": 0,
@@ -6093,9 +6143,11 @@
               }
             }
           ],
+          "adset_name": "1223_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -6154,8 +6206,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 6.0,
-              "impressions": 1,
+              "spend": 48.0,
+              "impressions": 2,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -6164,7 +6216,7 @@
               "cart": 0,
               "checkout": 0,
               "v3": 0,
-              "vplay": 1.0,
+              "vplay": 2.0,
               "v25": 0,
               "v50": 0,
               "v75": 0,
@@ -6198,9 +6250,11 @@
               }
             }
           ],
+          "adset_name": "1223_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "play"
@@ -6303,8 +6357,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 1207.0,
-              "impressions": 19,
+              "spend": 1429.0,
+              "impressions": 22,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -6347,9 +6401,11 @@
               }
             }
           ],
+          "adset_name": "1116_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -6452,13 +6508,13 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 1353.0,
-              "impressions": 43,
-              "clicks": 0,
+              "spend": 1880.0,
+              "impressions": 59,
+              "clicks": 2,
               "purchases": 0,
               "revenue": 0,
               "revenue_computed": false,
-              "lpv": 0,
+              "lpv": 2.0,
               "cart": 0,
               "checkout": 0,
               "v3": null,
@@ -6496,9 +6552,11 @@
               }
             }
           ],
+          "adset_name": "1116_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -6601,8 +6659,8 @@
             },
             {
               "date": "2026-12-24",
-              "spend": 205.0,
-              "impressions": 2,
+              "spend": 344.0,
+              "impressions": 4,
               "clicks": 0,
               "purchases": 0,
               "revenue": 0,
@@ -6645,9 +6703,11 @@
               }
             }
           ],
+          "adset_name": "1116_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -7109,9 +7169,11 @@
               }
             }
           ],
+          "adset_name": "1116_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -7574,9 +7636,11 @@
               }
             }
           ],
+          "adset_name": "1116_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -7949,9 +8013,11 @@
               }
             }
           ],
+          "adset_name": "1116_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -8639,9 +8705,11 @@
               }
             }
           ],
+          "adset_name": "1116_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "video",
           "media_basis": "file",
@@ -8969,9 +9037,11 @@
               }
             }
           ],
+          "adset_name": "1116_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -9118,9 +9188,11 @@
               }
             }
           ],
+          "adset_name": "1116_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -9357,9 +9429,11 @@
               }
             }
           ],
+          "adset_name": "1116_CBO_여성3559_크림",
+          "campaign_budget": 50000,
           "current_product_no": "17",
           "current_product_label": "기미크림",
-          "product_checked_at": "2026-12-24T09:35:40+09:00",
+          "product_checked_at": "2026-12-24T12:09:11+09:00",
           "product_basis": "current_creative_destination",
           "media_kind": "image",
           "media_basis": "file"
@@ -9368,7 +9442,8 @@
           "id": "52643715657347",
           "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (4)_vim_fb_261127_14",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-10",
@@ -9648,7 +9723,8 @@
           "id": "52643717586347",
           "name": "세로_멜라크림_겨울파데_김경빈_M20261117_aict1기_vim_fb_261127_18",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-10",
@@ -9749,7 +9825,8 @@
           "id": "52645057236547",
           "name": "단일_레티날크림_레티날시술비용_정나라_M20261126_aict (5)_vir_fb_261202_07",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -10074,7 +10151,8 @@
           "id": "52645266238747",
           "name": "단일_레티날크림_레티날팔자눈가_정나라_M20261126_aict (3)_vir_fb_261203_03",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -10219,7 +10297,8 @@
           "id": "52645266691147",
           "name": "단일_레티날크림_레티날팔자눈가_정나라_M20261126_aict (1)_vir_fb_261203_06",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -10544,7 +10623,8 @@
           "id": "52646400945147",
           "name": "단일_레티날크림_레티날시술통증_정나라_M20261126_aict (2)_vir_fb_261207_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -11184,7 +11264,8 @@
           "id": "52646400953147",
           "name": "단일_레티날크림_레티날시술통증_정나라_M20261126_aict (3)_vir_fb_261207_03",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -11329,7 +11410,8 @@
           "id": "52646401064747",
           "name": "단일_레티날크림_레티날시술통증_정나라_M20261126_aict (1)_vir_fb_261207_05",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -11609,7 +11691,8 @@
           "id": "52646498704547",
           "name": "세로_멜라크림_기미실험_김경빈_M20261203_aict1기_vim_fb_261207_03",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-10",
@@ -11665,7 +11748,8 @@
           "id": "52646499501147",
           "name": "세로_멜라크림_관리실_김경빈_M20261203_aict1기_vim_fb_261207_04",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-10",
@@ -11766,7 +11850,8 @@
           "id": "52646506910947",
           "name": "세로_레티날크림_레티놀버림_김경빈_M20261130_aict1기_vir_fb_261207_07",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -11912,7 +11997,8 @@
           "id": "52646506941147",
           "name": "세로_레티날크림_바르는실_김경빈_M20261130_aict1기_vir_fb_261207_08",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -12193,7 +12279,8 @@
           "id": "52647328592347",
           "name": "세로_레티날크림_석달계산_김경빈_M20261130_aict1기_vir_fb_261209_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -12249,7 +12336,8 @@
           "id": "52647328594147",
           "name": "세로_레티날크림_썩소팔자_김경빈_M20261130_aict1기_vir_fb_261209_03",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -12350,7 +12438,8 @@
           "id": "52647328600547",
           "name": "세로_레티날크림_팔자4cc_김경빈_M20261130_aict1기_vir_fb_261209_04",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -12406,7 +12495,8 @@
           "id": "52647328923147",
           "name": "세로_레티날크림_사진속팔자_김경빈_M20261130_aict1기_vir_fb_261209_05",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-10",
@@ -12732,7 +12822,8 @@
           "id": "52647330177147",
           "name": "세로_멜라크림_별의별짓_김경빈_M20261202_aict1기_vim_fb_261209_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-10",
@@ -12968,7 +13059,8 @@
           "id": "52647330214747",
           "name": "세로_멜라크림_빨간원_김경빈_M20261202_aict1기_vim_fb_261209_03",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-10",
@@ -13069,7 +13161,8 @@
           "id": "52647330371347",
           "name": "세로_멜라크림_엄마선물_김경빈_M20261202_aict1기_vim_fb_261209_04",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-10",
@@ -13215,7 +13308,8 @@
           "id": "52643715627947",
           "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (3)_vim_fb_261127_13",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-11",
@@ -13405,7 +13499,8 @@
           "id": "52643717734347",
           "name": "세로_멜라크림_기미흑자_김경빈_M20261117_aict1기_vim_fb_261127_19",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-11",
@@ -13641,7 +13736,8 @@
           "id": "52645266220347",
           "name": "단일_레티날크림_레티날팔자눈가_정나라_M20261126_aict (2)_vir_fb_261203_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-11",
@@ -14191,7 +14287,8 @@
           "id": "52645970743747",
           "name": "단일_레티날크림_흘러내림(제형강조)_정나라_M20261130 (2)_vir_fb_261205_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-11",
@@ -14607,7 +14704,8 @@
           "id": "52645970806947",
           "name": "단일_레티날크림_흘러내림(제형강조)_정나라_M20261130 (4)_vir_fb_261205_04",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-11",
@@ -15068,7 +15166,8 @@
           "id": "52646400979747",
           "name": "단일_레티날크림_레티날시술통증_정나라_M20261126_aict (4)_vir_fb_261207_04",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-11",
@@ -15663,7 +15762,8 @@
           "id": "52646498692747",
           "name": "세로_멜라크림_극접사설명_김경빈_M20261202_aict1기_vim_fb_261207_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-11",
@@ -16214,7 +16314,8 @@
           "id": "52648655138547",
           "name": "세로_멜라크림_날짜별_김경빈_M20261125_aict1기_vim_fb_261214_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-15",
@@ -16270,7 +16371,8 @@
           "id": "52648655693347",
           "name": "세로_멜라크림_날짜별훅_김경빈_M20261127_aict1기_vim_fb_261214_03",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-15",
@@ -16550,7 +16652,8 @@
           "id": "52648655904347",
           "name": "세로_멜라크림_레이저전_김경빈_M20261125_aict1기_vim_fb_261214_04",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-15",
@@ -16831,7 +16934,8 @@
           "id": "52648656066747",
           "name": "세로_멜라크림_손등흑자_김경빈_M20261125_aict1기_vim_fb_261214_07",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-15",
@@ -16977,7 +17081,8 @@
           "id": "52648656167547",
           "name": "세로_멜라크림_약국꿀템_김경빈_M20261125_aict1기_vim_fb_261214_08",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-15",
@@ -17213,7 +17318,8 @@
           "id": "52648656236347",
           "name": "세로_멜라크림_엄마흑자_김경빈_M20261125_aict1기_vim_fb_261214_09",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-15",
@@ -17539,7 +17645,8 @@
           "id": "52648656338547",
           "name": "세로_멜라크림_테이프2주_김경빈_M20261125_aict1기_vim_fb_261214_10",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-15",
@@ -17865,7 +17972,8 @@
           "id": "52648656385547",
           "name": "세로_멜라크림_흑자1위_김경빈_M20261125_aict1기_vim_fb_261214_11",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-15",
@@ -17921,7 +18029,8 @@
           "id": "52648803245547",
           "name": "단일_레티날크림_실패담_정나라_M20261207 (1)_vir_fb_261214_01",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-15",
@@ -17976,7 +18085,8 @@
           "id": "52648803325147",
           "name": "단일_레티날크림_실패담_정나라_M20261207 (3)_vir_fb_261214_03",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-15",
@@ -18076,7 +18186,8 @@
           "id": "52648803410547",
           "name": "단일_레티날크림_실패담_정나라_M20261207 (4)_vir_fb_261214_04",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-15",
@@ -18221,7 +18332,8 @@
           "id": "52648803494547",
           "name": "단일_레티날크림_실패담_정나라_M20261207 (5)_vir_fb_261214_05",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-15",
@@ -18276,7 +18388,8 @@
           "id": "52649718083347",
           "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (2)_vir_fb_261217_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-17",
@@ -18421,7 +18534,8 @@
           "id": "52649718184947",
           "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (3)_vir_fb_261217_03",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-17",
@@ -18521,7 +18635,8 @@
           "id": "52649718271147",
           "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (4)_vir_fb_261217_04",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-17",
@@ -18666,7 +18781,8 @@
           "id": "52649718480147",
           "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (5)_vir_fb_261217_05",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-17",
@@ -18946,7 +19062,8 @@
           "id": "52649718688747",
           "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (6)_vir_fb_261217_06",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-17",
@@ -19226,7 +19343,8 @@
           "id": "52649718990347",
           "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (7)_vir_fb_261217_07",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-17",
@@ -19506,7 +19624,8 @@
           "id": "52649719906547",
           "name": "단일_레티날크림_레티날심부볼_정나라_M20261126_aict (1)_vir_fb_261217_08",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-17",
@@ -19831,7 +19950,8 @@
           "id": "52651153111147",
           "name": "세로_레티날크림_살까실크림_김경빈_M20261208_aict1기_vir_fb_261221_01",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-21",
@@ -19976,7 +20096,8 @@
           "id": "52651154766347",
           "name": "단일_멜라크림_성분스펙_정나라_M20261001_aict_2_vim_fb_261221_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1116_CBO_여성3559_크림",
           "daily": [
             {
               "date": "2026-12-22",
@@ -20031,7 +20152,8 @@
           "id": "52651375573347",
           "name": "세로_레티날크림_그만써야_김경빈_M20261211_aict1기_vir_fb_261222_01",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-22",
@@ -20086,7 +20208,8 @@
           "id": "52651375663347",
           "name": "세로_레티날크림_불편한진실_김경빈_M20261211_aict1기_vir_fb_261222_02",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-22",
@@ -20186,7 +20309,8 @@
           "id": "52651375736347",
           "name": "세로_레티날크림_절대나가지마_김경빈_M20261211_aict1기_vir_fb_261222_03",
           "active": false,
-          "campaign": "",
+          "campaign": "CCFM_레티날크림_CBO_261202",
+          "adset_name": "1202_CBO_여성3059_레티날",
           "daily": [
             {
               "date": "2026-12-22",
@@ -20281,6 +20405,108 @@
           ],
           "media_kind": "video",
           "media_basis": "play"
+        },
+        {
+          "id": "52651912234547",
+          "name": "세로_멜라크림_흑자실험_김경빈_M20261202_aict1기_vim_fb_261223_08",
+          "active": false,
+          "campaign": "CCFM_기미크림_CBO_261001",
+          "adset_name": "1223_CBO_여성3559_크림",
+          "daily": [
+            {
+              "date": "2026-12-23",
+              "spend": 2312.0,
+              "impressions": 69,
+              "clicks": 2,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 2.0,
+              "cart": 1.0,
+              "checkout": 0,
+              "v3": 28.0,
+              "vplay": 68.0,
+              "v25": 12.0,
+              "v50": 2.0,
+              "v75": 2.0,
+              "v95": 1.0,
+              "v100": 1.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 1.0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 1.0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            },
+            {
+              "date": "2026-12-24",
+              "spend": 15981.0,
+              "impressions": 206,
+              "clicks": 7,
+              "purchases": 0,
+              "revenue": 0,
+              "revenue_computed": false,
+              "lpv": 7.0,
+              "cart": 0,
+              "checkout": 0,
+              "v3": 71.0,
+              "vplay": 193.0,
+              "v25": 25.0,
+              "v50": 4.0,
+              "v75": 4.0,
+              "v95": 3.0,
+              "v100": 3.0,
+              "by_window": {
+                "1d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "7d_click": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_view": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                },
+                "1d_ev": {
+                  "purchases": 0,
+                  "cart": 0,
+                  "checkout": 0,
+                  "revenue": 0
+                }
+              }
+            }
+          ],
+          "media_kind": "video",
+          "media_basis": "file",
+          "duration_seconds": 30.3
         }
       ]
     }
