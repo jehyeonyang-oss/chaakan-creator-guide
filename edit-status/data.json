@@ -8805,9 +8805,9 @@
           "collectionDelaySeconds": 321,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": 2243,
+          "views": 2259,
           "likes": 39,
-          "comments": 26,
+          "comments": 29,
           "shares": 9,
           "saves": 15
         },
@@ -8853,6 +8853,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
         }
       },
       "phoneTrackingReady": true,
@@ -8948,7 +8954,7 @@
             "shares",
             "saves"
           ],
-          "views": 1362,
+          "views": 1371,
           "likes": null,
           "comments": null,
           "shares": null,
@@ -9001,6 +9007,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
         }
       },
       "phoneTrackingReady": true,
@@ -9630,8 +9642,8 @@
             "views"
           ],
           "views": null,
-          "likes": 29,
-          "comments": 60,
+          "likes": 31,
+          "comments": 62,
           "shares": 13,
           "saves": 13
         },
@@ -9690,7 +9702,14 @@
           "saves": 13
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -11521,5 +11540,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-24T00:23:01.124722+00:00"
+  "syncedAt": "2026-12-24T01:11:39.269177+00:00"
 }
