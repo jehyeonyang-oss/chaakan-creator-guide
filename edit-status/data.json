@@ -9985,6 +9985,42 @@
       "postUrl": "https://www.instagram.com/reel/DhP4xgISn9r/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=kkomi.yoon_20261222_hyenapick",
       "scheduleLog": []
+    },
+    {
+      "name": "ONE",
+      "track": "26FW",
+      "campaign": "",
+      "account": "ronesez",
+      "product": "클로이 퍼안감 첼시 방한 부츠",
+      "content": "클로이 방한 부츠 착화",
+      "stage": "영상 초안",
+      "status": "영상초안",
+      "sentDate": "2026-12-13",
+      "postDate": "2026-12-23",
+      "deliveredDate": "",
+      "detail": "담당 제현 · 무가",
+      "schedule": "12/23 게시",
+      "scheduleType": "예정",
+      "next": "게시 등록·PA 반응 확인",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "무가 (제품제공)",
+      "productCost": 6860.0,
+      "engagement": [],
+      "sales": {},
+      "phoneTrackingReady": false,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=ronesez_20261223_jehyeon",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -11540,5 +11576,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-24T02:24:06.134684+00:00"
+  "syncedAt": "2026-12-24T02:51:38.360308+00:00"
 }
