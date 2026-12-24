@@ -37,7 +37,7 @@ function attribution(ads,r){
  $('attribution').innerHTML=`<div class="attribution-grid">${card('1d_click','클릭 후 1일 · 목표 150%',r)}${card('meta','비교용 · Meta 기본',meta)}${card('7d_click','비교용 · 클릭 후 7일',seven)}</div>
  ${warning}<div class="attribution-meta">${r.spend!=null?`<div><b>클릭 후 1일 대비</b><span>Meta 기본 ${delta(meta)}</span><span>클릭 후 7일 ${delta(seven)}</span></div>`:''}
  <div><span>조회 후 1일　${line(view)}</span><span>참여 조회 후 1일　${line(ev)}</span></div></div>
- <p class="hint">클릭 후 7일에는 첫 1일이 포함됩니다. Meta 기본은 클릭 7일·조회 1일·참여 조회 1일을 반영합니다. 기준별 수치는 합산하지 않습니다.${meta.computed?' * Meta 기본 구매금액은 ROAS로 역산했습니다.':''}</p>${details}`;
+ <p class="hint">Meta 기본은 클릭 7일·조회 1일·참여 조회 1일을 포함하므로 기준별 수치를 더하지 마세요.${meta.computed?' * Meta 기본 구매금액은 ROAS 역산값':''}</p>${details}`;
 }
 const totals=(ads,period)=>{
  const rows=ads.flatMap(a=>a.daily.filter(d=>inside(d.date,period)));
@@ -109,10 +109,10 @@ function funnel(r,b){
  const phase=[['랜딩 미도달',r.arrival],['조회 후 미담기',r.atc],['담기 후 미결제 시작',div(r.checkout,r.cart)],['결제 시작 후 미구매',r.pay]];
  const gap=phase.map(([k,v])=>`${k} <b>${v==null||v>1?'—':pct(1-v)}</b>`).join('　');
  $('flow').innerHTML=`<div class="flow">${lines(stages)}</div><div class="gapline">${gap}</div>
- <p class="hint">Meta 이벤트 합계 기준입니다. 같은 사람의 이동 경로를 추적한 이탈률은 아닙니다. 중복 행동 등으로 단계 비율이 100%를 넘으면 해당 이탈 추정치는 표시하지 않습니다. 페이지 체류 시간은 웹 분석 연동 전입니다.</p>
+ <p class="hint">행동 횟수 기준이라 중복 집계로 비율이 100%를 넘으면 이탈률을 생략합니다.</p>
  <h3>영상 시청 유지율</h3>
  ${r.vplay==null?blank('선택 소재에 영상 재생 데이터가 없습니다.'):`<div class="flow video">${lines([['영상 노출','videoImp'],['재생','vplay'],['3초','v3'],['25%','v25'],['50%','v50'],['75%','v75'],['95%','v95'],['완주','v100']],true)}</div>
- <p class="hint">3초 시청 / 영상 노출 ${pct(r.hook)} · 재생 대비 3초 미도달 ${r.vplay>0&&r.v3!=null&&r.v3<=r.vplay?pct(1-r.v3/r.vplay):'—'} · 영상 재생 지표가 확인된 행만 합산합니다. 3초와 25% 지점의 순서는 영상 길이에 따라 달라집니다.</p>`}`;
+ <p class="hint">3초 시청 / 영상 노출 ${pct(r.hook)} · 재생 대비 3초 미도달 ${r.vplay>0&&r.v3!=null&&r.v3<=r.vplay?pct(1-r.v3/r.vplay):'—'} · 재생 지표가 있는 영상만 집계</p>`}`;
 }
 const manwon=v=>v==null?'—':v===0?'0':v<1000?'<0.1':(v/10000).toFixed(1);
 function trend(ads){
@@ -161,7 +161,7 @@ function deliveries(ads){
  $('moves').innerHTML=`<p>현재 활성 <b>${active.length}개</b> · 이 중 기간 내 지출 확인 <b>${active.filter(a=>totals([a],period).spend>0).length}개</b> · 상태 변경 관측 <b>${deltas.length}건</b></p>`+
  (latest!==data.collected_at?blank('광고 상태 이력과 최근 수집 시각이 다릅니다. 최신 이력 확인이 필요합니다.'):'')+
  (deltas.length?disclosure('move-rows','변경 소재와 관측 구간',table(['두 수집 시각','상태','소구 · ID 끝 6자리','첫 지출','마지막 지출','기간 지출','구매'],deltas.reverse(),'게재 상태 변경')):'')+
- blank('두 수집 시점 사이의 설정 차이를 나중 날짜에 표시합니다. 신규 관측은 앞선 목록에 없었던 활성 광고입니다. 첫·마지막 지출은 수집 범위 내 기록이며 정확한 ON·OFF 시각은 알 수 없습니다.');
+ blank('변경일은 두 수집 시점 사이의 차이를 확인한 날짜로 실제 변경 시각과 다를 수 있습니다.');
 }
 
 
@@ -190,7 +190,7 @@ function journal(){
  ${chosen.slice(0,3).map(row).join('')||blank('이 기간에 분류된 협업 기록이 없습니다.')}
  ${chosen.length>3?disclosure('all-events',`협업 기록 ${chosen.length-3}건 더 보기`,chosen.slice(3).map(row).join('')):''}
  ${pending.length?disclosure('unanswered',`회신 확인이 필요한 요청 ${pending.length}건`,pending.map(row).join('')):''}
- ${blank('채널과 답글의 키워드로 자동 분류한 요약입니다. 회신은 같은 스레드의 후속 답글입니다. 답변 내용과 실제 이행 여부는 각각 원문과 광고 집행 기록에서 확인하세요.')}`;
+ ${blank('키워드로 자동 분류한 요청이므로 이행 여부는 집행 기록에서 확인하세요.')}`;
 }
 function review(){
  const key=$('product').value, isAll=key==='all';
@@ -226,7 +226,7 @@ function review(){
   suggest('시술 통증 변형',tags('OFF 보고 · 활성 '+live(t)+'개'),`클릭 이후 담기율 개선을 요청했습니다. 대행사가 12/14 이미지 중단을 보고했으나 같은 소구 내 변형별 상태는 구분해 봐야 합니다.<br>${short(t)}`,link('1797233776.803169','12/14 보고')+'　'+link('1796959064.238959','개선 요청')),
   suggest('랜딩 변경과 영상 교체',tags('내부 변경 보고'),`12/8 히든 페이지 상품명·썸네일에 실크림을 강조하고 배너를 상단으로 옮겼습니다. 12/9 영상 중단 시 대체 소재를 바로 투입해 달라고 요청했습니다. 전환 개선 원인은 별도 검증이 필요합니다.<br><b>손등실</b>　${note(/^손등실$/)}`,link('1796718044.383249','12/8 랜딩')+'　'+link('1796794097.844129','12/9 영상'))
  ];
- $('cases').innerHTML=`<p class="hint">내부 검토 기록 2026.12.08 – 12.15 · 수치만 매일 재대조 · 레티날 전 계정 ${span(window14)} 마감 합계 · 클릭 후 1일 · 활성은 ${md(data.today)} 수집 시점</p><div class="cases">${action.slice(0,3).join('')}</div>`+disclosure('more-cases','제형·시술 통증·랜딩 관련 요청 3건',`<div class="cases">${action.slice(3).join('')}</div>`);
+ $('cases').innerHTML=`<p class="hint">12/08~15 검토 기록 · 레티날 전 계정 ${span(window14)} 마감 합계 · 클릭 후 1일 · 활성은 ${md(data.today)} 수집 시점</p><div class="cases">${action.slice(0,3).join('')}</div>`+disclosure('more-cases','제형·시술 통증·랜딩 관련 요청 3건',`<div class="cases">${action.slice(3).join('')}</div>`);
  if(data.today>'2026-12-29')$('cases').innerHTML=disclosure('dec-cases','2026년 12월 내부 검토와 최근 집행 대조',$('cases').innerHTML);
  $('discrepancy').innerHTML=disclosure('weekend','12/11 – 13 주말 보고와 Meta 클릭 수치 비교',`<p>레티날 2계정 광고비 312,839원은 일치했습니다. CCFM 보고는 CTR 4.06%·CPC 3,638원, 12/15 Meta 수집은 링크 클릭 95회·CTR 4.49%·CPC 3,293원입니다. 클릭 정의와 집계 시점을 확인하기 전까지 두 값을 따로 봅니다. ${link('1797233776.803169','보고 원문')}</p>`);
 }
@@ -252,7 +252,7 @@ function storeBlock(){
  const first=v('first_orders'),repeat=v('repeat_orders');
  const scope=({retinal:'자사몰 레티날 · 모든 유입',store:'글로우덤 자사몰 전상품 · 모든 유입',ccfm_retinal:'CCFM 레티날 귀속'})[crm.scope]||'집계 범위 미확인';
  const measures=[['방문',num(visits)],['구매 건수',num(p)],['구매 / 방문',pct(div(p,visits),2)],['총매출',won(sales)],['실결제',won(v('paid_amount'))],['환불',won(v('refunds'))],['순매출',won(v('net_sales'))],['첫 구매',num(first)],['재구매',num(repeat)],['90일 LTV',won(crm.ltv_90d)]];
- $('store').innerHTML=`<p><b>${esc(scope)}</b>　${span(period)} · ${rows.length}/${rangeDays(period)}일 수집</p><p class="hint">기간만 적용합니다. 계정·소재 필터와 무관하며 Meta 구매금액에 더하거나 광고비로 나누지 않습니다.</p>
+ $('store').innerHTML=`<p><b>${esc(scope)}</b>　${span(period)} · ${rows.length}/${rangeDays(period)}일 수집</p><p class="hint">자사몰은 기간만 적용하며 Meta 매출과 별도로 집계합니다.</p>
  ${!ok?blank('선택 기간 중 일부 일자가 없어 합계를 표시하지 않습니다. 아래 일별 수치를 확인하세요.') : ''}
  <div class="metrics store-numbers">${measures.map(([l,value])=>mini(l,value==='—'?'<small>미수집</small>':value)).join('')}</div>
  ${disclosure('store-days','자사몰 일별 집계',table(['날짜','방문','구매 건수','구매자','구매 / 방문','총매출','환불','순매출'],[...crm.daily].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>[esc(md(x.date)),num(x.visits),num(x.paid_orders),num(x.buyers),pct(div(x.paid_orders,x.visits),2),won(x.gross_sales),won(x.refunds),won(x.net_sales)]),'자사몰 일별 지표'))}
