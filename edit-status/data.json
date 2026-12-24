@@ -10547,9 +10547,9 @@
           "likes": 64,
           "comments": 19,
           "shares": 4,
-          "saves": 7,
-          "at": 1798071711459,
-          "viewsAt": 1798071767802,
+          "saves": 8,
+          "at": 1798147312423,
+          "viewsAt": 1798147369981,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -10566,7 +10566,7 @@
       "managementEvidence": "서울링크 진행 기록 + chaakan_md 협업 DM 대조",
       "tracking": {
         "state": "captured",
-        "lastSuccessAt": 1798071711459,
+        "lastSuccessAt": 1798147312423,
         "lastAttemptAt": 1798147285134,
         "dateUnverified": false,
         "errorType": null
@@ -11667,10 +11667,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1798147201595,
-    "finishedAt": 1798143601604,
-    "lastRun": "running",
+    "finishedAt": 1798147381243,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-24T21:21:38.213440+00:00"
+  "syncedAt": "2026-12-24T21:23:03.218397+00:00"
 }
