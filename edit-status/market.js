@@ -190,7 +190,7 @@ function classGuide(){
  const classification=codes.map(c=>row(bootCodes[c]+' ('+c+')',grouped[bootCodes[c]]||[]))
   .concat(Object.entries(grouped).filter(([key])=>!Object.values(bootCodes).includes(key)).sort(([x],[y])=>+y.includes('·')-+x.includes('·')).map(([title,names])=>row(title,names))).join('');
  const period=dayRange(snap.start,snap.end);
- return `<details class="cp-guide" id="mt-peer-guide"><summary>부츠는 어떻게 나눴고, 어떤 상품과 비교했나요?</summary>
+ return `<details class="cp-guide" id="mt-peer-guide"><summary>상품군 분류 · 비교 제품 명단</summary>
  <p>같은 날 7개 입점몰에서 판매한 착한구두 신발 중 <b>같은 분류의 다른 상품 매출</b>을 더해 증감률을 비교해요. 추적 중인 ${Object.keys(ds.products).length}종과 샌더슨은 비교 대상에서 뺐어요.</p>
  <h3>분석 제품별 비교 기준</h3><div class="cp-map">${classification}</div>
  <p>부츠와 방한화는 사내 품번 앞 두 글자로 나눴어요. 놀킨은 상품명에 ‘미들부츠’가 있어도 BL이라 롱부츠예요. 품번을 확인할 수 없는 상품은 부츠·방한화 비교에서 뺐어요.</p>
@@ -851,17 +851,74 @@ function renderQuick(){
  const ranges=panel.querySelectorAll('details');
  const state=[...ranges].map(d=>d.open);
  const names=rows=>rows.map(r=>periodButton(r.k,r.dt,r.k)).join(' ')||'해당 없음';
- panel.innerHTML=`<section class="ev-lead">
+ const now=dailyRows(),allRows=previous?[...now,...dailyRows(true)]:now;
+ const measured=now.filter(r=>r.now.ok&&r.next.ok),rise=measured.filter(r=>r.dayRise).length;
+ const qualified=measured.filter(r=>r.comparable),up=qualified.filter(r=>r.up);
+ const signals=up.filter(r=>r.signal),tracked=signals.filter(r=>r.three.ok&&finite(r.three.gap));
+ const y=now.find(r=>r.k==='무비'&&r.dt==='2026-11-01');
+ const musinsa=y&&chanContrib(y).find(ch=>ch.ch==='무신사');
+ const periods=[['next','다음 날'],['three','1~3일 평균'],['week','1~7일 평균']];
+ const ordinary=periods.map(([field,label])=>{
+  const rows=now.filter(r=>!r.sparse&&r[field].ok&&finite(r[field].amtPct));
+  const n=rows.length,hits=rows.filter(r=>r[field].amtPct>0).length;
+  return `<div class="ag-row"><span>${label}</span>
+   <span class="ag-count">${n?`${n}건 중 <b>${hits}건</b> 상승`:'비교 자료 없음'}</span>
+   <span class="ag-track" aria-hidden="true"><i style="width:${n?100*hits/n:0}%"></i></span>
+   <strong>${n?share(hits,n)+'%':'—'}</strong></div>`;
+ }).join('');
+ const buckets=previous?groupsFor(allRows,'views'):[],peak=buckets.at(-1);
+ const below=buckets.slice(0,-1),base=sum(below.map(b=>b.n)),lower=sum(below.map(b=>b.rise));
+ const rc=reachComparison(allRows);
+ panel.innerHTML=`<section class="ag-lead">
+ <div class="ag-top"><b>이번 시즌 · 입점몰 ${ds.channels.length}개 채널 합산</b><button type="button" class="ms-action" data-daily-home>게시물별 매출 보기 →</button></div>
+ <h2>${measured.length?`게시 다음 날, ${measured.length}건 중 <strong>${rise}건</strong>은 게시 당일보다 매출이 올랐어요`:'게시 다음 날 매출을 집계하고 있어요'}</h2>
+ <p>같은 날 같은 제품은 한 건으로 묶고, 한 게시물에 나온 여러 제품은 따로 셌어요.</p>
+ <div class="ag-main"><div>
+ <h3>평소보다 매출이 오른 비율</h3>
+ <p>게시 다음 날부터의 일평균 매출을 직전 2주 같은 요일과 비교했어요.</p>
+ <div class="ag-bars">${ordinary}</div>
+ </div><aside>
+ <h3>판매량도 함께 늘었나요?</h3>
+ ${qualified.length?`<p>비교 가능한 ${qualified.length}건 중 <b>${up.length}건</b>은 다음 날 매출이 게시 당일과 평소를 모두 넘었어요.</p>
+ <p>그중 <b>${signals.length}건</b>은 평소보다 판매량도 늘고, 매출 상승률도 같은 상품군을 앞섰어요.</p>`:'<p>판매량과 상품군을 비교할 자료가 부족해요.</p>'}
+ </aside></div>
+ <p class="ag-limit">할인전·광고·날씨의 영향이 섞여 있어, 매출 증가분을 모두 게시물 효과로 볼 수는 없어요.</p>
+ <details class="ag-method"><summary>집계 기준과 제외 건수</summary>
+ <p>게시물 ${new Set(now.flatMap(r=>r.list)).size}건을 제품과 게시일로 나누면 ${now.length}건이에요. 당일과 다음 날 매출을 모두 확인한 ${measured.length}건으로 전일 대비 상승을 셌어요.</p>
+ <p>평소와 비교할 때는 직전 14일 중 5일 이상 판매가 없거나, 기준 매출이 0원이거나, 해당 기간의 집계가 끝나지 않은 건을 뺐어요. 3일과 7일 평균에는 게시 당일을 넣지 않았어요.</p>
+ <p>판매량과 같은 상품군까지 비교할 자료가 부족한 ${measured.length-qualified.length}건은 판매량 집계에서 제외했어요.${tracked.length?` 판매량도 늘고 상품군 상승률을 넘긴 사례 중 3일간 비교 가능한 ${tracked.length}건에서 ${tracked.filter(r=>r.kept).length}건은 3일 평균 매출도 평소보다 높고 상승률도 상품군을 앞섰어요.`:''}</p>
+ </details></section>
+ ${rc?`<details class="ag-fold"><summary><span>7일 조회 10만 회 이상 게시물</span><span>${peak?.n&&base?`두 시즌 공통 ${previous.channels.length}개 채널 · 3일 평균 매출 상승 비율　10만 이상 ${share(peak.rise,peak.n)}% (${peak.n}건 중 ${peak.rise}건) · 미만 ${share(lower,base)}% (${base}건 중 ${lower}건)`:'조회수와 매출 비교'}</span></summary>
+ ${rc}
+ <details class="ev-cases"><summary>이번 시즌 10만 회 이상 · 게시일부터 7일간 상품군과 비교</summary>
+ <div class="ev-heading"><button type="button" class="ms-action" data-quick="top">조회수 상위 25%도 보기 →</button></div>
+ <p class="mt-read">${watched.length}건 중 10만 회 이상은 ${best.length}건${high.n?'이고, '+(high.n<best.length?'비교 가능한 '+high.n+'건 중 ':'그중 ')+'<b>'+high.win+'건</b>은 첫 7일 매출 상승률이 같은 상품군보다 높았어요':'인데 비교 자료가 부족해요'}${high.n&&high.n<5?'('+high.n+'건뿐)':''}.</p>
+ <div class="ev-cards">${best.map(a=>readingCard(a,pctScale(best.flatMap(x=>[x.change,x.peer])))).join('')||'집계 가능한 게시물이 없습니다.'}</div>
+ </details>
+ </details>`:''}
+ <details class="ag-fold"><summary><span>조회수·저장·공유 구간별 비교</span><span>24시간 조회 · 7일 조회 · 7일 저장과 공유</span></summary>
+ <div id="mt-dr-bands">${drBuckets()}</div></details>
+ ${y?`<details class="ag-fold"><summary><span>홍서 · 무비　${stamp(y.dt)} 게시</span><span>다음 날 매출 ${drPct(y.vsToday)} · 무신사 행사와 광고 시작일 비교</span></summary>
+ <section class="dr-intro"><div class="dr-highlight"><b>홍서 · 무비　${stamp(y.dt)} 게시 ${timeFor(y.list[0]).time?timeFor(y.list[0]).time+'경':''}</b>
+ ${say('홍서 게시 다음 날, 무비 매출이 '+(y.vsToday>=100?'두 배 넘게 늘었어요.':y.vsToday>0?'늘었어요.':'줄었어요.'))}
+ ${barChart([
+  barRow(stamp(y.dt)+' 게시한 날','<span>'+man(y.now.amt)+'원 · '+y.now.qty+'족</span>',100*y.now.amt/Math.max(y.now.amt,y.next.amt)),
+  barRow(stamp(date(y.dt,1))+' 다음 날','<span>'+man(y.next.amt)+'원 · '+y.next.qty+'족</span><strong class="'+cls(y.vsToday)+'">'+asPct(y.vsToday)+'</strong>',100*y.next.amt/Math.max(y.now.amt,y.next.amt))])}
+ ${muviPeers(y)}
+ <p><b>게시 직후 상승은 뚜렷하지만</b>, 광고·행사가 겹쳐 게시만의 효과로 보긴 어려워요.</p>
+ ${calcBox(`<p>${musinsa&&y.next.amt>y.now.amt?'게시 당일 대비 다음 날 매출 증가액의 '+(100*musinsa.delta/(y.next.amt-y.now.amt)).toFixed(1)+'%가 무신사에서 나왔어요.':''} 10/30 행사가 시작된 W컨셉에서는 11/2 매출이 없었습니다. 같은 날 무신사 패션위크와 홍서 광고가 시작됐고, 10/31 매릴리 게시도 겹쳤어요.</p>`)}
+ ${linkedDay(y,'일별 매출과 행사 시작일 비교')}　${periodButton(y.k,y.dt,'무비 게시 구간 전후 2주 비교')}</div></section></details>`:''}
+ <details class="ag-fold"><summary><span>제품별 첫 게시일부터 7일</span><span>${compared.length?`${compared.length}개 중 ${growing.length}개 제품의 매출이 같은 상품군보다 더 올랐어요`:'상품군 비교 자료 집계 중'}</span></summary>
+ <section class="ev-lead">
  <div class="ev-top">
  <div><div class="ev-label">이번 시즌 첫 게시부터 7일 · 무신사, 지그재그 등 입점몰 매출</div>
  <h2>${compared.length?`첫 게시 후 ${compared.length}개 중 <strong>${growing.length}개</strong>가<br> 같은 상품군보다 매출이 더 올랐어요`:'상품군의 비교 자료를 기다리고 있어요'}</h2>
- <p>${compared.length?`게시일부터 7일 매출을 게시 전 14일과 비교하면 ${growing.length+middle.length}개 제품이 늘었어요.`:'비교할 수 있는 제품과 기간을 확인하세요.'}</p></div>
+ <p>${compared.length?`게시일부터 7일의 일평균 매출을 직전 14일 평균과 비교하면 ${growing.length+middle.length}개 제품이 늘었어요.`:'비교할 수 있는 제품과 기간을 확인하세요.'}</p></div>
  <div class="ev-strip">
  <div class="ev-scale" aria-hidden="true">${groups.map(([,rows,kind])=>`<i class="ev-${kind}" style="flex:${rows.length}"></i>`).join('')}</div>
  ${groups.map(([label,rows,kind])=>`<div class="ev-key"><i class="ev-${kind}"></i><span>${label}</span><b>${rows.length}개</b></div>`).join('')}
  </div></div>
  ${info.length?`<div class="ev-follow"><b>잘 오른 제품, 할인 행사 덕은 아닐까요?</b><span>${info.map(t=>'<span>'+t+'</span>').join('')}</span></div>`:''}
- <p class="ev-def">행사·광고·날씨도 매출에 영향을 줘요.</p>
  <details class="ev-more" open><summary>제품별 결과와 제외 이유 보기 · 전체 ${all.length}개 중 ${all.length-compared.length}개 제외</summary>
  ${groups.map(([label,rows])=>`<div><b>${label}</b><span>${names(rows)}</span></div>`).join('')}
  <p>'직전 미판매 N일'은 게시 전 14일 중 하나도 안 팔린 날수예요.</p>
@@ -874,14 +931,7 @@ function renderQuick(){
  <p>14일 집계를 마친 ${full.length}개 중 ${full.filter(x=>x.zeros<5&&finite(x.change)).length}개가 비교 가능했고, 그중 <b>${full.filter(x=>x.zeros<5&&x.change>0).length}개에서 일평균 매출이 올랐어요.</b> 다른 게시가 없는 ${separate.length}개만 보면 ${separate.filter(a=>a.change>0).length}개가 올랐어요.</p>
  ${example.length>1?`<p><b>놀킨</b>　${example.map(a=>periodButton(a.k,a.m.l,dayRange(a.m.l,a.m.r)+' · '+a.m.events.length+'건')).join('　')}</p>`:''}
  <p><button class="ms-action" data-quick="blocks">전체 구간별 결과 비교 →</button></p></details>
- ${drStories()}
- ${reachComparison([...dailyRows(),...(previous?dailyRows(true):[])])}
- <section class="ev-cases">
- <div class="ev-heading"><h3>이번 시즌 10만 조회 게시물의 첫 7일은?</h3><button type="button" class="ms-action" data-quick="top">조회수 상위 25%도 보기 →</button></div>
- <p class="mt-read">${watched.length}건 중 10만 회 이상은 ${best.length}건${high.n?'이고, '+(high.n<best.length?'비교 가능한 '+high.n+'건 중 ':'그중 ')+'<b>'+high.win+'건</b>은 첫 7일 매출 상승률이 같은 상품군보다 높았어요':'인데 비교 자료가 부족해요'}${high.n&&high.n<5?'('+high.n+'건뿐)':''}.</p>
- <div class="ev-cards">${best.map(a=>readingCard(a,pctScale(best.flatMap(x=>[x.change,x.peer])))).join('')||'집계 가능한 게시물이 없습니다.'}</div>
- </section>
- <div id="mt-dr-bands">${drBuckets()}</div>
+ </details>
  <div class="ev-next"><button data-quick="first">제품별 첫 게시 후 3일·7일·14일 비교 →</button><button data-quick="seasons">지난 시즌과 비교하기 →</button></div>
  <details class="ev-calendar"><summary>어떤 할인전을 확인했나요?　두 시즌 주요 일정 ${promoWindows.length}건</summary>
  <p>온라인 판매와 관련된 주요 행사와 착한구두 라이브를 모았습니다. 전체 쿠폰과 개별 할인 적용 이력은 제공되지 않습니다. 날짜가 겹쳐도 해당 주문이 할인됐다는 뜻은 아닙니다.</p>
@@ -900,9 +950,6 @@ function renderQuick(){
   overviewType='products';renderImpact();switchView('summary');$('modes').scrollIntoView({block:'start'});
  };
 }
-
-
-
 // Short-term response. D+1 is the first full calendar day after a post.
 // The weekday reference is always two pre-upload weekdays, including for week two.
 const dr={old:false,k:'',q:'',filter:'all',open:'',metric:'views'};
@@ -913,7 +960,7 @@ const dtLabel=i=>i===0?'게시일':(i>0?'+'+i:i)+'일';
 const drPct=n=>`<b class="${cls(n)}">${asPct(n)}</b>`;
 const rowsOf=(a,i,n=1)=>Array.from({length:n},(_,j)=>a.day(i+j));
 const pctBetween=(base,next)=>finite(base)&&base>0&&finite(next)?100*(next/base-1):null;
-const shortName=p=>p.user==='@u.yo0x'?'서유영':p.user==='@dlghdtj'?'홍서':p.name||p.user;
+const shortName=p=>p.name||posts.find(x=>p.user&&x.user===p.user)?.name||p.user;
 function dailyRow(k,dt,list,old){
  const data=old?previous:ds,prod=data.products[k],key=dt+'|'+k;
  const pos=index(dt,prod.first),memo=new Map();
@@ -947,14 +994,14 @@ function dailyRow(k,dt,list,old){
  a.comparable=a.next.ok&&!a.sparse&&finite(a.next.amtPct)&&finite(a.next.qtyPct)&&(old||finite(a.next.gap));
  a.above=a.comparable&&a.next.amtPct>0&&a.next.qtyPct>0&&(old||a.next.gap>0);
  a.peak=a.above&&a.next.amt<=a.now.amt;
- a.up=a.next.ok&&finite(a.next.amtRef)&&a.next.amt>a.now.amt&&a.next.amt>a.next.amtRef;
+ a.up=a.comparable&&a.next.amt>a.now.amt&&a.next.amt>a.next.amtRef;
  a.signal=a.up&&a.above;
  a.kept=a.signal&&a.three.ok&&a.three.amtPct>0&&(old||a.three.gap>0);
  a.changed=a.next.ok&&!a.sparse&&a.next.amt>a.next.amtRef;
  a.dayRise=a.next.ok&&a.next.amt>a.now.amt;
  a.status=!a.next.ok?'다음 날 집계 전':
   !a.comparable?(a.dayRise?'전일보다 상승':a.next.amt===a.now.amt?'전일과 같음':'전일보다 하락')+' · 기준 부족':
-  a.peak?'당일 이하 · 평소 초과':a.kept?'다음 날·3일 상승':a.up?'당일·평소 초과':
+  a.peak?'당일 이하 · 평소 초과':a.kept?'다음 날·3일 평균 상승':a.up?'당일·평소 초과':
   a.dayRise?'당일보다 상승 · 평소 이하':a.changed?'평소 초과':a.next.amt===a.now.amt?'전일과 같음':'당일보다 하락 · 평소 이하';
  return a;
 }
@@ -1226,11 +1273,11 @@ let loadedRows=[];
 function loadDailyList(){
  const m=dr.q.trim().toLowerCase(),old=dr.old,rows=dailyRows(old);
  renderTrail();
- loadedRows=rows.filter(a=>(!dr.k||dr.k===a.k)&&[a.k,...a.list.flatMap(p=>[p.name,p.user])].join(' ').toLowerCase().includes(m)&&
+ loadedRows=rows.filter(a=>(!dr.k||dr.k===a.k)&&[a.k,...a.list.flatMap(p=>[p.name,p.user,shortName(p)])].join(' ').toLowerCase().includes(m)&&
  (dr.filter==='all'||dr.filter==='rise'&&a.dayRise||dr.filter==='both'&&a.up||dr.filter==='signal'&&a.signal||dr.filter==='peak'&&a.peak||dr.filter==='kept'&&a.kept||dr.filter==='solo'&&!a.overlap&&a.single||dr.filter==='top'&&a.list.some(p=>measure(p,'views')>=100000)));
  const excluded=old&&previous?previous.posts.filter(p=>p.excluded):[];
  const box=$('daily-list');
- box.innerHTML=`<p class="dr-fine">${loadedRows.length}개 제품별 게시일</p>
+ box.innerHTML=`<p class="dr-fine">제품·게시일 기준 ${loadedRows.length}건</p>
  <div class="dr-label"><span>제품 · 게시일 · 계정</span><span>7일 조회</span><span>당일→다음 날</span><span>평소 대비<br>다음 날¹</span><span>평소 대비<br>1~3일¹</span><span>평소 대비<br>1~7일¹</span><span>흐름</span></div>
  ${loadedRows.map(dailyMini).join('')||'<p>조건에 맞는 게시물이 없습니다.</p>'}
  ${excluded.map(p=>'<p class="dr-fine">'+stamp(p.date)+' '+esc(p.user)+' · '+esc(p.products.join(' · '))+' · 자사몰만 확인돼 입점몰 비교에서 제외했어요.</p>').join('')}`;
@@ -1242,7 +1289,7 @@ function loadDailyList(){
     dr.open=key;
     if(!el.querySelector('.dr-detail').childElementCount)el.querySelector('.dr-detail').innerHTML=dailyDetail(loadedRows.find(x=>x.key===key));
    }else if(key===dr.open)dr.open='';
-   if(mode==='daily')viewURL();
+   if(mode==='daily'&&el.isConnected)viewURL(true);
   };
  }
  foldDaily();
@@ -1253,20 +1300,20 @@ function mountDaily(){
  const names=Object.keys(series.products);
  if(!names.includes(dr.k))dr.k='';
  $('daily').innerHTML=`<section class="dr-over"><div class="dr-heading"><h3>게시 다음 날부터 매출이 달라졌을까?</h3><div class="dr-switch"><button data-era="0" aria-pressed="${!old}">이번 시즌 ${posts.length}건</button>${previous?'<button data-era="1" aria-pressed="'+old+'">이전 시즌 '+previous.posts.length+'건</button>':''}</div></div>
- ${(()=>{const n=rows.filter(a=>a.next.ok).length,r=rows.filter(a=>a.dayRise).length,u=rows.filter(a=>a.up).length;return say((old?'이전':'이번')+' 시즌 게시한 날 <b>'+n+'건</b> 중 <b>'+r+'건</b>은 다음 날 매출이 늘었고, 평소보다도 많았던 건 <b>'+u+'건</b>('+share(u,n)+'%)이에요.')})()}
- <div class="ms-stats">${stat('평소와 비교할 자료가 있는 날',rows.filter(a=>a.comparable).length+'개','나머지는 자료가 모자라요')+stat(old?'판매량까지 늘어난 날':'판매량도 늘고 상품군 상승률도 넘은 날',signal.length+'개','게시한 날·평소보다 많은 날 중')+stat('이후 3일도 계속 높았던 날',kept.length+'개','왼쪽 중 3일이 지난 '+signal.filter(a=>a.three.ok).length+'개 기준')+stat('게시한 날보단 적고 평소보단 많음',rows.filter(a=>a.peak).length+'개','판매량'+(old?'':'·상품군')+' 조건도 충족')}</div>
+ ${(()=>{const n=rows.filter(a=>a.next.ok).length,r=rows.filter(a=>a.dayRise).length,u=rows.filter(a=>a.up).length,c=rows.filter(a=>a.comparable).length;return say('제품과 게시일로 묶은 '+countOf(n,r)+'은 다음 날 매출이 늘었어요. 평소와도 비교 가능한 '+countOf(c,u)+'은 당일과 평소를 모두 넘었어요.')})()}
+ <div class="ms-stats">${stat('평소와 비교할 자료가 있는 날',rows.filter(a=>a.comparable).length+'개','나머지는 자료가 모자라요')+stat(old?'판매량까지 늘어난 날':'판매량도 늘고 상품군 상승률도 넘은 날',signal.length+'개','게시한 날·평소보다 많은 날 중')+stat('이후 3일 평균도 높았던 경우',kept.length+'개','이 중 3일 집계를 마친 '+signal.filter(a=>a.three.ok).length+'개 기준')+stat('당일 이하 · 평소 초과',rows.filter(a=>a.peak).length+'개','판매량'+(old?'':'·상품군')+' 조건도 충족')}</div>
  <details class="mx-details"><summary>평소와 비교한 기준과 다른 게시물</summary>
  <p>평소는 게시 전 2주의 같은 요일 평균입니다. 직전 14일 중 미판매가 5일 이상이거나 비교값이 없으면 평소와의 비교에서 제외합니다.</p>
  <p>다음 날은 매출이 게시 당일과 평소를 넘고 수량도 평소보다 많은 경우, 3일은 일평균 매출이 평소보다 높은 경우입니다. ${old?'지난 시즌은 상품군 자료가 없어요.':'두 기간 모두 같은 상품군보다 매출 증가율이 높아야 합니다.'} 3일 평균까지 오른 ${kept.length}개 중 ${kept.filter(a=>a.overlap).length}개는 전 14일~후 3일 같은 제품의 다른 게시가 겹쳐요.</p>
  <p>다른 게시물은 14일 전부터 3일 후까지 확인했어요. 같은 제품을 같은 날 소개하면 매출은 한 번만 세고, 여러 제품을 함께 소개하면 제품별로 분리합니다.</p></details>${old?'':pendingPosts()}</section>
  <div class="dr-filter"><select id="mt-dr-k" aria-label="제품별 게시일 제품 선택">${option('','제품 전체')+names.map(k=>option(k)).join('')}</select>
- <select id="mt-dr-filter" aria-label="매출 흐름 필터">${option('all','흐름 전체')+option('rise','당일 대비 상승')+option('both','당일·평소 모두 초과')+option('signal',old?'판매량도 상승':'판매량 증가·상품군 상승률 초과')+option('kept','다음 날·3일 모두 상승')+option('peak','당일보다는 낮지만 평소보다 높음 · 수량 증가')+option('top','조회 10만 이상')+option('solo','단일 제품 · 다른 게시 없음')}</select>
+ <select id="mt-dr-filter" aria-label="매출 흐름 필터">${option('all','흐름 전체')+option('rise','당일 대비 상승')+option('both','당일·평소 모두 초과')+option('signal',old?'판매량도 상승':'판매량 증가·상품군 상승률 초과')+option('kept','다음 날·3일 평균 상승')+option('peak','당일 이하지만 평소보다 높음 · 수량 증가')+option('top','조회 10만 이상')+option('solo','단일 제품 · 다른 게시 없음')}</select>
  <input type="search" id="mt-dr-q" aria-label="제품 또는 계정 검색" placeholder="제품·크리에이터·계정 검색"><button data-dr-clear>초기화</button><button data-dr-csv>결과 CSV ↓</button></div>
  <p class="mt-read">¹ '당일→다음 날'은 게시한 날과 비교한 값, 'N건 겹침'은 같은 날 같은 제품 게시물 수예요.</p>
  <div id="mt-daily-list"></div>`;
  for(const [key,event] of [['k','change'],['q','input'],['filter','change']]){
   const el=$('dr-'+key);el.value=dr[key];
-  el['on'+event]=()=>{dr[key]=el.value;dr.open='';loadDailyList();viewURL()};
+  el['on'+event]=()=>{dr[key]=el.value;dr.open='';loadDailyList();viewURL(key==='q')};
  }
  loadDailyList();
 }
@@ -1295,7 +1342,7 @@ function reachComparison(rows){
  const pct=(x,t)=>Math.round(100*x/t)+'%';
  const countLabel=(x,t)=>riseOf(t,x);
  const sameScope=high?.n&&n?`<div class="rc-summary">
-  <strong>게시 후 3일 매출이 평소보다 오른 게시물 비율</strong>
+  <strong>두 시즌 공통 5개 채널 · 다음 날부터 3일 평균 매출이 평소보다 오른 비율</strong>
   ${say(versus('10만 회 이상',high,'미만',{n,rise:up},'조회수가 높을수록',high.n<5?'(10만 이상은 '+high.n+'건뿐)':''))}
   ${barChart([[high.rise,high.n,'7일 조회 10만 회 이상'],[up,n,'7일 조회 10만 회 미만']].map(([x,t,label])=>barRow(label,'<span>'+countLabel(x,t)+'</span><strong>'+pct(x,t)+'</strong>',100*x/t)))}
   </div>`:'';
@@ -1318,34 +1365,12 @@ function reachComparison(rows){
   return say(head+' '+list.length+'건 중 '+(ok.length<list.length?'비교 가능한 '+ok.length+'건에서 ':'')+more+'건은 게시 후 3일 매출이 평소보다 많았어요'+(tail||'')+'.');
  };
  return `<section class="rc-panel"><h3>조회수 10만 이상, 매출도 올랐을까요?</h3>
- ${sameScope}
+ ${sameScope}<p>아래 게시물은 이번 시즌 7개, 지난 시즌 5개 채널 기준이에요.</p>
  ${weekly.length?`<h4>7일 조회 10만 이상 · ${weekly.length}건</h4>${tableRead(weekly,'7일 조회 10만 회를 넘긴')}${table(weekly,'week')}`:''}
  ${added.length?`<h4>누적 조회 10만 이상 · 추가 ${added.length}건</h4>${tableRead(added,'나중에 10만을 넘긴','(집계 기간은 제각각)')}${table(added,'latest')}`:''}
  ${calcBox(`<p>${sameScope?'위 비율은 두 시즌 공통 5개 채널에서 단일 제품 게시물을 비교했어요. ':''}증감률은 제품별 일평균 매출을 평소와 비교한 값이에요. 평소는 직전 두 주의 같은 요일입니다. 이번 시즌은 7개, 지난 시즌은 5개 채널입니다.${[...weekly,...added].some(a=>a.sparse)?' 평소 자료가 부족한 제품은 증감률 대신 일평균 매출 금액을 적었어요.':''}</p><p>추가 사례는 7일 조회가 10만 미만이거나 미확인인 게시물이에요. ‘—’는 수치 미확인입니다.</p>`)}</section>`;
 }
-function drStories(){
- const now=dailyRows();
- const y=now.find(a=>a.k==='무비'&&a.dt==='2026-11-01');
- const signals=now.filter(a=>a.signal),kept=signals.filter(a=>a.kept);
- const musinsa=y&&chanContrib(y).find(ch=>ch.ch==='무신사');
- return `<section class="dr-intro">
- <div class="dr-heading"><h3>게시 다음 날, 어떤 제품이 더 팔렸을까요?</h3><button class="ms-action" data-daily-home>모든 게시물 일별 비교 →</button></div>
- ${(()=>{const n=now.filter(a=>a.next.ok).length,r=now.filter(a=>a.dayRise).length,u=now.filter(a=>a.up).length;return say('게시한 날 <b>'+n+'건</b> 중 <b>'+r+'건</b>은 다음 날 매출이 늘었고, 평소보다도 많았던 건 <b>'+u+'건</b>이에요.')})()}
- ${barChart([
-  countBar('게시한 날보다 매출 증가',now.filter(a=>a.next.ok).length,now.filter(a=>a.dayRise).length,'개'),
-  countBar('그중 평소보다도 증가',now.filter(a=>a.next.ok).length,now.filter(a=>a.up).length,'개'),
-  countBar('그중 판매량도 늘고 상품군 상승률도 넘음',now.filter(a=>a.next.ok).length,signals.length,'개'),
-  countBar('그중 3일 뒤까지 본 것 가운데 계속 높음',signals.filter(a=>a.three.ok).length,kept.length,'개')])}
- ${y?`<div class="dr-highlight"><b>홍서 · 무비　${stamp(y.dt)} 게시 ${timeFor(y.list[0]).time?timeFor(y.list[0]).time+'경':''}</b>
- ${say('홍서 게시 다음 날, 무비 매출이 '+(y.vsToday>=100?'두 배 넘게 늘었어요.':y.vsToday>0?'늘었어요.':'줄었어요.'))}
- ${barChart([
-  barRow(stamp(y.dt)+' 게시한 날','<span>'+man(y.now.amt)+'원 · '+y.now.qty+'족</span>',100*y.now.amt/Math.max(y.now.amt,y.next.amt)),
-  barRow(stamp(date(y.dt,1))+' 다음 날','<span>'+man(y.next.amt)+'원 · '+y.next.qty+'족</span><strong class="'+cls(y.vsToday)+'">'+asPct(y.vsToday)+'</strong>',100*y.next.amt/Math.max(y.now.amt,y.next.amt))])}
- ${muviPeers(y)}
- <p><b>게시 직후 상승은 뚜렷하지만</b>, 광고·행사가 겹쳐 게시만의 효과로 보긴 어려워요.</p>
- ${calcBox(`<p>${musinsa&&y.next.amt>y.now.amt?'게시 당일 대비 다음 날 매출 증가액의 '+(100*musinsa.delta/(y.next.amt-y.now.amt)).toFixed(1)+'%가 무신사에서 나왔어요.':''} 10/30 행사가 시작된 W컨셉에서는 11/2 매출이 없었습니다. 같은 날 무신사 패션위크와 홍서 광고가 시작됐고, 10/31 매릴리 게시도 겹쳤어요.</p>`)}
- ${linkedDay(y,'일별 매출과 행사 시작일 비교')}　${periodButton(y.k,y.dt,'무비 게시 구간 전후 2주 비교')}</div>`:''}</section>`;
-}
+
 function drLinks(ps,only){
  return '<div class="dr-links">'+ps.flatMap(p=>p.products.filter(k=>!only||only===k).map(k=>linkedDay({key:p.date+'|'+k,old:false},stamp(p.date)+' '+k+' · '+shortName(p)+' 다음 날 비교'))).join(' ')+'</div>';
 }
@@ -1504,6 +1529,271 @@ function alignedWindow(p){
  const recorded=revisions?{revisions,pre:sum(p.daily.slice(0,14).flat()),post:sum(p.daily.slice(14).filter(Boolean).flat())}:null;
  return {...p,daily,recorded};
 }
+// A post stays on one line. A product range starts after seven empty days.
+const ledgerDefaults=()=>({q:'',pick:'',old:false,order:'recent',item:'',team:''});
+const desks={feed:ledgerDefaults(),ranges:ledgerDefaults()};
+const inLedger=()=>Object.hasOwn(desks,mode);
+let ledgerRows=[],restoring=false;
+const ledgerAmount=n=>finite(n)?won(n):'—';
+const ledgerCount=n=>finite(n)?num(n):'—';
+const norm=t=>String(t??'').toLowerCase().replace(/\s/g,'');
+const ledgerName=p=>shortName(p)||p.user;
+const searchFields=p=>[p.user,p.name,ledgerName(p),p.team,...p.products].join(' ');
+function ledgerSource(){
+ const {old}=desks[mode];
+ if(mode==='ranges')return overview.map(a=>{
+  const m=a.m,[pre,during,after]=m.segments;
+  return {a,m,k:a.k,dt:m.l,end:m.r,key:a.k+'|'+m.l,terms:norm([a.k,categoryFor(a.k),...m.events.flatMap(p=>[p.user,p.name,ledgerName(p)])].join(' ')),
+   pre:pre.mean,during:during.mean,after:after.mean,change:a.change,peer:a.peer,qty:a.qty,day:after.n};
+ });
+ const dates=new Map(dailyRows(old).map(a=>[a.key,a]));
+ return (old?previous.posts:posts).map(p=>{
+  const rows=p.products.map(k=>dates.get(p.date+'|'+k)).filter(a=>a?.list.includes(p));
+  const total=f=>{
+   const v=rows.map(f);
+   return v.length&&v.length===p.products.length&&v.every(finite)?sum(v):null;
+  };
+  const now=total(a=>a.now.amt),next=total(a=>a.next.amt),base=total(a=>a.next.amtRef);
+  const good=rows.every(a=>!a.sparse)&&finite(base)&&base>0;
+  const view=measure(p,'views'),single=p.products.length===1&&rows.length===1;
+  return {p,rows,old,dt:p.date,key:mediaId(p.url)||p.url,k:p.products.join(' · '),terms:norm(searchFields(p)+' '+(old?'':p.products.map(categoryFor).join(' '))),view,
+   save:p.rx.late?null:p.rx.saves,share:p.rx.late?null:p.rx.shares,now,next,base,good,total,change:pctBetween(now,next),
+   normal:good?pctBetween(base,next):null,peer:single?rows[0].next.peerPct:null,
+   overlap:rows.some(a=>a.overlap),multi:p.products.length>1};
+ });
+}
+function ledgerFacts(r){
+ const end=r.m?r.m.segments[2].end||r.end:date(r.dt,1),keys=r.m?[r.k]:r.p.products;
+ const ev=promotions(keys,r.dt,end,!!r.old),ads=r.old?[]:[...posts,...extra].filter(p=>p.products.some(k=>keys.includes(k))&&timeFor(p).ad>=r.dt&&timeFor(p).ad<=end);
+ const stock=[];
+ if(!r.old)for(const k of keys)stockNames.forEach((label,j)=>{
+  const dates=Array.from({length:index(end,r.dt)+1},(_,i)=>date(r.dt,i)).filter(d=>stockAt(k,d,j)?.half);
+  if(dates.length)stock.push(k+' '+label+' '+stamp(dates[0])+(dates.length>1?' 등 '+dates.length+'일':''));
+ });
+ const flags=[];
+ if(r.p?.excluded)flags.push('자사몰만');
+ else{
+  if(r.m&&r.day<14)flags.push(r.day?r.day+'일 잠정':'집계 전');
+  if(r.p&&!finite(r.next))flags.push('집계 전');
+  if((r.p&&!r.good)||r.a?.kind==='weak'||r.a?.zeros>=5)flags.push('기준 부족');
+  if(r.p?.recorded)flags.push('금액 갱신');
+  if(r.multi)flags.push('합산');
+  if(ads.length)flags.push('광고');
+  if(stock.length)flags.push('재고');
+  if(r.overlap||r.a?.side||r.a?.untracked?.length)flags.push('다른 게시');
+  if(ev.length)flags.push('행사');
+ }
+ return {ev,ads,stock,flags,end};
+}
+const ledgerColumns={
+ feed:[['dt','게시일'],['k','제품 · 크리에이터'],['view','7일 조회'],['save','7일 저장'],['share','7일 공유'],['now','게시 당일'],['next','다음 날'],['change','당일 대비'],['normal','평소 대비'],['peer','상품군 증감'],['flags','참고']],
+ ranges:[['dt','게시 구간'],['k','제품 · 게시물'],['pre','직전 14일'],['during','게시 중'],['after','게시 후'],['change','직전 대비'],['peer','상품군 증감'],['qty','판매량 증감'],['flags','참고']]
+};
+const ledgerFields=()=>ledgerColumns[mode].filter(([k])=>!desks[mode].old||!['save','share','peer'].includes(k));
+function ledgerDraw(){
+ const el=$('ledger'),ranges=mode==='ranges',d=desks[mode],fields=ledgerFields();
+ const choices=[['','전체 보기'],...(ranges?[['full','14일 완료'],['part','집계 중']]:[['viral','조회 10만 이상'],['seen','조회수 확인'],['normal','당일·평소 모두 초과'],['single','단일 제품']]),['rise',ranges?'게시 후 매출 상승':'다음 날 상승'],['stock','재고 주의'],['revised','금액 갱신']].filter(([k])=>!(k==='revised'&&(ranges||d.old)||k==='stock'&&d.old));
+ const order=[['recent','최신순'],['early','오래된순'],...fields.slice(1,-1).flatMap(([k,t])=>[[k,t+(k==='k'?' 이름순':' 높은순')],...(k==='k'?[]:[['-'+k,t+' 낮은순']])])];
+ const opts=a=>a.map(([k,t])=>option(k,t)).join('');
+ el.innerHTML=`<div class="ld-tools${ranges?' ld-small':d.old?' ld-past':''}">
+  <label class="ld-search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="mt-find" type="search" placeholder="제품명, 크리에이터, 계정 검색" aria-label="제품명, 크리에이터, 계정 검색"></label>
+  ${!ranges&&previous?'<select id="mt-season" aria-label="시즌 선택"><option value="now">이번 시즌</option><option value="old">지난 시즌</option></select>':''}
+  <select id="mt-only" aria-label="조회수 및 매출 필터">${opts(choices)}</select>
+  ${!ranges&&!d.old?'<select id="mt-who" aria-label="담당자 선택">'+opts([['','담당 전체'],...Array.from(new Set(posts.map(p=>p.team))).map(x=>[x,x])])+'</select>':''}
+  <select id="mt-order" aria-label="정렬 기준">${opts(order)}</select>
+  <button type="button" data-ld-reset>초기화</button></div>
+  <div class="ld-meta"><b id="mt-number" aria-live="polite"></b><span>${ranges?'이번 시즌 · 일평균 매출 · 게시 전후 최대 14일 비교':(d.old?'지난 시즌 5개':'이번 시즌 7개')+' 채널 · 평소는 직전 2주 같은 요일 평균'}</span><button type="button" data-ld-how aria-expanded="false">비교 기준 ⓘ</button></div>
+  <div id="mt-how" hidden>${ranges?'같은 제품의 게시가 7일 이상 끊기면 구간을 나눴어요. 게시 중은 첫 게시일부터 마지막 게시일까지예요. 매출과 판매량 증감률은 마지막 게시 다음 날부터 최대 14일간의 일평균을 직전 14일과 비교했어요.':'게시물 하나가 한 줄이에요. 당일 대비와 평소 대비는 모두 다음 날 매출 기준이에요. 여러 제품을 소개한 게시물은 매출만 합산해요. 같은 날 같은 제품의 매출은 여러 줄에 표시될 수 있어 더하면 중복돼요. 조회·저장·공유는 게시 후 7일 수치예요.'}
+  <p>${d.old?'지난 시즌은 비교 상품군과 저장·공유 기록이 없어요.':'상품군 증감은 같은 분류에서 추적 제품과 샌더슨을 뺀 뒤 나머지 제품의 매출을 합쳐 계산해요.  시트의 기존 일반 부츠를 품번에 따라 앵클과 롱으로 나누고 방한화도 따로 봐요.'} ‘—’는 미확인 또는 비교 불가예요. ${ranges?'':'평소 비교는 직전 14일 중 판매가 없는 날이 5일 이상이면 생략해요.'}</p>
+  <p>${(d.old?previous:ds).channels.map(esc).join(' · ')}. 행사·광고·재고 기록은 일부 채널에서만 확인돼요. 매출 변화만으로 게시물의 효과를 확정할 수 없어요.</p>${d.old?'':pendingPosts()}</div>
+  <div id="mt-lines" class="${ranges?'ld-ranges':d.old?'ld-old':'ld-feed'}"></div>`;
+ $('find').value=d.q;
+ if($('season'))$('season').value=d.old?'old':'now';
+ for(const [id,k] of [['only','pick'],['who','team'],['order','order']]){
+  const select=$(id);
+  if(!select){d[k]='';continue}
+  select.value=d[k];if(select.selectedIndex<0){select.selectedIndex=0;d[k]=select.value}
+ }
+ ledgerRows=ledgerSource();
+ ledgerRows.forEach(r=>r.facts=ledgerFacts(r));
+ ledgerList();
+}
+function ledgerList(){
+ const d=desks[mode],ranges=mode==='ranges',columns=ledgerFields(),{pick,order}=d;
+ const words=d.q.toLowerCase().split(/\s+/).filter(Boolean);
+ const shown=ledgerRows.filter(r=>words.every(word=>r.terms.includes(word))&&(!d.team||r.p?.team===d.team)&&(
+  !pick||pick==='full'&&r.day===14||pick==='part'&&r.day<14||pick==='viral'&&r.view>=100000||pick==='seen'&&finite(r.view)||
+  pick==='normal'&&r.next>r.now&&r.normal>0||pick==='single'&&!r.multi||pick==='rise'&&(ranges?r.after>r.pre:r.next>r.now)||
+  pick==='stock'&&r.facts.stock.length||pick==='revised'&&r.p?.recorded));
+ const asc=order.startsWith('-'),key=order.replace(/^-/,'');
+ shown.sort((a,b)=>(key==='k'?a.k.localeCompare(b.k,'ko'):key==='early'?a.dt.localeCompare(b.dt):key==='recent'?0:
+  Number(!finite(a[key]))-Number(!finite(b[key]))||(finite(a[key])&&finite(b[key])?(b[key]-a[key])*(asc?-1:1):0))||b.dt.localeCompare(a.dt));
+ if(!shown.some(r=>r.key===d.item))d.item='';
+ const count=ranges?new Set(shown.map(r=>r.k)).size+'개 제품 · '+shown.length+'구간':'게시물 '+shown.length+'건';
+ $('number').textContent=count+(shown.length!==ledgerRows.length?' / 전체 '+ledgerRows.length+(ranges?'구간':'건'):'');
+ const header=columns.map(([k,t])=>{
+  const dateCol=k==='dt',active=dateCol?['recent','early'].includes(order):key===k;
+  const sort=dateCol?(order==='recent'?'early':'recent'):k==='k'?k:order===k?'-'+k:k;
+  return k==='flags'?'<span>참고</span>':`<button type="button" data-lsort="${sort}" class="${active?'is-sort':''}">${t}${active?(order==='early'||asc?' ↑':' ↓'):''}</button>`;
+ }).join('');
+ $('lines').innerHTML=shown.length?'<div class="ld-grid ld-top">'+header+'</div>'+shown.map(r=>{
+  const opened=r.key===d.item;
+  const cells=columns.map(([k,label])=>{
+   const v=r[k];
+   let content='';
+   if(k==='dt')content=(ranges?dayRange(r.dt,r.end):stamp(r.dt));
+   else if(k==='k')content=`<b>${esc(r.k)}</b><small>${ranges?r.m.events.length+'건 · '+esc(categoryFor(r.k)):esc(ledgerName(r.p))}</small>`;
+   else if(k==='flags')content=r.facts.flags.length?r.facts.flags.slice(0,2).map(t=>'<em>'+t+'</em>').join('')+(r.facts.flags.length>2?' +'+(r.facts.flags.length-2):''):'';
+   else if(['view','save','share'].includes(k))content=ledgerCount(v);
+   else if(['change','normal','peer','qty'].includes(k)){
+    content=finite(v)?tint(v,diff(v)):k==='change'&&(ranges?r.pre:r.now)===0&&(ranges?r.after:r.next)>0?'신규':'—';
+    if(k==='peer'&&finite(v))content+='<small>'+esc(peerFor(r.k))+'</small>';
+   }else content=ledgerAmount(v);
+   return `<span class="ld-${k}" data-field="${label}">${content}</span>`;
+  }).join('');
+  return `<div class="ld-entry"><button type="button" class="ld-grid ld-line" data-lrow="${esc(r.key)}" aria-expanded="${opened}">${cells}<i aria-hidden="true"></i></button>${opened?ledgerDetail(r):''}</div>`;
+ }).join(''):'<div class="ld-none">조건에 맞는 결과가 없어요. <button type="button" data-ld-reset>필터 초기화</button></div>';
+}
+function ledgerPlot(r){
+ const days=r.m?r.m.days.map(x=>({dt:x.dt,n:x.total,zone:x.zone,posted:!!x.events.length})):
+  Array.from({length:29},(_,j)=>({dt:date(r.dt,j-14),n:r.total(a=>a.day(j-14).amt),zone:j<14?0:j===14?1:2,posted:j===14||r.rows.some(a=>a.others.some(p=>p.date===date(r.dt,j-14)))}));
+ const peak=Math.max(1,...days.map(d=>d.n||0));
+ const bar=d=>`<button type="button" data-bar="${stamp(d.dt)} · ${finite(d.n)?won(d.n):'집계 전'}${d.posted?' · 게시일':''}" class="ld-bar ld-z${d.zone}${finite(d.n)?'':' ld-miss'}" aria-label="${stamp(d.dt)} ${ledgerAmount(d.n)}${d.posted?' 게시일':''}"><i style="height:${finite(d.n)?Math.max(d.n?2:0,100*d.n/peak):0}%">${d.posted?'<b></b>':''}</i></button>`;
+ const focus=days[14];
+ return `<div class="ld-chart">
+ <div class="ld-cap"><b>일별 매출</b><span>● 게시일</span><output>${stamp(focus.dt)} · ${ledgerAmount(focus.n)} · 게시일</output></div>
+ <div class="ld-bars">${days.map(bar).join('')}</div>
+ <div class="ld-axis"><span>${stamp(days[0].dt)}부터</span><b>${r.m?dayRange(r.dt,r.end):stamp(r.dt)} 게시</b><span>${stamp(days.at(-1).dt)}까지</span></div></div>`;
+}
+function ledgerDetail(r){
+ const {m,p,rows,old,facts:f}=r,ranges=!!m;
+ const pair=(t,n,v)=>`<div><span>${esc(t)}</span><b>${ledgerAmount(n)}</b>${finite(v)?tint(v,asPct(v)):''}</div>`;
+ const items=ranges?ds.channels.map((ch,i)=>[ch,m.segments[0].byChannel[i],m.segments[2].byChannel[i]]):old?[]:
+  ds.channels.map((ch,i)=>[ch,r.total(a=>a.day(0).v?.[i]),r.total(a=>a.day(1).v?.[i])]);
+ const valid=items.filter(([,a,b])=>finite(a)&&finite(b)).sort((a,b)=>b[2]-b[1]-(a[2]-a[1]));
+ const channels=valid.filter(([,a,b])=>a||b).map(([ch,a,b])=>`<div><span>${esc(ch)}</span><span>${won(a)}</span><span>${won(b)}</span>${tint(b-a,(b>a?'+':'')+won(b-a))}</div>`).join('');
+ const how=ranges?'게시 후 일평균 매출':'다음 날 매출';
+ const delta=ranges?r.change:r.normal;
+ const msg=finite(delta)?how+'이 '+(ranges?'게시 전보다':'평소보다')+' '+(Math.abs(delta)<.05?'비슷해요.':Math.abs(delta).toFixed(1)+'% '+(delta>0?'늘었어요.':'줄었어요.')):!finite(ranges?r.after:r.next)?'매출 집계 전이에요.':'비교할 기준 매출이 부족해요.';
+ const ref=p?.recorded;
+ const posted=ranges?m.events.map(x=>stamp(x.date)+' '+esc(ledgerName(x))).join(' · '):esc(p.user)+(timeFor(p).time?' · '+esc(timeFor(p).time)+'경':'');
+ const extraPosts=ranges?[...m.days.filter(d=>d.zone!==1&&d.events.length).flatMap(d=>d.events),...extra.filter(x=>x.products.includes(r.k)&&x.date>=m.first&&x.date<=m.last)]:
+  [...new Set(rows.flatMap(a=>[...a.list,...a.others].filter(x=>x!==p&&x.date<=date(r.dt,3))))];
+ const links=ranges?periodButton(r.k,r.dt,'제품 상세 · 전후 2주')+m.events.map(x=>action('post',x.id,stamp(x.date)+' '+ledgerName(x))).join(''):
+  rows.map(a=>linkedDay(a,a.k+' 일별 비교')).join('')+(!old?action('post',p.id,'게시물 상세 · 전후 2주'):'')+
+  (/^https:\/\//.test(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">원문 ↗</a>`:'');
+ const badges=[];
+ if(ranges&&r.day<14)badges.push('게시 후 '+r.day+'일만 집계된 잠정치예요. 줄무늬는 집계 전이에요.');
+ if(r.multi)badges.push('한 게시물의 '+p.products.length+'개 제품 매출을 합쳤어요. 제품별 비교는 아래에서 열 수 있어요.');
+ if(f.ads.length)badges.push('광고 첫 지출　'+f.ads.map(x=>stamp(timeFor(x).ad)+' '+esc(ledgerName(x))).join(' · '));
+ if(extraPosts.length)badges.push('같은 제품의 다른 게시　'+extraPosts.map(x=>stamp(x.date)+' '+esc(ledgerName(x))).join(' · '));
+ if(f.stock.length)badges.push('판매 옵션 절반 이상 재고 0　'+f.stock.map(esc).join(' · '));
+ if(f.ev.length)badges.push('기간이 겹친 행사　'+[...new Set(f.ev.map(e=>esc(e[2]+' '+e[3])+' '+dayRange(e[0],e[1])))].join(' · '));
+ if(old)badges.push('지난 시즌 기록　'+esc(priorRemark(p)));
+ if(ref)badges.unshift(`<b>시트 마감 후 ${ref.revisions}일 매출 갱신</b>　직전 14일 합계 ${won(ref.pre)} → ${won(p.pre)} · 게시일부터 ${p.n}일 합계 ${won(ref.post)} → ${won(p.post)}`);
+ return `<div class="ld-detail">
+ <div class="ld-caption"><strong>${p?.excluded?'자사몰 자료만 있어 입점몰 매출 비교에서 제외했어요.':msg}</strong><span>${posted}</span></div>
+ ${p?.excluded?'':`<div class="ld-visual">${ledgerPlot(r)}
+ <div class="ld-context">${ranges?
+  pair('게시 전 14일 평균',r.pre)+pair('게시 중 '+m.span+'일 평균',r.during,r.a.start)+pair('게시 후 '+r.day+'일 평균',r.after,r.change):
+  pair('게시 당일',r.now)+pair('다음 날',r.next,r.change)+pair('평소 같은 요일',r.good?r.base:null)}
+ ${finite(r.peer)?`<div><span>${esc(peerFor(r.k))}${ranges?' · 직전 대비':' · 평소 대비'}</span>${tint(r.peer,asPct(r.peer))}</div>`:''}
+ ${!ranges&&rows.length===1&&finite(rows[0].now.qty)&&finite(rows[0].next.qty)?`<div><span>판매량</span><b>${num(rows[0].now.qty)}족 → ${num(rows[0].next.qty)}족</b></div>`:''}
+ </div></div>`}
+ ${channels?`<details class="ld-changes"><summary>채널별 ${ranges?'하루 평균':'당일과 다음 날'} 매출${valid[0][2]>valid[0][1]?' · '+esc(valid[0][0])+' +'+won(valid[0][2]-valid[0][1])+'로 가장 많이 증가':''}</summary><div><b>채널</b><b>${ranges?'직전':'당일'}</b><b>${ranges?'게시 후':'다음 날'}</b><b>증감</b></div>${channels}</details>`:''}
+ ${badges.map(t=>'<p>'+t+'</p>').join('')}
+ <div class="ld-links">${links}<button type="button" data-ld-close>접기 ↑</button></div></div>`;
+}
+function ledgerEvents(){
+ const el=$('ledger');
+ const peek=e=>{const b=e.target.closest('[data-bar]');if(b)b.closest('.ld-chart').querySelector('output').textContent=b.dataset.bar};
+ el.addEventListener('pointerover',peek);el.addEventListener('focusin',peek);
+ el.oninput=e=>{
+  if(e.target!==$('find'))return;
+  const d=desks[mode];d.q=e.target.value;d.item='';ledgerList();viewURL(true);
+ };
+ el.onchange=e=>{
+  const d=desks[mode],v=e.target.value;
+  if(e.target===$('find'))return;
+  if(e.target===$('season')){desks[mode]={...ledgerDefaults(),q:d.q,old:v==='old'};ledgerDraw()}
+  else{
+   const k={'mt-only':'pick','mt-who':'team','mt-order':'order'}[e.target.id];if(!k)return;
+   d[k]=v;d.item='';ledgerList();
+  }
+  viewURL();
+ };
+ el.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const t=b.dataset,d=desks[mode];
+  if(t.ldHow!=null){$('how').hidden=!$('how').hidden;b.setAttribute('aria-expanded',!$('how').hidden);return}
+  if(t.bar){peek(e);return}
+  if(t.ldReset!=null){desks[mode]=ledgerDefaults();ledgerDraw();$('find').focus({preventScroll:true})}
+  else if(t.lsort){d.order=$('order').value=t.lsort;d.item='';ledgerList()}
+  else if(t.lrow||t.ldClose!=null){
+   const key=t.lrow||d.item,trigger=b.closest('.ld-entry').querySelector('.ld-line'),top=trigger.getBoundingClientRect().top;
+   d.item=d.item===key?'':key;
+   ledgerList();
+   const row=$$('[data-lrow]').find(b=>b.dataset.lrow===key);
+   row?.focus({preventScroll:true});
+   if(row){
+    const y=row.getBoundingClientRect().top;
+    if(top<120||top>innerHeight*(narrow.matches ? .28 : .55))row.scrollIntoView({block:'start',behavior:'instant'});
+    else if(Math.abs(y-top)>1)scrollBy({top:y-top,behavior:'instant'});
+   }
+  }else return;
+  viewURL();
+ };
+}
+function restoreMarket(qs,back=false){
+ restoring=true;
+ try{
+  const target=qs.get('marketView'),selected=Object.hasOwn(ds.products,qs.get('product'));
+  const afterPaint=el=>{if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start',behavior:'instant'}))};
+  if(back)trail=[];
+  if(selected)product=qs.get('product');
+  low=qs.get('from');high=qs.get('to');
+  if(target==='daily'){
+   const old=!!previous&&qs.get('period')==='previous';
+   const k=qs.get('product')||'',open=qs.get('openProduct')||k;
+   const filter=['signal','kept','top','solo','rise','both','peak'].includes(qs.get('flow'))?qs.get('flow'):'all';
+   Object.assign(dr,{old,k,q:qs.get('find')||'',open:open&&qs.get('on')?qs.get('on')+'|'+open:'',filter});
+   switchView('daily',false);
+   if(dr.open)afterPaint($('daily-list').querySelector('[open]'));
+  }else if(target==='posts'){
+   postProduct=$('postproduct').value=selected?product:'';
+   scope=$('team').value=group='전체';onlyDone=$('done').checked=false;query=$('q').value='';sort=$('sort').value='recent';
+   update(true);
+   const pick=filtered.find(p=>(mediaId(p.url)||p.url)===qs.get('marketPost'));
+   if(pick){showRest('list');choose(pick.id)}
+   switchView('posts',false);
+  }else if(target==='product'||selected&&!target&&(low||high))switchView('product',false);
+  else if(qs.has('impact')||qs.has('marketList')||qs.has('marketMonth')||target==='summary'){
+   if(back){
+    Object.assign(ip,{focus:'first',metric:'views',season:'current',days:7});loadImpactState(qs);
+    overviewType=['corr','posts'].includes(qs.get('marketList'))?qs.get('marketList'):'products';
+    $('month').value=qs.get('marketMonth')||'';renderImpact();
+   }
+   switchView('summary',false);
+  }else if(['quick','bands','reach','peers'].includes(target)){
+   switchView('quick',false);
+   const el=target==='bands'?$('dr-bands'):target==='reach'?root.querySelector('.rc-panel'):target==='peers'?$('peer-guide'):null;
+   if(el){const fold=el.closest('details.ag-fold')||el;if(fold.tagName==='DETAILS')fold.open=true;afterPaint(fold)}
+  }else{
+   const to=target==='ranges'||selected&&!target?'ranges':'feed';
+   desks[to]={q:qs.get('find')||(selected?product:''),pick:qs.get('only')||'',team:qs.get('who')||'',old:!!previous&&to==='feed'&&qs.get('period')==='previous',order:qs.get('order')||'recent',item:qs.get('item')||''};
+   switchView(to,false);
+   if(desks[to].item)afterPaint($('lines').querySelector('[aria-expanded=true]'));
+  }
+ }finally{restoring=false}
+}
+function ledgerInit(qs){
+ ledgerEvents();
+ $('extra').onclick=e=>{if(e.target.closest('[data-mview=summary]')){leaveMark('summary');switchView('summary');$('modes').scrollIntoView({block:'start'})}};
+ window.addEventListener('popstate',()=>{
+  if(location.hash==='#tab-market'&&ready)restoreMarket(new URLSearchParams(location.search),true);
+ });
+ restoreMarket(qs);
+}
 function init(body){
  ds=body;
  posts=ds.posts.map(alignedWindow).map((p,id)=>{
@@ -1514,14 +1804,15 @@ function init(body){
   return {...p,values,start,id,n,pre,post,change:n===14?pct(pre,post):null,product:p.products.join(' · ')};
  });
  extra=supplemental();bindResponses();
- const complete=posts.filter(p=>p.n===14).length;
+ const previousDate=new Date(Date.now()+9*3600000-86400000).toISOString().slice(0,10);
  root.innerHTML=`
- <div class="mt-head"><div><h2>3자채널 경향</h2></div><div class="mt-date">입점몰 7개 채널(씨그로 집계) · ${ds.asof.replaceAll('-','.')} 마감 · 전체 ${posts.length}건 중 ${complete}건 비교 완료</div></div>
- <div id="mt-modes" hidden><button data-mview="quick">한눈에 보기</button><button data-mview="daily">게시 다음 날</button><button data-mview="summary">조건별 비교</button><button data-mview="product">제품별</button><button data-mview="posts">게시물별</button></div>
- <p class="mt-key"><span><b>매출 상승</b> = 게시 뒤 하루 평균 매출이 게시 전보다 많음</span><span><b>평소</b> = 게시 전 2주의 같은 요일 평균</span><span><b>상품군 비교</b> = 앵클·롱·방한화를 품번별로 나눠 비교</span></p>
+ <div class="mt-head"><h2>3자채널 경향</h2>
+ <div class="mt-date">이번 시즌 매출 <b>${stamp(ds.asof)}까지</b>${ds.asof<previousDate?' · 이후 집계 대기':''}</div></div>
+ <div id="mt-modes" hidden><button data-mview="feed">게시물별</button><button data-mview="ranges">제품별</button><button data-mview="quick">종합 분석</button></div>
  ${classGuide()}
+ <section id="mt-ledger" hidden></section>
  <div id="mt-trail" hidden></div>
- <section id="mt-daily" hidden></section><section id="mt-quick" hidden></section><section id="mt-summary" hidden></section><div id="mt-products" hidden></div><div id="mt-postview">
+ <section id="mt-daily" hidden></section><section id="mt-quick" hidden></section><div id="mt-extra" hidden><button type="button" class="ms-action" data-mview="summary">조건별 비교 · 상관관계 보기 →</button></div><section id="mt-summary"  hidden></section><div id="mt-products" hidden></div><div id="mt-postview">
  <div class="mt-filters"><div id="mt-groups" aria-label="상품 구분">${['전체','일반','방한화','혼합'].map(k=>`<button data-group="${k}">${k} <b>${posts.filter(p=>k==='전체'||p.group===k).length}</b></button>`).join('')}</div>
  <div class="mt-tools"><select id="mt-postproduct" aria-label="게시물 제품 필터">${option('','제품 전체')+Object.keys(ds.products).map(k=>option(k)).join('')}</select><select id="mt-team" aria-label="담당">${option('전체','담당 전체')+option('양제현')+option('서울링크')}</select><input id="mt-q" type="search" placeholder="상품명, 계정, 이름 검색" aria-label="상품명, 계정, 이름 검색"></div></div>
  <section id="mt-focus">
@@ -1604,7 +1895,7 @@ function choose(id){
  charts();
 }
 function charts(){
- if(mode==='daily'||mode==='summary'||mode==='quick')return;
+ if(inLedger()||mode==='daily'||mode==='summary'||mode==='quick')return;
  if(isProduct()&&!$('products').hidden){productPlot();return}
  if(!sel||root.hidden||$('focus').hidden)return;
  $$('[data-term]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.term===keyword));
@@ -1700,13 +1991,18 @@ function windowFor(k,a,b){
  });
  return {k,first,last,all,runs,run,dates,l,r,span,days,segments,events:all.filter(p=>p.date>=l&&p.date<=r)};
 }
-function viewURL(){
+function viewURL(replace=false){
  const url=new URL(location.href);
- if(url.hash!=='#tab-market')return;
- for(const key of ['product','from','to','marketView','marketPost','marketList','marketMonth','impact','days','by','period','on','flow'])url.searchParams.delete(key);
- if(isProduct()){
+ if(restoring||!ready||url.hash!=='#tab-market')return;
+ for(const key of ['product','from','to','marketView','marketPost','marketList','marketMonth','impact','days','by','period','on','flow','find','openProduct','item','only','order','who'])url.searchParams.delete(key);
+ if(inLedger()){
+  url.searchParams.set('marketView',mode);
+  const d=desks[mode];
+  if(d.old)url.searchParams.set('period','previous');
+  for(const [k,value] of Object.entries({find:d.q,only:d.pick,order:d.order==='recent'?'':d.order,item:d.item,who:d.team}))if(value)url.searchParams.set(k,value);
+ }else if(isProduct()){
   url.searchParams.set('product',product);
-  if(model.runs.length>1||low!==model.run.l||high!==model.run.r){url.searchParams.set('from',low);url.searchParams.set('to',high)}
+  if(model.runs.length>1||low!==model.run.l||high!==model.run.r){url.searchParams.set('from',low);url.searchParams.set('to',high)}else url.searchParams.set('marketView','product');
  }else if(mode==='posts'){
   url.searchParams.set('marketView','posts');
   if(sel&&filtered.includes(sel))url.searchParams.set('marketPost',mediaId(sel.url)||sel.url);
@@ -1716,16 +2012,20 @@ function viewURL(){
   if(dr.k)url.searchParams.set('product',dr.k);
   if(dr.old)url.searchParams.set('period','previous');
   if(dr.filter!=='all')url.searchParams.set('flow',dr.filter);
-  if(dr.open)url.searchParams.set('on',dr.open.split('|')[0]);
- }else if(mode==='quick'){/* default view */}
+  if(dr.q)url.searchParams.set('find',dr.q);
+  if(dr.open){
+   const [on,name]=dr.open.split('|');url.searchParams.set('on',on);
+   if(name!==dr.k)url.searchParams.set('openProduct',name);
+  }
+ }else if(mode==='quick')url.searchParams.set('marketView','quick');
  else if(overviewType!=='products')url.searchParams.set('marketList',overviewType);
  else if($('month').value)url.searchParams.set('marketMonth',$('month').value);
  if(mode==='summary'){writeImpactURL(url);if(!url.searchParams.has('impact')&&!url.searchParams.has('marketList')&&!url.searchParams.has('marketMonth'))url.searchParams.set('impact','first')}
- history.replaceState(null,'',url);
+ if(url.href!==location.href)history[replace?'replaceState':'pushState'](history.state,'',url);
 }
 // Link jumps remember where they started. The menu starts over.
 let trail=[];
-const backTo={quick:'한눈에 보기로',daily:'게시 다음 날로',summary:'조건별 비교로',product:'제품별 화면으로',posts:'게시물별 화면으로'};
+const backTo={feed:'게시물 목록으로',ranges:'제품 목록으로',quick:'종합 분석으로',daily:'게시 다음 날로',summary:'조건별 비교로',product:'제품별 화면으로',posts:'게시물별 화면으로'};
 function leaveMark(next){
  if(next!==mode)trail.push({mode,y:scrollY,dr:{...dr},product,low,high,post:sel?.id,list:{group,scope,onlyDone,sort,postProduct,text:$('q').value}});
 }
@@ -1735,7 +2035,7 @@ function goBack(){
  ({group,scope,onlyDone,sort,postProduct}=s.list);query=s.list.text.trim().toLowerCase();
  $('team').value=scope;$('done').checked=onlyDone;$('sort').value=sort;$('postproduct').value=postProduct;$('q').value=s.list.text;
  $$('#mt-groups button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group));
- update(false);if(filtered.some(p=>p.id===s.post))choose(s.post);
+ restoring=true;try{update(false);if(filtered.some(p=>p.id===s.post))choose(s.post);}finally{restoring=false}
  switchView(s.mode);scrollTo({top:s.y,behavior:'instant'});
 }
 function showAll(){
@@ -1764,16 +2064,19 @@ narrow.onchange=()=>{if($('daily-list'))foldDaily();if(filtered)foldPosts()};
 function renderTrail(){
  if(mode==='posts'&&trail.length)showRest('list');
  const from=trail.at(-1),only=mode==='daily'?dr.k:mode==='posts'?postProduct:'';
- $('trail').hidden=!from&&!only;
- $('trail').innerHTML=(from?'<button type="button" data-trail="back">← '+backTo[from.mode]+' 돌아가기</button>':'')+
+ const fallback=mode==='product'?'ranges':mode==='summary'?'quick':['posts','daily'].includes(mode)?'feed':'';
+ $('trail').hidden=!from&&!only&&!fallback;
+ $('trail').innerHTML=(from?'<button type="button" data-trail="back">← '+backTo[from.mode]+' 돌아가기</button>':fallback?'<button type="button" data-trail="home">← '+backTo[fallback]+' 돌아가기</button>':'')+
   (only?'<span><b>'+esc(only)+'</b>만 보는 중</span><button type="button" data-trail="all">전체 보기</button>':'');
 }
 function switchView(next,save=true){
  mode=next;
- root.querySelector('.mt-date').textContent='입점몰 7개 채널(씨그로 집계) · '+ds.asof.replaceAll('-','.')+' 매출 마감 · '+(isProduct()||mode==='quick'||mode==='daily'?'제품 '+Object.keys(ds.products).length+'개 · 게시물 '+posts.length+'건':'전체 '+posts.length+'건 중 '+posts.filter(p=>p.n===14).length+'건 14일 집계 완료');
+ const current=inLedger()?mode:mode==='product'?'ranges':mode==='quick'||mode==='summary'?'quick':'feed';
+ $('ledger').hidden=!inLedger();$('extra').hidden=mode!=='quick';
+ if($('peer-guide'))$('peer-guide').open=false;
  $('daily').hidden=mode!=='daily';$('quick').hidden=mode!=='quick';$('products').hidden=!isProduct();$('postview').hidden=mode!=='posts';$('summary').hidden=mode!=='summary';
- $$('[data-mview]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mview===mode));
- if(mode==='daily')mountDaily();else if(mode==='quick')renderQuick();else if(isProduct())productRender();else if(mode==='summary')renderSummary();else charts();
+ $$('#mt-modes [data-mview]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mview===current));
+ if(inLedger())ledgerDraw();else if(mode==='daily')mountDaily();else if(mode==='quick')renderQuick();else if(isProduct())productRender();else if(mode==='summary')renderSummary();else charts();
  renderTrail();
  if(save)viewURL();
 }
@@ -1782,12 +2085,12 @@ function productInit(){
  if(Object.hasOwn(ds.products,qs.get('product')))product=qs.get('product');
  low=qs.get('from');high=qs.get('to');
  $('modes').onclick=e=>{const b=e.target.closest('button');if(b){trail=[];switchView(b.dataset.mview)}};
- $('trail').onclick=e=>{const to=e.target.closest('[data-trail]')?.dataset.trail;if(to==='back')goBack();else if(to==='all')showAll()};
+ $('trail').onclick=e=>{const to=e.target.closest('[data-trail]')?.dataset.trail;if(to==='back')goBack();else if(to==='all')showAll();else if(to==='home')$('modes').querySelector('[aria-pressed=true]').click()};
  $('products').innerHTML=`
  <div class="mp-tools"><div><select aria-label="제품 선택" id="mt-product"></select></div>
  <div class="mp-range"><label>구간 시작 <select id="mt-from"></select></label><span>—</span><label>구간 끝 <select id="mt-to"></select></label></div></div>
  <div id="mt-presets" aria-label="게시 구간 선택"></div><p id="mt-gap"></p>
- <div id="mt-brief"></div>
+
  <section class="mp-panel">
  <div class="mp-caption"><h3 id="mt-ptitle"></h3><span id="mt-pnote"></span></div>
  <p class="mt-read" id="mt-segread"></p>
@@ -1799,7 +2102,7 @@ function productInit(){
  <details class="ms-search"><summary>검색 관심도 참고 · 실제 검색 횟수 미연결</summary>${volumeNote()}<div class="mp-cap mp-nav"><h3>네이버 검색지수</h3><select id="mt-pterm" aria-label="제품별 검색어"></select><span id="mt-searchavg"></span></div>
  <div id="mt-psearch"></div>
  <div id="mt-psource"></div></details></div>
- <div id="mt-corr"></div><section id="mt-context"></section>
+ <div id="mt-brief"></div> <div id="mt-corr"></div><section id="mt-context"></section>
  <details class="mp-channel"><summary>7개 채널별 일평균 매출</summary><p class="mt-read">쇼핑몰별 하루 평균 매출이에요.</p><div id="mt-pchannels"></div></details>
  </section>
  <section class="mt-all"><div class="mt-lhead"><h3>게시 구간별 비교</h3></div><p class="mt-read" id="mt-listread"></p><div id="mt-productlist"></div></section>`;
@@ -1823,27 +2126,7 @@ function productInit(){
  $('productlist').onclick=e=>{const b=e.target.closest('[data-pname]');if(b){select(b.dataset.pname,b.dataset.first,b.dataset.last);$('products').scrollIntoView({block:'start'})}};
  $('days').onclick=e=>{const b=e.target.closest('[data-idx]');if(b)pin(+b.dataset.idx)};
  drNav();
- const selected=Object.hasOwn(ds.products,qs.get('product'));
- if(qs.get('marketView')==='daily'){
-  dr.old=!!previous&&qs.get('period')==='previous';dr.k=qs.get('product')||'';
-  if(['signal','kept','top','solo','rise','both','peak'].includes(qs.get('flow')))dr.filter=qs.get('flow');
-  if(dr.k&&qs.get('on'))dr.open=qs.get('on')+'|'+dr.k;
-  switchView('daily',false);
-  if(dr.open)requestAnimationFrame(()=>$('daily-list').querySelector('[open]')?.scrollIntoView({block:'start'}));
- }else if(qs.get('marketView')==='posts'){
-  if(selected){postProduct=$('postproduct').value=product;update(true)}
-  const pick=filtered.find(p=>(mediaId(p.url)||p.url)===qs.get('marketPost'));
-  if(pick)showRest('list');
-  if(pick)choose(pick.id);
-  switchView('posts',false);
- }else if(selected||qs.get('marketView')==='product')switchView('product');
- else if(qs.has('impact')||qs.has('marketList')||qs.has('marketMonth')||qs.get('marketView')==='summary')switchView('summary',false);
- else {
-  switchView('quick',false);
-  if(qs.get('marketView')==='bands')requestAnimationFrame(()=>$('dr-bands')?.scrollIntoView({block:'start'}));
-  if(qs.get('marketView')==='reach')requestAnimationFrame(()=>root.querySelector('.rc-panel')?.scrollIntoView({block:'start'}));
-  if(qs.get('marketView')==='peers'&&$('peer-guide')){$('peer-guide').open=true;requestAnimationFrame(()=>$('peer-guide').scrollIntoView({block:'start'}))}
- }
+ ledgerInit(qs);
 }
 function pin(i){
  activeDay=activeDay===i?null:i;
@@ -2094,6 +2377,7 @@ window.addEventListener('edit-status-updated',e=>{
  if(!ready||!Array.isArray(e.detail?.creators)||liveContent.syncedAt===e.detail.syncedAt)return;
  const expanded=$$('#mt-impact details').map(d=>d.open);
  liveContent=e.detail;bindResponses();renderSummary();renderImpact();if(mode==='quick')renderQuick();if(mode==='daily')mountDaily();
+ if(inLedger()){ledgerRows=ledgerSource();ledgerRows.forEach(r=>r.facts=ledgerFacts(r));ledgerList()}
  $$('#mt-impact details').forEach((d,i)=>{if(expanded[i])d.open=true});
  if(model)renderBrief(productTrend(model));
  if(sel)renderPostBrief(sel);
