@@ -532,6 +532,13 @@
       "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
       "output_sha256": "c61ca52c774749ce661b0fb37daedc66dd4963731a5e9fd3755de6b75bea14f4",
       "src": "videos/v_a7eaf3978fcccfeecd7899a9d8afb98b9b4cdbf57aa21101e7cd30723ae3bd16.mp4"
+    },
+    "v_7c9d7be45b8fa87572a6333ef4cafb6baaa59c38db314b3f824c4dc4b39240b9.mp4": {
+      "source_sha256": "c99858b25a331bfb6583786e9d928c798054cd977d337f2d55eedb65863faee4",
+      "source_extension": ".mp4",
+      "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
+      "output_sha256": "f57c6601ba249aeff7a5768e31ea5a51d956e972410953d8e09b21c4ffb4ac5e",
+      "src": "videos/v_7c9d7be45b8fa87572a6333ef4cafb6baaa59c38db314b3f824c4dc4b39240b9.mp4"
     }
   }
 }
