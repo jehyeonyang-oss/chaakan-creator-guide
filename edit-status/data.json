@@ -3792,7 +3792,7 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-11-16T20:36:42+09:00",
-          "actualCollectedAt": 1798101617458,
+          "actualCollectedAt": 1798188021354,
           "viewsCollectedAt": null,
           "state": "missed",
           "isLate": false,
@@ -5695,6 +5695,12 @@
           "rev_code": 0
         },
         "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        },
+        "2week": {
           "revenue": 0,
           "purchases": 0,
           "rev_utm": 0,
@@ -11703,5 +11709,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-25T08:20:04.726881+00:00"
+  "syncedAt": "2026-12-25T08:41:38.596046+00:00"
 }
