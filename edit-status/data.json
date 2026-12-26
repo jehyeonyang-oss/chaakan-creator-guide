@@ -3792,7 +3792,7 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-11-16T20:36:42+09:00",
-          "actualCollectedAt": 1798188021354,
+          "actualCollectedAt": 1798274429861,
           "viewsCollectedAt": null,
           "state": "missed",
           "isLate": false,
@@ -5844,6 +5844,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "2week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
         }
       },
       "phoneTrackingReady": true,
@@ -5983,6 +5989,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "2week": {
+          "revenue": 34304,
+          "purchases": 1,
+          "rev_utm": 0,
+          "rev_code": 34304
         }
       },
       "phoneTrackingReady": true,
@@ -6131,6 +6143,12 @@
           "rev_code": 0
         },
         "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        },
+        "2week": {
           "revenue": 0,
           "purchases": 0,
           "rev_utm": 0,
@@ -6571,6 +6589,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "2week": {
+          "revenue": 31720,
+          "purchases": 1,
+          "rev_utm": 31720,
+          "rev_code": 31720
         }
       },
       "phoneTrackingReady": true,
@@ -6865,6 +6889,12 @@
           "rev_code": 0
         },
         "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        },
+        "2week": {
           "revenue": 0,
           "purchases": 0,
           "rev_utm": 0,
@@ -10142,7 +10172,14 @@
           "saves": 6
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -11714,5 +11751,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-26T08:20:03.977275+00:00"
+  "syncedAt": "2026-12-26T08:44:54.798284+00:00"
 }
