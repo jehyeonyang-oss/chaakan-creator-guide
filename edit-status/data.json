@@ -10458,7 +10458,7 @@
           "comments": 17,
           "shares": 8,
           "saves": 19,
-          "at": 1798298431714,
+          "at": 1798374029864,
           "viewsAt": 1798298471399,
           "metricStatus": {},
           "viewsStatus": null
@@ -10475,8 +10475,8 @@
       "feeEvidence": "https://slack.com/archives/C0CAJMG6A0J/p1796793881548919",
       "managementEvidence": "서울링크 12/3 18:36 게시 확인 · https://slack.com/archives/C0CAJMG6A0J/p1796290567736159 · 광고코드 12/3 18:23 수신",
       "tracking": {
-        "state": "captured",
-        "lastSuccessAt": 1798298431714,
+        "state": "partial",
+        "lastSuccessAt": 1798374029864,
         "lastAttemptAt": 1798374002142,
         "dateUnverified": false,
         "errorType": null
@@ -10635,12 +10635,12 @@
         "14d": null,
         "latest": {
           "views": 37000,
-          "likes": 64,
+          "likes": 65,
           "comments": 19,
           "shares": 4,
           "saves": 8,
-          "at": 1798298508774,
-          "viewsAt": 1798298566380,
+          "at": 1798374139341,
+          "viewsAt": 1798374196708,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -10657,8 +10657,8 @@
       "managementEvidence": "서울링크 진행 기록 + chaakan_md 협업 DM 대조",
       "tracking": {
         "state": "captured",
-        "lastSuccessAt": 1798298508774,
-        "lastAttemptAt": 1798298482477,
+        "lastSuccessAt": 1798374139341,
+        "lastAttemptAt": 1798374111796,
         "dateUnverified": false,
         "errorType": null
       },
@@ -11758,10 +11758,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1798374001169,
-    "finishedAt": 1798370401168,
-    "lastRun": "running",
+    "finishedAt": 1798374208795,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-27T12:21:39.330277+00:00"
+  "syncedAt": "2026-12-27T12:23:30.718435+00:00"
 }
