@@ -1,11 +1,5 @@
 {
   "items": {
-    "52646506910947": {
-      "kind": "video",
-      "src": "ccfm_media/876756e7c52832d3.mp4",
-      "name": "세로_레티날크림_레티놀버림_김경빈_M20261130_aict1기_vir_fb_261207_07",
-      "match_basis": "exact_filename"
-    },
     "52646506941147": {
       "kind": "video",
       "src": "ccfm_media/1f8b34a61fd69005.mp4",
@@ -36,12 +30,6 @@
       "name": "단일_레티날크림_레티날시술비용_정나라_M20261126_aict (5)_vir_fb_261202_07",
       "match_basis": "exact_filename"
     },
-    "52645266238747": {
-      "kind": "image",
-      "src": "ccfm_media/75d1c45ec11e4cf4.webp",
-      "name": "단일_레티날크림_레티날팔자눈가_정나라_M20261126_aict (3)_vir_fb_261203_03",
-      "match_basis": "exact_filename"
-    },
     "52645266220347": {
       "kind": "image",
       "src": "ccfm_media/0817170e8b4f5075.webp",
@@ -58,12 +46,6 @@
       "kind": "image",
       "src": "ccfm_media/5c0136e05911deb4.webp",
       "name": "단일_레티날크림_레티날시술통증_정나라_M20261126_aict (2)_vir_fb_261207_02",
-      "match_basis": "exact_filename"
-    },
-    "52646400953147": {
-      "kind": "image",
-      "src": "ccfm_media/c5cd3fe85d862b92.webp",
-      "name": "단일_레티날크림_레티날시술통증_정나라_M20261126_aict (3)_vir_fb_261207_03",
       "match_basis": "exact_filename"
     },
     "52646401064747": {
@@ -112,18 +94,6 @@
       "kind": "image",
       "src": "ccfm_media/0c1fc7a7082d14bc.webp",
       "name": "단일_멜라크림_시술부스팅_정나라_M20261109 (6)_vim_fb_261127_16",
-      "match_basis": "exact_filename"
-    },
-    "52647330371347": {
-      "kind": "video",
-      "src": "ccfm_media/9dfc119140fc81f4.mp4",
-      "name": "세로_멜라크림_엄마선물_김경빈_M20261202_aict1기_vim_fb_261209_04",
-      "match_basis": "exact_filename"
-    },
-    "52647330177147": {
-      "kind": "video",
-      "src": "ccfm_media/68e09606b5a95c91.mp4",
-      "name": "세로_멜라크림_별의별짓_김경빈_M20261202_aict1기_vim_fb_261209_02",
       "match_basis": "exact_filename"
     },
     "52647330115147": {
