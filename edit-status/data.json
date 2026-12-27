@@ -10689,13 +10689,13 @@
         "7d": null,
         "14d": null,
         "latest": {
-          "views": 2985,
+          "views": 2990,
           "likes": null,
           "comments": 20,
           "shares": 4,
           "saves": 5,
-          "at": 1798302108037,
-          "viewsAt": 1798302149521,
+          "at": 1798377711026,
+          "viewsAt": 1798377751209,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -10712,7 +10712,7 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1798302108037,
+        "lastSuccessAt": 1798377711026,
         "lastAttemptAt": 1798377683861,
         "dateUnverified": false,
         "errorType": null
@@ -11758,10 +11758,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1798377601190,
-    "finishedAt": 1798374208795,
-    "lastRun": "running",
+    "finishedAt": 1798377763031,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-27T13:21:38.939955+00:00"
+  "syncedAt": "2026-12-27T13:22:45.156971+00:00"
 }
