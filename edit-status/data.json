@@ -10480,13 +10480,13 @@
           "collectionDelaySeconds": 2121.752
         },
         "latest": {
-          "views": 5718,
+          "views": 5735,
           "likes": 16,
           "comments": 17,
           "shares": 8,
           "saves": 19,
-          "at": 1798374029864,
-          "viewsAt": 1798298471399,
+          "at": 1798449631012,
+          "viewsAt": 1798449670029,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -10502,8 +10502,8 @@
       "feeEvidence": "https://slack.com/archives/C0CAJMG6A0J/p1796793881548919",
       "managementEvidence": "서울링크 12/3 18:36 게시 확인 · https://slack.com/archives/C0CAJMG6A0J/p1796290567736159 · 광고코드 12/3 18:23 수신",
       "tracking": {
-        "state": "partial",
-        "lastSuccessAt": 1798374029864,
+        "state": "captured",
+        "lastSuccessAt": 1798449631012,
         "lastAttemptAt": 1798449603039,
         "dateUnverified": false,
         "errorType": null
@@ -10685,7 +10685,7 @@
       "tracking": {
         "state": "captured",
         "lastSuccessAt": 1798374139341,
-        "lastAttemptAt": 1798374111796,
+        "lastAttemptAt": 1798449682800,
         "dateUnverified": false,
         "errorType": null
       },
@@ -11790,5 +11790,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-28T09:21:06.745708+00:00"
+  "syncedAt": "2026-12-28T09:21:39.085844+00:00"
 }
