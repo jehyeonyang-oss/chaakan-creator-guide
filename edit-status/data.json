@@ -10800,11 +10800,11 @@
         "14d": null,
         "latest": {
           "views": 48000.0,
-          "likes": 738,
-          "comments": 201,
+          "likes": 739,
+          "comments": 202,
           "shares": 899,
           "saves": 830,
-          "at": 1798305730057,
+          "at": 1798431630520,
           "viewsAt": 1794469208789,
           "metricStatus": {},
           "viewsStatus": null
@@ -10821,11 +10821,11 @@
       "feeEvidence": "서울링크 협업·출고 기록",
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
-        "state": "error",
-        "lastSuccessAt": 1798305730057,
+        "state": "partial",
+        "lastSuccessAt": 1798431630520,
         "lastAttemptAt": 1798431602264,
         "dateUnverified": false,
-        "errorType": "RuntimeError"
+        "errorType": null
       },
       "missingSlots": {
         "24h": "historical_unavailable",
@@ -11758,10 +11758,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1798431601298,
-    "finishedAt": 1798428001311,
-    "lastRun": "running",
+    "finishedAt": 1798431712097,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-28T04:21:38.350210+00:00"
+  "syncedAt": "2026-12-28T04:21:54.010968+00:00"
 }
