@@ -11070,7 +11070,7 @@
           "comments": 202,
           "shares": 899,
           "saves": 830,
-          "at": 1798431630520,
+          "at": 1798507229885,
           "viewsAt": 1794469208789,
           "metricStatus": {},
           "viewsStatus": null
@@ -11088,7 +11088,7 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1798431630520,
+        "lastSuccessAt": 1798507229885,
         "lastAttemptAt": 1798507202213,
         "dateUnverified": false,
         "errorType": null
@@ -12024,10 +12024,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1798507201465,
-    "finishedAt": 1798503601455,
-    "lastRun": "running",
+    "finishedAt": 1798507310108,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-29T01:21:38.304204+00:00"
+  "syncedAt": "2026-12-29T01:21:52.446016+00:00"
 }
