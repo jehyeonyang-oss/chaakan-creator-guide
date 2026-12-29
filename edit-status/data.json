@@ -10474,6 +10474,111 @@
       "postUrl": "https://www.instagram.com/reel/DhaJRXhhPWB/",
       "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=choeze___20261226_jehyeon",
       "scheduleLog": []
+    },
+    {
+      "name": "한솔 (혜나’s pick)",
+      "track": "26FW",
+      "campaign": "",
+      "account": "ss___o1",
+      "product": "시트롱 퍼안감 플랫폼 방한화",
+      "content": "시트롱 뮬 착화",
+      "stage": "게시 완료",
+      "status": "게시완료",
+      "sentDate": "2026-12-08",
+      "postDate": "2026-12-22",
+      "deliveredDate": "2026-12-11",
+      "detail": "12/22 게시 확인 · 할인코드 sso12610",
+      "schedule": "12/22 게시 완료",
+      "scheduleType": "완료",
+      "next": "48시간·1주·2주 성과 추적",
+      "guideUrl": "",
+      "expires": "",
+      "fee": "40만",
+      "productCost": 12160.0,
+      "engagement": [
+        {
+          "slot": "24h",
+          "label": "24시간",
+          "dueAt": "2026-12-23T19:33:05+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "48h",
+          "label": "48시간",
+          "dueAt": "2026-12-24T19:33:05+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "1week",
+          "label": "7일",
+          "dueAt": "2026-12-29T19:33:05+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        },
+        {
+          "slot": "2week",
+          "label": "14일",
+          "dueAt": "2027-01-05T19:33:05+09:00",
+          "actualCollectedAt": null,
+          "viewsCollectedAt": null,
+          "state": "pending",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": null,
+          "likes": null,
+          "comments": null,
+          "shares": null,
+          "saves": null
+        }
+      ],
+      "sales": {},
+      "phoneTrackingReady": true,
+      "engagementBaseline": {
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saves": null,
+        "actualCollectedAt": null
+      },
+      "latestViews": null,
+      "postUrl": "https://www.instagram.com/reel/DhP2N_wSTSa/",
+      "recordUrl": "https://seeding-a700a.web.app/creator-review.html?id=ss___o1_20261222_hyenapick",
+      "scheduleLog": []
     }
   ],
   "contacts": [
@@ -12029,5 +12134,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-29T05:20:03.851846+00:00"
+  "syncedAt": "2026-12-29T05:43:50.907859+00:00"
 }
