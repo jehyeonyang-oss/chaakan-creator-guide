@@ -494,13 +494,14 @@
     {
       "handle": "chaeurlaub_",
       "draft": null,
-      "post": null,
+      "post": "2026-12-22",
       "kind": "확정",
       "status": "게시완료",
       "source": "혜나’s pick",
       "product": "시트롱",
       "price": "15만원",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DhQGyDPRkG0/"
     },
     {
       "handle": "from.0819",
@@ -553,13 +554,14 @@
     {
       "handle": "yoiooii",
       "draft": "2026-12-10",
-      "post": "2026-12-14",
+      "post": "2026-12-22",
       "kind": "확정",
       "status": "게시완료",
       "source": "혜나’s pick",
       "product": "포븐",
       "price": "25만 (20만 + 5만 포함)",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DhQILRDiy9F/"
     },
     {
       "handle": "manjzangi",
@@ -644,13 +646,14 @@
     {
       "handle": "heyimyeon",
       "draft": null,
-      "post": null,
+      "post": "2026-12-23",
       "kind": "확정",
       "status": "게시완료",
       "source": "혜나’s pick",
       "product": "클로이",
       "price": "10만원 (세전)",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DhSRhlzSyKr/"
     },
     {
       "handle": "ehe_01001",
@@ -869,13 +872,14 @@
     {
       "handle": "xo0miin",
       "draft": null,
-      "post": null,
-      "kind": "미정",
-      "status": "가이드전달",
+      "post": "2026-12-23",
+      "kind": "확정",
+      "status": "게시완료",
       "source": "기존 컨택·진행",
       "product": "포븐",
       "price": "30만 (세전)",
-      "owner": "혜나"
+      "owner": "혜나",
+      "postUrl": "https://www.instagram.com/reel/DhSj7jhOgCX/"
     },
     {
       "handle": "jjuvvilook",
@@ -925,12 +929,13 @@
     {
       "handle": "_yeah_jin",
       "draft": null,
-      "post": null,
+      "post": "2026-12-24",
       "kind": "확정",
       "status": "게시완료",
       "source": "혜나’s pick",
       "owner": "혜나",
-      "product": "클로이"
+      "product": "클로이",
+      "postUrl": "https://www.instagram.com/reel/DhUyDOZPZEv/"
     },
     {
       "handle": "hanachiichii",
@@ -1044,12 +1049,13 @@
     {
       "handle": "winmi__room",
       "draft": null,
-      "post": null,
+      "post": "2026-12-24",
       "kind": "확정",
       "status": "게시완료",
       "source": "혜나’s pick",
       "owner": "혜나",
-      "product": "시트롱"
+      "product": "시트롱",
+      "postUrl": "https://www.instagram.com/reel/DhVRSoeyfgd/"
     }
   ],
   "offline": [
@@ -1506,7 +1512,7 @@
     }
   ],
   "sync": {
-    "updatedAt": "2026-12-29T15:16:07+09:00",
+    "updatedAt": "2026-12-29T16:16:08+09:00",
     "intervalMinutes": 60,
     "sources": [
       "큐레이션 채널",
