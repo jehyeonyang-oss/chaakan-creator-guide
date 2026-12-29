@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const SOURCE = 'https://kangnaan00.github.io/connecting-3sec-guide/collab-schedule/';
+  const SOURCE = 'https://kangnaan.github.io/connecting-3sec-guide/collab-schedule/';
   const SOURCE_YEAR = 2026; // The source is the 2026 FW schedule; it omits the year.
   const $ = id => document.getElementById(id);
   const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8,7 +8,7 @@
   const number = x => typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : null;
   const fmt = x => number(x) === null ? '미수집' : x.toLocaleString('ko-KR');
   const safeURL = value => {
-    try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password && ['www.instagram.com','instagram.com','www.youtube.com','youtube.com','youtu.be','jehyeonyang-oss.github.io','seeding-a700a.web.app','kangnaan00.github.io','seoul-link.github.io'].includes(u.hostname) ? u.href : ''; } catch { return ''; }
+    try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password && ['www.instagram.com','instagram.com','www.youtube.com','youtube.com','youtu.be','jehyeonyang-oss.github.io','seeding-a700a.web.app','kangnaan00.github.io','kangnaan.github.io','seoul-link.github.io'].includes(u.hostname) ? u.href : ''; } catch { return ''; }
   };
   const postKey = value => {
     const url = safeURL(value); if (!url) return '';
@@ -94,7 +94,7 @@
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const root = doc.querySelector('#tab-visit');
     if (!root) throw Error('서울링크 일정표 구조 확인 필요');
-    const commonGuide = [...doc.querySelectorAll('a[href]')].map(a => safeURL(a.getAttribute('href'))).find(url => url && new URL(url).hostname === 'kangnaan00.github.io' && new URL(url).pathname.includes('/chakhangudu-guide/')) || '';
+    const commonGuide = [...doc.querySelectorAll('a[href]')].map(a => safeURL(a.getAttribute('href'))).find(url => url && ['kangnaan00.github.io','kangnaan.github.io'].includes(new URL(url).hostname) && new URL(url).pathname.includes('/chakhangudu-guide/')) || '';
     const rows = [], keys = new Set();
     for (const group of root.querySelectorAll('.date-group')) {
       const visitDate = fromMD(clean(group.querySelector('.date-label')?.textContent));
