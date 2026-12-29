@@ -7,6 +7,8 @@ The source tree exceeded 2 GB, causing repeated Pages sync timeouts (run
 libraries are served byte-for-byte from their original public Git commit via
 raw.githubusercontent.com; there is no recompression or deletion of originals.
 All exact HTML/JS/JSON/CSS references to those files are rewritten in the staged
-artifact. Unmatched or dynamically assembled files remain in Pages. New source
+artifact. CCFM's 16-hex MP4 previews stay offloaded after their ads leave the dashboard
+window. The original files remain in Git. Other unmatched or dynamically
+assembled files remain in Pages. New source
 updates continue to work without editing generators. Exceeding the safety budget
 fails the build before deployment. Original source relative links are unchanged.

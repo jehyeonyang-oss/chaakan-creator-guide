@@ -27,6 +27,8 @@ class StagingTest(unittest.TestCase):
                 'glowderm-research/assets/demo.mp4':b'original video bytes',
                 'another-guide/index.html':'<img src="a.jpg">',
                 'another-guide/a.jpg':b'other image',
+                'glowderm-cbo/ccfm_media/0123456789abcdef.mp4': b'archived preview',
+                'glowderm-cbo/ccfm_media/dynamic.mp4': b'dynamic video',
                 'fullmoon-spray/index.html':'<video src="assets/spray.mp4"></video>',
                 'fullmoon-spray/assets/spray.mp4':b'original guide video',
             }
@@ -50,7 +52,11 @@ class StagingTest(unittest.TestCase):
             self.assertTrue((output/'another-guide/a.jpg').exists())
             manifest=json.loads((output/'deployment.json').read_text())
             self.assertEqual(manifest['offloaded_images'],1)
-            self.assertEqual(manifest['offloaded_videos'],2)
+            self.assertEqual(manifest['offloaded_videos'],3)
+            archived='glowderm-cbo/ccfm_media/0123456789abcdef.mp4'
+            self.assertFalse((output/archived).exists())
+            self.assertEqual((root/archived).read_bytes(), b'archived preview')
+            self.assertTrue((output/'glowderm-cbo/ccfm_media/dynamic.mp4').exists())
             self.assertIn(f'https://raw.githubusercontent.com/jehyeonyang-oss/chaakan-creator-guide/{sha}/fullmoon-spray/assets/spray.mp4',(output/'fullmoon-spray/index.html').read_text())
             self.assertEqual((root/'fullmoon-spray/assets/spray.mp4').read_bytes(),b'original guide video')
 
