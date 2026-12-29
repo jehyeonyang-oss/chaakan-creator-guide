@@ -19,10 +19,11 @@
   dialog.append(heading, content, status);
   document.body.append(dialog);
 
-  function open(item, button) {
+  function open(item, button, index=0) {
     opener = button;
     title.textContent = item.name;
     status.textContent = item.match_basis === 'meta_ad_source' ? 'Meta 광고에 등록된 소재 · 광고 ID와 연결 확인'
+      : item.match_basis === 'placement_delivery' ? '대행사 전달본 · 광고 썸네일과 영상 길이 대조'
       : item.match_basis === 'verified_meta_video' ? '대행사 전달본 · Meta 광고 영상과 대조 완료'
       : '대행사 전달본 · 광고명과 보관 파일명이 일치하는 소재입니다.';
     const media = document.createElement(item.kind === 'video' ? 'video' : 'img');
@@ -34,9 +35,23 @@
       media.alt = item.name;
       media.addEventListener('error', () => { status.textContent = '이미지를 불러오지 못했습니다.'; });
     }
-    media.src = item.src;
+    const files=[item.src, ...(item.alternates||[])];
+    if(files.length>1){
+      status.replaceChildren();
+      files.forEach((_,i)=>{
+        const select=document.createElement('button');
+        select.type='button';
+        select.textContent=String(i+1);
+        select.setAttribute('aria-label',(item.kind==='video'?'영상 ':'카드 ')+(i+1)+' 보기');
+        select.setAttribute('aria-pressed',String(i===index));
+        select.onclick=()=>open(item,button,i);
+        status.append(select);
+      });
+    }
+    content.querySelector('video')?.pause();
+    media.src = files[index];
     content.replaceChildren(media);
-    dialog.showModal();
+    if(!dialog.open)dialog.showModal();
     if (item.kind === 'video') media.play().catch(() => { status.textContent = '재생 버튼을 눌러 영상을 확인하세요.'; });
   }
   close.addEventListener('click', () => dialog.close());
@@ -52,7 +67,7 @@
     for (const row of document.querySelectorAll('#ads tr[data-ad-id]')) {
       const cell = row.cells[0], item = items[row.dataset.adId];
       if (!cell) continue;
-      const mediaKey = item ? [item.src,item.name,item.match_basis].join('|') : '';
+      const mediaKey = item ? [item.src,item.name,item.match_basis,...(item.alternates||[])].join('|') : '';
       if (cell.dataset.mediaDecorated === mediaKey) continue;
       if (cell.dataset.mediaDecorated) {
         cell.textContent = cell.dataset.originalLabel;
@@ -85,9 +100,9 @@
     .then(response => { if (!response.ok) throw Error(); return response.json(); })
     .then(data => {
       items = Object.fromEntries(Object.entries(data.items || {}).filter(([, item]) =>
-        ['video', 'image'].includes(item.kind) && (
-          /^ccfm_media\/[a-f0-9]{16}\.(mp4|webp)$/.test(item.src) ||
-          /^https:\/\/raw\.githubusercontent\.com\/jehyeonyang-oss\/chaakan-creator-guide\/[a-f0-9]{40}\/glowderm-cbo\/ccfm_media\/[a-f0-9]{16}\.(mp4|webp)$/.test(item.src)
+        ['video', 'image'].includes(item.kind) && [item.src,...(item.alternates||[])].every(src=>
+          /^ccfm_media\/[a-f0-9]{16}\.(mp4|webp)$/.test(src) ||
+          /^https:\/\/raw\.githubusercontent\.com\/jehyeonyang-oss\/chaakan-creator-guide\/[a-f0-9]{40}\/glowderm-cbo\/ccfm_media\/[a-f0-9]{16}\.(mp4|webp)$/.test(src)
         )));
       loaded = true;
       decorate();
