@@ -10835,7 +10835,7 @@
           "dueAt": "2026-12-25T17:32:51+09:00",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "missed",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
@@ -10850,18 +10850,21 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-12-26T17:32:51+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
-          "isLate": false,
-          "collectionDelaySeconds": null,
+          "actualCollectedAt": 1798526724175,
+          "viewsCollectedAt": 1798526752674,
+          "state": "partial",
+          "isLate": true,
+          "collectionDelaySeconds": 252753,
           "viewsStatus": null,
-          "missingMetrics": [],
-          "views": null,
+          "missingMetrics": [
+            "likes",
+            "shares"
+          ],
+          "views": 707,
           "likes": null,
-          "comments": null,
+          "comments": 21,
           "shares": null,
-          "saves": null
+          "saves": 9
         },
         {
           "slot": "1week",
@@ -10896,6 +10899,27 @@
           "comments": null,
           "shares": null,
           "saves": null
+        },
+        {
+          "slot": "latest",
+          "label": "최신 실측",
+          "dueAt": "",
+          "actualCollectedAt": 1798526724175,
+          "viewsCollectedAt": 1798526752674,
+          "metricStatus": {},
+          "state": "partial",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [
+            "likes",
+            "shares"
+          ],
+          "views": 707,
+          "likes": null,
+          "comments": 21,
+          "shares": null,
+          "saves": 9
         }
       ],
       "sales": {},
@@ -12572,5 +12596,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-29T06:23:25.341556+00:00"
+  "syncedAt": "2026-12-29T06:46:39.853683+00:00"
 }
