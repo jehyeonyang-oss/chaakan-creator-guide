@@ -11393,7 +11393,7 @@
           "dueAt": "2026-12-18T20:53:56+09:00",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "missed",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
@@ -11410,7 +11410,7 @@
           "dueAt": "2026-12-19T20:53:56+09:00",
           "actualCollectedAt": null,
           "viewsCollectedAt": null,
-          "state": "pending",
+          "state": "missed",
           "isLate": false,
           "collectionDelaySeconds": null,
           "viewsStatus": null,
@@ -11425,18 +11425,18 @@
           "slot": "1week",
           "label": "7일",
           "dueAt": "2026-12-24T20:53:56+09:00",
-          "actualCollectedAt": null,
-          "viewsCollectedAt": null,
-          "state": "pending",
-          "isLate": false,
-          "collectionDelaySeconds": null,
+          "actualCollectedAt": 1798530319376,
+          "viewsCollectedAt": 1798530356200,
+          "state": "captured",
+          "isLate": true,
+          "collectionDelaySeconds": 417083,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": null,
-          "likes": null,
-          "comments": null,
-          "shares": null,
-          "saves": null
+          "views": 3565,
+          "likes": 31,
+          "comments": 20,
+          "shares": 17,
+          "saves": 18
         },
         {
           "slot": "2week",
@@ -11454,6 +11454,24 @@
           "comments": null,
           "shares": null,
           "saves": null
+        },
+        {
+          "slot": "latest",
+          "label": "최신 실측",
+          "dueAt": "",
+          "actualCollectedAt": 1798530319376,
+          "viewsCollectedAt": 1798530356200,
+          "metricStatus": {},
+          "state": "captured",
+          "isLate": false,
+          "collectionDelaySeconds": null,
+          "viewsStatus": null,
+          "missingMetrics": [],
+          "views": 3565,
+          "likes": 31,
+          "comments": 20,
+          "shares": 17,
+          "saves": 18
         }
       ],
       "sales": {},
@@ -13025,5 +13043,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-29T07:43:55.420397+00:00"
+  "syncedAt": "2026-12-29T07:46:19.330599+00:00"
 }
