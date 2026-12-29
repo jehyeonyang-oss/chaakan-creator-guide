@@ -12375,11 +12375,11 @@
       "feeEvidence": "10/26 인스타 DM 수락 원문 · 서울링크 전달 기록",
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
-        "state": "partial",
+        "state": "error",
         "lastSuccessAt": 1798492829735,
         "lastAttemptAt": 1798568402437,
         "dateUnverified": true,
-        "errorType": null
+        "errorType": "RuntimeError"
       },
       "missingSlots": {}
     },
@@ -13202,10 +13202,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1798568401550,
-    "finishedAt": 1798564801532,
-    "lastRun": "running",
+    "finishedAt": 1798568516306,
+    "lastRun": "stopped",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-29T18:21:38.936708+00:00"
+  "syncedAt": "2026-12-29T18:21:58.812985+00:00"
 }
