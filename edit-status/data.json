@@ -11754,13 +11754,13 @@
           "collectionDelaySeconds": 1933.38
         },
         "latest": {
-          "views": 8758,
+          "views": 8772,
           "likes": 32,
           "comments": null,
           "shares": 10,
           "saves": 35,
-          "at": 1798539629021,
-          "viewsAt": 1798539653516,
+          "at": 1798615279615,
+          "viewsAt": 1798615329235,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -11777,7 +11777,7 @@
       "managementEvidence": "서울링크 협업·출고 진행 기록",
       "tracking": {
         "state": "partial",
-        "lastSuccessAt": 1798539629021,
+        "lastSuccessAt": 1798615279615,
         "lastAttemptAt": 1798615214390,
         "dateUnverified": false,
         "errorType": null
@@ -12050,11 +12050,11 @@
       "feeEvidence": "기존 DM 전달·메일 협의 기록",
       "managementEvidence": "서울링크 12/2 20:27 게시 확인 · https://slack.com/archives/C0CAJMG6A0J/p1796210840562849 · 원본 링크: 12/4 광고 원본 매칭 기록",
       "tracking": {
-        "state": "partial",
+        "state": "error",
         "lastSuccessAt": 1798539693643,
-        "lastAttemptAt": 1798539667246,
+        "lastAttemptAt": 1798615370051,
         "dateUnverified": true,
-        "errorType": null
+        "errorType": "TimeoutExpired"
       },
       "missingSlots": {}
     },
@@ -13202,10 +13202,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1798615203311,
-    "finishedAt": 1798611782272,
-    "lastRun": "running",
+    "finishedAt": 1798615694513,
+    "lastRun": "stopped",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-30T07:21:15.075561+00:00"
+  "syncedAt": "2026-12-30T07:30:22.788908+00:00"
 }
