@@ -127,6 +127,15 @@ function trend(ads){
 }
 const detailCols=['지출','1일 ROAS','1일 구매','구매금액','CPA','기본 ROAS','7일 ROAS','링크 CTR','CPC','CPM','노출','링크 클릭','LPV','담기','담기 / LPV','결제 시작','구매 / 클릭','객단가','영상 3초율','완주 / 재생'];
 const values=r=>[won(r.spend),r.roas>=1.5?'<strong class="goal-met">'+pct(r.roas)+'</strong>':pct(r.roas),num(r.purchases),won(r.revenue),won(r.cpa),pct(r.attrib.meta.roas),pct(r.attrib['7d_click'].roas),pct(r.ctr,2),won(r.cpc),won(r.cpm),num(r.impressions),num(r.clicks),num(r.lpv),num(r.cart),pct(r.atc),num(r.checkout),pct(r.cvr,2),won(r.aov),pct(r.hook),pct(div(r.v100,r.vplay))];
+$('ads').addEventListener('click',event=>{
+ const button=event.target.closest('.cc-toggle');
+ if(!button)return;
+ const expanded=button.getAttribute('aria-expanded')!=='true';
+ button.setAttribute('aria-expanded',String(expanded));
+ button.textContent=expanded?'접기':'상세';
+ button.nextElementSibling.hidden=!expanded;
+ button.closest('tr').classList.toggle('cc-expanded',expanded);
+});
 function creatives(ads,r){
  const themes=ranked(ads,theme,period);
  const buyer=themes.filter(x=>x.purchases&&x.roas>=1.5).sort((a,b)=>b.purchases-a.purchases||b.revenue-a.revenue)[0];
@@ -138,7 +147,14 @@ function creatives(ads,r){
  const list=ads.map(a=>({...a,...totals([a],period)})).filter(a=>a.active||a.spend!=null).sort((a,b)=>b.spend-a.spend);
  $('ads-count').textContent=`소재별 성과 · ${list.length}개`;
  $('ad-head').innerHTML=['소재 / 계정','형식 · 길이','현재 상태',...detailCols].map(v=>`<th>${v}</th>`).join('');
- $('ads').innerHTML=list.map(a=>`<tr data-ad-id="${esc(a.id)}"><td class="name-cell"><b>${esc(theme(a))} · ${esc(a.label)}</b><small>${esc(a.adset_name||"세트 미확인")}</small><small>${esc(a.name)}</small><small> · 현재 랜딩 ${esc(productName[a.current_product_no]||'미확인')}</small></td><td>${adFormat(a)}</td><td>${tags(a.active?'활성':'비활성',a.active?'on':'')}</td>${values(a).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${detailCols.length+3}">해당 소재가 없습니다.</td></tr>`;
+ $('ads').innerHTML=list.map(a=>{
+  const title=esc(theme(a))+' · '+esc(a.label);
+  const info=[a.adset_name||'세트 미확인',a.name,'현재 랜딩 '+(productName[a.current_product_no]||'미확인')];
+  return `<tr data-ad-id="${esc(a.id)}"><td class="name-cell"><div class="cc-source"><b>${title}</b></div>
+   <button type="button" class="cc-toggle" aria-expanded="false" aria-label="${title} 상세">상세</button><div class="cc-info" hidden>${info.map(x=>`<small>${esc(x)}</small>`).join('')}</div></td>
+   <td class="cc-format">${adFormat(a)}</td><td class="cc-state">${tags(a.active?'활성':'비활성',a.active?'on':'')}</td>
+   ${values(a).map((v,i)=>`<td data-label="${esc(detailCols[i])}" class="${i<3?'cc-main':'cc-extra'}">${v}</td>`).join('')}</tr>`;
+ }).join('')||`<tr><td colspan="${detailCols.length+3}">해당 소재가 없습니다.</td></tr>`;
  window.CCFMMedia?.decorate();
 }
 function deliveries(ads){

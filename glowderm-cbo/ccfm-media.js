@@ -65,7 +65,7 @@
 
   function decorate() {
     for (const row of document.querySelectorAll('#ads tr[data-ad-id]')) {
-      const cell = row.cells[0], item = items[row.dataset.adId];
+      const cell = row.querySelector(".cc-source") || row.cells[0], item = items[row.dataset.adId];
       if (!cell) continue;
       const mediaKey = item ? [item.src,item.name,item.match_basis,...(item.alternates||[])].join('|') : '';
       if (cell.dataset.mediaDecorated === mediaKey) continue;
