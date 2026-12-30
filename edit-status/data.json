@@ -12108,11 +12108,11 @@
         "latest": {
           "views": 10000,
           "likes": 58,
-          "comments": 24,
+          "comments": 26,
           "shares": null,
           "saves": null,
-          "at": 1798539693643,
-          "viewsAt": 1798539750426,
+          "at": 1798665629151,
+          "viewsAt": 1798665689694,
           "metricStatus": {},
           "viewsStatus": null
         }
@@ -12128,11 +12128,11 @@
       "feeEvidence": "기존 DM 전달·메일 협의 기록",
       "managementEvidence": "서울링크 12/2 20:27 게시 확인 · https://slack.com/archives/C0CAJMG6A0J/p1796210840562849 · 원본 링크: 12/4 광고 원본 매칭 기록",
       "tracking": {
-        "state": "error",
-        "lastSuccessAt": 1798539693643,
+        "state": "partial",
+        "lastSuccessAt": 1798665629151,
         "lastAttemptAt": 1798665602516,
         "dateUnverified": true,
-        "errorType": "RuntimeError"
+        "errorType": null
       },
       "missingSlots": {}
     },
@@ -13280,10 +13280,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1798665601812,
-    "finishedAt": 1798662001784,
-    "lastRun": "running",
+    "finishedAt": 1798665702089,
+    "lastRun": "complete",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-30T21:21:38.407484+00:00"
+  "syncedAt": "2026-12-30T21:21:44.460413+00:00"
 }
