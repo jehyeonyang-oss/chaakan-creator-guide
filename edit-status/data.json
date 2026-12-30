@@ -6098,11 +6098,11 @@
           "label": "14일",
           "dueAt": "2026-12-25T18:49:50+09:00",
           "actualCollectedAt": 1798192220377,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": 30,
-          "viewsStatus": "reference_missing",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views",
             "likes"
@@ -6716,11 +6716,11 @@
           "label": "14일",
           "dueAt": "2026-12-28T16:20:00+09:00",
           "actualCollectedAt": 1798445719534,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": 3319,
-          "viewsStatus": "reference_missing",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views",
             "likes"
@@ -7020,11 +7020,11 @@
           "label": "14일",
           "dueAt": "2026-12-28T16:57:41+09:00",
           "actualCollectedAt": 1798446020112,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": 1359,
-          "viewsStatus": "target_not_verified_in_bounded_grid",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views"
           ],
@@ -7326,11 +7326,11 @@
           "label": "14일",
           "dueAt": "2026-12-28T20:17:55+09:00",
           "actualCollectedAt": 1798456819300,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": 144,
-          "viewsStatus": "target_not_verified_in_bounded_grid",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views"
           ],
@@ -7767,11 +7767,11 @@
           "label": "14일",
           "dueAt": "2026-12-29T17:36:36+09:00",
           "actualCollectedAt": 1798533919971,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": 523,
-          "viewsStatus": "reference_missing",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views"
           ],
@@ -9839,11 +9839,11 @@
           "label": "7일",
           "dueAt": "2026-12-28T18:41:13+09:00",
           "actualCollectedAt": 1798451119746,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": 246,
-          "viewsStatus": "reference_missing",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views"
           ],
@@ -10506,11 +10506,11 @@
           "label": "48시간",
           "dueAt": "2026-12-28T19:31:58+09:00",
           "actualCollectedAt": 1798475120035,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": true,
           "collectionDelaySeconds": 21202,
-          "viewsStatus": "reference_missing",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views"
           ],
@@ -10782,11 +10782,11 @@
           "label": "48시간",
           "dueAt": "2026-12-24T21:57:49+09:00",
           "actualCollectedAt": 1798526724394,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": true,
           "collectionDelaySeconds": 409655,
-          "viewsStatus": "reference_missing",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views"
           ],
@@ -11199,11 +11199,11 @@
           "label": "48시간",
           "dueAt": "2026-12-26T22:05:51+09:00",
           "actualCollectedAt": 1798527020770,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": true,
           "collectionDelaySeconds": 236669,
-          "viewsStatus": "reference_missing",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views"
           ],
@@ -11336,11 +11336,11 @@
           "label": "48시간",
           "dueAt": "2026-12-24T22:10:00+09:00",
           "actualCollectedAt": 1798528819627,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": true,
           "collectionDelaySeconds": 411019,
-          "viewsStatus": "reference_missing",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views",
             "likes"
@@ -11356,11 +11356,11 @@
           "label": "7일",
           "dueAt": "2026-12-29T22:10:00+09:00",
           "actualCollectedAt": 1798551918752,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": false,
           "collectionDelaySeconds": 2118,
-          "viewsStatus": "reference_missing",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views",
             "likes"
@@ -11484,11 +11484,11 @@
           "label": "48시간",
           "dueAt": "2026-12-25T20:51:00+09:00",
           "actualCollectedAt": 1798528520425,
-          "viewsCollectedAt": null,
+          "viewsCollectedAt": 1798621413851,
           "state": "partial",
           "isLate": true,
           "collectionDelaySeconds": 329060,
-          "viewsStatus": "reference_missing",
+          "viewsStatus": "done",
           "missingMetrics": [
             "views",
             "likes"
@@ -13273,5 +13273,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-30T08:41:39.442057+00:00"
+  "syncedAt": "2026-12-30T09:06:39.476572+00:00"
 }
