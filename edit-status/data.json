@@ -7111,7 +7111,7 @@
       "guideUrl": "",
       "expires": "",
       "fee": "60만",
-      "productCost": 12160.0,
+      "productCost": 15680.0,
       "engagement": [
         {
           "slot": "24h",
@@ -13329,5 +13329,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-31T13:11:39.367204+00:00"
+  "syncedAt": "2026-12-31T13:16:39.430302+00:00"
 }
