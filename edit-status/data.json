@@ -3792,7 +3792,7 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-11-16T20:36:42+09:00",
-          "actualCollectedAt": 1798620043026,
+          "actualCollectedAt": 1798706423660,
           "viewsCollectedAt": null,
           "state": "missed",
           "isLate": false,
@@ -11177,6 +11177,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": 0,
+          "rev_code": 0
         }
       },
       "phoneTrackingReady": true,
@@ -13322,5 +13328,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-31T08:20:04.045103+00:00"
+  "syncedAt": "2026-12-31T08:41:39.053839+00:00"
 }
