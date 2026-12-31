@@ -7571,7 +7571,7 @@
           "collectionDelaySeconds": 697,
           "viewsStatus": null,
           "missingMetrics": [],
-          "views": 1220000,
+          "views": 13000,
           "likes": 179,
           "comments": 114,
           "shares": 79,
@@ -13331,5 +13331,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-31T15:20:03.276501+00:00"
+  "syncedAt": "2026-12-31T15:26:38.292306+00:00"
 }
