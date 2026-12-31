@@ -18,22 +18,10 @@
       "name": "단일_레티날크림_흘러내림(제형강조)_정나라_M20261130 (4)_vir_fb_261205_04",
       "match_basis": "exact_filename"
     },
-    "52645057236547": {
-      "kind": "image",
-      "src": "ccfm_media/44790ba574fd7376.webp",
-      "name": "단일_레티날크림_레티날시술비용_정나라_M20261126_aict (5)_vir_fb_261202_07",
-      "match_basis": "exact_filename"
-    },
     "52645266220347": {
       "kind": "image",
       "src": "ccfm_media/0817170e8b4f5075.webp",
       "name": "단일_레티날크림_레티날팔자눈가_정나라_M20261126_aict (2)_vir_fb_261203_02",
-      "match_basis": "exact_filename"
-    },
-    "52645266691147": {
-      "kind": "image",
-      "src": "ccfm_media/4b9b9ed20f41df5b.webp",
-      "name": "단일_레티날크림_레티날팔자눈가_정나라_M20261126_aict (1)_vir_fb_261203_06",
       "match_basis": "exact_filename"
     },
     "52646400945147": {
@@ -70,18 +58,6 @@
       "kind": "video",
       "src": "ccfm_media/c45925a3951dd313.mp4",
       "name": "세로_멜라크림_다들바름_김경빈_M20261202_aict1기_vim_fb_261209_01",
-      "match_basis": "exact_filename"
-    },
-    "52647328923147": {
-      "kind": "video",
-      "src": "ccfm_media/bc81b675565bf91a.mp4",
-      "name": "세로_레티날크림_사진속팔자_김경빈_M20261130_aict1기_vir_fb_261209_05",
-      "match_basis": "exact_filename"
-    },
-    "52648803325147": {
-      "kind": "image",
-      "src": "ccfm_media/ce136659e501810a.webp",
-      "name": "단일_레티날크림_실패담_정나라_M20261207 (3)_vir_fb_261214_03",
       "match_basis": "exact_filename"
     },
     "52648803410547": {
@@ -390,6 +366,18 @@
       "name": "단일_레티날그림_리프팅실_정나라_M20261203_aict (1)_vir_fb_261227_19",
       "match_basis": "exact_filename"
     },
+    "120252303876700185": {
+      "kind": "video",
+      "src": "ccfm_media/42de20da4923e945.mp4",
+      "match_basis": "meta_ad_source",
+      "name": "세로_레티날크림_해외눈밑지_김경빈_M20261208_aict1기_vir_fb_261216_04"
+    },
+    "120252303875580185": {
+      "kind": "video",
+      "src": "ccfm_media/a06901a8d8210a26.mp4",
+      "match_basis": "meta_ad_source",
+      "name": "세로_레티날크림_시술후관리_김경빈_M20261208_aict1기_vir_fb_261216_02"
+    },
     "120252337735080185": {
       "kind": "video",
       "src": "ccfm_media/7ffc4ead69380b6f.mp4",
@@ -450,23 +438,23 @@
       "match_basis": "meta_ad_source",
       "name": "세로_레티날크림_아내눈밑_김경빈_M20261208_aict1기_vir_fb_261216_03"
     },
-    "120252303876700185": {
-      "kind": "video",
-      "src": "ccfm_media/42de20da4923e945.mp4",
-      "match_basis": "meta_ad_source",
-      "name": "세로_레티날크림_해외눈밑지_김경빈_M20261208_aict1기_vir_fb_261216_04"
-    },
-    "120252303875580185": {
-      "kind": "video",
-      "src": "ccfm_media/a06901a8d8210a26.mp4",
-      "match_basis": "meta_ad_source",
-      "name": "세로_레티날크림_시술후관리_김경빈_M20261208_aict1기_vir_fb_261216_02"
-    },
     "120252303798000185": {
       "kind": "video",
       "src": "ccfm_media/c50d77e0e40e1ac4.mp4",
       "match_basis": "meta_ad_source",
       "name": "세로_레티날크림_해외실크림_김경빈_M20261208_aict1기_vir_fb_261216_01"
+    },
+    "120252395614060185": {
+      "kind": "video",
+      "src": "ccfm_media/71bcb70999e668a5.mp4",
+      "name": "세로_레티날크림_200만관리_김경빈_M20261211_aict1기_vir_fb_261223_01",
+      "match_basis": "meta_ad_source"
+    },
+    "120252395652650185": {
+      "kind": "video",
+      "src": "ccfm_media/b29dff4670b4f55d.mp4",
+      "name": "세로_레티날크림_시술QnA_김경빈_M20261211_aict1기_vir_fb_261223_07",
+      "match_basis": "meta_ad_source"
     },
     "120252395705750185": {
       "kind": "video",
@@ -541,22 +529,10 @@
       "name": "세로_레티날크림_시술안함_김경빈_M20261211_aict1기_vir_fb_261223_08",
       "match_basis": "meta_ad_source"
     },
-    "120252395652650185": {
-      "kind": "video",
-      "src": "ccfm_media/b29dff4670b4f55d.mp4",
-      "name": "세로_레티날크림_시술QnA_김경빈_M20261211_aict1기_vir_fb_261223_07",
-      "match_basis": "meta_ad_source"
-    },
     "120252395733300185": {
       "kind": "video",
       "src": "ccfm_media/1f1f0e61a5217be3.mp4",
       "name": "세로_레티날크림_울쎄라말고_김경빈_M20261211_aict1기_vir_fb_261223_11",
-      "match_basis": "meta_ad_source"
-    },
-    "120252395614060185": {
-      "kind": "video",
-      "src": "ccfm_media/71bcb70999e668a5.mp4",
-      "name": "세로_레티날크림_200만관리_김경빈_M20261211_aict1기_vir_fb_261223_01",
       "match_basis": "meta_ad_source"
     },
     "52651154932947": {
@@ -612,6 +588,30 @@
       "src": "ccfm_media/65920eced0a0eff2.mp4",
       "match_basis": "meta_ad_source",
       "name": "세로_멜라크림_날짜별훅_김경빈_M20261127_aict1기_vim_fb_261214_03"
+    },
+    "52653613546147": {
+      "kind": "video",
+      "src": "ccfm_media/420f3944391f2698.mp4",
+      "name": "세로_멜라크림_전문가콕웹툰_김경빈_M20261215_aict1기_vim_fb_261230_04",
+      "match_basis": "meta_ad_source"
+    },
+    "52653613497147": {
+      "kind": "video",
+      "src": "ccfm_media/13e5929e4d9f8d9f.mp4",
+      "name": "세로_멜라크림_전문가콕3D_김경빈_M20261215_aict1기_vim_fb_261230_03",
+      "match_basis": "meta_ad_source"
+    },
+    "52653613469547": {
+      "kind": "video",
+      "src": "ccfm_media/14b4d10d7623ea96.mp4",
+      "name": "세로_멜라크림_기미공장_김경빈_M20261215_aict1기_vim_fb_261230_01",
+      "match_basis": "meta_ad_source"
+    },
+    "52653613479347": {
+      "kind": "video",
+      "src": "ccfm_media/2eb852612f9d13e3.mp4",
+      "name": "세로_멜라크림_속기미성분_김경빈_M20261215_aict1기_vim_fb_261230_02",
+      "match_basis": "meta_ad_source"
     },
     "52651908011547": {
       "kind": "video",
