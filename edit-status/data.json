@@ -9016,6 +9016,12 @@
           "purchases": 0,
           "rev_utm": null,
           "rev_code": null
+        },
+        "2week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
         }
       },
       "phoneTrackingReady": true,
@@ -9171,6 +9177,12 @@
           "rev_code": 0
         },
         "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
+        },
+        "2week": {
           "revenue": 0,
           "purchases": 0,
           "rev_utm": null,
@@ -10319,6 +10331,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
         }
       },
       "phoneTrackingReady": true,
@@ -10452,7 +10470,14 @@
           "saves": 6
         }
       ],
-      "sales": {},
+      "sales": {
+        "48h": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
+        }
+      },
       "phoneTrackingReady": true,
       "engagementBaseline": {
         "views": null,
@@ -11007,6 +11032,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
         }
       },
       "phoneTrackingReady": true,
@@ -11573,6 +11604,12 @@
           "purchases": 0,
           "rev_utm": 0,
           "rev_code": 0
+        },
+        "1week": {
+          "revenue": 0,
+          "purchases": 0,
+          "rev_utm": null,
+          "rev_code": null
         }
       },
       "phoneTrackingReady": true,
@@ -13285,5 +13322,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2026-12-31T00:22:57.959143+00:00"
+  "syncedAt": "2026-12-31T01:14:56.528423+00:00"
 }
