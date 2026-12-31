@@ -595,6 +595,48 @@
       "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
       "output_sha256": "2e54512fd6c5e2017025e3d8c4a40a74382854ea58c93ab1965577a45d191f2a",
       "src": "videos/v_f5f4164a37ea9317c5c716ab4a08447c1d6317839e1a2447a0d30fe1347a8d69.mp4"
+    },
+    "v_484a98466c1509afaea1f0fa03c1dbb643d918802f75513c6d8f243664170d69.mp4": {
+      "source_sha256": "708b27142e5b44c389fb15e57b79eda182e16cf93691d2dd18d4a6761e87ad8c",
+      "source_extension": ".mp4",
+      "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
+      "output_sha256": "5c63ee15960d17df664b1c7d79d904096ec151d2c93ea27818ab9bd270d33c64",
+      "src": "videos/v_484a98466c1509afaea1f0fa03c1dbb643d918802f75513c6d8f243664170d69.mp4"
+    },
+    "v_78375b15bf94a3f667cc225a9575c96cde98a5181065e4d411e89b6da295f07b.mp4": {
+      "source_sha256": "05ec72a6726f136690479f62b038b47671392bae46c789137f1a36141606cfd8",
+      "source_extension": ".mp4",
+      "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
+      "output_sha256": "ef62cdbfdb01f3026247aba3d924dfc5eb951c5a7eba6f387365789c4e218255",
+      "src": "videos/v_78375b15bf94a3f667cc225a9575c96cde98a5181065e4d411e89b6da295f07b.mp4"
+    },
+    "v_47983c03abb23f1594e6a1813152608224501f64707134921cef6c826df1006d.mp4": {
+      "source_sha256": "7bf5ca4d386757f950313078468866f4fb9900a84d4640221ca628a4de18b6e9",
+      "source_extension": ".mp4",
+      "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
+      "output_sha256": "2b80a39ef63b89d88937ab6c65808e1d2184e976f6e86243ee8de9a0186bb8f3",
+      "src": "videos/v_47983c03abb23f1594e6a1813152608224501f64707134921cef6c826df1006d.mp4"
+    },
+    "v_4b014cea96a8773761622d71063da731c622255a0ef93d59d49a23ec9cbf81c5.mp4": {
+      "source_sha256": "7e0911eb6a56053a18b26a6ba6a30e24bf1089985c81379521adf8677a1601c8",
+      "source_extension": ".mp4",
+      "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
+      "output_sha256": "352d490b58ab16fb6846e0643e89356ab2cab29e3f4a2cdc322f81151995c047",
+      "src": "videos/v_4b014cea96a8773761622d71063da731c622255a0ef93d59d49a23ec9cbf81c5.mp4"
+    },
+    "v_8580173034f6cea99709ae1a7a3f201908e1d2372bbd955cea97f9d44263ef6e.mp4": {
+      "source_sha256": "bbfd05819772eba64fbc954356dc594086278e480414b1e63c682ed018a61750",
+      "source_extension": ".mp4",
+      "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
+      "output_sha256": "3318075619becf5517574badb8796ab83d6a7a35b0bea40cf5f81bc472149917",
+      "src": "videos/v_8580173034f6cea99709ae1a7a3f201908e1d2372bbd955cea97f9d44263ef6e.mp4"
+    },
+    "v_19fefa8925484de16526779baa1c663432627c4ace6ab0271fbb016ee3b8da62.mp4": {
+      "source_sha256": "3d10b7464ff9efc22a18bef8e682bd1fee2f6316619e379c8c45257a7778155c",
+      "source_extension": ".mp4",
+      "profile": "540px-h264-veryfast-crf28-aac96k-faststart-v1",
+      "output_sha256": "e4101ea6d476afcd93c941e98f783d5611c5af9d695405b311d8269cdb81e9a3",
+      "src": "videos/v_19fefa8925484de16526779baa1c663432627c4ace6ab0271fbb016ee3b8da62.mp4"
     }
   }
 }
