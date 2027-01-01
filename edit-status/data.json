@@ -13326,10 +13326,10 @@
   ],
   "seoulTracking": {
     "checkedAt": 1798762801179,
-    "finishedAt": 1798762977996,
-    "lastRun": "complete",
+    "finishedAt": 1798766402217,
+    "lastRun": "error",
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2027-01-01T00:23:00.115819+00:00"
+  "syncedAt": "2027-01-01T01:21:39.303135+00:00"
 }
