@@ -3792,7 +3792,7 @@
           "slot": "48h",
           "label": "48시간",
           "dueAt": "2026-11-16T20:36:42+09:00",
-          "actualCollectedAt": 1798792829932,
+          "actualCollectedAt": 1798879217878,
           "viewsCollectedAt": null,
           "state": "missed",
           "isLate": false,
@@ -13361,5 +13361,5 @@
     "blockedReason": null,
     "activePosts": 11
   },
-  "syncedAt": "2027-01-02T08:20:04.032653+00:00"
+  "syncedAt": "2027-01-02T08:41:39.559610+00:00"
 }
